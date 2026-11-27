@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DropiAPP · prototipo</title>
+<style>
+:root{
+  --bg:#f3f4f8; --panel:#ffffff; --ink:#1d243f; --muted:#6b7390; --line:#e3e7f1;
+  --accent:#ff6102; --accent-soft:#fff1e8; --bezel:#111216;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;display:flex;overflow:hidden}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0;padding:16px}
+.bar{display:flex;gap:8px;align-items:center}
+.bar button{all:unset;cursor:pointer;padding:7px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.bar button:hover{border-color:#c6d1e8}
+.bar .title{font-weight:600;font-size:13px;color:var(--muted);min-width:220px;text-align:center}
+.stage{position:relative}
+.phone{position:absolute;left:0;top:0;width:414px;height:868px;padding:12px;border-radius:58px;background:var(--bezel);box-shadow:0 20px 60px rgba(29,36,63,.25);transform-origin:0 0}
+.phone iframe{display:block;width:390px;height:844px;border:0;border-radius:46px;background:#000}
+.hint{font-size:12px;color:var(--muted)}
+kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media (max-width:760px){
+  .bar .title{min-width:0}
+}
+</style>
+</head>
+<body>
+<script src="tabs.js"></script>
+<main>
+  <div class="bar">
+    <button id="back" title="Atrás (←)">← Atrás</button>
+    <div class="title" id="title"></div>
+    <button id="reload" title="Reiniciar pantalla (R)">↻ Reiniciar</button>
+  </div>
+  <div class="stage" id="stage"><div class="phone" id="phone"><iframe id="screen" title="Pantalla del prototipo"></iframe></div></div>
+  <div class="hint">Toca dentro del teléfono para navegar · <kbd>↑</kbd><kbd>↓</kbd> cambia de pantalla · <kbd>←</kbd> atrás</div>
+</main>
+<script>
+const SCREENS = [
+  {group:'Widgets y sistema', items:[
+    ['Z1','Bloqueo','Bloqueo: DropiAPP Hoy, Riesgo y Pregunta'],
+    ['Z2','Widgets','Inicio del iPhone: isla, pila y widgets'],
+    ['Z3','WRiesgo','DropiAPP Riesgo: huella del comprador'],
+    ['Z4','WPregunta','DropiAPP Pregunta: abre con la respuesta'],
+    ['Z5','Siri','Oye Siri: respuesta sin abrir la app'],
+    ['Z6','WDia','DropiAPP Día: cambia según la hora'],
+    ['Z7','WMetricas','Al abrir DropiAPP Hoy'],
+    ['Z8','WAlertas','Al abrir DropiAPP Pendientes'],
+    ['Z9','CrearWidget','Arma tu DropiAPP'],
+  ]},
+  {group:'App', items:[
+    ['2','Inicio','Inicio: tu siguiente jugada'],
+    ['3','PorQue','Por qué te lo propone'],
+    ['4','Conversacion','Conversación que arma vistas'],
+    ['8','Voz','Hablarle a dropi'],
+    ['9','Confirmada','Jugada resuelta'],
+    ['9b','Jugada2','Inicio en la segunda jugada'],
+    ['5','Todo','Todo Dropi: cualquier módulo'],
+    ['6','Ordenes','Módulo Órdenes, ordenado por la IA'],
+    ['7','Laura','La misma app en el día 1'],
+    ['10','Billetera','Módulo Billetera'],
+    ['11','Diciembre','La respuesta se vuelve jugada'],
+  ]},
+];
+const flat = SCREENS.flatMap(g => g.items);
+const byFile = Object.fromEntries(flat.map(s => [s[1], s]));
+const frame = document.getElementById('screen');
+const titleEl = document.getElementById('title');
+
+function url(file){ return 'pantallas/' + file + '.dc.html'; }
+function go(file){ frame.src = url(file) + '?v=' + Date.now(); mark(file); try{ history.replaceState(null,'','#'+file); }catch(e){} }
+function mark(file){
+  const s = byFile[file];
+  titleEl.textContent = s ? s[0] + ' · ' + s[2] : '';
+}
+function currentFile(){
+  try {
+    const m = frame.contentWindow.location.pathname.match(/([^/]+)\.dc\.html$/);
+    if (m) return decodeURIComponent(m[1]);
+  } catch(e) {}
+  const m = (frame.getAttribute('src') || '').match(/([^/]+)\.dc\.html/);
+  return m ? m[1] : null;
+}
+// Taps inside a screen navigate the frame itself; keep the list in sync.
+frame.addEventListener('load', () => {
+  const f = currentFile();
+  if (f) { mark(f); try{ history.replaceState(null,'','#'+f); }catch(e){} }
+});
+
+document.getElementById('back').onclick = () => { try { frame.contentWindow.history.back(); } catch(e) { history.back(); } };
+document.getElementById('reload').onclick = () => { const f = currentFile(); if (f) go(f); };
+
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  const f = currentFile(); const i = flat.findIndex(s => s[1] === f);
+  if (e.key === 'ArrowDown') { e.preventDefault(); go(flat[Math.min(flat.length-1, i+1)][1]); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); go(flat[Math.max(0, i-1)][1]); }
+  else if (e.key === 'ArrowLeft') { document.getElementById('back').click(); }
+  else if (e.key === 'r' || e.key === 'R') { document.getElementById('reload').click(); }
+});
+
+// Fit the phone to the available height.
+const stage = document.getElementById('stage'), phone = document.getElementById('phone');
+function fit(){
+  const main = document.querySelector('main');
+  const availH = document.body.clientHeight - 120, availW = main.clientWidth - 32;
+  const s = Math.min(1, availH / 868, availW / 414);
+  phone.style.transform = 'scale(' + s + ')';
+  stage.style.width = 414 * s + 'px'; stage.style.height = 868 * s + 'px';
+}
+addEventListener('resize', fit); fit();
+
+const start = decodeURIComponent(location.hash.slice(1));
+go(byFile[start] ? start : 'Bloqueo');
+</script>
+</body>
+</html>

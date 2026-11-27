@@ -1,0 +1,16 @@
+{
+  "name": "Dropi",
+  "short_name": "Dropi",
+  "description": "Prototipo de la app de Dropi",
+  "lang": "es-CO",
+  "start_url": "appstore.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FF6102",
+  "theme_color": "#FF6102",
+  "icons": [
+    { "src": "app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
