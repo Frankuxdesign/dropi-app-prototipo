@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="es">
 <head>
+<!-- en el celular, la raíz abre directo la app a pantalla completa -->
+<script>if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(max-width:600px) and (pointer:coarse)').matches||/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))location.replace('appstore.html?app=1');</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dropi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DropiAPP · prototipo</title>

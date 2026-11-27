@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>App Store · iPhone 17</title>
 <!-- modo app: pantalla completa en el celular (?app=1, instalada en inicio, o celular táctil) -->
-<script>(function(){var q=/[?&]app=1/.test(location.search),st=navigator.standalone||matchMedia('(display-mode: standalone)').matches,ph=matchMedia('(max-width:600px) and (pointer:coarse)').matches;
+<script>(function(){var q=/[?&]app=1/.test(location.search),st=navigator.standalone||matchMedia('(display-mode: standalone)').matches,ph=matchMedia('(max-width:600px) and (pointer:coarse)').matches||/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent);
 if(q||st||ph){document.documentElement.classList.add('app');var v=document.querySelector('meta[name=viewport]');v.content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/icon-180.png">
@@ -2472,6 +2472,7 @@ html.app .stage{position:fixed;inset:0}
 html.app .device{width:402px;height:874px}
 html.app .band,html.app .bezel,html.app .hw,html.app .glare,html.app .homeind,html.app .island{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 html.app .screen{left:0;top:0;border-radius:0}
+html.app body{background:#fff}
 html.app .sbar{visibility:hidden}
 html.app input,html.app textarea{-webkit-user-select:text;user-select:text}
 html.app #splash.cold.on{animation:none;clip-path:none}
@@ -4741,10 +4742,13 @@ try {
 
 /* ---------- fit device to window (from push.html) ---------- */
 function fit(){
-  if (APP) {   // pantalla del prototipo a tamaño real del iPhone (402 pt = iPhone 17), escalada en otros
-    const s = Math.min(innerWidth / 402, innerHeight / 874);
-    device.style.transform = `scale(${s})`; stage.style.width = innerWidth + 'px'; stage.style.height = innerHeight + 'px';
-    device.style.left = (innerWidth - 402 * s) / 2 + 'px'; device.style.top = (innerHeight - 874 * s) / 2 + 'px';
+  if (APP) {   // ocupa todo el ancho; el alto se adapta a lo que deje Safari (874 pt en la app instalada del iPhone 17)
+    // si Safari deja menos alto (barra visible), se encoge para no cortar nada; instalada ocupa todo
+    const W = innerWidth, H = (window.visualViewport && visualViewport.height) || innerHeight;
+    const s = Math.min(W / 402, H / 874), h = Math.max(874, Math.round(H / s));
+    device.style.transform = `scale(${s})`; device.style.left = Math.round((W - 402 * s) / 2) + 'px'; device.style.top = '0px';
+    device.style.height = h + 'px'; screen.style.height = h + 'px';
+    stage.style.width = W + 'px'; stage.style.height = H + 'px';
     return;
   }
   const panelW = innerWidth > 820 ? 260 + 48 : 0;
@@ -4752,7 +4756,7 @@ function fit(){
   device.style.transform = `scale(${s})`;
   stage.style.width = 426 * s + 'px'; stage.style.height = 898 * s + 'px';
 }
-addEventListener('resize', fit); fit();
+addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
 
 const m = location.hash.match(/paso=(\d+)/);
 if (APP) {
