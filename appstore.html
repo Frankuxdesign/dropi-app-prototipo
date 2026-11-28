@@ -2481,6 +2481,10 @@ html.app #splash.cold.on{animation:none;clip-path:none}
 html.app.sa{height:calc(100% + env(safe-area-inset-top));min-height:calc(100% + env(safe-area-inset-top))}
 html.app.sa body{position:absolute;top:0;left:0;right:0;bottom:auto;height:100%}
 html.app.sa .stage{position:absolute;top:0;left:0;right:auto;bottom:auto}
+/* Safari tiñe sus barras con el color de lo que toca los bordes: el marco oculto del iPhone (negro) no debe contar */
+html.app .band,html.app .bezel,html.app .island,html.app .homeind,html.app .glare,html.app .hw{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+/* en Safari no hay indicador de inicio: el navbar baja para que no asome contenido debajo */
+html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4786,7 +4790,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v10';
+const APP_V = 'v11';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
