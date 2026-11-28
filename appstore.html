@@ -2793,6 +2793,15 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 #done .dn-in h2{background:linear-gradient(12deg,#fffaf6 28%,#ffe6d6 46%,#ffbc98 66%,#ff8f62 88%,#ff7a4c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
 #done .dn-id{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #done .dn-id .av i{box-shadow:0 0 0 2px #000}
+
+/* paso 8 · jerarquía: 1 saludo grande · 2 la pregunta (la tarea) · 3 confirmación de sesión discreta */
+#done .dn-in{padding:0 24px 22px}
+.dn-ok{display:flex;align-items:center;gap:6px;margin:0 0 10px!important;padding:0!important;font-size:12px!important;line-height:16px!important;color:rgba(255,255,255,.6)!important;min-width:0}
+.dn-ok>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dn-ok i{flex:none;width:14px;height:14px;border-radius:50%;background:#0ABB87;display:grid;place-items:center}
+.dn-ok svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#done .dn-in h2{margin:0;padding:0;font-size:44px;line-height:48px;font-weight:700}
+#done .dn-in #dnText{margin:8px 0 0;padding:0;font-size:20px;line-height:26px;font-weight:500;letter-spacing:-.01em;color:rgba(255,255,255,.92)}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3080,13 +3089,13 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
         <div class="view" id="done" aria-label="Cuenta lista">
           <div class="dn-band" aria-hidden="true"></div>
           <div class="dn-in">
-            <div class="dn-id"><span class="av">L<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></i></span><span class="tx"><b>Te identificamos</b><span id="dnTag"></span></span></div>
-            <h2 id="dnTitle">Bienvenida a DropiAPP, Laura</h2>
-            <p id="dnText">Tu operación, en tu bolsillo. Encontramos 3 negocios en tu cuenta.</p>
+            <p class="dn-ok"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></i><span>Sesión iniciada · <span id="dnTag"></span></span></p>
+            <h2 id="dnTitle">Hola, Laura</h2>
+            <p id="dnText">¿Con qué negocio entras hoy?</p>
           </div>
           <div class="dn-sheet">
             <span class="dn-grab" aria-hidden="true"></span>
-            <p class="dn-sl">Elige con cuál quieres trabajar</p>
+            <p class="dn-sl" id="dnSl">Tus negocios · 3</p>
             <div class="dn-list" id="dnList" role="radiogroup" aria-label="Tus negocios"></div>
             <button class="ds-btn primary" id="dnGo">Continuar</button>
           </div>
@@ -3753,8 +3762,9 @@ document.querySelectorAll('#gSheet .gs-acc li').forEach(li => { li.onclick = pic
 
 function showDone(mode, via, instant){
   const email = via === 'google' ? 'laura@mitienda.co' : (auEmail.value.trim() || 'laura@mitienda.co');
-  $('dnTitle').textContent = 'Bienvenida a DropiAPP, Laura';
-  $('dnText').textContent = `Tu operación, en tu bolsillo. Encontramos ${BUSINESSES.length} negocios en tu cuenta.`;
+  $('dnTitle').textContent = 'Hola, Laura';
+  $('dnText').textContent = '¿Con qué negocio entras hoy?';
+  $('dnSl').textContent = `Tus negocios · ${BUSINESSES.length}`;
   $('dnTag').textContent = (via === 'google' ? 'Google · ' : '') + email;
   done.classList.remove('on'); void done.offsetWidth;
   done.classList.toggle('instant', !!instant);
@@ -4472,7 +4482,7 @@ const rm = matchMedia('(prefers-reduced-motion: reduce)');
     inner.style.bottom = (sh + 6) + 'px';
     const k = screen.getBoundingClientRect().width / screen.offsetWidth || 1;
     const top = (inner.firstElementChild.getBoundingClientRect().top - view.getBoundingClientRect().top) / k;
-    cy0 = top + 18 * u - 652 * u * 1.03;
+    cy0 = top - 14 * u - 652 * u * 1.03;
     return true;
   }
   function grad(c, stops, r0, r1){ const g = c.createRadialGradient(0, 0, r0, 0, 0, r1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
@@ -5407,7 +5417,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v28';
+const APP_V = 'v29';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
