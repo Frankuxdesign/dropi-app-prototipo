@@ -4774,6 +4774,15 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
+const APP_V = 'v5';
+function appDiag(){   // diagnóstico: versión y medidas que reporta el teléfono
+  let d = document.getElementById('appDiag');
+  if (!d) { d = document.body.appendChild(document.createElement('div')); d.id = 'appDiag';
+    d.style.cssText = 'position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:99999;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.78);color:#fff;font:600 12px/1.4 -apple-system,system-ui;text-align:center;pointer-events:none'; }
+  const p = document.getElementById('vhProbe');
+  d.textContent = `${APP_V} · inner ${innerWidth}×${innerHeight} · screen ${screen.width}×${screen.height} · lvh ${p ? p.offsetHeight : '-'} · standalone ${!!(navigator.standalone || matchMedia('(display-mode: standalone)').matches)}`;
+  d.hidden = false; clearTimeout(d._t); d._t = setTimeout(() => d.hidden = true, 3000);
+}
 if (APP) {
   // la app abre en el splash, sin pasar por el App Store; triple toque arriba = reiniciar
   const startApp = () => { splash.classList.add('cold'); go(P.abrir); };
@@ -4782,7 +4791,7 @@ if (APP) {
   screen.addEventListener('pointerdown', e => {
     const r = screen.getBoundingClientRect(); if ((e.clientY - r.top) / (r.height / 874) > 54) return;
     const t = performance.now(); taps = taps.filter(x => t - x < 600); taps.push(t);
-    if (taps.length >= 3) { taps = []; startApp(); }
+    if (taps.length >= 3) { taps = []; startApp(); appDiag(); }
   });
 } else go(m ? +m[1] : FLOW === 2 ? P.inicio : LO);   // flujo 2 arranca en el Inicio   // flujo 2 arranca en el Inicio
 })();
