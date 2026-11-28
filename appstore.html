@@ -3787,7 +3787,7 @@ function openOrder(id){
     <div class="db-card dt-rows"><div><span>Nombre</span><b>${o.cli}</b></div><div><span>Teléfono</span><b>${o.tel}</b></div><div><span>Dirección</span><b>${o.dir}, ${o.city}</b></div></div>
     <p class="dt-sec">Pedido</p>
     <div class="db-card dt-rows"><div><span>Producto</span><b>${o.prod}</b></div><div><span>Venta contra entrega</span><b>${money(o.amt)}</b></div><div><span>Costo del producto</span><b class="neg">−${money(costo)}</b></div><div><span>Flete</span><b class="neg">−${money(flete)}</b></div><div><span>Ganancia</span><b class="pos">${money(gan)}</b></div></div>`;
-  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.wa ? (openGuide(o, true), waOpen()) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
+  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.wa ? (waSend(o), openOrder(o.id)) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
   $('oddBody').querySelectorAll('.dt-guia').forEach(b => b.onclick = () => {
     copyGuide(b.dataset.g); b.classList.add('ok'); toast('dbToast', `Guía ${b.dataset.g} copiada`);
     clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 1600);
@@ -3851,6 +3851,13 @@ function waMsg(o){
   const c = GS_CARS.find(x => x.n === o.car) || GS_CARS[0], g = '2400' + o.id, w = CAR_WEB[o.car];
   const dias = Math.max(1, Math.ceil(parseFloat(c.d.replace(',', '.'))));
   return `Hola ${o.cli.split(' ')[0]} 👋 Te escribe Laura de *Casa Laura Store*.\n\nTu pedido ya tiene guía y sale hoy 📦\n\n• Producto: ${o.prod}\n• Transportadora: ${o.car}\n• Guía: ${g}\n• Pagas al recibir: ${money(o.amt)}\n\nRastréalo aquí: ${w ? w.url(g) : ''}\n\nTe llega en unos ${dias} día${dias > 1 ? 's' : ''}. ¡Gracias por tu compra! 🙌`;
+}
+/* abre WhatsApp directo con el mensaje prescrito (lista de chats para elegir al cliente) */
+function waSend(o){
+  const t = encodeURIComponent(waMsg(o));
+  if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t;
+  else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
+  o.waSent = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
 }
 function waOpen(){
   const o = gsO, B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
@@ -3944,7 +3951,7 @@ function bindGs(){
     tweenMoney($('gsFl'), fl0, gsCar().fl, '−'); tweenMoney($('gsGain'), g0, gsGain(gsO));
     $('gsGo').querySelector('span').textContent = `Generar guía · ganas ${money(gsGain(gsO))}`;
   });
-  B.querySelectorAll('.gs-acts button').forEach(b => b.onclick = () => b.dataset.wa ? waOpen() : toast('dbToast', `${b.dataset.t}: pantalla por diseñar`));
+  B.querySelectorAll('.gs-acts button').forEach(b => b.onclick = () => b.dataset.wa ? (waSend(gsO), $('gsBody').innerHTML = gsLabel(), bindGs()) : toast('dbToast', `${b.dataset.t}: pantalla por diseñar`));
   if ($('gsGo')) $('gsGo').onclick = gsGenerate;
   if ($('gsDone')) $('gsDone').onclick = () => { closeGuide(); renderOrders(); openOrder(gsO.id); };
 }
@@ -4838,7 +4845,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v16';
+const APP_V = 'v17';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
