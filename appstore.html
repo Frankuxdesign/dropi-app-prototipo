@@ -7,6 +7,7 @@
 <!-- modo app: pantalla completa en el celular (?app=1, instalada en inicio, o celular táctil) -->
 <script>(function(){var q=/[?&]app=1/.test(location.search),st=navigator.standalone||matchMedia('(display-mode: standalone)').matches,ph=matchMedia('(max-width:600px) and (pointer:coarse)').matches||/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent);
 if(q||st||ph){document.documentElement.classList.add('app');if(st)document.documentElement.classList.add('sa');var v=document.querySelector('meta[name=viewport]');v.content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';}})();</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/icon-180.png">
 <link rel="icon" type="image/png" href="app/icon-192.png">
@@ -1956,6 +1957,8 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 .gs-acts button:active{transform:scale(.97)}
 .gs.done .gs-go{margin-top:10px}
 /* ===== Compartir guía por WhatsApp ===== */
+.wa-cap{position:fixed;left:-10000px;top:0;width:362px;padding:18px;background:#F4F5F9}
+.wa-cap .lbl-shine{display:none}
 .gs-acts button.wa{background:#25D366;color:#0B2E1F;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -8px rgba(37,211,102,.7)}
 .wa-ic{width:18px;height:18px;flex:none;fill:currentColor}
 .gs-acts button.wa.sent{background:#E7F8F3;color:#078560;box-shadow:inset 0 0 0 1px #BCEBDD}
@@ -3794,6 +3797,7 @@ function openOrder(id){
   });
   $('oddBody').querySelectorAll('.dt-web').forEach(a => a.addEventListener('click', e => { e.preventDefault(); copyGuide(a.dataset.g); openSfv(o); }));
   $('oddBody').scrollTop = 0;
+  if (o.guide) setTimeout(() => waPng(o).catch(() => {}), 400);
   $('ordView').classList.add('under'); $('ordDet').classList.add('on');
 }
 function nextStep(o){
@@ -3852,9 +3856,37 @@ function waMsg(o){
   const dias = Math.max(1, Math.ceil(parseFloat(c.d.replace(',', '.'))));
   return `Hola ${o.cli.split(' ')[0]} 👋 Te escribe Laura de *Casa Laura Store*.\n\nTu pedido ya tiene guía y sale hoy 📦\n\n• Producto: ${o.prod}\n• Transportadora: ${o.car}\n• Guía: ${g}\n• Pagas al recibir: ${money(o.amt)}\n\nRastréalo aquí: ${w ? w.url(g) : ''}\n\nTe llega en unos ${dias} día${dias > 1 ? 's' : ''}. ¡Gracias por tu compra! 🙌`;
 }
-/* abre WhatsApp directo con el mensaje prescrito (lista de chats para elegir al cliente) */
+/* la guía tal como se ve en la app, convertida a imagen (se prepara antes del toque para que compartir sea inmediato) */
+function waPng(o){
+  if (o._png) return o._png;
+  if (!window.html2canvas) return Promise.reject();
+  const o0 = gsO, p0 = gsPick;
+  gsO = o; gsPick = Math.max(0, GS_CARS.findIndex(c => c.n === o.car));
+  const box = document.body.appendChild(document.createElement('div')); box.className = 'wa-cap';
+  box.innerHTML = gsLabel().match(/<div class="lbl"[\s\S]*?<i class="lbl-shine"[^>]*><\/i>\s*<\/div>/)[0];
+  gsO = o0; gsPick = p0;
+  o._png = html2canvas(box, { scale: 3, backgroundColor: '#F4F5F9', logging: false })
+    .then(cv => new Promise((ok, ko) => cv.toBlob(b => b ? ok(b) : ko(), 'image/png')))
+    .finally(() => box.remove());
+  o._png.catch(() => { o._png = null; });
+  return o._png;
+}
+/* enviar al cliente: la imagen de la guía + el mensaje prescrito. Con imagen, iOS pide elegir WhatsApp en la hoja de compartir */
 function waSend(o){
-  const t = encodeURIComponent(waMsg(o));
+  const msg = waMsg(o), g = '2400' + o.id;
+  try { navigator.clipboard.writeText(msg); } catch(e) {}
+  const share = b => {
+    const f = new File([b], `guia-${g}.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      return navigator.share({ files: [f], text: msg }).then(() => { o.waSent = 1; toast('dbToast', `Guía enviada a ${o.cli.split(' ')[0]}`); }, e => { if (e && e.name !== 'AbortError') waText(o, msg); });
+    }
+    return Promise.reject();
+  };
+  const p = o._png ? o._png.then(share) : Promise.reject();
+  p.catch(() => waText(o, msg));
+}
+function waText(o, msg){
+  const t = encodeURIComponent(msg);
   if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t;
   else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
   o.waSent = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
@@ -3953,6 +3985,7 @@ function bindGs(){
   });
   B.querySelectorAll('.gs-acts button').forEach(b => b.onclick = () => b.dataset.wa ? (waSend(gsO), $('gsBody').innerHTML = gsLabel(), bindGs()) : toast('dbToast', `${b.dataset.t}: pantalla por diseñar`));
   if ($('gsGo')) $('gsGo').onclick = gsGenerate;
+  if (B.querySelector('.lbl') && gsO) { const o = gsO; setTimeout(() => waPng(o).catch(() => {}), 1300); }
   if ($('gsDone')) $('gsDone').onclick = () => { closeGuide(); renderOrders(); openOrder(gsO.id); };
 }
 function gsGenerate(){
@@ -4845,7 +4878,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v17';
+const APP_V = 'v18';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
