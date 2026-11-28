@@ -2738,6 +2738,52 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 .ml-pop svg,.pg-pop svg{width:100%;height:100%;fill:#fff;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
 .pg-pop{width:26%}
 @media (prefers-reduced-motion:reduce){.ml-img.vid.play .ml-s.v img,.pg-vid.on img,.ml-prog{animation:none!important}}
+
+/* ===== Catálogo · cards tipo Amazon ===== */
+#catView .az-list{gap:10px;padding:12px;background:#fff;box-shadow:none}
+.ml.am{padding:0;border:0;border-radius:8px;background:#fff;box-shadow:0 0 0 1px #E1E5EE;overflow:hidden}
+.ml.am:nth-child(odd){border-right:0}
+.ml.am:active:not(:has(button:active)){background:#FAFBFC}
+.am .ml-img{margin:0;border-radius:0;background:#F4F5F9}
+.am .ml-s{background:#F4F5F9}
+.am-bdg{position:absolute;left:0;top:0;z-index:3;padding:3px 8px;border-radius:0 0 6px 0;background:#CC4F01;color:#fff;font-size:12px;font-weight:600}
+.am-bdg.new{background:#3975AB}
+.am-act{all:unset;cursor:pointer;position:absolute;bottom:10px;z-index:2;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#1F2433;font-size:15px;box-shadow:0 1px 4px rgba(31,36,51,.18);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.am-act:active{transform:scale(.9)}
+.am-act .fi{display:flex}
+.am-store{left:10px}
+.am-store.ok{color:#078560}
+.ml-fav.am-act{top:auto;right:10px;width:34px;height:34px}
+.ml-fav.am-act svg{width:18px;height:18px}
+.am .ml-vc{left:52px;bottom:18px}
+.am .ml-dots{bottom:22px}
+.am .ml-img.vid .ml-dots{right:auto;left:0;right:0}
+.am-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 10px 12px}
+.am-b p{margin:0}
+.am-var{font-size:12px;color:#69738C;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-var b{color:#1F2433}
+.am-sw{display:flex;gap:6px;margin:4px 0 6px!important}
+.am-sw i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(31,36,51,.18)}
+.am-sw i.on{box-shadow:inset 0 0 0 1px rgba(31,36,51,.18),0 0 0 2px #fff,0 0 0 3.5px #1F2433}
+.am-more{font-size:12px;color:#3975AB;text-decoration:underline;margin-bottom:4px!important}
+.am-nm{margin:0;font-size:14px;font-weight:400;line-height:19px;color:#1F2433;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.am-sub{max-width:100%;font-size:12px;color:#69738C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-rt{display:flex;align-items:center;gap:4px;margin-top:2px!important;font-size:12px;color:#69738C}
+.am-rt b{font-weight:500;color:#1F2433}
+.am-rt .pd-stars{font-size:12px}
+.am-soc{font-size:12px;color:#69738C}
+.am-deal{margin:6px 0 2px;padding:3px 7px;border-radius:4px;background:#FF6102;color:#fff;font-size:11px;font-weight:700}
+.am-pr{display:flex;align-items:flex-start;margin-top:4px!important;color:#1F2433;font-variant-numeric:tabular-nums}
+.am-pr sup{font-size:11px;line-height:16px;font-weight:500;margin-top:2px}
+.am-pr b{font-size:24px;line-height:28px;font-weight:500;letter-spacing:-.02em;margin:0 1px}
+.am-pr span{align-self:flex-end;margin:0 0 3px 4px;font-size:11px;color:#858EA6}
+.am-sug{font-size:11px;color:#858EA6}
+.am-gn{font-size:12px;font-weight:600;color:#078560}
+.am-fast{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:800;font-style:italic;color:#CC4F01}
+.am-fast .fi{display:flex;font-style:normal;font-size:13px;color:#FF6102}
+.am-del{margin-top:2px!important;font-size:12px;line-height:16px;color:#1F2433}
+.am-del b{font-weight:700}
+.am-del .w{font-weight:600;color:#AB8036}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4489,23 +4535,38 @@ function likePop(box){
   h.getAnimations().forEach(a => a.cancel());
   h.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.15)', offset: .25 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .45 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .75 }, { opacity: 0, transform: 'translate(-50%,-60%) scale(.9)' }], { duration: 900, easing: 'ease-out' });
 }
+/* card tipo Amazon: imagen sobre gris con acciones flotantes → variantes → título → beneficio → reseñas → prueba social → precio → entrega */
+const SW = { Negro: '#1F2433', Blanco: '#FFFFFF', Rosa: '#F4B6C2', Azul: '#3975AB', Verde: '#078560', Gris: '#858EA6' };
+const WD = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const arrive = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${WD[d.getDay()]}, ${d.getDate()} de ${MO[d.getMonth()]}`; };
 function dpCard(p){
-  const ins = DP_INS[p.id], fav = dpFav.has(p.id), d = DAYS[p.city] || 2, low = p.stock < 100;
-  const bdg = p.tag && p.tag[0] === 'hot' ? '<span class="ml-bdg">MÁS VENDIDO</span>' : p.tag && p.tag[0] === 'new' ? '<span class="ml-bdg new">NUEVO</span>' : '';
-  return `<article class="ml" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}, costo ${cop(p.cost)}">
+  const fav = dpFav.has(p.id), d = DAYS[p.city] || 2, low = p.stock < 100, pd = PD[p.id] || {}, v = pd.v;
+  const month = Math.max(100, Math.round(pdSold(p) / 4 / 100) * 100);
+  const [ent, ...dec] = cop(p.cost).slice(1).split('.');
+  const color = v && v[0] === 'Color';
+  return `<article class="ml am" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}, costo ${cop(p.cost)}">
+    ${p.tag && p.tag[0] === 'hot' ? '<span class="am-bdg">Más vendido</span>' : p.tag && p.tag[0] === 'new' ? '<span class="am-bdg new">Nuevo</span>' : ''}
     <div class="ml-img${DP_VID[p.id] ? ' vid' : ''}">
       <div class="ml-trk">${(DP_VID[p.id] ? ['v', 'p', 'z'] : ['p', 'z', 'l']).map(k => `<div class="ml-s ${k}"><img src="productos/${p.id}.jpg" alt="" loading="lazy">${k === 'v' ? '<i class="ml-prog"></i>' : ''}</div>`).join('')}</div>
       ${DP_VID[p.id] ? '<span class="ml-vc"><i class="fi fi-rr-play"></i>0:15</span>' : ''}
       <span class="ml-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
       <span class="ml-pop" aria-hidden="true">${HEART}</span>
-      <button class="ml-fav" data-fav aria-pressed="${fav}" aria-label="${fav ? 'Quitar de favoritos' : 'Agregar a favoritos'}">${HEART}</button>${bdg}</div>
-    <h3 class="ml-nm">${p.n}</h3>
-    <p class="ml-rt"><b>${p.rate}</b><span class="pd-stars" style="--r:${p.rate / 5 * 100}%"></span><span>(${p.sold})</span></p>
-    <p class="ml-lb">Costo proveedor</p>
-    <p class="ml-pr">${cop(p.cost)}</p>
-    <p class="ml-gn">Ganas ${cop(ctNet(p, p.sug))}</p>
-    <p class="ml-sh">${low ? `<span class="w">Últimas ${p.stock} unidades</span>` : `<span class="g">Llega ${d === 1 ? 'mañana' : `en ${d} días`}</span>`}</p>
-    <p class="ml-pv">${ins ? `<img src="insignias/${ins}.png" alt="">` : ''}<span>${p.prov}</span></p>
+      <button class="am-act am-store" data-store aria-label="Agregar a mi tienda"><i class="fi fi-rr-shop"></i></button>
+      <button class="ml-fav am-act" data-fav aria-pressed="${fav}" aria-label="${fav ? 'Quitar de favoritos' : 'Agregar a favoritos'}">${HEART}</button></div>
+    <div class="am-b">
+      ${v ? (color ? `<p class="am-var">Color: <b>${v[1][0]}</b></p><p class="am-sw">${v[1].map((c, i) => `<i class="${i ? '' : 'on'}" style="--c:${SW[c] || '#E1E5EE'}"></i>`).join('')}</p>`
+                   : `<p class="am-more">+${v[1].length} opciones de ${v[0].toLowerCase()}</p>`) : ''}
+      <h3 class="am-nm">${p.n}</h3>
+      ${pd.f ? `<p class="am-sub">${pd.f[0][1]}</p>` : ''}
+      <p class="am-rt"><b>${p.rate}</b><span class="pd-stars" style="--r:${p.rate / 5 * 100}%"></span><span>(${p.sold})</span></p>
+      <p class="am-soc">${month.toLocaleString('es-CO')}+ vendidos el mes pasado</p>
+      ${p.hot ? '<span class="am-deal">Tendencia esta semana</span>' : ''}
+      <p class="am-pr"><sup>COP</sup><b>${ent}</b><sup>.${dec.join('.')}</sup><span>costo</span></p>
+      <p class="am-sug">PVP sugerido: <s>${cop(p.sug)}</s></p>
+      <p class="am-gn">Ganas ${cop(ctNet(p, p.sug))} por venta</p>
+      <span class="am-fast"><i class="fi fi-rr-time-fast"></i>Despacho 24 h</span>
+      <p class="am-del">${low ? `<span class="w">Solo quedan ${p.stock}</span> · ` : ''}Llega el <b>${arrive(d)}</b></p>
+    </div>
   </article>`;
 }
 function ctCard(p){
@@ -4527,6 +4588,8 @@ function renderCatalog(){
     c.onclick = e => {
       const fv = e.target.closest('[data-fav]'), sd = e.target.closest('[data-send]');
       if (fv) { likeToggle(c.dataset.id, fv); return; }
+      const st = e.target.closest('[data-store]');
+      if (st) { st.classList.add('ok'); st.innerHTML = '<i class="fi fi-rr-check"></i>'; toast('dbToast', 'Agregado a tu tienda'); return; }
       if (e.target.closest('.ml-img')) {   // un toque abre el producto; doble toque da like
         if (c._tap) { clearTimeout(c._tap); c._tap = 0; likeToggle(c.dataset.id, c.querySelector('.ml-fav'), true); likePop(c.querySelector('.ml-img')); return; }
         c._tap = setTimeout(() => { c._tap = 0; openProduct(c.dataset.id); }, 260); return;
@@ -5248,7 +5311,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v24';
+const APP_V = 'v25';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
