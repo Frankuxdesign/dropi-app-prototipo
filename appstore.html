@@ -3867,7 +3867,7 @@ function waOpen(){
     // sin número en el enlace: WhatsApp abre el selector de chat con el mensaje listo (los teléfonos del prototipo son de ejemplo)
     // wa.me daña los emojis al redirigir: en el celular se abre la app directo y en el computador api.whatsapp.com
     const t = encodeURIComponent(tx.value);
-    if (APP) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
+    if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
     o.waSent = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
     B.innerHTML = gsLabel(); bindGs();
   };
@@ -4839,7 +4839,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v13';
+const APP_V = 'v14';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
