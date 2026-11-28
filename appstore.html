@@ -4744,7 +4744,11 @@ try {
 function fit(){
   if (APP) {   // ocupa todo el ancho; el alto se adapta a lo que deje Safari (874 pt en la app instalada del iPhone 17)
     // siempre a todo el ancho; el alto se adapta (en Safari queda menos, instalada son 874 pt en el iPhone 17)
-    const W = innerWidth, H = innerHeight, s = W / 402, h = Math.round(H / s);
+    // instalada en iOS, innerHeight llega sin la barra de estado: se usa el alto real de la pantalla
+    const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+    const probe = document.getElementById('vhProbe') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'vhProbe' });
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none';
+    const W = innerWidth, H = Math.max(innerHeight, probe.offsetHeight, standalone ? Math.max(screen.height, screen.width) : 0), s = W / 402, h = Math.round(H / s);
     device.style.transform = `scale(${s})`; device.style.left = '0px'; device.style.top = '0px';
     // la ilustración de la bienvenida se achica si falta alto, para que el texto no quede tapado
     document.documentElement.style.setProperty('--obk', String(Math.min(1, Math.max(.5, 1 - (874 - h) / 390))));
