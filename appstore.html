@@ -2472,7 +2472,7 @@ html.app .stage{position:fixed;inset:0}
 html.app .device{width:402px;height:874px}
 html.app .band,html.app .bezel,html.app .hw,html.app .glare,html.app .homeind,html.app .island{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 html.app .screen{left:0;top:0;border-radius:0}
-html.app body{background:#fff}
+html.app .ob-art{zoom:var(--obk,1)}
 html.app .sbar{visibility:hidden}
 html.app input,html.app textarea{-webkit-user-select:text;user-select:text}
 html.app #splash.cold.on{animation:none;clip-path:none}
@@ -4743,10 +4743,11 @@ try {
 /* ---------- fit device to window (from push.html) ---------- */
 function fit(){
   if (APP) {   // ocupa todo el ancho; el alto se adapta a lo que deje Safari (874 pt en la app instalada del iPhone 17)
-    // si Safari deja menos alto (barra visible), se encoge para no cortar nada; instalada ocupa todo
-    const W = innerWidth, H = (window.visualViewport && visualViewport.height) || innerHeight;
-    const s = Math.min(W / 402, H / 874), h = Math.max(874, Math.round(H / s));
-    device.style.transform = `scale(${s})`; device.style.left = Math.round((W - 402 * s) / 2) + 'px'; device.style.top = '0px';
+    // siempre a todo el ancho; el alto se adapta (en Safari queda menos, instalada son 874 pt en el iPhone 17)
+    const W = innerWidth, H = innerHeight, s = W / 402, h = Math.round(H / s);
+    device.style.transform = `scale(${s})`; device.style.left = '0px'; device.style.top = '0px';
+    // la ilustración de la bienvenida se achica si falta alto, para que el texto no quede tapado
+    document.documentElement.style.setProperty('--obk', String(Math.min(1, Math.max(.5, 1 - (874 - h) / 390))));
     device.style.height = h + 'px'; screen.style.height = h + 'px';
     stage.style.width = W + 'px'; stage.style.height = H + 'px';
     return;
@@ -4756,7 +4757,17 @@ function fit(){
   device.style.transform = `scale(${s})`;
   stage.style.width = 426 * s + 'px'; stage.style.height = 898 * s + 'px';
 }
-addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
+addEventListener('resize', fit); fit();
+/* modo app: el fondo detrás de la barra de estado de Safari sigue el color de la pantalla */
+if (APP) {
+  const tc = document.querySelector('meta[name=theme-color]');
+  const sync = () => {
+    const top = $('splash').classList.contains('on') || (dash.classList.contains('on') && !notif.classList.contains('on')) ? '#FF5A02'
+      : notif.classList.contains('on') ? '#F2F2F7' : '#FFFFFF';
+    if (document.body.style.backgroundColor !== top) { document.body.style.backgroundColor = top; document.documentElement.style.backgroundColor = top; tc.content = top; }
+  };
+  setInterval(sync, 250); sync();
+}
 
 const m = location.hash.match(/paso=(\d+)/);
 if (APP) {
