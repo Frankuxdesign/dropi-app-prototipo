@@ -3865,8 +3865,8 @@ function waOpen(){
   B.querySelector('.wa-back').onclick = () => { B.innerHTML = gsLabel(); bindGs(); };
   $('waGo').onclick = () => {
         // wa.me daña los emojis al redirigir: en el celular se abre la app directo y en el computador api.whatsapp.com
-    const t = encodeURIComponent(tx.value), ph = '57' + o.tel.replace(/\D/g, '');   // abre el chat con el teléfono del pedido
-    if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?phone=' + ph + '&text=' + t; else window.open('https://api.whatsapp.com/send?phone=' + ph + '&text=' + t, '_blank');
+    const t = encodeURIComponent(tx.value);   // sin número: WhatsApp abre la lista de chats con el mensaje listo
+    if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
     o.waSent = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
     B.innerHTML = gsLabel(); bindGs();
   };
@@ -4838,7 +4838,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v15';
+const APP_V = 'v16';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
