@@ -3790,14 +3790,14 @@ function openOrder(id){
     <div class="db-card dt-rows"><div><span>Nombre</span><b>${o.cli}</b></div><div><span>Teléfono</span><b>${o.tel}</b></div><div><span>Dirección</span><b>${o.dir}, ${o.city}</b></div></div>
     <p class="dt-sec">Pedido</p>
     <div class="db-card dt-rows"><div><span>Producto</span><b>${o.prod}</b></div><div><span>Venta contra entrega</span><b>${money(o.amt)}</b></div><div><span>Costo del producto</span><b class="neg">−${money(costo)}</b></div><div><span>Flete</span><b class="neg">−${money(flete)}</b></div><div><span>Ganancia</span><b class="pos">${money(gan)}</b></div></div>`;
-  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.wa ? (waSend(o), openOrder(o.id)) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
+  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
   $('oddBody').querySelectorAll('.dt-guia').forEach(b => b.onclick = () => {
     copyGuide(b.dataset.g); b.classList.add('ok'); toast('dbToast', `Guía ${b.dataset.g} copiada`);
     clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 1600);
   });
   $('oddBody').querySelectorAll('.dt-web').forEach(a => a.addEventListener('click', e => { e.preventDefault(); copyGuide(a.dataset.g); openSfv(o); }));
   $('oddBody').scrollTop = 0;
-  if (o.guide) setTimeout(() => waPng(o).catch(() => {}), 400);
+  if (o.guide) setTimeout(() => waPng(o).catch(() => {}), 150);
   $('ordView').classList.add('under'); $('ordDet').classList.add('on');
 }
 function nextStep(o){
@@ -3868,25 +3868,30 @@ function waPng(o){
   o._png = html2canvas(box, { scale: 3, backgroundColor: '#F4F5F9', logging: false })
     .then(cv => new Promise((ok, ko) => cv.toBlob(b => b ? ok(b) : ko(), 'image/png')))
     .finally(() => box.remove());
-  o._png.catch(() => { o._png = null; });
+  o._png.then(b => { o._file = new File([b], `guia-2400${o.id}.png`, { type: 'image/png' }); }, () => { o._png = null; });
   return o._png;
 }
-/* enviar al cliente: abre WhatsApp directo (lista de chats) con el mensaje; la imagen de la guía queda copiada para pegarla en el chat */
+/* enviar al cliente: la imagen de la guía + el mensaje. navigator.share se llama en el mismo toque (iOS lo bloquea si hay espera) */
 function waSend(o){
-  const msg = waMsg(o);
-  let copied = false;
-  try {
-    if (o._png && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
-      navigator.clipboard.write([new ClipboardItem({ 'image/png': o._png })]).then(() => { copied = true; }, () => {});
-    }
-  } catch(e) {}
-  setTimeout(() => waText(o, msg, copied), 250);
+  const msg = waMsg(o), f = o._file;
+  try { navigator.clipboard.writeText(msg); } catch(e) {}   // por si WhatsApp no pone el texto como leyenda
+  if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
+    navigator.share({ files: [f], text: msg }).then(
+      () => { o.waSent = 1; toast('dbToast', `Guía enviada a ${o.cli.split(' ')[0]}`); refreshWa(o); },
+      e => { if (e && e.name !== 'AbortError') waText(o, msg); });
+    return;
+  }
+  waText(o, msg);
+}
+function refreshWa(o){
+  if ($('gsSheet').classList.contains('on') && $('gsBody').querySelector('.lbl')) { $('gsBody').innerHTML = gsLabel(); bindGs(); }
+  else if ($('ordDet').classList.contains('on')) openOrder(o.id);
 }
 function waText(o, msg, copied){
   const t = encodeURIComponent(msg);
   if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t;
   else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
-  o.waSent = 1; toast('dbToast', copied ? 'Guía copiada: pégala en el chat junto al mensaje' : `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
+  o.waSent = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`); refreshWa(o);
 }
 function waOpen(){
   const o = gsO, B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
@@ -3980,9 +3985,9 @@ function bindGs(){
     tweenMoney($('gsFl'), fl0, gsCar().fl, '−'); tweenMoney($('gsGain'), g0, gsGain(gsO));
     $('gsGo').querySelector('span').textContent = `Generar guía · ganas ${money(gsGain(gsO))}`;
   });
-  B.querySelectorAll('.gs-acts button').forEach(b => b.onclick = () => b.dataset.wa ? (waSend(gsO), $('gsBody').innerHTML = gsLabel(), bindGs()) : toast('dbToast', `${b.dataset.t}: pantalla por diseñar`));
+  B.querySelectorAll('.gs-acts button').forEach(b => b.onclick = () => b.dataset.wa ? waSend(gsO) : toast('dbToast', `${b.dataset.t}: pantalla por diseñar`));
   if ($('gsGo')) $('gsGo').onclick = gsGenerate;
-  if (B.querySelector('.lbl') && gsO) { const o = gsO; setTimeout(() => waPng(o).catch(() => {}), 1300); }
+  if (B.querySelector('.lbl') && gsO) { const o = gsO; setTimeout(() => waPng(o).catch(() => {}), 700); }
   if ($('gsDone')) $('gsDone').onclick = () => { closeGuide(); renderOrders(); openOrder(gsO.id); };
 }
 function gsGenerate(){
@@ -4875,7 +4880,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v19';
+const APP_V = 'v20';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
