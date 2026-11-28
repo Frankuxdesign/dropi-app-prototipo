@@ -378,12 +378,13 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 @keyframes ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(3.4);opacity:0}}
 .sp-center{position:absolute;left:50%;top:46%;width:150px;margin:-75px 0 0 -75px;display:flex;flex-direction:column;align-items:center;
   opacity:0;transform:scale(.4);transition:opacity 260ms ease,transform 320ms var(--ease)}
-#splash.on .sp-center{animation:spPop 760ms cubic-bezier(.34,1.56,.64,1) .28s forwards}
+#splash.on .sp-center{opacity:1;transform:none;animation:spPop 760ms cubic-bezier(.34,1.56,.64,1) .28s both}   /* el estado final es la base: Safari no pierde el logo al terminar */
 @keyframes spPop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 .sp-center svg{width:150px;height:150px;overflow:visible;filter:drop-shadow(0 10px 24px rgba(153,60,2,.35))}
 .sp-word{display:flex;margin-top:4px;color:#fff;font:700 36px/1.1 Inter,-apple-system,system-ui,sans-serif;letter-spacing:-.04em}
 .sp-word span{display:inline-block;opacity:0;transform:translateY(14px)}
-#splash.on .sp-word span{animation:letterUp 420ms cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.7s + var(--i) * 55ms)}
+#splash.on .sp-word span{opacity:1;transform:none;animation:spLetter 420ms cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.7s + var(--i) * 55ms)}
+@keyframes spLetter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes letterUp{to{opacity:1;transform:none}}
 #splash.out .sp-center{animation:none;opacity:0;transform:scale(1.25)}
 
@@ -3323,7 +3324,8 @@ function openApp(fromEl){
   splash.classList.remove('on', 'out'); bot.classList.remove('zr-play'); void splash.offsetWidth;
   splash.classList.add('on');
   later(() => bot.classList.add('zr-play'), 1050);
-  later(() => showOnboarding(false), 2900);
+  // en la app del celular el splash lleva directo a Iniciar sesión; en el prototipo de escritorio, a la bienvenida
+  later(() => { if (document.documentElement.classList.contains('app')) { showOnboarding(true); obGo(2); openAuth('login', false); } else showOnboarding(false); }, 2900);
 }
 function showOnboarding(instant){
   obGo(0);
@@ -4776,7 +4778,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v6';
+const APP_V = 'v7';
 function appDiag(){   // diagnóstico: versión y medidas que reporta el teléfono
   let d = document.getElementById('appDiag');
   if (!d) { d = document.body.appendChild(document.createElement('div')); d.id = 'appDiag';
