@@ -2706,6 +2706,38 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 .pd-rel b{font-size:15px;font-weight:500;color:#1F2433}
 .pd-rel em{font-style:normal;font-size:12px;font-weight:600;color:#078560}
 @media (prefers-reduced-motion:reduce){.pd-desc{transition:none}.pg-dots i{transition:none}}
+
+/* ===== Grilla: la foto manda — carrusel deslizable, video de vista previa y like tipo Instagram ===== */
+.ml-img{border-radius:4px;margin:0 -2px 10px}
+.ml-trk{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ml-trk::-webkit-scrollbar{display:none}
+.ml-s{position:relative;flex:none;width:100%;height:100%;scroll-snap-align:center;overflow:hidden;background:#F4F5F9}
+.ml-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ml-s.z img{transform:scale(1.9);transform-origin:60% 55%}
+.ml-s.l{background:linear-gradient(160deg,#FFE0CC,#FFF1E8)}
+.ml-s.l img{inset:14%;width:72%;height:72%;border-radius:4px;box-shadow:0 14px 24px -12px rgba(173,75,0,.5)}
+/* "video": recorrido lento por la foto con barra de progreso, como la vista previa de un clip */
+.ml-s.v img,.pg-vid.on img{transform-origin:50% 45%}
+.ml-img.vid.play .ml-s.v img,.pg-vid.on:not(.paused) img{animation:mlKb 15s ease-in-out infinite}
+@keyframes mlKb{0%{transform:scale(1.02)}30%{transform:scale(1.35) translate(-5%,4%)}60%{transform:scale(1.2) translate(6%,-3%)}100%{transform:scale(1.02)}}
+.ml-prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:#FF6102;transform-origin:left;transform:scaleX(0);z-index:1}
+.ml-img.vid.play .ml-prog,.pg-vid.on:not(.paused) .ml-prog{animation:mlProg 15s linear infinite}
+@keyframes mlProg{to{transform:scaleX(1)}}
+.ml-vc{position:absolute;left:6px;bottom:8px;display:flex;align-items:center;gap:3px;height:18px;padding:0 6px;border-radius:4px;background:rgba(31,36,51,.7);color:#fff;font-size:10px;font-weight:700;pointer-events:none;transition:opacity 200ms ease}
+.ml-vc .fi{display:flex;font-size:8px}
+.ml-img:not(.s0) .ml-vc{opacity:0}
+.ml-dots{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:3px;pointer-events:none}
+.ml-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.25);transition:background-color 200ms ease}
+.ml-dots i.on{background:#fff}
+.ml-img.vid .ml-dots{left:auto;right:8px}
+.ml-fav,.pg-b#pgFav{z-index:2}
+.ml-fav svg,.pg-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:fill 160ms ease,stroke 160ms ease}
+.ml-fav[aria-pressed="true"] svg,.pg-b[aria-pressed="true"] svg{fill:#FF6102;stroke:#FF6102}
+.ml-bdg{z-index:2;border-radius:3px}
+.ml-pop,.pg-pop{position:absolute;left:50%;top:50%;z-index:3;width:38%;max-width:120px;aspect-ratio:1;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+.ml-pop svg,.pg-pop svg{width:100%;height:100%;fill:#fff;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.pg-pop{width:26%}
+@media (prefers-reduced-motion:reduce){.ml-img.vid.play .ml-s.v img,.pg-vid.on img,.ml-prog{animation:none!important}}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4443,12 +4475,30 @@ function dpStock(n){
   const [lb, tone, ic] = n < 50 ? ['50', 'w', 'down'] : n < 100 ? ['50', 's', 'up'] : n < 300 ? ['100', 's', 'up'] : ['300', 's', 'up'];
   return `<span class="dp-stk">Stock:<b class="${tone}"><i class="fi fi-rr-caret-${ic}" aria-hidden="true"></i>${lb}</b></span>`;
 }
+const DP_VID = { p3: 1, p7: 1, p9: 1, p10: 1, p13: 1, p11: 1 };
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 2.9 1.5-1.8 3-2.9 5-2.9 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+/* like tipo Instagram: el corazón se llena con rebote y, con doble toque en la foto, aparece uno grande */
+function likeToggle(id, btn, force){
+  const on = force ?? !dpFav.has(id); on ? dpFav.add(id) : dpFav.delete(id);
+  btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Quitar de favoritos' : 'Agregar a favoritos');
+  if (on && !rm.matches) btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' });
+  return on;
+}
+function likePop(box){
+  const h = box.querySelector('.ml-pop, .pg-pop'); if (!h || rm.matches) return;
+  h.getAnimations().forEach(a => a.cancel());
+  h.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.15)', offset: .25 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .45 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .75 }, { opacity: 0, transform: 'translate(-50%,-60%) scale(.9)' }], { duration: 900, easing: 'ease-out' });
+}
 function dpCard(p){
   const ins = DP_INS[p.id], fav = dpFav.has(p.id), d = DAYS[p.city] || 2, low = p.stock < 100;
   const bdg = p.tag && p.tag[0] === 'hot' ? '<span class="ml-bdg">MÁS VENDIDO</span>' : p.tag && p.tag[0] === 'new' ? '<span class="ml-bdg new">NUEVO</span>' : '';
   return `<article class="ml" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}, costo ${cop(p.cost)}">
-    <div class="ml-img"><img src="productos/${p.id}.jpg" alt="" loading="lazy">
-      <button class="ml-fav" data-fav aria-pressed="${fav}" aria-label="${fav ? 'Quitar de favoritos' : 'Agregar a favoritos'}"><i class="fi fi-rr-heart" aria-hidden="true"></i></button>${bdg}</div>
+    <div class="ml-img${DP_VID[p.id] ? ' vid' : ''}">
+      <div class="ml-trk">${(DP_VID[p.id] ? ['v', 'p', 'z'] : ['p', 'z', 'l']).map(k => `<div class="ml-s ${k}"><img src="productos/${p.id}.jpg" alt="" loading="lazy">${k === 'v' ? '<i class="ml-prog"></i>' : ''}</div>`).join('')}</div>
+      ${DP_VID[p.id] ? '<span class="ml-vc"><i class="fi fi-rr-play"></i>0:15</span>' : ''}
+      <span class="ml-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+      <span class="ml-pop" aria-hidden="true">${HEART}</span>
+      <button class="ml-fav" data-fav aria-pressed="${fav}" aria-label="${fav ? 'Quitar de favoritos' : 'Agregar a favoritos'}">${HEART}</button>${bdg}</div>
     <h3 class="ml-nm">${p.n}</h3>
     <p class="ml-rt"><b>${p.rate}</b><span class="pd-stars" style="--r:${p.rate / 5 * 100}%"></span><span>(${p.sold})</span></p>
     <p class="ml-lb">Costo proveedor</p>
@@ -4476,13 +4526,24 @@ function renderCatalog(){
   $('ctGrid').querySelectorAll('.ml').forEach(c => {
     c.onclick = e => {
       const fv = e.target.closest('[data-fav]'), sd = e.target.closest('[data-send]');
-      if (fv) { const id = c.dataset.id, on = !dpFav.has(id); on ? dpFav.add(id) : dpFav.delete(id); fv.setAttribute('aria-pressed', on); fv.setAttribute('aria-label', on ? 'Quitar de favoritos' : 'Agregar a favoritos'); toast('dbToast', on ? 'Agregado a favoritos' : 'Quitado de favoritos'); return; }
+      if (fv) { likeToggle(c.dataset.id, fv); return; }
+      if (e.target.closest('.ml-img')) {   // un toque abre el producto; doble toque da like
+        if (c._tap) { clearTimeout(c._tap); c._tap = 0; likeToggle(c.dataset.id, c.querySelector('.ml-fav'), true); likePop(c.querySelector('.ml-img')); return; }
+        c._tap = setTimeout(() => { c._tap = 0; openProduct(c.dataset.id); }, 260); return;
+      }
       if (sd) { dpSent.add(c.dataset.id); sd.disabled = true; sd.innerHTML = '<i class="fi fi-rr-shopping-cart-check" aria-hidden="true"></i>Enviado a cliente'; toast('dbToast', 'Enviado a cliente'); return; }
       const a = e.target.closest('.az-add');
       if (a) { a.classList.add('ok'); a.innerHTML = '<i class="fi fi-rr-check" aria-hidden="true"></i>'; toast('dbToast', 'Agregado a tu tienda'); return; }
       openProduct(c.dataset.id); };
     c.onkeydown = e => { if (e.key === 'Enter') openProduct(c.dataset.id); };
+    const trk = c.querySelector('.ml-trk'), dots = c.querySelectorAll('.ml-dots i');
+    trk.onscroll = () => { const i = Math.round(trk.scrollLeft / trk.clientWidth); dots.forEach((d, k) => d.classList.toggle('on', k === i)); c.querySelector('.ml-img').classList.toggle('s0', i === 0); };
+    c.querySelector('.ml-img').classList.add('s0');
   });
+  // el video de vista previa solo corre mientras el producto está en pantalla
+  if (window._mlIO) _mlIO.disconnect();
+  window._mlIO = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('play', en.isIntersecting)), { root: $('ctScroll'), threshold: .6 });
+  $('ctGrid').querySelectorAll('.ml-img.vid').forEach(el => _mlIO.observe(el));
 }
 function cdCalc(price){
   const p = ctCur, flete = CT_FLETE, dev = ctDev(p), gan = ctNet(p, price);
@@ -4522,12 +4583,12 @@ function pdGallery(p){
     `<div class="pg-s pg-info"><img src="${img}" alt=""><ul>${d.f.slice(0, 3).map(([ic, t]) => `<li><i class="fi fi-rr-${ic}"></i>${t}</li>`).join('')}</ul></div>`,
     `<div class="pg-s pg-life"><div class="pg-frame"><img src="${img}" alt=""></div><b>Ideal para ${d.use || 'tu día a día'}</b></div>`,
     `<div class="pg-s pg-dim"><div class="pg-dimbox"><img src="${img}" alt=""><i class="h"></i><i class="v"></i></div><b>${dims}</b><span>Medidas reales del producto</span></div>`,
-    `<div class="pg-s pg-vid"><img src="${img}" alt=""><span class="pg-play"><i class="fi fi-rr-play"></i></span><span class="pg-cap">Video para anuncios · 0:24</span></div>`,
+    `<div class="pg-s pg-vid"><img src="${img}" alt=""><i class="ml-prog"></i><span class="pg-play"><i class="fi fi-rr-play"></i></span><span class="pg-cap">Video para anuncios · 0:15</span></div>`,
   ];
   return `<div class="pg" aria-roledescription="carrusel" aria-label="Fotos de ${p.n}">
     <div class="pg-track" id="pgTrack">${sl.join('')}</div>
-    <span class="pg-n" id="pgN">1/${sl.length}</span>
-    <div class="pg-tools"><button class="pg-b" id="pgFav" aria-pressed="${dpFav.has(p.id)}" aria-label="Favorito"><i class="fi fi-rr-heart"></i></button><button class="pg-b" id="pgShare" aria-label="Compartir"><i class="fi fi-rr-share"></i></button></div>
+    <span class="pg-n" id="pgN">1/${sl.length}</span><span class="pg-pop" aria-hidden="true">${HEART}</span>
+    <div class="pg-tools"><button class="pg-b" id="pgFav" aria-pressed="${dpFav.has(p.id)}" aria-label="Favorito">${HEART}</button><button class="pg-b" id="pgShare" aria-label="Compartir"><i class="fi fi-rr-share"></i></button></div>
     <div class="pg-dots" aria-hidden="true">${sl.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
   </div>
   <div class="pg-th" role="tablist" aria-label="Elegir foto">${sl.map((_, i) => `<button role="tab" aria-selected="${!i}" data-i="${i}" class="${['', 'zoom', 'info', 'life', 'dim', 'vid'][i]}"><img src="${img}" alt="">${i === 5 ? '<i class="fi fi-rr-play"></i>' : ''}</button>`).join('')}</div>`;
@@ -4597,10 +4658,12 @@ function openProduct(id){
   $('cdRange').oninput = e => cdCalc(+e.target.value);
   // galería: contador, puntos y miniaturas siguen el deslizamiento
   const tr = $('pgTrack'), dots = B.querySelectorAll('.pg-dots i'), ths = B.querySelectorAll('.pg-th button');
-  const setI = i => { $('pgN').textContent = `${i + 1}/${dots.length}`; dots.forEach((d, k) => d.classList.toggle('on', k === i)); ths.forEach((t, k) => t.setAttribute('aria-selected', k === i)); };
+  const setI = i => { tr.querySelectorAll('.pg-s').forEach((s, k) => s.classList.toggle('on', k === i)); $('pgN').textContent = `${i + 1}/${dots.length}`; dots.forEach((d, k) => d.classList.toggle('on', k === i)); ths.forEach((t, k) => t.setAttribute('aria-selected', k === i)); };
   tr.onscroll = () => setI(Math.round(tr.scrollLeft / tr.clientWidth));
   ths.forEach(t => t.onclick = () => tr.scrollTo({ left: +t.dataset.i * tr.clientWidth, behavior: rm.matches ? 'auto' : 'smooth' }));
-  $('pgFav').onclick = e => { const on = !dpFav.has(p.id); on ? dpFav.add(p.id) : dpFav.delete(p.id); e.currentTarget.setAttribute('aria-pressed', on); toast('dbToast', on ? 'Agregado a favoritos' : 'Quitado de favoritos'); };
+  $('pgFav').onclick = e => likeToggle(p.id, e.currentTarget);
+  let lt = 0; tr.onclick = () => { const t = performance.now(); if (t - lt < 300) { likeToggle(p.id, $('pgFav'), true); likePop(B.querySelector('.pg')); lt = 0; } else lt = t; };
+  B.querySelectorAll('.pg-vid').forEach(v => v.querySelector('.pg-play').onclick = e => { e.stopPropagation(); v.classList.toggle('paused'); });
   $('pgShare').onclick = () => toast('dbToast', 'Compartir producto: pantalla por diseñar');
   B.querySelectorAll('.pd-var button').forEach(b => b.onclick = () => { B.querySelectorAll('.pd-var button').forEach(x => x.setAttribute('aria-checked', x === b)); $('pdVarN').textContent = b.dataset.v; });
   $('pdMore').onclick = e => { const open = $('pdDesc').classList.toggle('open'); e.currentTarget.firstChild.textContent = open ? 'Ver menos' : 'Ver descripción completa'; e.currentTarget.classList.toggle('up', open); };
@@ -5185,7 +5248,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v23';
+const APP_V = 'v24';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
