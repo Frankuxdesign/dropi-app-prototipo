@@ -2784,13 +2784,6 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 .am-del{margin-top:2px!important;font-size:12px;line-height:16px;color:#1F2433}
 .am-del b{font-weight:700}
 .am-del .w{font-weight:600;color:#AB8036}
-
-/* transición compartida card → PDP */
-.hero-fly{position:absolute;z-index:40;overflow:hidden;transform-origin:0 0;background:#F4F5F9;pointer-events:none;will-change:transform}
-.hero-fly img{width:100%;height:100%;object-fit:cover;display:block}
-#catDet.hero{transform:none!important;transition:visibility 0s!important}
-#dash #catView.hz,#dash #catView.on.hz{transform:scale(.96);filter:brightness(.92);transition:transform 520ms cubic-bezier(.32,.72,0,1),filter 520ms ease}
-#dash #catView.on:not(.hz):not(.under){transition:transform 460ms cubic-bezier(.32,.72,0,1),filter 460ms ease}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4599,12 +4592,12 @@ function renderCatalog(){
       if (st) { st.classList.add('ok'); st.innerHTML = '<i class="fi fi-rr-check"></i>'; toast('dbToast', 'Agregado a tu tienda'); return; }
       if (e.target.closest('.ml-img')) {   // un toque abre el producto; doble toque da like
         if (c._tap) { clearTimeout(c._tap); c._tap = 0; likeToggle(c.dataset.id, c.querySelector('.ml-fav'), true); likePop(c.querySelector('.ml-img')); return; }
-        c._tap = setTimeout(() => { c._tap = 0; openProduct(c.dataset.id, c.querySelector('.ml-img')); }, 260); return;
+        c._tap = setTimeout(() => { c._tap = 0; openProduct(c.dataset.id); }, 260); return;
       }
       if (sd) { dpSent.add(c.dataset.id); sd.disabled = true; sd.innerHTML = '<i class="fi fi-rr-shopping-cart-check" aria-hidden="true"></i>Enviado a cliente'; toast('dbToast', 'Enviado a cliente'); return; }
       const a = e.target.closest('.az-add');
       if (a) { a.classList.add('ok'); a.innerHTML = '<i class="fi fi-rr-check" aria-hidden="true"></i>'; toast('dbToast', 'Agregado a tu tienda'); return; }
-      openProduct(c.dataset.id, c.querySelector('.ml-img')); };
+      openProduct(c.dataset.id); };
     c.onkeydown = e => { if (e.key === 'Enter') openProduct(c.dataset.id); };
     const trk = c.querySelector('.ml-trk'), dots = c.querySelectorAll('.ml-dots i');
     trk.onscroll = () => { const i = Math.round(trk.scrollLeft / trk.clientWidth); dots.forEach((d, k) => d.classList.toggle('on', k === i)); c.querySelector('.ml-img').classList.toggle('s0', i === 0); };
@@ -4669,7 +4662,7 @@ function pdSpark(){
   const d = pts.map((v, i) => `${i ? 'L' : 'M'}${(i / (pts.length - 1) * w).toFixed(1)} ${(h - v / max * h).toFixed(1)}`).join(' ');
   return `<svg class="pd-spark" viewBox="0 0 ${w} ${h + 2}" aria-hidden="true"><path d="${d} L${w} ${h + 2} L0 ${h + 2}Z" class="a"/><path d="${d}" class="l"/></svg>`;
 }
-function openProduct(id, src){
+function openProduct(id){
   const p = ctCur = PRODUCTS.find(x => x.id === id), d = PD[p.id] || { f: [], s: [] };
   const ins = DP_INS[p.id], days = DAYS[p.city] || 2, revN = pdRevN(p), sellers = 8 + (pdSold(p) % 23 | 0);
   const rel = PRODUCTS.filter(x => x.id !== p.id && (x.cat === p.cat || x.hot)).slice(0, 6);
@@ -4744,58 +4737,9 @@ function openProduct(id, src){
   B.querySelectorAll('.pd-rel button').forEach(b => b.onclick = () => openProduct(b.dataset.id));
   B.querySelector('.pd-rate').onclick = e => { e.preventDefault(); B.scrollTo({ top: $('pdRev').offsetTop - 100, behavior: rm.matches ? 'auto' : 'smooth' }); };
   B.scrollTop = 0;
-  if (src && !rm.matches && $('catView').classList.contains('on') && !$('catDet').classList.contains('on')) return heroOpen(src);
   $('catView').classList.add('under'); $('catDet').classList.add('on');
 }
-/* ---------- transición compartida: la foto de la card crece hasta ser la galería de la PDP ---------- */
-const HERO_E = 'cubic-bezier(.32,.72,0,1)', HERO_D = 520;
-function heroLocal(el){   // rect en coordenadas de la pantalla del teléfono (el iPhone del prototipo está escalado)
-  const sr = screen.getBoundingClientRect(), k = sr.width / screen.offsetWidth, r = el.getBoundingClientRect();
-  return { x: (r.left - sr.left) / k, y: (r.top - sr.top) / k, w: r.width / k, h: r.height / k };
-}
-function heroFly(from, to, img, r0, r1){
-  const f = document.createElement('div'); f.className = 'hero-fly';
-  f.style.cssText = `left:${to.x}px;top:${to.y}px;width:${to.w}px;height:${to.h}px`;
-  f.innerHTML = `<img src="${img}" alt="">`; screen.appendChild(f);
-  const a = f.animate([
-    { transform: `translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.w / to.w},${from.h / to.h})`, borderRadius: `${r0 * to.w / from.w}px` },
-    { transform: 'none', borderRadius: `${r1}px` }], { duration: HERO_D, easing: HERO_E, fill: 'forwards' });
-  a.onfinish = () => f.remove();
-  return a;
-}
-function heroOpen(src){
-  const det = $('catDet'), cv = $('catView'), B = $('cdBody'), pg = B.querySelector('.pg');
-  det.classList.add('hero', 'on'); cv.classList.add('hz');
-  pg.style.visibility = 'hidden';
-  const from = heroLocal(src), to = heroLocal($('pgTrack'));
-  heroFly(from, to, `productos/${ctCur.id}.jpg`, 4, 0).finished.then(() => { pg.style.visibility = ''; });
-  det.animate([{ backgroundColor: 'rgba(244,245,249,0)' }, { backgroundColor: 'rgba(244,245,249,1)' }], { duration: 260, easing: 'ease-out' });
-  B.animate([{ backgroundColor: 'rgba(244,245,249,0)' }, { backgroundColor: 'rgba(244,245,249,1)' }], { duration: 260, easing: 'ease-out' });
-  // el resto de la PDP entra detrás de la foto, en cascada
-  [...B.children].filter(el => el !== pg).slice(0, 4).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 140 + i * 50, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
-  [det.querySelector('.odd-nav'), det.querySelector('.cd-foot')].forEach((el, i) => el && el.animate([{ opacity: 0, transform: i ? 'translateY(100%)' : 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 160, easing: HERO_E, fill: 'backwards' }));
-  setTimeout(() => det.classList.remove('hero'), HERO_D);
-}
-function closeProduct(){
-  const det = $('catDet'), cv = $('catView'), B = $('cdBody');
-  const card = ctCur && $('ctGrid').querySelector(`.ml[data-id="${ctCur.id}"] .ml-img`), tr = $('pgTrack');
-  if (det.classList.contains('on') && card && tr && !rm.matches && cv.classList.contains('hz')) {
-    const to = heroLocal(card), from = heroLocal(tr), vis = from.y + from.h > 60 && to.y + to.h > 0 && to.y < screen.offsetHeight;
-    if (vis) {
-      det.classList.add('hero');
-      const f = document.createElement('div'); f.className = 'hero-fly';
-      f.style.cssText = `left:${to.x}px;top:${to.y}px;width:${to.w}px;height:${to.h}px`;
-      f.innerHTML = `<img src="productos/${ctCur.id}.jpg" alt="">`; screen.appendChild(f);
-      tr.closest('.pg').style.visibility = 'hidden'; card.style.visibility = 'hidden';
-      const a = f.animate([{ transform: `translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.w / to.w},${from.h / to.h})`, borderRadius: '0px' }, { transform: 'none', borderRadius: '4px' }], { duration: 460, easing: HERO_E, fill: 'forwards' });
-      const fade = det.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out', fill: 'forwards' });
-      cv.classList.remove('hz', 'under');
-      a.onfinish = () => { card.style.visibility = ''; f.remove(); fade.cancel(); det.classList.remove('on', 'hero'); tr.closest('.pg') && (tr.closest('.pg').style.visibility = ''); };
-      return;
-    }
-  }
-  det.classList.remove('on', 'hero'); cv.classList.remove('under', 'hz');
-}
+function closeProduct(){ $('catDet').classList.remove('on'); $('catView').classList.remove('under'); }
 $('cdBack').onclick = closeProduct;
 $('ctQ').addEventListener('input', renderCatalog);
 dash.querySelectorAll('[data-nav="cat"]').forEach(b => b.addEventListener('click', () => dbTab('cat')));
@@ -5367,7 +5311,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v26';
+const APP_V = 'v27';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
