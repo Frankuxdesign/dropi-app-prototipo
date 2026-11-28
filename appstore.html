@@ -4784,7 +4784,15 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v8';
+const APP_V = 'v9';
+/* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
+if (APP && location.protocol.startsWith('http')) {
+  const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+    t = t.trim();
+    if (t && t !== APP_V && !location.search.includes('v=' + t)) location.replace(location.pathname + '?app=1&v=' + t);
+  }).catch(() => {});
+  checkV(); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkV(); });
+}
 function appDiag(){   // diagnóstico: versión y medidas que reporta el teléfono
   let d = document.getElementById('appDiag');
   if (!d) { d = document.body.appendChild(document.createElement('div')); d.id = 'appDiag';
