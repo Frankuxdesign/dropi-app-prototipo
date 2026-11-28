@@ -3865,7 +3865,10 @@ function waPng(o){
   const box = document.body.appendChild(document.createElement('div')); box.className = 'wa-cap';
   box.innerHTML = gsLabel().match(/<div class="lbl"[\s\S]*?<i class="lbl-shine"[^>]*><\/i>\s*<\/div>/)[0];
   gsO = o0; gsPick = p0;
-  o._png = html2canvas(box, { scale: 3, backgroundColor: '#F4F5F9', logging: false })
+  // espera a que carguen las imágenes (logo de la transportadora) antes de tomar la foto de la guía
+  const imgs = [...box.querySelectorAll('img')];
+  const ready = Promise.all(imgs.map(i => (i.complete && i.naturalWidth ? Promise.resolve() : new Promise(ok => { i.onload = i.onerror = ok; })).then(() => i.decode ? i.decode().catch(() => {}) : 0)));
+  o._png = ready.then(() => html2canvas(box, { scale: 3, backgroundColor: '#F4F5F9', logging: false, useCORS: true, imageTimeout: 8000 }))
     .then(cv => new Promise((ok, ko) => cv.toBlob(b => b ? ok(b) : ko(), 'image/png')))
     .finally(() => box.remove());
   o._png.then(b => { o._file = new File([b], `guia-2400${o.id}.png`, { type: 'image/png' }); }, () => { o._png = null; });
@@ -4880,7 +4883,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v20';
+const APP_V = 'v21';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
