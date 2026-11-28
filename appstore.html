@@ -3871,25 +3871,22 @@ function waPng(o){
   o._png.catch(() => { o._png = null; });
   return o._png;
 }
-/* enviar al cliente: la imagen de la guía + el mensaje prescrito. Con imagen, iOS pide elegir WhatsApp en la hoja de compartir */
+/* enviar al cliente: abre WhatsApp directo (lista de chats) con el mensaje; la imagen de la guía queda copiada para pegarla en el chat */
 function waSend(o){
-  const msg = waMsg(o), g = '2400' + o.id;
-  try { navigator.clipboard.writeText(msg); } catch(e) {}
-  const share = b => {
-    const f = new File([b], `guia-${g}.png`, { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) {
-      return navigator.share({ files: [f], text: msg }).then(() => { o.waSent = 1; toast('dbToast', `Guía enviada a ${o.cli.split(' ')[0]}`); }, e => { if (e && e.name !== 'AbortError') waText(o, msg); });
+  const msg = waMsg(o);
+  let copied = false;
+  try {
+    if (o._png && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': o._png })]).then(() => { copied = true; }, () => {});
     }
-    return Promise.reject();
-  };
-  const p = o._png ? o._png.then(share) : Promise.reject();
-  p.catch(() => waText(o, msg));
+  } catch(e) {}
+  setTimeout(() => waText(o, msg, copied), 250);
 }
-function waText(o, msg){
+function waText(o, msg, copied){
   const t = encodeURIComponent(msg);
   if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t;
   else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
-  o.waSent = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
+  o.waSent = 1; toast('dbToast', copied ? 'Guía copiada: pégala en el chat junto al mensaje' : `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
 }
 function waOpen(){
   const o = gsO, B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
@@ -4878,7 +4875,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v18';
+const APP_V = 'v19';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
