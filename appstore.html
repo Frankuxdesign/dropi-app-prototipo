@@ -1955,6 +1955,27 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 .gs-acts button .fi{display:flex;font-size:15px}
 .gs-acts button:active{transform:scale(.97)}
 .gs.done .gs-go{margin-top:10px}
+/* ===== Compartir guía por WhatsApp ===== */
+.gs-acts button.wa{background:#25D366;color:#0B2E1F;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -8px rgba(37,211,102,.7)}
+.wa-ic{width:18px;height:18px;flex:none;fill:currentColor}
+.gs-acts button.wa.sent{background:#E7F8F3;color:#078560;box-shadow:inset 0 0 0 1px #BCEBDD}
+.wa-to{display:flex;align-items:center;gap:12px;padding:2px 4px 14px}
+.wa-back{all:unset;cursor:pointer;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#475066;background:rgba(31,36,51,.06)}
+.wa-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#E7F8F3;color:#078560;font-size:17px;font-weight:700}
+.wa-to>div{flex:1;min-width:0}
+.wa-to h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#1F2433}
+.wa-to p{margin:2px 0 0;font-size:13px;color:#69738C}
+.wa-chat{position:relative;border-radius:20px;padding:16px 14px 14px;background:#EFE7DE;
+  background-image:radial-gradient(rgba(120,100,80,.08) 1px,transparent 1.5px);background-size:14px 14px}
+.wa-chat small{display:block;margin:0 auto 12px;width:max-content;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.75);font-size:11px;font-weight:600;color:#69738C}
+.wa-bub{position:relative;margin-left:22px;padding:8px 10px 18px;border-radius:14px 4px 14px 14px;background:#D9FDD3;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa-bub textarea{all:unset;box-sizing:border-box;display:block;width:100%;min-height:200px;font:400 14px/19px -apple-system,system-ui,sans-serif;color:#111B21;white-space:pre-wrap;resize:none;-webkit-user-select:text;user-select:text}
+.wa-bub time{position:absolute;right:10px;bottom:4px;font-size:10.5px;color:#667781}
+.wa-bub time::after{content:' ✓✓';color:#53BDEB}
+.wa-hint{display:flex;align-items:center;gap:6px;margin:10px 4px 0;font-size:12px;color:#69738C}
+.wa-hint .fi{display:flex;font-size:13px}
+.gs-go.wa{background:#25D366;color:#0B2E1F;box-shadow:0 10px 24px -10px rgba(37,211,102,.8)}
+.gs-go.wa span{display:flex;align-items:center;gap:8px}
 @media (prefers-reduced-motion:reduce){.gs,.gs.on{transition:opacity 200ms ease,visibility 0s}.gs{transform:none;opacity:0}.gs.on{opacity:1}.lbl-shine{display:none}.gs-ck svg{animation:none;stroke-dashoffset:0}}
 
 /* ===== Catálogo · patrón Amazon ===== */
@@ -3748,7 +3769,7 @@ function openOrder(id){
   const o = ORDERS.find(x => x.id === id), s = OST[o.st];
   const flete = Math.round(o.amt * 0.22 / 100) * 100, costo = Math.round(o.amt * 0.45 / 100) * 100, gan = o.amt - flete - costo;
   const act = o.st === 'nov' ? `<div class="dt-act"><button class="pa">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb" data-addr="1">${nic('pin')}Corregir dirección</button></div>`
-    : o.st === 'desp' ? (o.guide ? `<div class="dt-act"><button class="pa" data-gs="view">${nic('check')}Ver guía</button><button class="pb">${nic('phone')}Llamar</button></div>`
+    : o.st === 'desp' ? (o.guide ? `<div class="dt-act"><button class="pa" data-gs="view">${nic('check')}Ver guía</button><button class="pb" data-wa="1">${WA_IC}${o.waSent ? 'Reenviar' : 'Enviar al cliente'}</button></div>`
                                  : `<div class="dt-act"><button class="pa" data-gs="new">${nic('check')}Generar guía</button><button class="pb">${nic('phone')}Llamar</button></div>`)
     : `<div class="dt-act"><button class="pb">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb">Compartir seguimiento</button></div>`;
   $('oddNavT').textContent = '#' + o.id;
@@ -3766,7 +3787,7 @@ function openOrder(id){
     <div class="db-card dt-rows"><div><span>Nombre</span><b>${o.cli}</b></div><div><span>Teléfono</span><b>${o.tel}</b></div><div><span>Dirección</span><b>${o.dir}, ${o.city}</b></div></div>
     <p class="dt-sec">Pedido</p>
     <div class="db-card dt-rows"><div><span>Producto</span><b>${o.prod}</b></div><div><span>Venta contra entrega</span><b>${money(o.amt)}</b></div><div><span>Costo del producto</span><b class="neg">−${money(costo)}</b></div><div><span>Flete</span><b class="neg">−${money(flete)}</b></div><div><span>Ganancia</span><b class="pos">${money(gan)}</b></div></div>`;
-  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
+  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.wa ? (openGuide(o, true), waOpen()) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
   $('oddBody').querySelectorAll('.dt-guia').forEach(b => b.onclick = () => {
     copyGuide(b.dataset.g); b.classList.add('ok'); toast('dbToast', `Guía ${b.dataset.g} copiada`);
     clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 1600);
@@ -3824,6 +3845,32 @@ function openGuide(o, view){
   $('gsDim').classList.add('on'); sh.classList.add('on');
 }
 function closeGuide(){ $('gsDim').classList.remove('on'); $('gsSheet').classList.remove('on'); }
+/* ---------- compartir la guía con el cliente por WhatsApp, con mensaje prescrito y editable ---------- */
+const WA_IC = '<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+function waMsg(o){
+  const c = GS_CARS.find(x => x.n === o.car) || GS_CARS[0], g = '2400' + o.id, w = CAR_WEB[o.car];
+  const dias = Math.max(1, Math.ceil(parseFloat(c.d.replace(',', '.'))));
+  return `Hola ${o.cli.split(' ')[0]} 👋 Te escribe Laura de *Casa Laura Store*.\n\nTu pedido ya tiene guía y sale hoy 📦\n\n• Producto: ${o.prod}\n• Transportadora: ${o.car}\n• Guía: ${g}\n• Pagas al recibir: ${money(o.amt)}\n\nRastréalo aquí: ${w ? w.url(g) : ''}\n\nTe llega en unos ${dias} día${dias > 1 ? 's' : ''}. ¡Gracias por tu compra! 🙌`;
+}
+function waOpen(){
+  const o = gsO, B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
+  B.innerHTML = `<header class="wa-to"><button class="wa-back" aria-label="Volver a la guía"><i class="fi fi-rr-angle-small-left"></i></button>
+      <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>Enviar a ${o.cli}</h2><p>WhatsApp · +57 ${o.tel}</p></div></header>
+    <div class="wa-chat"><small>Vista previa</small>
+      <div class="wa-bub"><textarea id="waTx" aria-label="Mensaje para ${o.cli}" spellcheck="false">${waMsg(o)}</textarea><time>ahora</time></div></div>
+    <p class="wa-hint"><i class="fi fi-rr-pencil"></i>Toca el mensaje para editarlo antes de enviarlo</p>
+    <button class="gs-go wa" id="waGo"><span>${WA_IC}Abrir WhatsApp</span></button>`;
+  const tx = $('waTx'), fitTx = () => { tx.style.height = 'auto'; tx.style.height = tx.scrollHeight + 'px'; };
+  fitTx(); tx.oninput = fitTx;
+  B.querySelector('.wa-back').onclick = () => { B.innerHTML = gsLabel(); bindGs(); };
+  $('waGo').onclick = () => {
+    // sin número en el enlace: WhatsApp abre el selector de chat con el mensaje listo (los teléfonos del prototipo son de ejemplo)
+    window.open('https://wa.me/?text=' + encodeURIComponent(tx.value), '_blank');
+    o.waSent = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
+    B.innerHTML = gsLabel(); bindGs();
+  };
+  if (!rm.matches) B.animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EASE_OUT });
+}
 $('gsDim').onclick = closeGuide;
 const gsCosto = o => Math.round(o.amt * 0.45 / 100) * 100;
 const gsGain = o => o.amt - gsCosto(o) - gsCar().fl;
@@ -3881,7 +3928,7 @@ function gsLabel(){
     <div class="lbl-row"><div><span>Remitente</span><b>Casa Laura Store</b></div><div><span>Recaudo</span><b>${money(o.amt)}</b></div><div><span>Peso</span><b>1 kg</b></div></div>
     <i class="lbl-shine" aria-hidden="true"></i>
   </div>
-  <div class="gs-acts"><button data-t="Descargar PDF"><i class="fi fi-rr-download"></i>Descargar PDF</button><button data-t="Compartir guía"><i class="fi fi-rr-share"></i>Compartir</button></div>
+  <div class="gs-acts"><button data-t="Descargar PDF"><i class="fi fi-rr-download"></i>Descargar PDF</button><button class="wa${o.waSent ? ' sent' : ''}" data-wa="1">${o.waSent ? '<i class="fi fi-rr-check"></i>Enviada al cliente' : WA_IC + 'Enviar al cliente'}</button></div>
   <button class="gs-go" id="gsDone"><span>Listo</span></button>`;
 }
 function bindGs(){
@@ -3896,7 +3943,7 @@ function bindGs(){
     tweenMoney($('gsFl'), fl0, gsCar().fl, '−'); tweenMoney($('gsGain'), g0, gsGain(gsO));
     $('gsGo').querySelector('span').textContent = `Generar guía · ganas ${money(gsGain(gsO))}`;
   });
-  B.querySelectorAll('.gs-acts button').forEach(b => b.onclick = () => toast('dbToast', `${b.dataset.t}: pantalla por diseñar`));
+  B.querySelectorAll('.gs-acts button').forEach(b => b.onclick = () => b.dataset.wa ? waOpen() : toast('dbToast', `${b.dataset.t}: pantalla por diseñar`));
   if ($('gsGo')) $('gsGo').onclick = gsGenerate;
   if ($('gsDone')) $('gsDone').onclick = () => { closeGuide(); renderOrders(); openOrder(gsO.id); };
 }
@@ -4790,7 +4837,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v11';
+const APP_V = 'v12';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
