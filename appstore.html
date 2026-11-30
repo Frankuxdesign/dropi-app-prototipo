@@ -2906,14 +2906,6 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 .fc-tp .jb-tp{gap:6px}
 @media (max-width:1180px){.ficha{display:none}}
 /* quick win: país de la cuenta en el login */
-.au-country{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
-.au-country label{font-size:14px;font-weight:600;color:#32394D}
-.au-country .box{position:relative;display:flex;align-items:center;height:48px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #D9DEE8}
-.au-country select{all:unset;box-sizing:border-box;width:100%;height:100%;padding:0 40px 0 14px;font-size:16px;color:#1F2433;cursor:pointer}
-.au-country .box::after{content:"";position:absolute;right:16px;top:19px;width:7px;height:7px;border-right:2px solid #858EA6;border-bottom:2px solid #858EA6;transform:rotate(45deg);pointer-events:none}
-.au-country select:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:12px}
-.au-country p{margin:0;font-size:12px;color:#69738C}
-#auth:not([data-mode="login"]) .au-country{display:none}
 
 /* ===== ficha para stakeholders: problema con el dato, JTBD, solución y dependencias; objetivos en sticky notes ===== */
 .app .panel{width:320px;gap:12px}
@@ -3124,6 +3116,19 @@ html:not(.app) .vb-row:nth-child(5){animation-delay:480ms}
 html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-out) both;animation-delay:inherit}
 @keyframes arGrow{from{transform:scaleX(.2);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){html:not(.app) .vb-row,html:not(.app) .vb-ar{animation:heroFade 200ms ease both}}
+
+/* v48: capturas reales en la ficha, botón Obtener limpio, pista lateral legible, JTBD más compacto */
+.get .lbl{position:static;overflow:visible;padding:0;border-radius:0;background:none;box-shadow:none;color:inherit}
+.shot.real{background:linear-gradient(200deg,#FF7A26,#FF4A01);container-type:inline-size}
+.shot.real b{position:absolute;left:8%;right:8%;top:5%;font-size:8.5cqi;line-height:1.15;font-weight:700;color:#fff;text-align:center;letter-spacing:-.01em;text-wrap:balance}
+.shot.real img{position:absolute;left:9%;right:9%;top:20%;width:82%;border-radius:7cqi;box-shadow:0 6px 18px rgba(120,30,0,.35)}
+#sheetBg{background:rgba(0,0,0,.45)}
+.sidehint{right:3px}
+.sidehint span{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.panel h1#flowTitle{font-size:34px;line-height:1.1}
+.panel .jb-lead{font-size:17px;margin-bottom:32px}
+.is-cover .panel h1#flowTitle{font-size:40px}
+.is-cover .panel .jb-lead{font-size:17px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3252,9 +3257,9 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
                   <button class="get" data-state="get"><span class="lbl">Obtener</span><span class="ring"><svg viewBox="0 0 30 30"><circle class="track" cx="15" cy="15" r="13"/><circle class="bar" cx="15" cy="15" r="13" pathLength="100"/></svg><span class="stop"></span></span></button>
                 </div>
                 <div class="shots">
-                  <div class="shot ph"><span class="ph-top"></span><i style="top:22%"></i><i style="top:34%;right:30%"></i><i style="top:46%"></i><em>Captura por diseñar</em></div>
-                  <div class="shot ph"><span class="ph-top"></span><i style="top:22%"></i><i style="top:34%;right:30%"></i><i style="top:46%"></i><em>Captura por diseñar</em></div>
-                  <div class="shot ph"><span class="ph-top"></span><i style="top:22%"></i><i style="top:34%;right:30%"></i><i style="top:46%"></i><em>Captura por diseñar</em></div>
+                  <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio.jpg" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
+                  <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad.jpg" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
+                  <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido.jpg" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
                 </div>
               </div>
               <div class="result">
@@ -3286,9 +3291,10 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
               <div>Idioma<b>ES</b>+ 1 más</div>
             </div>
             <div class="d-shots">
-              <div class="shot ph"><span class="ph-top"></span><i style="top:22%"></i><i style="top:34%;right:30%"></i><i style="top:46%"></i><em>Captura por diseñar</em></div>
-              <div class="shot ph"><span class="ph-top"></span><i style="top:22%"></i><i style="top:34%;right:30%"></i><i style="top:46%"></i><em>Captura por diseñar</em></div>
-              <div class="shot ph"><span class="ph-top"></span><i style="top:22%"></i><i style="top:34%;right:30%"></i><i style="top:46%"></i><em>Captura por diseñar</em></div>
+              <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio.jpg" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad.jpg" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido.jpg" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Mira cuánto ganas de verdad</b><img src="app/shots/ganancia.jpg" alt="Captura: Mira cuánto ganas de verdad" loading="lazy" decoding="async"></div>
             </div>
             <div class="d-desc">DropiAPP es el asistente de tu tienda Dropi. Sigue trabajando cuando no estás en la computadora: revisa pedidos, envíos y billetera, detecta lo que puede salir mal y te propone cómo resolverlo. Tú apruebas con un toque.</div>
           </div>
@@ -3377,9 +3383,6 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
             <h2><span class="only-signup">Crea tu cuenta</span><span class="only-login">Hola de nuevo</span></h2>
             <p class="lead"><span class="only-signup">Empieza a vender en minutos. Sin costo de entrada.</span><span class="only-login">Entra para ver tus pedidos y tu siguiente jugada.</span></p>
             <div class="au-card">
-            <div class="au-country"><label for="auCountry">País de tu cuenta</label>
-              <div class="box"><select id="auCountry"><option value="co">🇨🇴 Colombia</option><option value="mx">🇲🇽 México</option><option value="cl">🇨🇱 Chile</option><option value="ec">🇪🇨 Ecuador</option><option value="pe">🇵🇪 Perú</option><option value="pa">🇵🇦 Panamá</option><option value="py">🇵🇾 Paraguay</option><option value="gt">🇬🇹 Guatemala</option><option value="es">🇪🇸 España</option></select></div>
-              <p id="auCountryNote">Entras con la misma cuenta que usas en la web.</p></div>
             <button class="ds-btn google" id="auGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="only-signup">Registrarme con Google</span><span class="only-login">Continuar con Google</span></button>
             <div class="au-or">o con tu correo</div>
             <form id="auForm" novalidate>
@@ -5217,12 +5220,6 @@ $('ctQ').addEventListener('input', renderCatalog);
 dash.querySelectorAll('[data-nav="cat"]').forEach(b => b.addEventListener('click', () => dbTab('cat')));
 dash.querySelectorAll('.ds-win button').forEach((b, i) => { b.removeAttribute('data-t'); b.addEventListener('click', () => { dbTab('cat'); openProduct(['p1','p2','p3'][i]); }); });
 $('walBack').addEventListener('click', () => dbTab('home'));
-/* quick win: el país de la cuenta decide con qué negocio entra */
-$('auCountry').addEventListener('change', e => {
-  const o = e.target.selectedOptions[0], name = o.textContent.replace(/^\S+\s/, '');
-  $('auCountryNote').textContent = e.target.value === 'co' ? 'Entras con la misma cuenta que usas en la web.' : `Entras con tu cuenta de Dropi ${name}, la misma de la web.`;
-  const b = BUSINESSES.find(x => x.country === e.target.value); if (b) bizId = b.id;
-});
 /* ---------- Tu operación (JTBD 2): periodo y detalle de cada métrica ---------- */
 const OP_PER = { 7: 'Últimos 7 días', 30: 'Últimos 30 días', m: 'Este mes' };
 const OP_VAL = {
@@ -5876,7 +5873,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v47';
+const APP_V = 'v48';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
