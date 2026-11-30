@@ -3626,6 +3626,36 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 #dash #catView .od-tt .wl-back{width:34px;height:34px;margin:0 2px 0 -8px;color:#fff}
 #dash #catView .od-tt .wl-back svg{width:26px;height:26px;stroke-width:2.6}
 #catView .az-top h1{margin:0}
+
+/* v91 · Wallet: desglose de la ganancia neta (tabla con barras por fila) */
+.wl-net{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:20px;background:#fff;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.wl-net:active{transform:scale(.97)}
+.nb{margin-top:8px;padding:16px!important}
+.nb-h h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;color:#1F2433}
+.nb-h span{display:block;margin-top:2px;font-size:12px;color:#69738C}
+.nb-top{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-bottom:10px;border-bottom:.5px solid rgba(31,36,51,.1)}
+.nb-top span{font-size:14px;font-weight:600;color:#1F2433}
+.nb-top b{font-size:16px;font-weight:700;color:#1F2433;font-variant-numeric:tabular-nums}
+.nb-list{list-style:none;margin:0;padding:0}
+.nb-list li{padding:10px 0;border-bottom:.5px solid rgba(31,36,51,.08)}
+.nb-r{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.nb-r span b{display:block;font-size:14px;font-weight:600;color:#1F2433}
+.nb-r span small{display:block;margin-top:1px;font-size:12px;color:#69738C}
+.nb-r em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:#475066;font-variant-numeric:tabular-nums}
+.nb-bar{display:block;height:4px;margin-top:8px;border-radius:2px;background:rgba(31,36,51,.06);position:relative;overflow:hidden}
+.nb-bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:2px;background:#9AA1B2}
+.nb-bar.g::after{background:#078560}
+.nb-pc{display:block;margin-top:4px;font-size:11.5px;color:#858EA6;font-variant-numeric:tabular-nums}
+.nb-net{padding:12px 0 2px}
+.nb-net .nb-r span b{font-size:15px;font-weight:700}
+.nb-net strong{flex:none;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#078560;font-variant-numeric:tabular-nums}
+.nb-net .nb-pc{color:#078560;font-weight:600}
+.nb-tip{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:10px 12px;border-radius:14px;background:#FEF8ED;font-size:12.5px;line-height:1.4;color:#7A5B26;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.nb-tip:active{transform:scale(.98)}
+.nb-tip .fi{display:flex;flex:none;color:#AB8036}
+.nb-tip b{font-weight:700}
+@media (prefers-reduced-motion:no-preference){#walView.on .nb-bar::after{animation:nbGrow 520ms cubic-bezier(.23,1,.32,1) both}}
+@keyframes nbGrow{from{width:0}}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4092,8 +4122,15 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
               </section>
               <div class="wl-kpis">
                 <div class="db-card"><span>Ganancia por cobrar</span><b>$1.240.000</b><em>22 en camino · se paga al entregar</em></div>
-                <div class="db-card"><span>Ganancia neta · 7 días</span><b>$1.086.400</b><em class="up">▲ 12 % vs. semana pasada</em></div>
+                <button class="db-card wl-net" id="wlNetK"><span>Ganancia neta · 7 días</span><b>$1.086.400</b><em class="up">▲ 12 % vs. semana pasada</em></button>
               </div>
+              <section class="db-card nb" id="wlNet" aria-labelledby="nbT">
+                <header class="nb-h"><h2 id="nbT">Tu ganancia neta</h2><span>Últimos 7 días · pedidos entregados</span></header>
+                <div class="nb-top"><span>Ventas entregadas</span><b>$3.420.000</b></div>
+                <ul class="nb-list"><li><div class="nb-r"><span><b>Costo del proveedor</b><small>Lo que pagas por los productos</small></span><em>−$1.539.000</em></div><i class="nb-bar" style="--w:45.0%" aria-hidden="true"></i><small class="nb-pc">45 % de tus ventas</small></li><li><div class="nb-r"><span><b>Fletes</b><small>Envíos entregados</small></span><em>−$615.600</em></div><i class="nb-bar" style="--w:18.0%" aria-hidden="true"></i><small class="nb-pc">18 % de tus ventas</small></li><li><div class="nb-r"><span><b>Devoluciones</b><small>Flete de ida y vuelta de 9 pedidos</small></span><em>−$148.000</em></div><i class="nb-bar" style="--w:4.3%" aria-hidden="true"></i><small class="nb-pc">4 % de tus ventas</small></li><li><div class="nb-r"><span><b>Otros cargos</b><small>4x1000 y retiros</small></span><em>−$31.000</em></div><i class="nb-bar" style="--w:0.9%" aria-hidden="true"></i><small class="nb-pc">1 % de tus ventas</small></li></ul>
+                <div class="nb-net"><div class="nb-r"><span><b>Ganancia neta</b><small>Lo que de verdad te queda</small></span><strong>$1.086.400</strong></div><i class="nb-bar g" style="--w:31.8%" aria-hidden="true"></i><small class="nb-pc">Margen de 32 %</small></div>
+                <button class="nb-tip" id="nbRisk"><i class="fi fi-rr-fingerprint" aria-hidden="true"></i><span>Las devoluciones te costaron <b>$148.000</b>. Confirma los pedidos en riesgo antes de despacharlos.</span><i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+              </section>
               <p class="od-cap">Movimientos</p>
               <div class="db-card wl-list">
                 <div class="wl-mv"><span class="tx"><b>Recaudo · 6 pedidos</b><span>Hoy · 11:40 a. m.</span></span><b class="in">+$74.900</b></div>
@@ -5934,6 +5971,8 @@ $('ctQ').addEventListener('input', renderCatalog);
 dash.querySelectorAll('[data-nav="cat"]').forEach(b => b.addEventListener('click', () => dbTab('cat')));
 dash.querySelectorAll('.ds-win button').forEach((b, i) => { b.removeAttribute('data-t'); b.addEventListener('click', () => { dbTab('cat'); openProduct(['p1','p2','p3'][i]); }); });
 $('walBack').addEventListener('click', () => dbTab('home'));
+$('wlNetK').addEventListener('click', () => { const sc = $('walView').querySelector('.od-scroll'); sc.scrollTo({ top: $('wlNet').offsetTop - 110, behavior: rm.matches ? 'auto' : 'smooth' }); });
+$('nbRisk').addEventListener('click', () => openRisk());
 /* ---------- Tu operación (JTBD 2): periodo y detalle de cada métrica ---------- */
 const OP_PER = { 7: 'Últimos 7 días', 30: 'Últimos 30 días', m: 'Este mes' };
 const OP_VAL = {
@@ -6724,7 +6763,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v90';
+const APP_V = 'v91';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
