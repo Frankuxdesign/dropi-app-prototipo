@@ -5921,7 +5921,7 @@ function renderRisk(){
         <div><span><i class="d"></i>Despachar así</span><b id="rdD">${RISK.length - rkN()} · ${money(rkDsp())}</b></div></div>
       <ul class="rd-list" aria-label="Pedidos en riesgo">${RISK.map(rkRowPick).join('')}</ul>
       <p class="rd-info">Si despachas y el cliente rechaza la entrega, pagas flete de ida y vuelta. Confirmar antes evita ese costo.</p>`;
-    F.innerHTML = `<button class="gs-go" id="rkGo"><span>${rkGoTxt()}</span></button><p class="gs-note" id="rkNote">${rkNote()}</p>`;
+    F.innerHTML = `<button class="gs-go" id="rkGo"><span>${rkGoTxt()}</span></button>`;
   } else {
     const L = RISK.filter((r, i) => rkSel[i] || rkSt[r.id]), sec = (t, list, mini) => list.length ? `<p class="od-cap">${t} · ${list.length}</p><ul class="${mini ? 'rm-list' : 'rd-list'}">${list.map(rkRowTrack).join('')}</ul>` : '';
     const by = k => L.filter(r => (rkSt[r.id] || 'todo') === k), conf = by('link').concat(by('chat'));
@@ -5942,7 +5942,7 @@ function bindRisk(){
     if (rkSel[i] === v) return;
     rkSel[i] = v; li.outerHTML = rkRowPick(RISK[i], i); bindRisk();
     $('rdC').textContent = `${rkN()} · ${money(rkSum())}`; $('rdD').textContent = `${RISK.length - rkN()} · ${money(rkDsp())}`;
-    $('rkGo').querySelector('span').textContent = rkGoTxt(); $('rkNote').textContent = rkNote();
+    $('rkGo').querySelector('span').textContent = rkGoTxt();
   });
   B.querySelectorAll('.rq-go').forEach(b => b.onclick = () => rkWa(+b.dataset.id));
   B.querySelectorAll('.rt-act button').forEach(b => b.onclick = () => {
@@ -6538,7 +6538,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v75';
+const APP_V = 'v76';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
