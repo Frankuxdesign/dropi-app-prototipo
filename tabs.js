@@ -3,23 +3,21 @@
   if (document.documentElement.classList.contains('app')) return;   // modo app en el celular: sin barra de prototipos
   // una pestaña por JTBD (trabajo del vendedor); push, widget y agrupadas son puntos de contacto dentro de su trabajo
   var TABS = [
-    ['appstore.html?job=empezar', 'Empezar'],
-    ['appstore.html?job=operacion', 'Mi operación'],
-    ['appstore.html?job=riesgo', 'Pedidos en riesgo'],
-    ['appstore.html?job=novedades', 'Novedades'],
-    ['appstore.html?job=despachar', 'Despachar'],
-    ['appstore.html?job=productos', 'Elegir productos'],
-    ['appstore.html?job=plata', 'Mi plata'],
-    ['agrupadas.html', 'Varios negocios'],
-    ['appstore.html?job=avisos', 'Elegir avisos'],
+    ['appstore.html?job=ingresar', '1 · Ingresar'],
+    ['appstore.html?job=atender', '2 · Qué atender hoy'],
+    ['appstore.html?job=novedad', '3 · Resolver novedades'],
+    ['appstore.html?job=pedidos', '4 · Seguir pedidos'],
+    ['appstore.html?job=ganancia', '5 · Escalar o pausar'],
   ];
+  var ALIAS = { empezar: 'ingresar', avisos: 'atender', riesgo: 'atender', negocios: 'atender', novedades: 'novedad', despachar: 'pedidos', operacion: 'ganancia', productos: 'ganancia', plata: 'ganancia' };
   var H = 52;
   var here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
   if (here === 'appstore.html') {
-    var j = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'empezar' : /flujo=2/.test(location.search) ? 'avisos' : 'operacion');
-    here += '?job=' + j;
+    var j = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'ingresar' : 'atender');
+    here += '?job=' + (ALIAS[j] || j);
   }
-  if (here === 'push.html' || here === 'widget.html') here = 'appstore.html?job=riesgo';
+  // push, widget y agrupadas son puntos de contacto del JTBD 2
+  if (here === 'push.html' || here === 'widget.html' || here === 'agrupadas.html') here = 'appstore.html?job=atender';
 
   var css = document.createElement('style');
   css.textContent =

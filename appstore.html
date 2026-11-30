@@ -2883,6 +2883,37 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 #notif .st-row.off .st-tx b{color:#69738C}
 #notif .st-row.off .st-tx span{color:#A6AFC2}
 #notif .ios-sw{margin-left:4px}
+
+/* ===== 5 JTBD: panel con el flujo y ficha con objetivos y KPIs al lado del teléfono ===== */
+.app{gap:40px}
+.app .panel{width:300px}
+.jb-ev{margin:2px 0 0!important;padding:8px 10px;border-radius:10px;background:#fff;border:1px dashed var(--line);font-size:12px!important;line-height:1.45!important;color:var(--muted)}
+.jb-ev b{color:var(--ink);font-weight:600}
+.ficha{width:300px;flex:none;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow-y:auto;padding:4px 0;scrollbar-width:thin}
+.fc{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.fc h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#CC4F01}
+.fc h2 i{font-size:15px;line-height:1;display:flex}
+.fc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.fc li{position:relative;padding-left:14px;font-size:13px;line-height:1.45;color:var(--ink)}
+.fc li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#FF6102}
+.fc-kpi li{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:8px 0 0;border-top:1px solid #EEF0F4}
+.fc-kpi li:first-child{border-top:0;padding-top:0}
+.fc-kpi li::before{display:none}
+.fc-kpi .dir{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;background:#E7F8F3;color:#078560}
+.fc-kpi .dir.dn{background:#EEF6FE;color:#3975AB}
+.fc-kpi b{display:block;font-weight:600}
+.fc-kpi small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.fc-tp .jb-tp{gap:6px}
+@media (max-width:1180px){.ficha{display:none}}
+/* quick win: país de la cuenta en el login */
+.au-country{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.au-country label{font-size:14px;font-weight:600;color:#32394D}
+.au-country .box{position:relative;display:flex;align-items:center;height:48px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #D9DEE8}
+.au-country select{all:unset;box-sizing:border-box;width:100%;height:100%;padding:0 40px 0 14px;font-size:16px;color:#1F2433;cursor:pointer}
+.au-country .box::after{content:"";position:absolute;right:16px;top:19px;width:7px;height:7px;border-right:2px solid #858EA6;border-bottom:2px solid #858EA6;transform:rotate(45deg);pointer-events:none}
+.au-country select:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:12px}
+.au-country p{margin:0;font-size:12px;color:#69738C}
+#auth:not([data-mode="login"]) .au-country{display:none}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -2893,16 +2924,12 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
   <div class="panel">
     <div class="jb">
       <span class="jb-k" id="jbK">JTBD</span>
-      <h1 id="flowTitle">Descubrimiento y descarga</h1>
+      <h1 id="flowTitle"></h1>
       <dl class="jb-s" id="flowText"></dl>
-      <div class="jb-kpi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><div><span>Señal de éxito</span><p id="jbKpi"></p></div></div>
+      <p class="jb-ev" id="jbEv"></p>
     </div>
     <div class="group">
-      <span class="label">Puntos de contacto</span>
-      <div class="jb-tp" id="jbTp"></div>
-    </div>
-    <div class="group">
-      <span class="label">Pasos</span>
+      <span class="label">Flujo completo</span>
       <ol class="steps" id="steps"></ol>
     </div>
     <div class="jb-acts">
@@ -3126,6 +3153,9 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
             <h2><span class="only-signup">Crea tu cuenta</span><span class="only-login">Hola de nuevo</span></h2>
             <p class="lead"><span class="only-signup">Empieza a vender en minutos. Sin costo de entrada.</span><span class="only-login">Entra para ver tus pedidos y tu siguiente jugada.</span></p>
             <div class="au-card">
+            <div class="au-country"><label for="auCountry">País de tu cuenta</label>
+              <div class="box"><select id="auCountry"><option value="co">🇨🇴 Colombia</option><option value="mx">🇲🇽 México</option><option value="cl">🇨🇱 Chile</option><option value="ec">🇪🇨 Ecuador</option><option value="pe">🇵🇪 Perú</option><option value="pa">🇵🇦 Panamá</option><option value="py">🇵🇾 Paraguay</option><option value="gt">🇬🇹 Guatemala</option><option value="es">🇪🇸 España</option></select></div>
+              <p id="auCountryNote">Entras con la misma cuenta que usas en la web.</p></div>
             <button class="ds-btn google" id="auGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="only-signup">Registrarme con Google</span><span class="only-login">Continuar con Google</span></button>
             <div class="au-or">o con tu correo</div>
             <form id="auForm" novalidate>
@@ -3453,6 +3483,13 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
       </div>
     </div>
   </div>
+
+  <aside class="ficha" aria-label="Ficha del JTBD">
+    <section class="fc"><h2><i class="fi fi-rr-smile" aria-hidden="true"></i>Objetivos de experiencia</h2><ul id="fcUx"></ul></section>
+    <section class="fc"><h2><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Objetivos de negocio</h2><ul id="fcBiz"></ul></section>
+    <section class="fc fc-kpi"><h2><i class="fi fi-rr-target" aria-hidden="true"></i>KPIs</h2><ul id="fcKpi"></ul></section>
+    <section class="fc fc-tp"><h2><i class="fi fi-rr-apps" aria-hidden="true"></i>Puntos de contacto</h2><div class="jb-tp" id="jbTp"></div></section>
+  </aside>
 </div>
 
 <script>
@@ -3496,45 +3533,75 @@ const STEPS = [
   ['Ficha del producto', 'Fotos, video, ganancia y reseñas'],
   ['Calcular ganancia', 'Cuánto ganas según tu precio'],
   ['Saldo en el Inicio', 'Lo primero que ves al entrar'],
+  ['Novedades en el Inicio', 'El acceso rápido muestra 3 por resolver'],
+  ['Corregir dirección', 'Pide al cliente el dato que falta por WhatsApp'],
+  ['Pedidos en tránsito', 'Los 22 que van en camino'],
+  ['Estado real del pedido', 'Línea de tiempo con el estado de la transportadora'],
 ];
 const P = { qr: 1, ficha: 2, confirmar: 3, descarga: 4, abrir: 5, bienvenida: 6, cuenta: 7, lista: 8, inicio: 9, permiso: 10, tipos: 11,
-  op: 12, opEf: 13, opDev: 14, opT: 15, wal: 16, rkHome: 17, rkPick: 18, rkDone: 19, novList: 20, novDet: 21, ordDesp: 22, ordDet: 23, gsPick: 24, gsDone: 25, cat: 26, pdp: 27, calc: 28, saldo: 29 };
+  op: 12, opEf: 13, opDev: 14, opT: 15, wal: 16, rkHome: 17, rkPick: 18, rkDone: 19, novList: 20, novDet: 21, ordDesp: 22, ordDet: 23, gsPick: 24, gsDone: 25, cat: 26, pdp: 27, calc: 28, saldo: 29, nvHome: 30, addr: 31, ordTrans: 32, transDet: 33 };
 /* ---------- un flujo por JTBD: ?job=empezar|operacion|riesgo|novedades|despachar|productos|plata|avisos ---------- */
 const JOBS = {
-  empezar:   { n: 1, t: 'Empezar a usar la app', c: 'Cuando me entero de que Dropi tiene app', q: 'quiero instalarla y entrar a mi negocio en minutos', p: 'para manejar mi operación desde el celular',
-               tp: [['Afiche con QR'], ['App Store'], ['App Dropi']], kpi: '% de quienes escanean el QR que llegan al Inicio el mismo día', steps: [1, 2, 3, 4, 5, 7, 8, 9] },
-  operacion: { n: 2, t: 'Saber cómo va mi operación', c: 'Cuando reviso mi negocio', q: 'quiero ver de un vistazo mi efectividad, devoluciones, tiempo de entrega y lo que tengo por recaudar', p: 'para saber si voy bien y dónde actuar',
-               tp: [['Inicio · Tu operación'], ['Detalle de cada métrica']], kpi: '% de vendedores que tocan una métrica y llegan a la acción', steps: [12, 13, 14, 15, 16] },
-  riesgo:    { n: 3, t: 'Proteger pedidos que podrían devolverse', c: 'Cuando un pedido podría devolverse', q: 'quiero enterarme a tiempo y confirmarlo con el cliente', p: 'para no perder el flete',
-               tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['App'], ['WhatsApp']], kpi: '% de pedidos en riesgo confirmados antes del despacho', steps: [17, 18, 19] },
-  novedades: { n: 4, t: 'Resolver novedades de entrega', c: 'Cuando una entrega tiene una novedad', q: 'quiero resolverla rápido con el cliente', p: 'para rescatar la venta',
-               tp: [['Notificación'], ['App'], ['WhatsApp']], kpi: '% de novedades rescatadas (hoy 15,4 % en Colombia)', steps: [20, 21] },
-  despachar: { n: 5, t: 'Despachar y avisarle al cliente', c: 'Cuando tengo pedidos listos para salir', q: 'quiero generar la guía y mandársela al cliente por WhatsApp', p: 'para que sepa cuándo le llega y lo reciba',
-               tp: [['App'], ['WhatsApp']], kpi: '% de guías generadas en la app que se comparten con el cliente', steps: [22, 23, 24, 25] },
-  productos: { n: 6, t: 'Elegir qué vender', c: 'Cuando busco qué vender', q: 'quiero ver productos con su ganancia y si se venden', p: 'para escoger sin arriesgar mi plata',
-               tp: [['App · Catálogo']], kpi: '% de fichas vistas que terminan en «Agregar a mi tienda»', steps: [26, 27, 28] },
-  plata:     { n: 7, t: 'Saber cuánta plata tengo', c: 'Cuando quiero saber cómo va mi plata', q: 'quiero ver mi saldo, lo que tengo por recaudar y cuándo me pagan', p: 'para planear mis compras y mi pauta',
-               tp: [['Inicio'], ['Wallet'], ['Push de pagos']], kpi: '% de recargas hechas antes de que un pedido se quede sin despachar', steps: [29, 16], ov: { 16: ['Wallet', 'Saldo, por recaudar y movimientos'] } },
-  negocios:  { n: 8, t: 'Llevar varios negocios', url: 'agrupadas.html' },
-  avisos:    { n: 9, t: 'Elegir qué avisos recibir', c: 'Cuando empiezo a usar la app', q: 'quiero escoger qué notificaciones me llegan', p: 'para enterarme de lo importante sin ruido',
-               tp: [['App'], ['Permiso de iOS']], kpi: '% que activa notificaciones y las mantiene a los 30 días', steps: [9, 10, 11], ov: { 9: ['Inicio', 'Banner «Activa tus notificaciones»'] } },
+  ingresar: { n: 1, tab: 'Ingresar', t: 'Ingresar con mi cuenta local',
+    c: 'abro la app en mi país', q: 'entrar con mi cuenta local', p: 'usarla como uso la plataforma web',
+    ev: '<b>Dato:</b> 48 % de lo instalado en Android está fuera de Colombia y las reseñas dicen que no pueden entrar. Es el quick win.',
+    ux: ['Entrar con la misma cuenta de la web, sin crear otra', 'Elegir su país sin adivinar dónde está la opción', 'Llegar al negocio correcto en menos de 1 minuto desde la descarga'],
+    biz: ['3x el tiempo de uso fuera de Colombia (de 1,2 a 3,6 min)', '10x usuarios activos de la app', 'Activar a quienes ya la instalaron y no pudieron entrar'],
+    kpi: [['up', '% de ingresos exitosos con cuenta de otro país', 'Sin línea base: contar los intentos'], ['dn', 'Tiempo desde la descarga hasta el Inicio', 'Meta: menos de 1 min'], ['up', '% de instalaciones que llegan al Inicio el primer día', 'Activación D1']],
+    tp: [['Afiche con QR'], ['App Store'], ['Login por país']],
+    steps: [1, 2, 3, 4, 5, 7, 8, 9], ov: { 7: ['Iniciar sesión con tu país', 'Elige el país de tu cuenta y entra'], 9: ['Inicio', 'Ya dentro de su negocio'] } },
+  atender: { n: 2, tab: 'Qué atender hoy', t: 'Priorizar qué atender hoy',
+    c: 'mi operación crece', q: 'saber qué requiere mi atención hoy', p: 'no perder el control',
+    ev: '<b>Hipótesis:</b> con 10 pedidos al día ya no es sencillo (1 de 3 llamadas). Los avisos dividen: uno no los quiere y otro sí.',
+    ux: ['Ver lo pendiente de hoy en 5 segundos al abrir la app', 'Actuar en un toque desde el Inicio o el aviso', 'Recibir solo los avisos que elijo'],
+    biz: ['Uso diario de la app: base del copiloto de IA', 'Menos pedidos devueltos por falta de atención', 'Más pedidos entregados al mes de uso'],
+    kpi: [['dn', 'Probabilidad de dejar sin atender un pedido con novedad', 'Resultado medible del deck'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Prevenir devoluciones · 28,5 % lo pidió'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
+    tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
+    steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Confirmar pedidos en riesgo', 'Dropi les escribe por WhatsApp'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
+  novedad: { n: 3, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
+    c: 'la transportadora registra una novedad', q: 'resolverla en el momento', p: 'no perder el flete',
+    ev: '<b>Señal:</b> 33,2 % eligió novedades (1.796 de 5.411) y en 2 de 3 llamadas la novedad se pierde entre la transportadora y Dropi.',
+    ux: ['Enterarme apenas la transportadora registra la novedad', 'Entender qué pasó y cuánto tiempo me queda', 'Resolver en pocos toques: llamar, corregir la dirección, seguir el caso'],
+    biz: ['Más pedidos entregados al mes de uso', 'Menos fletes de devolución perdidos', 'Subir el rescate de novedades (hoy 15,4 % en Colombia)'],
+    kpi: [['up', '% de novedades resueltas antes de la devolución', 'Resultado medible del deck'], ['dn', 'Tiempo desde la novedad hasta la solución', 'Meta: dentro del plazo de la transportadora'], ['dn', 'Fletes de devolución pagados', 'Por seller y por mes']],
+    tp: [['Push'], ['Inicio'], ['App · Novedades'], ['WhatsApp']],
+    steps: [30, 20, 21, 31] },
+  pedidos: { n: 4, tab: 'Seguir pedidos', t: 'Seguir pedidos en tránsito',
+    c: 'tengo pedidos en tránsito lejos del computador', q: 'ver su estado real', p: 'actuar antes de la devolución',
+    ev: '<b>Señal:</b> 48 % eligió gestionar pedidos (2.599) y 29,3 % escribió "ver estado de pedidos". 1 de 3 llamadas: "no puedo gestionar mis pedidos".',
+    ux: ['Ver el mismo estado que en la web, al día', 'Saber dónde va y cuándo llega cada pedido', 'Despachar y avisar al cliente sin pasar al computador'],
+    biz: ['Que la app reemplace el navegador del celular para operar', 'Más pedidos entregados al mes de uso', 'Menos consultas de "¿dónde está mi pedido?"'],
+    kpi: [['dn', 'Tiempo hasta enterarse de un cambio de estado', 'Resultado medible del deck'], ['up', '% de consultas de pedidos hechas en la app', 'Frente al navegador del celular'], ['up', '% de guías compartidas con el cliente', 'Desde la app por WhatsApp']],
+    tp: [['App · Pedidos'], ['API de transportadoras'], ['WhatsApp']],
+    steps: [32, 33, 22, 24, 25], ov: { 24: ['Generar guía', 'Transportadora según flete y efectividad'], 25: ['Guía lista', 'Se le envía al cliente por WhatsApp'] } },
+  ganancia: { n: 5, tab: 'Escalar o pausar', t: 'Decidir qué escalar o pausar',
+    c: 'reviso cómo me fue', q: 'conocer mi ganancia neta por orden', p: 'decidir qué producto escalar o pausar',
+    ev: '<b>Hipótesis:</b> 20,4 % eligió métricas y rentabilidad; en 2 de 3 llamadas cuesta vender con ganancia y Dropi no descuenta pauta ni devoluciones.',
+    ux: ['Ver cómo va la operación de un vistazo', 'Detectar qué producto me hace perder plata', 'Saber cuánto gano de verdad antes de escalar'],
+    biz: ['NSM: ganancia por seller', 'Reducir devoluciones 10 %', 'Retención: sellers que siguen vendiendo con ganancia'],
+    kpi: [['dn', 'Tiempo para conocer la ganancia neta de una orden', 'Resultado medible del deck'], ['up', '% de sellers que revisan Tu operación cada semana', 'Uso recurrente'], ['dn', 'Tasa de devolución de los productos escalados', 'Frente a la red Dropi (8 %)']],
+    tp: [['Inicio · Tu operación'], ['Catálogo'], ['Wallet']],
+    steps: [12, 14, 27, 28, 16], ov: { 14: ['Qué se devuelve', 'Productos y ciudades con más devoluciones'], 27: ['Revisar el producto', 'Ficha con ventas y reseñas'], 28: ['Calcular la ganancia', 'Precio menos costo, flete y devolución'], 16: ['Ganancia y por recaudar', 'La Wallet con lo que quedó'] } },
 };
+const JOB_ALIAS = { empezar: 'ingresar', avisos: 'atender', riesgo: 'atender', negocios: 'atender', novedades: 'novedad', despachar: 'pedidos', operacion: 'ganancia', productos: 'ganancia', plata: 'ganancia' };
 const APP = document.documentElement.classList.contains('app');
-const JOB_ID = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'empezar' : /flujo=2/.test(location.search) ? 'avisos' : 'operacion');
-const JOB = JOBS[JOB_ID] && JOBS[JOB_ID].steps ? JOBS[JOB_ID] : JOBS.operacion;
+let JOB_ID = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'ingresar' : 'atender');
+JOB_ID = JOB_ALIAS[JOB_ID] || JOB_ID;
+const JOB = JOBS[JOB_ID] || JOBS.atender;
 const FL = APP ? [5, 7, 8, 9, 10, 11] : JOB.steps;
 const LO = FL[0], HI = FL[FL.length - 1];
-const jobOf = n => Object.keys(JOBS).find(k => JOBS[k].steps && JOBS[k].steps.includes(n));
+const jobOf = n => Object.keys(JOBS).find(k => JOBS[k].steps.includes(n));
 const jobUrl = (id, n) => 'appstore.html?job=' + id + '#paso=' + n;
 let AUTH0 = /modo=signup/.test(location.hash) ? 'signup' : 'login';   // en Acceso se entra por Iniciar sesión
-$('jbK').textContent = 'JTBD ' + JOB.n;
+$('jbK').textContent = 'JTBD ' + JOB.n + ' de 5';
 $('flowTitle').textContent = JOB.t;
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-$('flowText').innerHTML = [['Cuando', JOB.c.replace(/^Cuando /, '')], ['Quiero', JOB.q.replace(/^quiero /, '')], ['Para', JOB.p.replace(/^para /, '')]]
-  .map(([k, v]) => `<dt>${k}</dt><dd>${cap(v)}</dd>`).join('');
-$('jbTp').innerHTML = JOB.tp.map(([t, u]) => u ? `<a href="${u}">${t}<span aria-hidden="true">↗</span></a>` : `<span>${t}</span>`).join('');
-$('jbTp').querySelectorAll('a span').forEach(x => { x.style.cssText = 'all:unset;font-size:11px'; });
-$('jbKpi').textContent = JOB.kpi;
+$('flowText').innerHTML = [['Cuando', JOB.c], ['Quiero', JOB.q], ['Para', JOB.p]].map(([k, v]) => `<dt>${k}</dt><dd>${cap(v)}</dd>`).join('');
+$('jbEv').innerHTML = JOB.ev;
+$('fcUx').innerHTML = JOB.ux.map(x => `<li>${x}</li>`).join('');
+$('fcBiz').innerHTML = JOB.biz.map(x => `<li>${x}</li>`).join('');
+$('fcKpi').innerHTML = JOB.kpi.map(([d, k, m]) => `<li><span class="dir ${d}" aria-label="${d === 'up' ? 'Subir' : 'Bajar'}">${d === 'up' ? '↑' : '↓'}</span><span><b>${k}</b><small>${m}</small></span></li>`).join('');
+$('jbTp').innerHTML = JOB.tp.map(([t, u]) => u ? `<a href="${u}">${t} ↗</a>` : `<span>${t}</span>`).join('');
 document.title = JOB.t + ' · DropiAPP';
 const stepsEl = $('steps');
 FL.forEach((n, i) => {
@@ -4913,6 +4980,12 @@ $('ctQ').addEventListener('input', renderCatalog);
 dash.querySelectorAll('[data-nav="cat"]').forEach(b => b.addEventListener('click', () => dbTab('cat')));
 dash.querySelectorAll('.ds-win button').forEach((b, i) => { b.removeAttribute('data-t'); b.addEventListener('click', () => { dbTab('cat'); openProduct(['p1','p2','p3'][i]); }); });
 $('walBack').addEventListener('click', () => dbTab('home'));
+/* quick win: el país de la cuenta decide con qué negocio entra */
+$('auCountry').addEventListener('change', e => {
+  const o = e.target.selectedOptions[0], name = o.textContent.replace(/^\S+\s/, '');
+  $('auCountryNote').textContent = e.target.value === 'co' ? 'Entras con la misma cuenta que usas en la web.' : `Entras con tu cuenta de Dropi ${name}, la misma de la web.`;
+  const b = BUSINESSES.find(x => x.country === e.target.value); if (b) bizId = b.id;
+});
 /* ---------- Tu operación (JTBD 2): periodo y detalle de cada métrica ---------- */
 const OP_PER = { 7: 'Últimos 7 días', 30: 'Últimos 30 días', m: 'Este mes' };
 const OP_VAL = {
@@ -5502,6 +5575,10 @@ function jobStep(n){
       if (el && el !== document.body) el.scrollTop += box.getBoundingClientRect().top - el.getBoundingClientRect().top - 70; pulse(box); }, 450);
   }
   if (n === P.saldo) { sc.scrollTop = 0; return pulse(dash.querySelector('.ds-fin')); }
+  if (n === P.nvHome) { sc.scrollTop = 0; return pulse($('qkNov')); }
+  if (n === P.addr) { dbTab('nov'); const o = ord(48302); openOrder(o.id); return later(() => openAddr(o), 350); }
+  if (n === P.ordTrans) return dbTab('ord', 'trans');
+  if (n === P.transDet) { dbTab('ord', 'trans'); return openOrder(48305); }
 }
 
 const fIdx = () => Math.max(0, FL.indexOf(step));
@@ -5541,7 +5618,7 @@ function fit(){
     if (standalone) { document.documentElement.style.height = H + 'px'; document.body.style.height = H + 'px'; }
     return;
   }
-  const panelW = innerWidth > 820 ? document.querySelector('.panel').offsetWidth + 48 : 0;
+  const panelW = innerWidth > 820 ? [...document.querySelectorAll('.panel,.ficha')].reduce((w, el) => w + (el.offsetWidth ? el.offsetWidth + 40 : 0), 0) : 0;
   const s = Math.min(1, (document.body.clientHeight - 48) / 898, (innerWidth - panelW - 48) / 426);
   device.style.transform = `scale(${s})`;
   stage.style.width = 426 * s + 'px'; stage.style.height = 898 * s + 'px';
@@ -5561,7 +5638,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v35';
+const APP_V = 'v36';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
