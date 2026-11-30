@@ -3204,6 +3204,60 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
 
 /* v55: portada sin flechas — dos columnas */
 .vb-hd,.vb-row,.is-cover .vb-hd,.is-cover .vb-row{grid-template-columns:1fr 190px;gap:20px}
+
+/* v56: Pedidos en Vista Card (regla de negocio: card para dropshipper, lista para proveedor) · foto con más jerarquía */
+.oc-stack{display:flex;flex-direction:column;gap:10px}
+.oc .oc-img{width:64px;height:64px;border-radius:8px}
+.oc .oc-img::after{border-radius:8px}
+.oc .oc-p{gap:14px}
+.oc .oc-t .n{font-size:15px;line-height:20px}
+.oc .oc-amt small.gain{color:#078560;font-weight:600}
+.oc .oc-amt small.neg{color:#AD4B4C;font-weight:600}
+.ol-img{border-radius:8px}
+
+/* v56: confirmación de dirección corregida — resultado (ganancia protegida) primero, luego qué sigue */
+.ad-ok{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 8px 4px}
+.ad-ok .gs-x{position:absolute;right:0;top:0}
+.ad-ok-ic{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#0ABB87;box-shadow:0 8px 20px -8px rgba(10,187,135,.7)}
+.ad-ok-ic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ad-ok h2{margin:14px 0 2px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#1F2433}
+.ad-ok p{margin:0;font-size:14px;color:#69738C}
+.ad-ok-gain{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:16px;padding:12px 22px;border-radius:16px;background:#E7F8F3}
+.ad-ok-gain span{font-size:12px;font-weight:600;color:#078560}
+.ad-ok-gain b{font-size:26px;font-weight:700;letter-spacing:-.02em;color:#078560;font-variant-numeric:tabular-nums}
+.ad-ok-addr{display:flex;align-items:flex-start;gap:10px;margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);box-shadow:0 0 0 .5px rgba(31,36,51,.08)}
+.ad-ok-addr .fi{display:flex;margin-top:2px;font-size:16px;color:#FF6102}
+.ad-ok-addr b{display:block;font-size:14px;font-weight:600;color:#1F2433;line-height:19px}
+.ad-ok-addr span{font-size:12px;color:#858EA6}
+.ad-ok-tl{list-style:none;margin:14px 0 4px;padding:0 4px}
+.ad-ok-tl li{position:relative;display:flex;gap:12px;padding-bottom:12px}
+.ad-ok-tl li:last-child{padding-bottom:0}
+.ad-ok-tl li i{flex:none;position:relative;width:12px;height:12px;margin-top:3px;border-radius:50%;box-shadow:inset 0 0 0 2px #D0D5E0;background:#fff}
+.ad-ok-tl li.done i{background:#0ABB87;box-shadow:none}
+.ad-ok-tl li:not(:last-child) i::after{content:"";position:absolute;left:5px;top:14px;width:2px;height:calc(100% + 10px);background:#E1E5EE}
+.ad-ok-tl b{display:block;font-size:13px;font-weight:600;color:#1F2433;line-height:18px}
+.ad-ok-tl span{font-size:13px;color:#69738C;line-height:18px}
+.ad-ok-done{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:8px;padding:12px;text-align:center;font-size:15px;font-weight:600;color:#475066;cursor:pointer;border-radius:14px;transition:background-color 120ms ease}
+.ad-ok-done:active{background:rgba(31,36,51,.06)}
+
+/* v56: portada minimalista — dos columnas de objetivos, sin tarjetas */
+.ob2{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.ob2 h3{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#1D1D1F}
+.ob2 h3 .fi{display:flex;font-size:15px;color:#FF6102}
+.ob2 section:last-child h3 .fi{color:#078560}
+.ob2-s{margin:2px 0 10px;font-size:13px;color:#86868B}
+.ob2 ol,.ob2 ul{list-style:none;margin:0;padding:0}
+.ob2 li{padding:clamp(8px,1.3vh,11px) 0;border-top:1px solid rgba(0,0,0,.08)}
+.ob2 li b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:#1D1D1F}
+.ob2 li span{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#86868B}
+.ob2 ul li b{color:#CC4F01}
+.ob2 sup{font-size:.62em}
+.ob2-ns{margin:clamp(12px,2vh,20px) 0 0;padding-top:12px;border-top:1px solid rgba(0,0,0,.08);font-size:13px;line-height:1.45;color:#6E6E73}
+.ob2-ns b{color:#1D1D1F;font-weight:600}
+html:not(.app) .ob2 li{animation:heroUp 560ms var(--ease-out) both}
+html:not(.app) .ob2 li:nth-child(1){animation-delay:260ms}html:not(.app) .ob2 li:nth-child(2){animation-delay:320ms}
+html:not(.app) .ob2 li:nth-child(3){animation-delay:380ms}html:not(.app) .ob2 li:nth-child(4){animation-delay:440ms}
+@media (prefers-reduced-motion:reduce){html:not(.app) .ob2 li{animation:heroFade 200ms ease both}}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3218,16 +3272,24 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
     </div>
     <p class="jb-lead" id="flowText"></p>
     <div class="cover" id="cover" hidden>
-      <div class="vb" role="table" aria-label="Qué gana el dropshipper y qué gana Dropi">
-        <div class="vb-hd" role="row"><span role="columnheader"><i class="fi fi-rr-user" aria-hidden="true"></i>El dropshipper gana</span><span role="columnheader"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Dropi gana</span></div>
-        <div class="vb-row" role="row"><div role="cell"><b>Entra desde su país</b><span class="ev d">48 % de lo instalado está fuera de Colombia</span></div><div class="vb-out" role="cell"><b>3x</b><span>tiempo de uso fuera de Colombia</span></div></div>
-        <div class="vb-row" role="row"><div role="cell"><b>Sigue y resuelve sus pedidos desde el celular</b><span class="ev s">61 % lo pidió en la encuesta</span></div><div class="vb-out" role="cell"><b>+</b><span>pedidos entregados al mes de uso</span></div></div>
-        <div class="vb-row" role="row"><div role="cell"><b>Sabe qué atender hoy</b><span class="ev h">1 de 3 llamadas: pierde el control con el volumen</span></div><div class="vb-out" role="cell"><b>10x</b><span>usuarios activos en la app</span></div></div>
-        <div class="vb-row" role="row"><div role="cell"><b>Ve cuánto gana de verdad</b><span class="ev s">2 de 3 llamadas: vender con ganancia cuesta</span></div><div class="vb-out" role="cell"><b>↑</b><span>ganancia por seller y retención</span></div></div>
+        <div class="ob2">
+          <section aria-labelledby="ob2x"><h3 id="ob2x"><i class="fi fi-rr-user" aria-hidden="true"></i>Objetivos de experiencia</h3><p class="ob2-s">Lo que gana el dropshipper</p>
+            <ol>
+              <li><b>Entra con su cuenta local</b><span>48 % de lo instalado está fuera de Colombia</span></li>
+              <li><b>Rescata novedades antes del 3.er intento</b><span>Pierde hasta $18 M al mes en fletes fallidos</span></li>
+              <li><b>Sabe qué atender hoy</b><span>Pendientes, estancados y en riesgo en el Inicio</span></li>
+              <li><b>Ve su ganancia real en cada pedido</b><span>Hoy no aparece en ningún punto del recorrido</span></li>
+            </ol></section>
+          <section aria-labelledby="ob2n"><h3 id="ob2n"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Objetivos de negocio</h3><p class="ob2-s">Lo que gana Dropi</p>
+            <ul>
+              <li><b>Más 1.<sup>as</sup> órdenes entregadas</b><span>Activación neta, hoy 4,1–8,4 %. Si la primera falla, deserta el 80–90 %</span></li>
+              <li><b>Devoluciones bajo 20 %</b><span>Industria COD: 25 %</span></li>
+              <li><b>10x usuarios activos en la app</b><span>57 % no la conoce o no la usa</span></li>
+              <li><b>3x uso fuera de Colombia</b><span>Hoy 1,2 min frente a 3,6 min</span></li>
+            </ul></section>
+        </div>
+        <p class="ob2-ns"><b>North Star · ganancia real del dropshipper.</b> Cada pantalla responde: ¿esto hace que gane más dinero?</p>
       </div>
-      <p class="vb-ns"><b>North Star: la ganancia real del dropshipper.</b> Si su 1.ª orden se entrega, 60 % sigue vendiendo; si se devuelve, 20 %.</p>
-      <p class="vb-foot"><span class="ev d">Dato</span><span class="ev s">Señal</span><span class="ev h">Hipótesis</span>Fuentes: Play Console, Userpilot (n = 5.411), llamadas y Confluence</p>
-    </div>
     <div class="ficha in-panel" aria-label="Objetivos y KPIs">
       <details class="acc" name="ficha" open><summary><i class="fi fi-rr-smile" aria-hidden="true"></i><span>Objetivos de experiencia</span><em id="nUx"></em></summary><ul class="faq-l" id="fcUx"></ul></details>
       <details class="acc" name="ficha"><summary><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i><span>Objetivos de negocio</span><em id="nBiz"></em></summary><ul class="faq-l" id="fcBiz"></ul></details>
@@ -3603,7 +3665,7 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
                 <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Confirmar pedidos en riesgo"><span class="qc"><i class="qa-fi fi fi-rr-fingerprint" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
                 <button id="qkTopup" class="qa-t" style="--c:#FF6102;--b:#FFF1E8" aria-label="Recargar wallet: saldo bajo"><span class="qc"><i class="qa-fi fi fi-rr-wallet" aria-hidden="true"></i><em class="qb">!</em></span><span class="ql">Recargar</span></button>
                 <button id="qkCat" class="qa-t" style="--c:#078560;--b:#E7F8F3" aria-label="Buscar productos para vender"><span class="qc"><i class="qa-fi fi fi-rr-box-open" aria-hidden="true"></i></span><span class="ql">Productos</span></button>
-                <button id="qkHelp" class="qa-t" style="--c:#475066;--b:#F4F5F9" data-t="CAS · casos con proveedor y transportadora" aria-label="CAS: casos con proveedor y transportadora"><span class="qc"><i class="qa-fi fi fi-rr-headset" aria-hidden="true"></i></span><span class="ql">CAS</span></button>
+                <button id="qkHelp" class="qa-t" style="--c:#475066;--b:#F4F5F9" data-t="Ayuda · casos con proveedor y transportadora (CAS)" aria-label="Ayuda: casos con proveedor y transportadora"><span class="qc"><i class="qa-fi fi fi-rr-headset" aria-hidden="true"></i></span><span class="ql">Ayuda</span></button>
                 </div>
               </nav>
 
@@ -3853,7 +3915,7 @@ const JOBS = {
     kpi: [['up', '% de ingresos exitosos con cuenta de otro país', 'Sin línea base: contar los intentos'], ['dn', 'Tiempo desde la descarga hasta el Inicio', 'Meta: menos de 1 min'], ['up', '% de instalaciones que llegan al Inicio el primer día', 'Activación D1']],
     tp: [['Afiche con QR'], ['App Store'], ['Login por país']],
     steps: [1, 2, 3, 4, 5, 7, 8, 9], ov: { 7: ['Iniciar sesión con tu país', 'Elige el país de tu cuenta y entra'], 9: ['Inicio', 'Ya dentro de su negocio'] } },
-  atender: { n: 2, tab: 'Qué atender hoy', t: 'Priorizar qué atender hoy',
+  atender: { n: 3, tab: 'Qué atender hoy', t: 'Priorizar qué atender hoy',
     pb: ['1 de 3', 'h', 'Hipótesis · llamadas', 'llamadas: con 10 pedidos al día el vendedor siente que pierde el control de lo pendiente.', '28,5 % pidió prevenir devoluciones; los avisos dividen opiniones (uno no los quiere, otro sí).'],
     sol: 'Inicio con lo pendiente y sus contadores, confirmar en un toque los pedidos en riesgo por WhatsApp y avisos solo si el usuario los activa.',
     dep: ['Contadores de pendientes por negocio', 'Notificaciones opt-in', 'WhatsApp Business API'],
@@ -3864,7 +3926,7 @@ const JOBS = {
     kpi: [['dn', 'Probabilidad de dejar sin atender un pedido con novedad', 'Resultado medible del deck'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Prevenir devoluciones · 28,5 % lo pidió'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
     tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
     steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Confirmar pedidos en riesgo', 'Dropi les escribe por WhatsApp'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
-  novedad: { n: 3, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
+  novedad: { n: 2, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
     pb: ['33,2 %', 's', 'Señal · encuesta n = 5.411', 'pidió resolver novedades desde el celular; en 2 de 3 llamadas la novedad se pierde y el pedido vuelve.', 'Hoy se rescata el 15,4 % de las novedades en Colombia; cada devolución es flete perdido.'],
     sol: 'Novedades con qué pasó y cuánto tiempo queda, llamar al cliente y corregir la dirección pidiéndole el dato por WhatsApp.',
     dep: ['Novedades de transportadoras en tiempo real', 'Edición de dirección', 'Casos con la transportadora'],
@@ -4555,7 +4617,7 @@ const orderCard = o => { const s = OST[o.st], lg = CAR_LG[o.car], extra = o.prod
     <p class="oc-hl">${head}</p>
     <div class="oc-p"><span class="oc-img"><img src="productos/${prodImg(o)}.jpg" alt="" loading="lazy">${extra ? '<em>+1</em>' : ''}</span>
       <div class="oc-t"><p class="n">${o.prod}</p><p class="m">${o.cli} · ${o.city}</p></div>
-      <b class="oc-amt">${money(o.amt)}<small>${o.st === 'ent' ? 'recaudado' : 'contra entrega'}</small></b></div>
+      <b class="oc-amt">${money(o.amt)}<small class="${o.st === 'dev' ? 'neg' : 'gain'}">${o.st === 'dev' ? 'Ganancia perdida' : (o.st === 'ent' ? 'Ganaste ' : 'Ganas ') + money(o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100)}</small></b></div>
     <footer class="oc-f"><span class="c">${lg ? `<img src="transportadoras/${lg}.png" alt="">` : '<i class="fi fi-rr-truck-side"></i>'}${o.car} · #${o.id}</span>${right}</footer>
   </article>`; };
 const ocGroup = (t, list, n, sub) => list.length ? `<h3 class="oc-g">${t}${n ? `<em>${list.length}</em>` : ''}${sub ? `<span>${sub}</span>` : ''}</h3>${list.map(orderCard).join('')}` : '';
@@ -4586,7 +4648,7 @@ const olRow = o => { const lg = CAR_LG[o.car];
     <span class="ol-img"><img src="productos/${prodImg(o)}.jpg" alt="" loading="lazy"></span>
     <span class="ol-t"><b>${olHead(o)}</b><span>${lg ? `<img src="transportadoras/${lg}.png" alt="">` : ''}${o.cli} · ${o.city}</span></span>
     <span class="ol-m"><b>${money(o.amt)}</b>${meta}</span></button>`; };
-const olGroup = (t, list, k) => list.length ? `<section class="ol-s ${k}"><h3 class="ol-h"><i aria-hidden="true"></i>${t}<em>${TASKS.find(x => x[0] === k)[2].reduce((a, st) => a + OST[st].total, 0)}</em>${k === 'nov' ? `<span>${riskLine(list)}</span>` : ''}</h3><div class="ol">${list.map(olRow).join('')}</div></section>` : '';
+const olGroup = (t, list, k) => list.length ? `<section class="ol-s ${k}"><h3 class="ol-h"><i aria-hidden="true"></i>${t}<em>${TASKS.find(x => x[0] === k)[2].reduce((a, st) => a + OST[st].total, 0)}</em>${k === 'nov' ? `<span>${riskLine(list)}</span>` : ''}</h3><div class="oc-stack">${list.map(orderCard).join('')}</div></section>` : '';
 function renderOrders(){
   const q = $('odQ').value.trim().toLowerCase();
   const all = ORDERS.filter(o => !q || `${o.id} ${o.cli} ${o.city} ${o.car} ${o.prod}`.toLowerCase().includes(q));
@@ -4907,10 +4969,22 @@ function addrHtml(o){
   <p class="gs-note">Sin costo · ${o.car} hace el nuevo intento mañana</p>`;
 }
 function addrDoneHtml(o, old){
-  return `<header class="gs-h"><span class="gs-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h2>Dirección corregida</h2><p>${o.car} ya la tiene</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
-  <div class="ad-diff"><div class="old"><span>Antes</span><s>${esc(old)}</s></div><i class="fi fi-rr-arrow-small-down" aria-hidden="true"></i><div class="new"><span>Ahora</span><b>${esc(o.dir)}, ${o.city}</b></div></div>
-  <div class="rk-steps"><div><i>1</i><span>Sale en la ruta de mañana con ${o.car}.</span></div><div><i>2</i><span>Le aviso a ${o.cli.split(' ')[0]} por WhatsApp que tenga el dinero listo.</span></div></div>
-  <button class="gs-go" id="adOk"><span>Listo</span></button>`;
+  const n = o.cli.split(' ')[0], gan = o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100;
+  return `<div class="ad-ok">
+    <button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button>
+    <span class="ad-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+    <h2>Pedido rescatado</h2>
+    <p>${o.car} ya tiene la dirección correcta</p>
+    <div class="ad-ok-gain"><span>Ganancia protegida</span><b>${money(gan)}</b></div>
+  </div>
+  <div class="ad-ok-addr"><i class="fi fi-rr-marker" aria-hidden="true"></i><div><b>${esc(o.dir)}</b><span>${o.city}${old !== o.dir + ', ' + o.city ? ' · antes faltaba el apartamento' : ''}</span></div></div>
+  <ol class="ad-ok-tl">
+    <li class="done"><i></i><div><b>Hoy</b><span>Dirección enviada a ${o.car}</span></div></li>
+    <li><i></i><div><b>Mañana</b><span>Nuevo intento de entrega · ${money(o.amt)} contra entrega</span></div></li>
+    <li><i></i><div><b>Al entregar</b><span>Te pagamos ${money(gan)} ese mismo día</span></div></li>
+  </ol>
+  <button class="gs-go wa" id="adWa"><span>${WA_IC}Avisarle a ${n} por WhatsApp</span></button>
+  <button class="ad-ok-done" id="adOk">Listo</button>`;
 }
 function openAddr(o){
   adO = o; const sh = $('gsSheet'); sh.classList.remove('done');
@@ -4922,7 +4996,12 @@ function adValid(){ const p = adParts(adO); return !!$('adCalle').value.trim() &
 function bindAddr(){
   const B = $('gsBody'), o = adO;
   B.querySelectorAll('.gs-x').forEach(b => b.onclick = closeGuide);
-  if ($('adOk')) { $('adOk').onclick = () => { closeGuide(); renderOrders(); openOrder(o.id); }; return; }
+  if ($('adOk')) {
+    $('adOk').onclick = () => { closeGuide(); renderOrders(); openOrder(o.id); };
+    $('adWa').onclick = () => waText(o, `Hola ${o.cli.split(' ')[0]} 👋 Ya quedó corregida tu dirección: ${o.dir}, ${o.city}.\n\nTu ${o.prod} llega mañana con ${o.car}. Ten listos ${money(o.amt)} para pagar al recibir 🙌`);
+    if (!rm.matches) { const ic = $('gsBody').querySelector('.ad-ok-ic'); ic.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'scale(1)' }], { duration: 520, delay: 120, easing: EASE_OUT, fill: 'backwards' }); }
+    return;
+  }
   const sync = () => { $('adGo').classList.toggle('off', !adValid()); $('adAptoF').classList.toggle('miss', adParts(o).miss && !$('adApto').value.trim()); };
   B.querySelectorAll('input').forEach(i => i.addEventListener('input', sync)); sync();
   $('adForm').onsubmit = e => { e.preventDefault(); adSave(); };
@@ -5282,7 +5361,7 @@ function openProduct(id){
       ${pdSpark()}<p class="pd-note">${sellers < 15 ? 'Poca competencia: buen momento para lanzarlo.' : 'Competencia media: diferénciate con tus fotos y precio.'}</p></section>
     <section class="pd-sec"><h3>Lo que ganas por venta</h3>
       <div class="cd-gain"><b id="cdGain"></b><span>vendiendo a <span id="cdPrice"></span></span></div>
-      <div class="cd-sl"><label for="cdRange">Tu precio de venta <b>Sugerido ${cop(p.sug)}</b></label><input type="range" id="cdRange" min="${Math.round(p.cost * 1.3 / 1000) * 1000}" max="${Math.round(p.sug * 1.4 / 1000) * 1000}" step="1000" value="${p.sug}"></div>
+      <div class="cd-sl"><label for="cdRange">Tu precio de venta <b>Mínimo ${cop(p.sug)}</b></label><input type="range" id="cdRange" min="${p.sug}" max="${Math.round(p.sug * 1.4 / 1000) * 1000}" step="1000" value="${p.sug}"></div>
       <ul class="cd-rows" id="cdRows"></ul></section>
     <section class="pd-sec"><h3>Kit para vender</h3><p class="pd-sub">Listo para tus anuncios y tu tienda</p>
       <div class="pd-kit"><button data-t="Descargar 8 fotos"><span class="k"><img src="productos/${p.id}.jpg" alt=""><em>8</em></span><b>Fotos HD</b><span>Sin marca de agua</span></button>
@@ -5305,7 +5384,7 @@ function openProduct(id){
     <section class="pd-sec"><h3>Preguntas frecuentes</h3>
       ${[['¿El paquete sale con mi marca?', 'Sí. La guía lleva el nombre de tu tienda y el proveedor no incluye publicidad suya.'],
          ['¿Qué pasa si el cliente no lo recibe?', `El producto vuelve a la bodega del proveedor y solo pagas el flete de devolución. Este producto tiene ${100 - p.eff} % de devoluciones.`],
-         ['¿Puedo vender a un precio diferente?', `Sí, tú decides. El precio sugerido es ${cop(p.sug)}, pero puedes ajustarlo arriba con la calculadora.`]]
+         ['¿Puedo vender a un precio diferente?', `Puedes vender por encima de ${cop(p.sug)}, nunca por debajo: el precio sugerido es el piso. Si el cliente lleva 2 o más unidades, el mínimo baja hasta 20 %.`]]
         .map(([q, a]) => `<details class="pd-faq"><summary>${q}<i class="fi fi-rr-angle-small-down"></i></summary><p>${a}</p></details>`).join('')}</section>
     <section class="pd-sec pd-relw"><h3>Otros productos que venden bien</h3>
       <div class="pd-rel">${rel.map(x => `<button data-id="${x.id}"><span class="i"><img src="productos/${x.id}.jpg" alt=""></span><span class="n">${x.n}</span><b>${cop(x.cost)}</b><em>Ganas ${cop(ctNet(x, x.sug))}</em></button>`).join('')}</div></section>`;
@@ -5990,7 +6069,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v55';
+const APP_V = 'v56';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {

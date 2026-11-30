@@ -5,8 +5,8 @@
   var TABS = [
     ['appstore.html?job=portada', 'Portada'],
     ['appstore.html?job=ingresar', 'Ingresar'],
-    ['appstore.html?job=atender', 'Qué atender hoy'],
     ['appstore.html?job=novedad', 'Resolver novedades'],
+    ['appstore.html?job=atender', 'Qué atender hoy'],
     ['appstore.html?job=pedidos', 'Seguir pedidos'],
     ['appstore.html?job=ganancia', 'Escalar o pausar'],
   ];
