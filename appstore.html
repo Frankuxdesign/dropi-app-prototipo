@@ -3671,6 +3671,10 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .qk-cheer b{display:block;font-size:14.5px;font-weight:700}
 .qk-cheer span:not(.ck){display:block;margin-top:1px;font-size:12.5px;color:rgba(255,255,255,.75)}
 @media (prefers-reduced-motion:reduce){.qk-cheer{transform:none;transition:opacity 160ms ease}}
+
+/* v94 · Entregado: sin titular de recaudo; recaudo en tinta neutra, ganancia en verde */
+#dash .oc.ent .oc-amt{color:#1F2433}
+#dash .oc.ent .oc-p{margin-top:12px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5056,7 +5060,7 @@ const orderCard = o => { const s = OST[o.st], lg = CAR_LG[o.car], extra = o.prod
     : o.st === 'ent' || o.st === 'dev' ? '' : `<span class="oc-trk" aria-hidden="true">${STEPS5.map((_, i) => `<i class="${i <= stepOf(o) ? 'on' : ''}"></i>`).join('')}</span>`;
   return `<article class="oc ${o.st}" data-id="${o.id}" tabindex="0" role="button" style="--c:${s.c}" aria-label="Pedido ${o.id}, ${pill}: ${head}, ${o.cli}">
     <header class="oc-h"><span class="oc-st"><i aria-hidden="true"></i>${pill}</span><time>${o.when}</time><i class="oc-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></header>
-    <p class="oc-hl">${head}</p>
+    ${o.st === 'ent' ? '' : `<p class="oc-hl">${head}</p>`}
     <div class="oc-p"><span class="oc-img"><img src="productos/${prodImg(o)}.jpg" alt="" loading="lazy">${extra ? '<em>+1</em>' : ''}</span>
       <div class="oc-t"><p class="n">${o.prod}</p><p class="m">${o.cli} · ${o.city}</p></div>
       <b class="oc-amt">${money(o.amt)}<small class="${o.st === 'dev' ? 'neg' : 'gain'}">${o.st === 'dev' ? 'Ganancia perdida' : (o.st === 'ent' ? 'Ganaste ' : 'Ganas ') + money(o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100)}</small></b></div>
@@ -6808,7 +6812,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v93';
+const APP_V = 'v94';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
