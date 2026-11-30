@@ -165,6 +165,10 @@ h1:focus{outline:none}
   }
   if (!o) { app.innerHTML = '<div class="err"><div><h1>Este enlace no es válido</h1><p class="lead">Pídele a la tienda que te lo envíe de nuevo.</p></div></div>'; return; }
   PAY ? pay() : home();
+  /* estados fijos para mockups: &s=nequi (medio elegido) · &s=ok (pago recibido) */
+  var st = q.get('s');
+  if (PAY && st === 'ok') paid();
+  else if (PAY && st) { var b = app.querySelector('.opt[data-m="' + st + '"]'); if (b) b.click(); }
 })();
 </script>
 </body>

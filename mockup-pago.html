@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Link de pago · mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F2F6;--ink:#1F2433;--ink-2:#475066;--muted:#69738C;--brand:#FF6102;--wa:#25D366;--wa-bg:#EFE7DE;--bubble:#D9FDD3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F121A;--ink:#F1F3F8;--ink-2:#C3C9D9;--muted:#9AA1B2}}
+:root[data-theme="dark"]{--bg:#0F121A;--ink:#F1F3F8;--ink-2:#C3C9D9;--muted:#9AA1B2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header.top{max-width:1320px;margin:0 auto;padding:48px 24px 8px}
+.kick{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+h1{margin:6px 0 0;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.025em}
+.sub{margin:10px 0 0;max-width:720px;font-size:16px;color:var(--ink-2)}
+.row{max-width:1320px;margin:0 auto;padding:36px 24px 56px;display:grid;grid-template-columns:repeat(4,minmax(260px,1fr));gap:28px;overflow-x:auto}
+figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.phone{position:relative;width:282px;height:640px;border-radius:50px;padding:9px;background:#0E0F13;box-shadow:0 0 0 2px #C9CED8,0 30px 60px -24px rgba(18,22,33,.45)}
+.phone::before{content:"";position:absolute;top:19px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;z-index:3}
+.scr{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;background:#fff}
+.scr iframe{position:absolute;top:44px;left:0;width:390px;height:844px;border:0;transform:scale(.6769);transform-origin:0 0;background:#F4F5F9}
+.sbar{position:absolute;top:0;left:0;right:0;height:46px;z-index:2;background:#F4F5F9;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0;font-size:13px;font-weight:600;color:var(--ink);pointer-events:none}
+.sbar i{display:inline-flex;gap:4px;font-style:normal}
+.sbar i b{display:inline-block;width:16px;height:9px;border-radius:2px;border:1.5px solid currentColor}
+figcaption{margin-top:20px;text-align:center;max-width:260px}
+figcaption span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:800}
+figcaption b{display:block;margin-top:8px;font-size:16px;font-weight:700}
+figcaption p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+/* pantalla 1: chat de WhatsApp */
+.wa{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--wa-bg);font:400 13px/1.35 -apple-system,system-ui,sans-serif;color:#111B21}
+.wa-h{display:flex;align-items:center;gap:8px;padding:50px 12px 8px;background:#F6F6F6;border-bottom:.5px solid rgba(0,0,0,.12)}
+.wa-h svg{width:14px;height:14px;fill:none;stroke:#007AFF;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wa-h .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#DFE5E7;color:#54656F;font-size:11px;font-weight:700}
+.wa-h b{display:block;font-size:13px;font-weight:600}
+.wa-h small{display:block;font-size:10.5px;color:#667781}
+.wa-c{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.day{align-self:center;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.85);font-size:10px;color:#54656F}
+.bub{align-self:flex-end;max-width:88%;padding:4px 4px 16px;border-radius:9px 2px 9px 9px;background:var(--bubble);position:relative;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.bub p{margin:4px 6px 0;white-space:pre-line;font-size:12.5px}
+.bub a{color:#027EB5;text-decoration:none}
+.bub time{position:absolute;right:7px;bottom:3px;font-size:9.5px;color:#667781}
+.bub time::after{content:" ✓✓";color:#53BDEB}
+.prev{display:flex;gap:8px;padding:6px;border-radius:7px;background:rgba(0,0,0,.05)}
+.prev .lg{flex:none;width:46px;height:46px;border-radius:6px;display:grid;place-items:center;background:var(--brand);color:#fff;font:800 15px Inter,sans-serif}
+.prev b{display:block;font-size:12px;font-weight:600}
+.prev span{display:block;font-size:10.5px;color:#54656F}
+.prev em{display:block;font-style:normal;font-size:10px;color:#8696A0;margin-top:2px}
+.in{align-self:flex-start;padding:5px 8px 15px;border-radius:2px 9px 9px 9px;background:#fff;position:relative;font-size:12.5px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.in time{position:absolute;right:7px;bottom:3px;font-size:9.5px;color:#667781}
+.wa-f{display:flex;align-items:center;gap:8px;padding:8px 10px 26px;background:#F6F6F6}
+.wa-f span{flex:1;height:30px;border-radius:15px;background:#fff;border:.5px solid rgba(0,0,0,.1)}
+.wa-f i{width:30px;height:30px;border-radius:50%;background:var(--wa)}
+footer{max-width:1320px;margin:0 auto;padding:0 24px 48px;font-size:12.5px;color:var(--muted)}
+@media (max-width:700px){h1{font-size:26px}.row{grid-template-columns:repeat(4,282px)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <p class="kick">DropiAPP · Pedidos en riesgo</p>
+  <h1>Link de pago del flete por adelantado</h1>
+  <p class="sub">Cuando Huella Digital detecta un comprador que ya devolvió pedidos, el dropshipper le envía por WhatsApp un link para pagar el envío antes del despacho. Si paga, el pedido pasa solo a Pendiente; si no, no sale y no se pierde el flete.</p>
+</header>
+<section class="row" aria-label="Pantallas del recorrido">
+  <figure>
+    <div class="phone"><div class="scr">
+      <div class="wa" aria-label="Chat de WhatsApp con el link de pago">
+        <div class="wa-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span class="av">AG</span><div><b>Andrés G.</b><small>en línea</small></div></div>
+        <div class="wa-c">
+          <span class="day">Hoy</span>
+          <div class="bub">
+            <div class="prev"><span class="lg">C</span><div><b>Asegura tu pedido #48320</b><span>Paga el envío ($12.900) y sale mañana</span><em>dropi.co</em></div></div>
+            <p>Hola Andrés 👋 Te escribimos de Casa Laura Store. Tu pedido #48320 (Freidora de aire digital 4,5 L) está listo para salir hacia Cali.
+
+Para despacharlo, paga el envío por adelantado ($12.900) aquí 👉 <a>dropi.co/p/48320</a>
+
+Al recibir pagas solo $77.000. ¡Gracias! 🙌</p><time>9:41</time>
+          </div>
+          <div class="in">¡Listo, ya lo pago! 🙌<time>9:43</time></div>
+        </div>
+        <div class="wa-f"><span></span><i></i></div>
+      </div>
+    </div></div>
+    <figcaption><span>1</span><b>Llega el mensaje</b><p>El dropshipper lo envía desde su WhatsApp con el monto y el link de pago.</p></figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><div class="scr"><div class="sbar"><span>9:41</span><i><b></b></i></div><iframe src="c.html?p=48320&m=pago" title="Página de pago" loading="lazy"></iframe></div></div>
+    <figcaption><span>2</span><b>Ve su pedido y el cobro</b><p>Paga ahora solo el envío; el resto, al recibir. Puede cancelar si ya no lo quiere.</p></figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><div class="scr"><div class="sbar"><span>9:41</span><i><b></b></i></div><iframe src="c.html?p=48320&m=pago&s=nequi" title="Medio de pago elegido" loading="lazy"></iframe></div></div>
+    <figcaption><span>3</span><b>Elige cómo pagar</b><p>Nequi, PSE, tarjeta o Daviplata, sin crear cuenta.</p></figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><div class="scr"><div class="sbar"><span>9:41</span><i><b></b></i></div><iframe src="c.html?p=48320&m=pago&s=ok" title="Pago recibido" loading="lazy"></iframe></div></div>
+    <figcaption><span>4</span><b>Pago recibido</b><p>Dropi lo registra solo: el pedido pasa a Pendiente y sale mañana.</p></figcaption>
+  </figure>
+</section>
+<footer>Prototipo · datos de ejemplo · <a href="c.html?p=48320&amp;m=pago" style="color:inherit">abrir la página de pago interactiva</a></footer>
+</body>
+</html>
