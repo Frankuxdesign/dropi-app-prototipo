@@ -3554,7 +3554,7 @@ const JOBS = {
     c: 'mi operación crece', q: 'saber qué requiere mi atención hoy', p: 'no perder el control',
     ev: '<b>Hipótesis:</b> con 10 pedidos al día ya no es sencillo (1 de 3 llamadas). Los avisos dividen: uno no los quiere y otro sí.',
     ux: ['Ver lo pendiente de hoy en 5 segundos al abrir la app', 'Actuar en un toque desde el Inicio o el aviso', 'Recibir solo los avisos que elijo'],
-    biz: ['Uso diario de la app: base del copiloto de IA', 'Menos pedidos devueltos por falta de atención', 'Más pedidos entregados al mes de uso'],
+    biz: ['Más uso diario de la app', 'Menos pedidos devueltos por falta de atención', 'Más pedidos entregados al mes de uso'],
     kpi: [['dn', 'Probabilidad de dejar sin atender un pedido con novedad', 'Resultado medible del deck'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Prevenir devoluciones · 28,5 % lo pidió'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
     tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
     steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Confirmar pedidos en riesgo', 'Dropi les escribe por WhatsApp'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
@@ -5638,7 +5638,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v36';
+const APP_V = 'v37';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
