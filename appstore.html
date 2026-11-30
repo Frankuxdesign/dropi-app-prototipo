@@ -3670,7 +3670,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
               <!-- 1 · Accesos rápidos (patrón fintech): acciones frecuentes de la operación -->
               <nav class="db-card hm-quick qa" aria-label="Accesos rápidos">
                 <div class="qa-row">
-                <button id="qkNov" class="qa-t" style="--c:#AD4B4C;--b:#FEF0F0" aria-label="Resolver novedades"><span class="qc"><i class="qa-fi fi fi-rr-triangle-warning" aria-hidden="true"></i><em class="qb" id="qkNovN">3</em></span><span class="ql">Novedades</span></button>
+                <button id="qkNov" class="qa-t" style="--c:#AD4B4C;--b:#FEF0F0" aria-label="Resolver novedades"><span class="qc"><i class="qa-fi fi fi-rr-triangle-warning" aria-hidden="true"></i><em class="qb" id="qkNovN">2</em></span><span class="ql">Novedades</span></button>
                 <button id="qkGuides" class="qa-t" style="--c:#3975AB;--b:#EEF6FE" aria-label="Pedidos esperando la guía del proveedor"><span class="qc"><i class="qa-fi fi fi-rr-hourglass-end" aria-hidden="true"></i><em class="qb">3</em></span><span class="ql">Pendientes</span></button>
                 <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Confirmar pedidos en riesgo"><span class="qc"><i class="qa-fi fi fi-rr-fingerprint" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
                 <button id="qkTopup" class="qa-t" style="--c:#FF6102;--b:#FFF1E8" aria-label="Recargar wallet: saldo bajo"><span class="qc"><i class="qa-fi fi fi-rr-wallet" aria-hidden="true"></i><em class="qb">!</em></span><span class="ql">Recargar</span></button>
@@ -3892,7 +3892,7 @@ const STEPS = [
   ['Aviso en el Inicio', 'Acceso rápido «En riesgo» con 4 pedidos'],
   ['Elegir a quién confirmar', 'Dropi les escribe por WhatsApp'],
   ['Mensajes enviados', 'Qué pasa si confirman o no'],
-  ['Novedades', 'Las 3 entregas por resolver'],
+  ['Novedades', 'Las 2 entregas por resolver'],
   ['Detalle de la novedad', 'Qué pasó y cómo resolverla'],
   ['Pendientes del proveedor', 'Pedidos esperando que el proveedor genere la guía'],
   ['Detalle del pedido', 'Cliente, producto y estado'],
@@ -3902,7 +3902,7 @@ const STEPS = [
   ['Ficha del producto', 'Fotos, video, ganancia y reseñas'],
   ['Calcular ganancia', 'Cuánto ganas según tu precio'],
   ['Saldo en el Inicio', 'Lo primero que ves al entrar'],
-  ['Novedades en el Inicio', 'El acceso rápido muestra 3 por resolver'],
+  ['Novedades en el Inicio', 'El acceso rápido muestra 2 por resolver'],
   ['Corregir dirección', 'Pide al cliente el dato que falta por WhatsApp'],
   ['Pedidos en tránsito', 'Los 22 que van en camino'],
   ['Estado real del pedido', 'Línea de tiempo con el estado de la transportadora'],
@@ -4565,7 +4565,7 @@ const OST = {
   desp:  { n: 'Pendiente', c: '#858EA6', step: 0, total: 12 },
   trans: { n: 'En tránsito',   c: '#50A5F1', step: 3, total: 22 },
   rep:   { n: 'En reparto',    c: '#FF8033', step: 4, total: 8 },
-  nov:   { n: 'Novedad',       c: '#E5484D', step: 4, total: 3 },
+  nov:   { n: 'Novedad',       c: '#E5484D', step: 4, total: 2 },
   ent:   { n: 'Entregado',     c: '#0ABB87', step: 5, total: 31 },
   dev:   { n: 'Devuelto',      c: '#F5A524', step: 5, total: 4 },
 };
@@ -4573,7 +4573,6 @@ const STEPS5 = ['Pendiente', 'Guía generada', 'Recogido', 'En tránsito', 'En r
 // paso real del pedido: queda en Pendiente hasta que se genera la guía
 const stepOf = o => o.st === 'desp' && o.guide ? 1 : OST[o.st].step;
 const ORDERS = [
-  { id: 48311, cli: 'Carolina R.', city: 'Bogotá', amt: 64900, car: 'Inter Rapidísimo', st: 'nov', last: 'Novedad: cliente no desea el envío', when: 'hace 2 h', att: 2, prod: 'Lámpara LED de escritorio', tel: '310 555 0142', dir: 'Cra 15 # 82-41, apto 302' },
   { id: 48318, cli: 'Andrés T.', city: 'Cali', amt: 52900, car: 'Coordinadora', st: 'rep', last: 'Salió a reparto · llega hoy', when: 'hace 40 min', prod: 'Termo de acero inoxidable 1 L', tel: '315 555 0199', dir: 'Cl 5 # 38-20' },
   { id: 48322, cli: 'Luisa M.', city: 'Neiva', amt: 74900, car: 'Envía', st: 'ent', last: 'Entregado · recaudo $74.900', when: 'hace 15 min', prod: 'Audífonos inalámbricos', tel: '318 555 0110', dir: 'Cl 9 # 4-15' },
   { id: 48320, cli: 'Mateo G.', city: 'Bogotá', amt: 89900, car: 'Inter Rapidísimo', st: 'desp', last: 'Esperando guía del proveedor', when: 'hace 1 h', prod: 'Lámpara LED + Termo 1 L', tel: '301 555 0177', dir: 'Av 68 # 22-10' },
@@ -5440,7 +5439,7 @@ const OP = {
         w: [80, 82, 81, 83, 84, 83, 84, 86], ref: [70, 'Meta de Dropi: 70 % o más'], cap: 'Por transportadora',
         rows: [['inter', 'Inter Rapidísimo', '312 envíos · 1,9 días', 94], ['envia', 'Envía', '186 envíos · 2,1 días', 91], ['coordinadora', 'Coordinadora', '141 envíos · 2,4 días', 79]],
         ins: 'Coordinadora te entrega <b>79 %</b> en Cali, 12 pts menos que Envía. Cámbiala con Torre Logística antes de generar la guía y tu tasa sube a <b>88 %</b>.',
-        cta: ['Resolver 3 novedades', () => dbTab('nov')] },
+        cta: ['Resolver 2 novedades', () => dbTab('nov')] },
   dev: { t: 'Devoluciones', v: () => OP_VAL[opPer].dev[0], d: 'vs. semana pasada', up: 1, unit: '%', low: 1,
         w: [9, 8, 8, 7, 8, 7, 7, 6], ref: [20, 'Meta de Dropi: menos de 20 %'], cap: 'Lo que más se devuelve',
         rows: [['p3', 'Audífonos inalámbricos', '9 de 64 pedidos · Neiva y Cali', 14, 1], ['p1', 'Lámpara LED de escritorio', '5 de 62 pedidos', 8, 1], ['p2', 'Termo de acero 1 L', '2 de 71 pedidos', 3]],
@@ -5828,9 +5827,6 @@ function renderHero(){
   hero.style.animation = 'none'; [...hero.children].forEach(c => { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; });
 }
 const NOVS = [
-  { car: 'Inter Rapidísimo', guia: '240019883', due: 'Intento 2 de 3', hot: true, t: 'Cliente no desea el envío', who: 'Pedido #48311 · Carolina R. · Bogotá · $64.900',
-    note: 'La transportadora anotó <b>«no desea el envío»</b>. Puede que solo faltara el dinero listo: confírmalo antes de que pase a devolución.',
-    pa: ['phone', 'Llamar a Carolina'], pb: ['pin', 'Dirección'], s: 'Llamar', ic: 'phone', short: 'Carolina R. · Bogotá', ok: ['Reprogramé la entrega para mañana', 'Carolina confirmó y tendrá el dinero listo.'] },
   { car: 'Envía', guia: '018822410', due: 'Intento 1 de 3', hot: false, t: 'Dirección incompleta', who: 'Pedido #48302 · Jhon M. · Medellín · $79.900',
     note: 'Falta el <b>número de apartamento</b>. Si lo corriges hoy, sale en la ruta de mañana.',
     pa: ['pin', 'Corregir dirección'], pb: ['phone', 'Llamar'], s: 'Corregir', ic: 'pin', short: 'Jhon M. · Medellín', ok: ['Dirección corregida', 'Envía la tiene y sale en la ruta de mañana.'] },
@@ -5998,7 +5994,7 @@ function jobStep(n){
   if (n === P.rkPick) return openRisk();
   if (n === P.rkDone) { rkDone = true; $('qkRiskN').hidden = true; $('qkRisk').classList.add('ok'); return openRisk(); }
   if (n === P.novList) return dbTab('nov');
-  if (n === P.novDet) { dbTab('nov'); return openOrder(48311); }
+  if (n === P.novDet) { dbTab('nov'); return openOrder(48302); }
   if (n >= P.ordDesp && n <= P.gsDone) {
     const o = ord(48321);
     if (n === P.gsDone) { o.car = GS_CARS[0].n; o.guide = 1; o.last = 'El proveedor generó la guía · recogida 3:00 p. m.'; o.when = 'ahora'; }
@@ -6079,7 +6075,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v58';
+const APP_V = 'v59';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
