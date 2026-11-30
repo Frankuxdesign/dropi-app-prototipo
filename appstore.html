@@ -2914,6 +2914,52 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 .au-country select:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:12px}
 .au-country p{margin:0;font-size:12px;color:#69738C}
 #auth:not([data-mode="login"]) .au-country{display:none}
+
+/* ===== ficha para stakeholders: problema con el dato, JTBD, solución y dependencias; objetivos en sticky notes ===== */
+.app .panel{width:320px;gap:12px}
+.panel h1#flowTitle{font-size:22px}
+.pb-lb{margin:0 0 6px!important;font-size:11px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)!important}
+.pb-card{padding:14px 16px;border-radius:16px;background:#1F2433;color:#fff}
+.pb-card .pb-lb{color:rgba(255,255,255,.6)!important}
+.pb-num{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pb-num b{font-size:36px;line-height:1;font-weight:800;letter-spacing:-.03em;color:#FF8A3D}
+.pb-ev{padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700}
+.pb-ev.d{background:#E7F8F3;color:#078560}
+.pb-ev.s{background:#EEF6FE;color:#3975AB}
+.pb-ev.h{background:#FEF8ED;color:#AB8036}
+.panel .pb-tx{margin:8px 0 0;font-size:14px;line-height:1.45;color:#fff}
+.panel .pb-more{margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;line-height:1.45;color:rgba(255,255,255,.72)}
+.panel .pb-sol p:not(.pb-lb){font-size:13px;line-height:1.45;color:var(--ink)}
+.pb-dep-lb{margin-top:12px!important}
+.pb-dep{display:flex;flex-wrap:wrap;gap:6px}
+.pb-dep span{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink)}
+.pb-dep span::before{content:"";width:6px;height:6px;border-radius:2px;background:#3975AB}
+.pnav{margin-top:auto;position:sticky;bottom:0;z-index:2;box-shadow:0 -10px 20px -12px rgba(29,36,63,.18);padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.pn-hd{display:flex;flex-direction:column;gap:1px}
+.pn-hd span{font-size:11px;font-weight:600;color:var(--muted)}
+.pn-hd b{font-size:14px;font-weight:600;color:var(--ink)}
+.pn-dots{display:flex;gap:4px;margin:10px 0 12px}
+.pn-dots button{all:unset;cursor:pointer;flex:1;height:6px;border-radius:3px;background:#E4E7EE;transition:background 160ms ease}
+.pn-dots button.done{background:#FFC7A3}
+.pn-dots button[aria-current="step"]{background:#FF6102}
+.pn-dots button:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+.pn-btns{display:grid;grid-template-columns:40px 40px 1fr;gap:6px}
+.pn-btns .btn.secondary{padding:0;font-size:16px}
+.pn-btns .btn:disabled{opacity:.4;cursor:default}
+
+.fc-st h2{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notes li{position:relative;min-height:84px;padding:14px 12px 12px;font-size:13px;line-height:1.4;font-weight:500;color:#3A3220;
+  border-radius:2px 2px 10px 2px;box-shadow:0 1px 1px rgba(60,50,20,.08),0 8px 14px -8px rgba(60,50,20,.35);transform:rotate(var(--r,-1deg));
+  transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+.notes li:nth-child(2n){--r:1.2deg}
+.notes li:nth-child(3n){--r:-.4deg}
+.notes li:hover{transform:rotate(0) translateY(-2px)}
+.notes li::before{content:"";position:absolute;top:-6px;left:50%;width:44px;height:14px;margin-left:-22px;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.08);transform:rotate(-2deg)}
+.notes.ux li{background:linear-gradient(180deg,#FFF3B0,#FFEB8A)}
+.notes.biz li{background:linear-gradient(180deg,#FFE1CC,#FFD0AE);color:#3D2414}
+.notes li:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
+@media (prefers-reduced-motion:reduce){.notes li{transition:none}}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -2925,18 +2971,32 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
     <div class="jb">
       <span class="jb-k" id="jbK">JTBD</span>
       <h1 id="flowTitle"></h1>
+    </div>
+    <section class="pb-card">
+      <p class="pb-lb">El problema</p>
+      <div class="pb-num"><b id="pbNum"></b><span class="pb-ev" id="pbEv"></span></div>
+      <p class="pb-tx" id="pbTx"></p>
+      <p class="pb-more" id="pbMore"></p>
+    </section>
+    <section>
+      <p class="pb-lb">El trabajo por hacer</p>
       <dl class="jb-s" id="flowText"></dl>
-      <p class="jb-ev" id="jbEv"></p>
-    </div>
-    <div class="group">
-      <span class="label">Flujo completo</span>
-      <ol class="steps" id="steps"></ol>
-    </div>
-    <div class="jb-acts">
-      <button class="btn secondary" id="reset" aria-label="Reiniciar" title="Reiniciar (R)">↻</button>
-      <button class="btn" id="next">Siguiente paso →</button>
-    </div>
-    <p class="hint">Toca dentro del teléfono para avanzar · <kbd>→</kbd> siguiente · <kbd>←</kbd> anterior · <kbd>R</kbd> reiniciar</p>
+    </section>
+    <section class="pb-sol">
+      <p class="pb-lb">Lo que muestra el prototipo</p>
+      <p id="pbSol"></p>
+      <p class="pb-lb pb-dep-lb">Depende de</p>
+      <div class="pb-dep" id="pbDep"></div>
+    </section>
+    <nav class="pnav" aria-label="Pasos del flujo">
+      <div class="pn-hd"><span id="pnN"></span><b id="pnT"></b></div>
+      <div class="pn-dots" id="steps"></div>
+      <div class="pn-btns">
+        <button class="btn secondary" id="prev" aria-label="Paso anterior" title="Anterior (←)">←</button>
+        <button class="btn secondary" id="reset" aria-label="Reiniciar" title="Reiniciar (R)">↻</button>
+        <button class="btn" id="next">Siguiente paso →</button>
+      </div>
+    </nav>
   </div>
 
   <div class="stage" id="stage">
@@ -3485,10 +3545,9 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
   </div>
 
   <aside class="ficha" aria-label="Ficha del JTBD">
-    <section class="fc"><h2><i class="fi fi-rr-smile" aria-hidden="true"></i>Objetivos de experiencia</h2><ul id="fcUx"></ul></section>
-    <section class="fc"><h2><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Objetivos de negocio</h2><ul id="fcBiz"></ul></section>
+    <section class="fc-st"><h2>Objetivos de experiencia</h2><ul class="notes ux" id="fcUx"></ul></section>
+    <section class="fc-st"><h2>Objetivos de negocio</h2><ul class="notes biz" id="fcBiz"></ul></section>
     <section class="fc fc-kpi"><h2><i class="fi fi-rr-target" aria-hidden="true"></i>KPIs</h2><ul id="fcKpi"></ul></section>
-    <section class="fc fc-tp"><h2><i class="fi fi-rr-apps" aria-hidden="true"></i>Puntos de contacto</h2><div class="jb-tp" id="jbTp"></div></section>
   </aside>
 </div>
 
@@ -3543,7 +3602,10 @@ const P = { qr: 1, ficha: 2, confirmar: 3, descarga: 4, abrir: 5, bienvenida: 6,
 /* ---------- un flujo por JTBD: ?job=empezar|operacion|riesgo|novedades|despachar|productos|plata|avisos ---------- */
 const JOBS = {
   ingresar: { n: 1, tab: 'Ingresar', t: 'Ingresar con mi cuenta local',
-    c: 'abro la app en mi país', q: 'entrar con mi cuenta local', p: 'usarla como uso la plataforma web',
+    pb: ['48 %', 'd', 'Dato · Play Console', 'de lo instalado en Android está fuera de Colombia, y quien tiene cuenta en otro país no puede entrar.', 'Fuera de Colombia se usa 3x menos: 1,2 min frente a 3,6 min por usuario activo.'],
+    sol: 'Login con «País de tu cuenta»: entra con la misma cuenta de la web y llega directo al negocio de su país.',
+    dep: ['Validar la premisa «solo Colombia»', 'Login por país', 'Registro de intentos de ingreso'],
+        c: 'abro la app en mi país', q: 'entrar con mi cuenta local', p: 'usarla como uso la plataforma web',
     ev: '<b>Dato:</b> 48 % de lo instalado en Android está fuera de Colombia y las reseñas dicen que no pueden entrar. Es el quick win.',
     ux: ['Entrar con la misma cuenta de la web, sin crear otra', 'Elegir su país sin adivinar dónde está la opción', 'Llegar al negocio correcto en menos de 1 minuto desde la descarga'],
     biz: ['3x el tiempo de uso fuera de Colombia (de 1,2 a 3,6 min)', '10x usuarios activos de la app', 'Activar a quienes ya la instalaron y no pudieron entrar'],
@@ -3551,7 +3613,10 @@ const JOBS = {
     tp: [['Afiche con QR'], ['App Store'], ['Login por país']],
     steps: [1, 2, 3, 4, 5, 7, 8, 9], ov: { 7: ['Iniciar sesión con tu país', 'Elige el país de tu cuenta y entra'], 9: ['Inicio', 'Ya dentro de su negocio'] } },
   atender: { n: 2, tab: 'Qué atender hoy', t: 'Priorizar qué atender hoy',
-    c: 'mi operación crece', q: 'saber qué requiere mi atención hoy', p: 'no perder el control',
+    pb: ['1 de 3', 'h', 'Hipótesis · llamadas', 'llamadas: con 10 pedidos al día el vendedor siente que pierde el control de lo pendiente.', '28,5 % pidió prevenir devoluciones; los avisos dividen opiniones (uno no los quiere, otro sí).'],
+    sol: 'Inicio con lo pendiente y sus contadores, confirmar en un toque los pedidos en riesgo por WhatsApp y avisos solo si el usuario los activa.',
+    dep: ['Contadores de pendientes por negocio', 'Notificaciones opt-in', 'WhatsApp Business API'],
+        c: 'mi operación crece', q: 'saber qué requiere mi atención hoy', p: 'no perder el control',
     ev: '<b>Hipótesis:</b> con 10 pedidos al día ya no es sencillo (1 de 3 llamadas). Los avisos dividen: uno no los quiere y otro sí.',
     ux: ['Ver lo pendiente de hoy en 5 segundos al abrir la app', 'Actuar en un toque desde el Inicio o el aviso', 'Recibir solo los avisos que elijo'],
     biz: ['Más uso diario de la app', 'Menos pedidos devueltos por falta de atención', 'Más pedidos entregados al mes de uso'],
@@ -3559,7 +3624,10 @@ const JOBS = {
     tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
     steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Confirmar pedidos en riesgo', 'Dropi les escribe por WhatsApp'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
   novedad: { n: 3, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
-    c: 'la transportadora registra una novedad', q: 'resolverla en el momento', p: 'no perder el flete',
+    pb: ['33,2 %', 's', 'Señal · encuesta n = 5.411', 'pidió resolver novedades desde el celular; en 2 de 3 llamadas la novedad se pierde y el pedido vuelve.', 'Hoy se rescata el 15,4 % de las novedades en Colombia; cada devolución es flete perdido.'],
+    sol: 'Novedades con qué pasó y cuánto tiempo queda, llamar al cliente y corregir la dirección pidiéndole el dato por WhatsApp.',
+    dep: ['Novedades de transportadoras en tiempo real', 'Edición de dirección', 'Casos con la transportadora'],
+        c: 'la transportadora registra una novedad', q: 'resolverla en el momento', p: 'no perder el flete',
     ev: '<b>Señal:</b> 33,2 % eligió novedades (1.796 de 5.411) y en 2 de 3 llamadas la novedad se pierde entre la transportadora y Dropi.',
     ux: ['Enterarme apenas la transportadora registra la novedad', 'Entender qué pasó y cuánto tiempo me queda', 'Resolver en pocos toques: llamar, corregir la dirección, seguir el caso'],
     biz: ['Más pedidos entregados al mes de uso', 'Menos fletes de devolución perdidos', 'Subir el rescate de novedades (hoy 15,4 % en Colombia)'],
@@ -3567,7 +3635,10 @@ const JOBS = {
     tp: [['Push'], ['Inicio'], ['App · Novedades'], ['WhatsApp']],
     steps: [30, 20, 21, 31] },
   pedidos: { n: 4, tab: 'Seguir pedidos', t: 'Seguir pedidos en tránsito',
-    c: 'tengo pedidos en tránsito lejos del computador', q: 'ver su estado real', p: 'actuar antes de la devolución',
+    pb: ['48 %', 's', 'Señal · encuesta n = 5.411', 'pidió gestionar pedidos desde el celular, pero la app no muestra el estado al día y quien la prueba vuelve al navegador.', '29,3 % lo escribió con sus palabras: «ver el estado de mis pedidos».'],
+    sol: 'Pedidos con el estado real de la transportadora, línea de tiempo, guía en un toque y envío de la guía al cliente por WhatsApp.',
+    dep: ['Estados por API de transportadoras', 'Generación de guías', 'Compartir por WhatsApp'],
+        c: 'tengo pedidos en tránsito lejos del computador', q: 'ver su estado real', p: 'actuar antes de la devolución',
     ev: '<b>Señal:</b> 48 % eligió gestionar pedidos (2.599) y 29,3 % escribió "ver estado de pedidos". 1 de 3 llamadas: "no puedo gestionar mis pedidos".',
     ux: ['Ver el mismo estado que en la web, al día', 'Saber dónde va y cuándo llega cada pedido', 'Despachar y avisar al cliente sin pasar al computador'],
     biz: ['Que la app reemplace el navegador del celular para operar', 'Más pedidos entregados al mes de uso', 'Menos consultas de "¿dónde está mi pedido?"'],
@@ -3575,7 +3646,10 @@ const JOBS = {
     tp: [['App · Pedidos'], ['API de transportadoras'], ['WhatsApp']],
     steps: [32, 33, 22, 24, 25], ov: { 24: ['Generar guía', 'Transportadora según flete y efectividad'], 25: ['Guía lista', 'Se le envía al cliente por WhatsApp'] } },
   ganancia: { n: 5, tab: 'Escalar o pausar', t: 'Decidir qué escalar o pausar',
-    c: 'reviso cómo me fue', q: 'conocer mi ganancia neta por orden', p: 'decidir qué producto escalar o pausar',
+    pb: ['20,4 %', 'h', 'Hipótesis · encuesta + 2 de 3 llamadas', 'pidió métricas y rentabilidad: Dropi no descuenta pauta ni devoluciones y el vendedor no sabe cuánto gana de verdad.', '«Cubrió lo que invertí, pero no me generó ganancia.» · Llamada 2'],
+    sol: 'Tu operación con efectividad y devoluciones, qué producto se devuelve y la calculadora de ganancia antes de escalar.',
+    dep: ['Costo de la pauta (Meta Ads)', 'Órdenes, fletes y devoluciones por producto'],
+        c: 'reviso cómo me fue', q: 'conocer mi ganancia neta por orden', p: 'decidir qué producto escalar o pausar',
     ev: '<b>Hipótesis:</b> 20,4 % eligió métricas y rentabilidad; en 2 de 3 llamadas cuesta vender con ganancia y Dropi no descuenta pauta ni devoluciones.',
     ux: ['Ver cómo va la operación de un vistazo', 'Detectar qué producto me hace perder plata', 'Saber cuánto gano de verdad antes de escalar'],
     biz: ['NSM: ganancia por seller', 'Reducir devoluciones 10 %', 'Retención: sellers que siguen vendiendo con ganancia'],
@@ -3596,23 +3670,24 @@ let AUTH0 = /modo=signup/.test(location.hash) ? 'signup' : 'login';   // en Acce
 $('jbK').textContent = 'JTBD ' + JOB.n + ' de 5';
 $('flowTitle').textContent = JOB.t;
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+$('pbNum').textContent = JOB.pb[0];
+$('pbEv').textContent = JOB.pb[2]; $('pbEv').className = 'pb-ev ' + JOB.pb[1];
+$('pbTx').textContent = JOB.pb[3];
+$('pbMore').textContent = JOB.pb[4];
 $('flowText').innerHTML = [['Cuando', JOB.c], ['Quiero', JOB.q], ['Para', JOB.p]].map(([k, v]) => `<dt>${k}</dt><dd>${cap(v)}</dd>`).join('');
-$('jbEv').innerHTML = JOB.ev;
+$('pbSol').textContent = JOB.sol;
+$('pbDep').innerHTML = JOB.dep.map(d => `<span>${d}</span>`).join('');
 $('fcUx').innerHTML = JOB.ux.map(x => `<li>${x}</li>`).join('');
 $('fcBiz').innerHTML = JOB.biz.map(x => `<li>${x}</li>`).join('');
 $('fcKpi').innerHTML = JOB.kpi.map(([d, k, m]) => `<li><span class="dir ${d}" aria-label="${d === 'up' ? 'Subir' : 'Bajar'}">${d === 'up' ? '↑' : '↓'}</span><span><b>${k}</b><small>${m}</small></span></li>`).join('');
-$('jbTp').innerHTML = JOB.tp.map(([t, u]) => u ? `<a href="${u}">${t} ↗</a>` : `<span>${t}</span>`).join('');
 document.title = JOB.t + ' · DropiAPP';
 const stepsEl = $('steps');
+const stepInfo = n => (JOB.ov && JOB.ov[n]) || STEPS[n - 1];
 FL.forEach((n, i) => {
-  const [t, sub] = (JOB.ov && JOB.ov[n]) || STEPS[n - 1];
-  const li = document.createElement('li');
-  li.innerHTML = '<button data-n="' + n + '"><i></i><div><b></b><span></span></div></button>';
-  li.querySelector('i').textContent = i + 1;
-  li.querySelector('b').textContent = t;
-  li.querySelector('span').textContent = sub;
-  li.firstChild.onclick = () => go(n);
-  stepsEl.appendChild(li);
+  const btn = document.createElement('button');
+  btn.dataset.n = n; btn.setAttribute('aria-label', `Paso ${i + 1}: ${stepInfo(n)[0]}`); btn.title = stepInfo(n)[0];
+  btn.onclick = () => go(n);
+  stepsEl.appendChild(btn);
 });
 let step = LO, jumping = false;
 function mark(n){
@@ -3626,6 +3701,8 @@ function mark(n){
     b.classList.toggle('done', at > -1 && k < at);
   });
   $('next').textContent = at < FL.length - 1 ? 'Siguiente paso →' : '↻ Ver de nuevo';
+  if (at > -1) { $('pnN').textContent = `Paso ${at + 1} de ${FL.length}`; $('pnT').textContent = stepInfo(n)[0]; }
+  $('prev').disabled = at <= 0;
   try { history.replaceState(null, '', '#paso=' + n); } catch(e) {}
 }
 
@@ -5583,6 +5660,7 @@ function jobStep(n){
 
 const fIdx = () => Math.max(0, FL.indexOf(step));
 $('next').onclick = () => go(FL[(fIdx() + 1) % FL.length]);
+$('prev').onclick = () => { if (fIdx() > 0) go(FL[fIdx() - 1]); };
 $('reset').onclick = () => { AUTH0 = 'login'; go(LO); };
 addEventListener('keydown', e => {
   if (e.target === q) return;
@@ -5638,7 +5716,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v37';
+const APP_V = 'v38';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
