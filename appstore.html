@@ -3527,6 +3527,33 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 #dash .db-sec h2{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.01em}
 #dash .db-sec button{font-size:13.5px;font-weight:600}
 #dash .db-sec .hm-per{font-size:12.5px}
+
+/* v77 · Ráfaga guiada */
+.rb-prev{margin:0;font:400 14px/19px -apple-system,system-ui,sans-serif;color:#111B21;white-space:pre-wrap}
+.rb-edit{margin:10px 4px 0}
+.rb-edit summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#0B7A3E}
+.rb-edit summary::-webkit-details-marker{display:none}
+.rb-edit summary .fi{display:flex}
+.rb-edit textarea{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:8px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #C3C9D9;font:400 13px/18px ui-monospace,SFMono-Regular,Menlo,monospace;color:#1F2433;white-space:pre-wrap}
+.rb-edit p{margin:6px 2px 0;font-size:11.5px;color:#69738C}
+.rb-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 4px 0}
+.rb-card h2{margin:12px 0 0;font-size:21px;font-weight:800;letter-spacing:-.02em;color:#1F2433}
+.rb-card>p{margin:6px 8px 0;font-size:14px;line-height:1.4;color:#475066}
+.rb-card small{margin-top:6px;font-size:12px;color:#69738C;font-variant-numeric:tabular-nums}
+.rb-wa{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25D366;box-shadow:0 8px 20px -8px rgba(37,211,102,.8)}
+.rb-wa .wa-ic{width:30px;height:30px;fill:#fff}
+.rb-bar{width:100%;margin:16px 0 0}
+.rb-ok{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:15px;font-weight:700;color:#078560}
+.rb-ok .fi{display:flex}
+.rb-ok.go{color:#1F2433}
+.rb-next{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin-top:16px;padding:10px;border-radius:18px;background:rgba(255,255,255,.75);box-shadow:0 0 0 .5px rgba(31,36,51,.08);text-align:left}
+.rb-next img{flex:none;width:48px;height:48px;border-radius:10px;object-fit:cover}
+.rb-next div{min-width:0}
+.rb-next b{display:block;font-size:15px;font-weight:600;color:#1F2433}
+.rb-next span{display:block;font-size:12.5px;color:#69738C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-card .gs-go{margin-top:16px}
+.rb-links{display:flex;justify-content:center;gap:20px;margin-top:8px}
+.rb-links button,.rb-card .ad-ok-done{all:unset;cursor:pointer;padding:10px 4px;font-size:14px;font-weight:600;color:#475066}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4149,8 +4176,8 @@ const STEPS = [
   ['Pedidos estancados', 'Dónde están detenidos y cómo moverlos'],
   ['Ganancia por cobrar', 'Se paga el mismo día de la entrega'],
   ['Aviso en el Inicio', 'Acceso rápido «En riesgo» con 4 pedidos'],
-  ['Decidir pedido por pedido', 'Confirmar con el cliente o despachar así'],
-  ['Seguir la confirmación', 'Link, marcado a mano y push antes del corte'],
+  ['Decidir y revisar el mensaje', 'Confirmar con el cliente o despachar así'],
+  ['Enviar en ráfaga', 'Un chat tras otro: tocas Enviar y vuelves'],
   ['Novedades', 'Las 2 entregas por resolver'],
   ['Detalle de la novedad', 'Qué pasó y cómo resolverla'],
   ['Pendientes del proveedor', 'Pedidos esperando que el proveedor genere la guía'],
@@ -4194,7 +4221,7 @@ const JOBS = {
     biz: ['Menos órdenes estancadas: hoy no hay alertas por tiempo en un estado', 'Proteger la 1.ª orden: si falla, deserta el 80–90 %', '10x usuarios activos en la app, sin mecánicas de presión'],
     kpi: [['dn', '% de órdenes con más de 48 h sin cambio de estado', 'Es cuando se abre el CAS'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Con Huella Digital'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
     tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
-    steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Decidir pedido por pedido', 'Confirmar con el cliente o despachar así'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
+    steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Decidir y revisar el mensaje', 'Confirmar con el cliente o despachar así'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
   novedad: { n: 2, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
     pb: ['33,2 %', 's', 'Señal · encuesta n = 5.411', 'pidió resolver novedades desde el celular; en 2 de 3 llamadas la novedad se pierde y el pedido vuelve.', 'Hoy se rescata el 15,4 % de las novedades en Colombia; cada devolución es flete perdido.'],
     sol: 'Novedades con qué pasó y cuánto tiempo queda, llamar al cliente y corregir la dirección pidiéndole el dato por WhatsApp.',
@@ -5886,11 +5913,14 @@ const rkNote = () => { const d = RISK.length - rkN(); return rkN() && d ? `${d =
 const rkDsp = () => RISK.reduce((a, r, i) => a + (rkSel[i] ? 0 : r.amt), 0);
 let rkSt = {}, rkCut = false;   // id → 'wait' | 'link' | 'chat' | 'cancel' | 'disp'
 const rkLink = r => `dropi.co/c/${r.id}`;
-const rkMsg = r => `Hola ${r.cli.split(' ')[0]} 👋 Te escribimos de ${biz().name || 'la tienda'}. Tu pedido #${r.id} (${r.prod}, ${money(r.amt)} contra entrega) está listo para salir hacia ${r.city}.
+let rkTpl = `Hola {nombre} 👋 Te escribimos de {tienda}. Tu pedido #{pedido} ({producto}, {valor} contra entrega) está listo para salir hacia {ciudad}.
 
-Confírmalo con un toque aquí 👉 ${rkLink(r)}
+Confírmalo con un toque aquí 👉 {link}
 
 O respóndenos SÍ para despacharlo, o NO si ya no lo quieres. ¡Gracias! 🙌`;
+const rkFill = (t, r) => t.replace(/\{(\w+)\}/g, (m, k) => ({ nombre: r.cli.split(' ')[0], tienda: biz().name || 'la tienda', pedido: r.id, producto: r.prod, valor: money(r.amt), ciudad: r.city, link: rkLink(r) })[k] ?? m);
+const rkMsg = r => rkFill(rkTpl, r);
+const waGo = t => { t = encodeURIComponent(t); if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank'); };
 const rkTone = r => /^Alerta/.test(r.h) ? 'al' : 'pc';
 function rkRowPick(r, i){
   const n = r.cli.split(' ')[0], c = rkSel[i];
@@ -5934,7 +5964,7 @@ function renderRisk(){
   }
   bindRisk();
 }
-function openRisk(){ renderRisk(); dbTab('rk'); $('rkScroll').scrollTop = 0; }
+function openRisk(){ renderRisk(); dbTab('rk'); $('rkScroll').scrollTop = 0; if (rkPaused && rkLeft().length) later(() => rkBurstCard(), 350); }
 function bindRisk(){
   const B = $('rkBody');
   B.querySelectorAll('.rd-seg button').forEach(b => b.onclick = () => {
@@ -5957,8 +5987,73 @@ function rkSend(){
   RISK.forEach((r, i) => { if (!rkSel[i]) rkSt[r.id] = 'disp'; });
   $('qkRiskN').hidden = true; $('qkRisk').classList.add('ok');
   if (!rkN()) { dbTab('home'); return toast('dbToast', `${RISK.length} pedidos pasaron a Pendiente`); }
-  rkDone = true; renderRisk(); $('rkScroll').scrollTop = 0;
-  if (!rm.matches) $('rkBody').animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_OUT });
+  rkQ = RISK.filter((r, i) => rkSel[i] && !rkSt[r.id]).map(r => r.id); rkI = 0;
+  rkTplSheet();
+}
+/* ---------- Ráfaga guiada: un chat tras otro, 2 toques por cliente ---------- */
+let rkQ = [], rkI = 0, rkAway = null, rkAwayT = 0, rkPaused = false;
+const rkLeft = () => rkQ.filter(id => !rkSt[id]);
+function rkTplSheet(){
+  rkSheet();
+  const first = RISK.find(r => r.id === rkLeft()[0]), n = rkLeft().length, B = $('gsBody');
+  B.innerHTML = `<header class="gs-h"><span class="rk-fp wa" aria-hidden="true">${WA_IC}</span><div><h2>Revisa el mensaje</h2><p>Se envía a ${n} ${n === 1 ? 'cliente' : 'clientes'}, uno tras otro</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
+    <div class="wa-chat"><small>Así le llega a ${first.cli.split(' ')[0]}</small><div class="wa-bub"><p class="rb-prev" id="rbPrev">${esc(rkMsg(first))}</p><time>ahora</time></div></div>
+    <details class="rb-edit"><summary><i class="fi fi-rr-pencil" aria-hidden="true"></i>Editar el mensaje para todos</summary>
+      <textarea id="rbTpl" spellcheck="false" aria-label="Plantilla del mensaje">${esc(rkTpl)}</textarea>
+      <p>Lo que va entre llaves se completa solo: {nombre}, {pedido}, {valor}, {link}…</p></details>
+    <button class="gs-go wa" id="rbGo"><span>${WA_IC}Empezar · 1 de ${n}</span></button>
+    <p class="gs-note">Se abre WhatsApp con el chat listo: tocas Enviar y vuelves</p>`;
+  B.querySelector('.gs-x').onclick = closeGuide;
+  const tx = $('rbTpl'), fit = () => { tx.style.height = 'auto'; tx.style.height = tx.scrollHeight + 'px'; };
+  B.querySelector('.rb-edit').addEventListener('toggle', fit);
+  tx.oninput = () => { rkTpl = tx.value; $('rbPrev').textContent = rkMsg(first); fit(); };
+  $('rbGo').onclick = () => { rkDone = true; renderRisk(); rkBurstNext(); };
+}
+function rkBurstNext(){
+  const id = rkLeft()[0]; if (!id) return rkBurstCard();
+  const r = RISK.find(x => x.id === id);
+  rkPaused = false; rkAway = id; rkAwayT = Date.now();
+  waGo(rkMsg(r));
+  rkBurstCard();
+}
+function rkBurstReturn(){
+  const id = rkAway; if (!id || Date.now() - rkAwayT < 700) return;
+  rkAway = null; rkSt[id] = 'wait';
+  if (id === RISK[0].id) later(() => { if (rkSt[id] !== 'wait') return; rkSt[id] = 'link'; if ($('rkView').classList.contains('on')) renderRisk(); toast('dbToast', `${RISK[0].cli.split(' ')[0]} confirmó en el link · pasó a Pendiente`); }, 2600);
+  renderRisk(); rkBurstCard(id);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') rkBurstReturn(); });
+window.addEventListener('focus', rkBurstReturn);
+function rkBurstCard(justSent){
+  rkSheet();
+  const total = rkQ.length, left = rkLeft(), done = total - left.length, B = $('gsBody');
+  const nx = left[0] && RISK.find(r => r.id === left[0]), js = justSent && RISK.find(r => r.id === justSent);
+  const bar = `<div class="rq-bar rb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${done / total * 100}%"></i></div>`;
+  if (rkAway) {
+    const a = RISK.find(r => r.id === rkAway);
+    B.innerHTML = `<div class="rb-card"><span class="rb-wa" aria-hidden="true">${WA_IC}</span><h2>Envíale el mensaje a ${a.cli.split(' ')[0]}</h2><p>WhatsApp se abrió con el chat listo. Toca Enviar y vuelve aquí.</p>${bar}<small>${done} de ${total} enviados</small>
+      <button class="gs-go" id="rbSent"><span>Ya lo envié</span></button><button class="ad-ok-done" id="rbAgain">Abrir WhatsApp otra vez</button></div>`;
+    $('rbSent').onclick = () => { rkAwayT = 0; rkBurstReturn(); };
+    $('rbAgain').onclick = () => { rkAwayT = Date.now(); waGo(rkMsg(a)); };
+    return;
+  }
+  if (!nx) {
+    B.innerHTML = `<div class="rb-card"><span class="ad-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><h2>${total} ${total === 1 ? 'mensaje enviado' : 'mensajes enviados'}</h2><p>Si confirman en el link, Dropi lo registra solo. Antes del corte te aviso los que sigan sin respuesta.</p>${bar}
+      <button class="gs-go" id="rbEnd"><span>Ver seguimiento</span></button></div>`;
+    $('rbEnd').onclick = () => { closeGuide(); renderRisk(); };
+    if (!rm.matches) B.querySelector('.ad-ok-ic').animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'scale(1)' }], { duration: 520, easing: EASE_OUT, fill: 'backwards' });
+    return;
+  }
+  B.innerHTML = `<div class="rb-card">
+    ${js ? `<p class="rb-ok"><i class="fi fi-rr-check" aria-hidden="true"></i>${js.cli.split(' ')[0]} · enviado</p>` : `<p class="rb-ok go">Te ${left.length === 1 ? 'falta 1 mensaje' : 'faltan ' + left.length + ' mensajes'}</p>`}
+    ${bar}<small>${done} de ${total} enviados</small>
+    <div class="rb-next"><img src="productos/${nx.img}.jpg" alt=""><div><b>${nx.cli} · ${nx.city}</b><span>${nx.prod} · ${money(nx.amt)}</span></div></div>
+    <button class="gs-go wa" id="rbNext"><span>${WA_IC}Siguiente: ${nx.cli.split(' ')[0]}</span></button>
+    <div class="rb-links">${js ? `<button id="rbUndo">No lo envié</button>` : ''}<button id="rbLater">Terminar después</button></div></div>`;
+  $('rbNext').onclick = rkBurstNext;
+  if ($('rbUndo')) $('rbUndo').onclick = () => { delete rkSt[js.id]; renderRisk(); rkBurstCard(); };
+  $('rbLater').onclick = () => { rkPaused = true; closeGuide(); renderRisk(); const k = rkLeft().length; $('qkRiskN').textContent = k; $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); toast('dbToast', `Te ${k === 1 ? 'falta 1 mensaje' : 'faltan ' + k + ' mensajes'} · sigue cuando quieras`); };
+  if (!rm.matches && js) B.querySelector('.rb-ok').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_OUT });
 }
 function rkSheet(){ const sh = $('gsSheet'); sh.classList.remove('done'); $('gsDim').classList.add('on'); sh.classList.add('on'); }
 function rkWa(id){
@@ -6029,7 +6124,7 @@ function bindProps(){ dash.querySelectorAll('.db-prop').forEach(card => {
   card.querySelector('.pd').onclick = () => toast('dbToast', 'Detalle de la propuesta: pantalla por diseñar');
 }); syncProps(); }
 function resetDash(){
-  protectedSum = 0; rkSel = RISK.map(rkSug); rkDone = false; rkSt = {}; rkCut = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('opView').classList.remove('on'); $('rkView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
+  protectedSum = 0; rkSel = RISK.map(rkSug); rkDone = false; rkSt = {}; rkCut = false; rkQ = []; rkI = 0; rkAway = null; rkPaused = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('opView').classList.remove('on'); $('rkView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
   dash.querySelectorAll('.db-prop').forEach(c => { c.classList.remove('done'); });
   syncProps();
 }
@@ -6538,7 +6633,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v76';
+const APP_V = 'v77';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
