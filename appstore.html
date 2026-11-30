@@ -3528,7 +3528,7 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
               <nav class="db-card hm-quick qa" aria-label="Accesos rápidos">
                 <div class="qa-row">
                 <button id="qkNov" class="qa-t" style="--c:#AD4B4C;--b:#FEF0F0" aria-label="Resolver novedades"><span class="qc"><i class="qa-fi fi fi-rr-triangle-warning" aria-hidden="true"></i><em class="qb" id="qkNovN">3</em></span><span class="ql">Novedades</span></button>
-                <button id="qkGuides" class="qa-t" style="--c:#3975AB;--b:#EEF6FE" aria-label="Generar guías pendientes"><span class="qc"><i class="qa-fi fi fi-rr-barcode-read" aria-hidden="true"></i><em class="qb">3</em></span><span class="ql">Guías</span></button>
+                <button id="qkGuides" class="qa-t" style="--c:#3975AB;--b:#EEF6FE" aria-label="Pedidos esperando la guía del proveedor"><span class="qc"><i class="qa-fi fi fi-rr-hourglass-end" aria-hidden="true"></i><em class="qb">3</em></span><span class="ql">Pendientes</span></button>
                 <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Confirmar pedidos en riesgo"><span class="qc"><i class="qa-fi fi fi-rr-fingerprint" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
                 <button id="qkTopup" class="qa-t" style="--c:#FF6102;--b:#FFF1E8" aria-label="Recargar wallet: saldo bajo"><span class="qc"><i class="qa-fi fi fi-rr-wallet" aria-hidden="true"></i><em class="qb">!</em></span><span class="ql">Recargar</span></button>
                 <button id="qkCat" class="qa-t" style="--c:#078560;--b:#E7F8F3" aria-label="Buscar productos para vender"><span class="qc"><i class="qa-fi fi fi-rr-box-open" aria-hidden="true"></i></span><span class="ql">Productos</span></button>
@@ -3671,7 +3671,7 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
             <footer class="sfv-bar"><button disabled aria-label="Atrás"><i class="fi fi-rr-angle-left"></i></button><button disabled aria-label="Adelante"><i class="fi fi-rr-angle-right"></i></button><button id="sfvShare" aria-label="Compartir"><i class="fi fi-rr-share"></i></button><a id="sfvSafari" target="_blank" rel="noopener" aria-label="Abrir en Safari"><i class="fi fi-rr-compass-alt"></i></a></footer>
           </section>
           <div class="gs-dim" id="gsDim"></div>
-          <section class="gs" id="gsSheet" role="dialog" aria-modal="true" aria-label="Generar guía"><div class="gs-grab" aria-hidden="true"></div><div class="gs-body" id="gsBody"></div></section>
+          <section class="gs" id="gsSheet" role="dialog" aria-modal="true" aria-label="Torre Logística"><div class="gs-grab" aria-hidden="true"></div><div class="gs-body" id="gsBody"></div></section>
           <nav class="db-tabs" role="tablist" aria-label="Secciones">
             <span class="tb-ind" id="tbInd" aria-hidden="true"></span>
             <button role="tab" aria-selected="true" data-tab="home"><i class="tb-ic fi fi-rr-home" aria-hidden="true"></i><span>Inicio</span></button>
@@ -3751,10 +3751,10 @@ const STEPS = [
   ['Mensajes enviados', 'Qué pasa si confirman o no'],
   ['Novedades', 'Las 3 entregas por resolver'],
   ['Detalle de la novedad', 'Qué pasó y cómo resolverla'],
-  ['Pedidos por despachar', 'Los que esperan guía'],
+  ['Pendientes del proveedor', 'Pedidos esperando que el proveedor genere la guía'],
   ['Detalle del pedido', 'Cliente, producto y estado'],
-  ['Generar guía', 'Elige transportadora según flete y efectividad'],
-  ['Guía lista', 'Se envía al cliente por WhatsApp'],
+  ['Torre Logística', 'Cambia la transportadora antes de que se genere la guía'],
+  ['Guía generada por el proveedor', 'Envíala al cliente por WhatsApp'],
   ['Catálogo', 'Productos con costo y ganancia'],
   ['Ficha del producto', 'Fotos, video, ganancia y reseñas'],
   ['Calcular ganancia', 'Cuánto ganas según tu precio'],
@@ -3806,15 +3806,15 @@ const JOBS = {
     steps: [30, 20, 21, 31] },
   pedidos: { n: 4, tab: 'Seguir pedidos', t: 'Seguir pedidos en tránsito',
     pb: ['48 %', 's', 'Señal · encuesta n = 5.411', 'pidió gestionar pedidos desde el celular, pero la app no muestra el estado al día y quien la prueba vuelve al navegador.', '29,3 % lo escribió con sus palabras: «ver el estado de mis pedidos».'],
-    sol: 'Pedidos con el estado real de la transportadora, línea de tiempo, guía en un toque y envío de la guía al cliente por WhatsApp.',
-    dep: ['Estados por API de transportadoras', 'Generación de guías', 'Compartir por WhatsApp'],
+    sol: 'Pedidos con el estado real de la transportadora, pendientes del proveedor, Torre Logística antes de la guía y envío de la guía al cliente por WhatsApp.',
+    dep: ['Estados por API de transportadoras', 'Torre Logística en la app', 'Compartir por WhatsApp'],
         c: 'tengo pedidos en tránsito lejos del computador', q: 'ver su estado real', p: 'actuar antes de la devolución',
     ev: '<b>Señal:</b> 48 % eligió gestionar pedidos (2.599) y 29,3 % escribió "ver estado de pedidos". 1 de 3 llamadas: "no puedo gestionar mis pedidos".',
-    ux: ['Ver el mismo estado que en la web, al día', 'Saber dónde va y cuándo llega cada pedido', 'Despachar y avisar al cliente sin pasar al computador'],
+    ux: ['Ver el mismo estado que en la web, al día', 'Saber dónde va y cuándo llega cada pedido', 'Saber qué espera al proveedor y cambiar la transportadora antes de la guía'],
     biz: ['Que la app reemplace el navegador del celular para operar', 'Más pedidos entregados al mes de uso', 'Menos consultas de "¿dónde está mi pedido?"'],
     kpi: [['dn', 'Tiempo hasta enterarse de un cambio de estado', 'Resultado medible del deck'], ['up', '% de consultas de pedidos hechas en la app', 'Frente al navegador del celular'], ['up', '% de guías compartidas con el cliente', 'Desde la app por WhatsApp']],
     tp: [['App · Pedidos'], ['API de transportadoras'], ['WhatsApp']],
-    steps: [32, 33, 22, 24, 25], ov: { 24: ['Generar guía', 'Transportadora según flete y efectividad'], 25: ['Guía lista', 'Se le envía al cliente por WhatsApp'] } },
+    steps: [32, 33, 22, 24, 25], ov: { 22: ['Pendientes del proveedor', 'Esperan que el proveedor genere la guía'], 24: ['Torre Logística', 'Cambia la transportadora antes de la guía'], 25: ['Guía generada por el proveedor', 'Se la envías al cliente por WhatsApp'] } },
   ganancia: { n: 5, tab: 'Escalar o pausar', t: 'Decidir qué escalar o pausar',
     pb: ['20,4 %', 'h', 'Hipótesis · encuesta + 2 de 3 llamadas', 'pidió métricas y rentabilidad: Dropi no descuenta pauta ni devoluciones y el vendedor no sabe cuánto gana de verdad.', '«Cubrió lo que invertí, pero no me generó ganancia.» · Llamada 2'],
     sol: 'Tu operación con efectividad y devoluciones, qué producto se devuelve y la calculadora de ganancia antes de escalar.',
@@ -4433,13 +4433,13 @@ const ORDERS = [
   { id: 48311, cli: 'Carolina R.', city: 'Bogotá', amt: 64900, car: 'Inter Rapidísimo', st: 'nov', last: 'Novedad: cliente no desea el envío', when: 'hace 2 h', att: 2, prod: 'Lámpara LED de escritorio', tel: '310 555 0142', dir: 'Cra 15 # 82-41, apto 302' },
   { id: 48318, cli: 'Andrés T.', city: 'Cali', amt: 52900, car: 'Coordinadora', st: 'rep', last: 'Salió a reparto · llega hoy', when: 'hace 40 min', prod: 'Termo de acero inoxidable 1 L', tel: '315 555 0199', dir: 'Cl 5 # 38-20' },
   { id: 48322, cli: 'Luisa M.', city: 'Neiva', amt: 74900, car: 'Envía', st: 'ent', last: 'Entregado · recaudo $74.900', when: 'hace 15 min', prod: 'Audífonos inalámbricos', tel: '318 555 0110', dir: 'Cl 9 # 4-15' },
-  { id: 48320, cli: 'Mateo G.', city: 'Bogotá', amt: 89900, car: 'Por asignar', st: 'desp', last: 'Listo para despachar · recogida 3:00 p. m.', when: 'hace 1 h', prod: 'Lámpara LED + Termo 1 L', tel: '301 555 0177', dir: 'Av 68 # 22-10' },
+  { id: 48320, cli: 'Mateo G.', city: 'Bogotá', amt: 89900, car: 'Inter Rapidísimo', st: 'desp', last: 'Esperando guía del proveedor', when: 'hace 1 h', prod: 'Lámpara LED + Termo 1 L', tel: '301 555 0177', dir: 'Av 68 # 22-10' },
   { id: 48302, cli: 'Jhon M.', city: 'Medellín', amt: 79900, car: 'Envía', st: 'nov', last: 'Novedad: dirección incompleta', when: 'hace 3 h', att: 1, prod: 'Audífonos inalámbricos', tel: '304 555 0123', dir: 'Cl 33 # 70-12 (falta apto)' },
   { id: 48305, cli: 'Valentina S.', city: 'Pereira', amt: 45900, car: 'Envía', st: 'trans', eta: 'Llega mañana', last: 'Salió de bodega Medellín', when: 'hace 1 h', prod: 'Termo de acero inoxidable 1 L', tel: '312 555 0164', dir: 'Cra 7 # 19-44' },
   { id: 48290, cli: 'Carolina P.', city: 'Barranquilla', amt: 25900, car: 'Inter Rapidísimo', st: 'ent', last: 'Entregado · recaudo $25.900', when: 'hace 22 min', prod: 'Smartwatch deportivo', tel: '300 555 0108', dir: 'Cl 84 # 51-30' },
   { id: 48297, cli: 'Luisa P.', city: 'Neiva', amt: 74900, car: 'Coordinadora', st: 'nov', last: 'Novedad: no había nadie en casa', when: 'hace 5 h', att: 1, prod: 'Audífonos inalámbricos', tel: '317 555 0151', dir: 'Cra 2 # 11-08' },
   { id: 48316, cli: 'Diego R.', city: 'Ibagué', amt: 72300, car: 'Inter Rapidísimo', st: 'trans', eta: 'Llega sáb 28', last: 'En centro de distribución Ibagué', when: 'hace 2 h', prod: 'Lámpara LED de escritorio', tel: '316 555 0186', dir: 'Cl 60 # 5-22' },
-  { id: 48321, cli: 'Paula V.', city: 'Bucaramanga', amt: 58900, car: 'Por asignar', st: 'desp', last: 'Esperando guía', when: 'hace 30 min', prod: 'Termo de acero inoxidable 1 L', tel: '311 555 0193', dir: 'Cra 27 # 48-15' },
+  { id: 48321, cli: 'Paula V.', city: 'Bucaramanga', amt: 58900, car: 'Envía', st: 'desp', last: 'Esperando guía del proveedor', when: 'hace 30 h', prod: 'Termo de acero inoxidable 1 L', tel: '311 555 0193', dir: 'Cra 27 # 48-15' },
   { id: 48288, cli: 'Jhon F.', city: 'Medellín', amt: 27900, car: 'Envía', st: 'ent', last: 'Entregado · recaudo $27.900', when: 'hace 40 min', prod: 'Smartwatch deportivo', tel: '305 555 0131', dir: 'Cl 10 # 43-60' },
   { id: 48276, cli: 'Sergio L.', city: 'Cartagena', amt: 64900, car: 'Coordinadora', st: 'dev', last: 'Devuelto a bodega · cliente rechazó', when: 'ayer', prod: 'Lámpara LED de escritorio', tel: '313 555 0172', dir: 'Bocagrande, Cra 3 # 6-50' },
 ];
@@ -4472,7 +4472,7 @@ function copyGuide(g){
 function legacyCopy(g){ const t = document.createElement('textarea'); t.value = g; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch(e) {} t.remove(); }
 const OHEAD = { desp: 'Pendiente', trans: 'En camino', rep: 'Llega hoy', nov: 'Novedad en la entrega', ent: 'Entregado', dev: 'Devuelto a bodega' };
 const ODETAIL = o => o.last.replace(/^Novedad:\s*/,'').replace(/^Entregado · /,'').replace(/^Salió a reparto · llega hoy$/,'Salió a reparto con el mensajero').replace(/^./, c => c.toUpperCase());
-const OACT = { nov: 'Resolver novedad', desp: 'Generar guía' };
+const OACT = { nov: 'Resolver novedad', desp: 'Revisar antes de la guía' };
 const orderCard = o => { const s = OST[o.st], lg = CAR_LG[o.car], extra = o.prod.includes('+');
   return `<article class="oc ${o.st}" data-id="${o.id}" tabindex="0" role="button" style="--c:${s.c}" aria-label="Pedido ${o.id}, ${OHEAD[o.st]}, ${o.cli}">
     <header class="oc-h"><div><b>${o.eta || OHEAD[o.st]}</b><span>${o.eta ? 'En camino · ' : ''}${ODETAIL(o)}</span></div><time>${o.when}</time><i class="oc-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></header>
@@ -4526,13 +4526,13 @@ function openOrder(id){
   const flete = Math.round(o.amt * 0.22 / 100) * 100, costo = Math.round(o.amt * 0.45 / 100) * 100, gan = o.amt - flete - costo;
   const act = o.st === 'nov' ? `<div class="dt-act"><button class="pa">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb" data-addr="1">${nic('pin')}Corregir dirección</button></div>`
     : o.st === 'desp' ? (o.guide ? `<div class="dt-act"><button class="pa" data-gs="view">${nic('check')}Ver guía</button><button class="pb" data-wa="1">${WA_IC}${o.waSent ? 'Reenviar' : 'Enviar al cliente'}</button></div>`
-                                 : `<div class="dt-act"><button class="pa" data-gs="new">${nic('check')}Generar guía</button><button class="pb">${nic('phone')}Llamar</button></div>`)
+                                 : `<div class="dt-act"><button class="pa" data-gs="new">${nic('check')}Torre Logística</button><button class="pb" data-cas="1">${nic('phone')}${/\d+ h$/.test(o.when) && parseInt(o.when.replace(/\D/g, '')) >= 24 ? 'Escribir al proveedor' : 'Llamar'}</button></div>`)
     : `<div class="dt-act"><button class="pb">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb">Compartir seguimiento</button></div>`;
   $('oddNavT').textContent = '#' + o.id;
   $('oddBody').style.setProperty('--c', s.c);
   $('oddBody').innerHTML = `
-    <section class="db-card dt-hero"><div class="k"><span class="st ${o.st}"><i></i>${s.n}</span><em>Actualizado ${o.when}</em></div>
-      <h2>${o.last}</h2><p>${o.car}${o.car === 'Por asignar' ? '' : ' · guía 2400' + o.id}</p>
+    <section class="db-card dt-hero"><div class="k"><span class="st ${o.st}"><i></i>${o.st === 'desp' && o.guide ? 'Guía generada' : s.n}</span><em>Actualizado ${o.when}</em></div>
+      <h2>${o.last}</h2><p>${o.car}${o.st === 'desp' && !o.guide ? (o.carMine ? ' · elegida por ti, sin guía' : ' · asignada por Dropi, sin guía') : ' · guía 2400' + o.id}</p>
       ${stepper(o)}
       ${act}</section>
     ${nextStep(o)}
@@ -4543,7 +4543,7 @@ function openOrder(id){
     <div class="db-card dt-rows"><div><span>Nombre</span><b>${o.cli}</b></div><div><span>Teléfono</span><b>${o.tel}</b></div><div><span>Dirección</span><b>${o.dir}, ${o.city}</b></div></div>
     <p class="dt-sec">Pedido</p>
     <div class="db-card dt-rows"><div><span>Producto</span><b>${o.prod}</b></div><div><span>Venta contra entrega</span><b>${money(o.amt)}</b></div><div><span>Costo del producto</span><b class="neg">−${money(costo)}</b></div><div><span>Flete</span><b class="neg">−${money(flete)}</b></div><div><span>Ganancia</span><b class="pos">${money(gan)}</b></div></div>`;
-  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
+  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : b.dataset.cas && b.textContent.includes('proveedor') ? toast('dbToast', 'Mensaje enviado al proveedor · si pasan 48 h se abre caso en CAS') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
   $('oddBody').querySelectorAll('.dt-guia').forEach(b => b.onclick = () => {
     copyGuide(b.dataset.g); b.classList.add('ok'); toast('dbToast', `Guía ${b.dataset.g} copiada`);
     clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 1600);
@@ -4557,7 +4557,8 @@ function nextStep(o){
   const fl = money(11900);
   const m = {
     nov: ['hourglass-end', 'warn', `Intento ${o.att || 1} de 3`, `Si no hablas con ${o.cli.split(' ')[0]}, ${o.car} vuelve a intentar. Al tercer intento fallido el pedido se devuelve: pierdes la ganancia y pagas ${fl} de flete.`],
-    desp: ['clock', 'info', 'Recogida hoy a las 3:00 p. m.', 'Genera la guía antes de la 1:00 p. m. para que salga hoy. Si no, pasa a la recogida de mañana.'],
+    desp: o.guide ? ['check', 'info', 'El proveedor generó la guía', 'Recogida hoy a las 3:00 p. m. Envíale la guía a tu cliente para que esté pendiente del paquete.']
+      : ['hourglass-end', 'info', 'Esperando al proveedor', 'El proveedor suele generar la guía en unas 24 h. Mientras tanto aún puedes editar, cancelar o cambiar la transportadora. Si pasan 48 h sin guía, abre un caso en CAS.'],
     trans: ['truck-side', 'info', o.eta || 'En camino', `Si se retrasa más de un día te avisamos y hablamos con ${o.car} por ti.`],
     rep: ['truck-side', 'info', 'Llega hoy', `El mensajero intentará entregar hasta las 6:00 p. m. Si no hay nadie, ${o.car} reprograma para mañana y te avisamos.`],
     dev: ['undo', 'warn', 'Llegó a bodega', 'El producto vuelve a tu inventario en 24 h. El flete de devolución se descontó de tu wallet.'],
@@ -4578,6 +4579,7 @@ function stepper(o){
 }
 function carHead(o){
   const lg = CAR_LG[o.car];
+  if (lg && o.st === 'desp' && !o.guide) return `<div class="dt-car"><img class="lg${lg === 'inter' ? '' : ' fit'}" src="transportadoras/${lg}.png" alt=""><div><b>${o.car}</b><span>Sin guía todavía · la genera el proveedor</span></div></div>`;
   if (!lg) return `<div class="dt-car"><span class="lg none"><i class="fi fi-rr-truck-side"></i></span><div><b>Transportadora por asignar</b><span>Se asigna al generar la guía</span></div></div>`;
   const g = '2400' + o.id, site = CAR_WEB[o.car];
   return `<div class="dt-car"><img class="lg${lg === 'inter' ? '' : ' fit'}" src="transportadoras/${lg}.png" alt=""><div><b>${o.car}</b>
@@ -4684,13 +4686,14 @@ function tweenMoney(el, from, to, pre = ''){
   requestAnimationFrame(step); setTimeout(() => { el.textContent = pre + money(to); }, D + 80);
   el.animate([{ transform: 'scale(1.06)' }, { transform: 'none' }], { duration: 360, easing: EASE_OUT });
 }
+const gsGoTxt = () => gsCar().n === gsO.car ? `Mantener ${gsO.car} · ganas ${money(gsGain(gsO))}` : `Cambiar a ${gsCar().n} · ganas ${money(gsGain(gsO))}`;
 function gsPickHtml(){
   const o = gsO, minFl = Math.min(...GS_CARS.map(c => c.fl));
-  return `<header class="gs-h"><div><h2>Generar guía</h2><p>#${o.id} · ${o.cli} · ${o.city}</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
+  return `<header class="gs-h"><div><h2>Torre Logística</h2><p>#${o.id} · antes de que el proveedor genere la guía</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
   <div class="gs-sum"><img src="productos/${prodImg(o)}.jpg" alt=""><div><b>${o.prod}</b><span>${o.dir}, ${o.city}</span></div><em>${money(o.amt)}<small>contra entrega</small></em></div>
-  <p class="gs-lb" data-city="${o.city}">Elige transportadora</p>
+  <p class="gs-lb" data-city="${o.city}">Transportadora</p>
   <div class="gs-cars" role="radiogroup">${GS_CARS.map((c, i) => `<button role="radio" aria-checked="${i === gsPick}" data-i="${i}">
-    <img class="lg${c.fit ? ' fit' : ''}" src="transportadoras/${c.lg}.png" alt=""><div><b>${c.n}</b><span>${c.rec ? '<em>Recomendada</em> · ' : ''}${c.d} · ${c.e}%</span></div>
+    <img class="lg${c.fit ? ' fit' : ''}" src="transportadoras/${c.lg}.png" alt=""><div><b>${c.n}</b><span>${c.n === o.car ? '<em>Asignada</em> · ' : ''}Tu tasa ${c.e} % · ${c.d}</span></div>
     <strong>${money(c.fl)}<small>${c.fl === minFl ? 'más barato' : '+' + money(c.fl - minFl)}</small></strong><i class="rd" aria-hidden="true"></i></button>`).join('')}</div>
   <div class="gs-cost" aria-live="polite">
     <div><span>Venta contra entrega</span><b>${money(o.amt)}</b></div>
@@ -4699,8 +4702,8 @@ function gsPickHtml(){
     <div class="tot"><span>Tu ganancia</span><b id="gsGain">${money(gsGain(o))}</b></div>
     <p class="gs-delta" id="gsDelta">${gsDeltaTxt()}</p>
   </div>
-  <button class="gs-go" id="gsGo"><span>Generar guía · ganas ${money(gsGain(o))}</span></button>
-  <p class="gs-note">Recogida hoy 3:00 p. m. · el flete se descuenta de tu wallet</p>`;
+  <button class="gs-go" id="gsGo"><span>${gsGoTxt()}</span></button>
+  <p class="gs-note">El proveedor genera la guía con esta transportadora · el flete se descuenta al despachar</p>`;
 }
 function barcode(code){
   const d = String(code).split('').map(Number); let x = 0, r = '';
@@ -4719,7 +4722,7 @@ function qr(code){
 }
 function gsLabel(){
   const o = gsO, c = gsCar(), g = `2400${o.id}`;
-  return `<header class="gs-h ok"><span class="gs-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><div><h2>Guía generada</h2><p>Imprímela y pégala en el paquete</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
+  return `<header class="gs-h ok"><span class="gs-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><div><h2>El proveedor generó la guía</h2><p>Sale hoy · envíasela a tu cliente</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
   <div class="lbl" role="img" aria-label="Guía ${g} de ${c.n}">
     <div class="lbl-top"><img class="lg${c.fit ? ' fit' : ''}" src="transportadoras/${c.lg}.png" alt=""><div><b>${c.n}</b><span>Mensajería · ${c.d}</span></div><em>Contra entrega</em></div>
     <div class="lbl-bc">${barcode(g)}</div>
@@ -4728,7 +4731,7 @@ function gsLabel(){
     <div class="lbl-row"><div><span>Remitente</span><b>Casa Laura Store</b></div><div><span>Recaudo</span><b>${money(o.amt)}</b></div><div><span>Peso</span><b>1 kg</b></div></div>
     <i class="lbl-shine" aria-hidden="true"></i>
   </div>
-  <div class="gs-acts"><button data-t="Descargar PDF"><i class="fi fi-rr-download"></i>Descargar PDF</button><button class="wa${o.waSent ? ' sent' : ''}" data-wa="1">${o.waSent ? '<i class="fi fi-rr-check"></i>Enviada al cliente' : WA_IC + 'Enviar al cliente'}</button></div>
+  <div class="gs-acts"><button data-t="Ver PDF de la guía"><i class="fi fi-rr-download"></i>Ver PDF</button><button class="wa${o.waSent ? ' sent' : ''}" data-wa="1">${o.waSent ? '<i class="fi fi-rr-check"></i>Enviada al cliente' : WA_IC + 'Enviar al cliente'}</button></div>
   <button class="gs-go" id="gsDone"><span>Listo</span></button>`;
 }
 function bindGs(){
@@ -4741,7 +4744,7 @@ function bindGs(){
     $('gsFlN').textContent = gsCar().n;
     const dl = $('gsDelta'); dl.textContent = gsDeltaTxt(); dl.classList.toggle('neg', gsCar().fl !== Math.min(...GS_CARS.map(c => c.fl)));
     tweenMoney($('gsFl'), fl0, gsCar().fl, '−'); tweenMoney($('gsGain'), g0, gsGain(gsO));
-    $('gsGo').querySelector('span').textContent = `Generar guía · ganas ${money(gsGain(gsO))}`;
+    $('gsGo').querySelector('span').textContent = gsGoTxt();
   });
   B.querySelectorAll('.gs-acts button').forEach(b => b.onclick = () => b.dataset.wa ? waSend(gsO) : toast('dbToast', `${b.dataset.t}: pantalla por diseñar`));
   if ($('gsGo')) $('gsGo').onclick = gsGenerate;
@@ -4751,22 +4754,18 @@ function bindGs(){
 function gsGenerate(){
   const go = $('gsGo'); if (go.classList.contains('loading')) return;
   go.classList.add('loading');
-  const o = gsO, c = gsCar();
+  const o = gsO, c = gsCar(), same = c.n === o.car;
   later(() => {
-    o.car = c.n; o.guide = 1; o.last = 'Guía generada · recogida 3:00 p. m.'; o.when = 'ahora';
+    o.car = c.n; o.carMine = 1; o.last = 'Esperando guía del proveedor';
     const sh = $('gsSheet'), B = $('gsBody'), h0 = sh.offsetHeight;
-    const out = B.animate([{ opacity: 1, filter: 'blur(0px)', transform: 'none' }, { opacity: 0, filter: 'blur(6px)', transform: 'scale(.98)' }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
-    out.onfinish = () => {
-      B.innerHTML = gsLabel(); bindGs(); sh.classList.add('done');
-      out.cancel();
-      const h1 = sh.offsetHeight;
-      if (rm.matches) return;
-      sh.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 460, easing: EASE_IOS });
-      B.querySelector('.gs-h').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 60, easing: EASE_OUT, fill: 'backwards' });
-      B.querySelector('.lbl').animate([{ opacity: 0, transform: 'perspective(800px) translateY(28px) rotateX(14deg) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 120, easing: EASE_OUT, fill: 'backwards' });
-      [...B.querySelectorAll('.gs-acts, #gsDone')].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 320 + i * 60, easing: EASE_OUT, fill: 'backwards' }));
-    };
-  }, 900);
+    B.innerHTML = `<header class="gs-h ok"><span class="gs-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><div><h2>${same ? 'Transportadora confirmada' : 'Transportadora cambiada'}</h2><p>${c.n} · ganas ${money(gsGain(o))}</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
+      <div class="rk-steps"><div><i>1</i><span>El proveedor genera la guía con ${c.n}, normalmente en unas 24 h.</span></div><div><i>2</i><span>Te aviso apenas esté lista para que se la envíes a ${o.cli.split(' ')[0]} por WhatsApp.</span></div><div><i>3</i><span>Si pasan 48 h sin guía, abre un caso en CAS desde el pedido.</span></div></div>
+      <button class="gs-go" id="gsDone"><span>Listo</span></button>`;
+    bindGs(); sh.classList.add('done');
+    if (rm.matches) return;
+    sh.animate([{ height: h0 + 'px' }, { height: sh.offsetHeight + 'px' }], { duration: 460, easing: EASE_IOS });
+    [...B.children].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 60 + i * 70, easing: EASE_OUT, fill: 'backwards' }));
+  }, 700);
 }
 /* ---------- navegador in-app (SFSafariViewController) con la página de rastreo de la transportadora ---------- */
 function sfvPage(o, w){
@@ -5827,8 +5826,8 @@ function jobStep(n){
   if (n === P.novDet) { dbTab('nov'); return openOrder(48311); }
   if (n >= P.ordDesp && n <= P.gsDone) {
     const o = ord(48321);
-    if (n === P.gsDone) { o.car = GS_CARS[0].n; o.guide = 1; o.last = 'Guía generada · recogida 3:00 p. m.'; o.when = 'ahora'; }
-    else { o.car = 'Por asignar'; o.guide = 0; o.last = 'Esperando guía'; o.when = 'hace 30 min'; o.waSent = 0; }
+    if (n === P.gsDone) { o.car = GS_CARS[0].n; o.guide = 1; o.last = 'El proveedor generó la guía · recogida 3:00 p. m.'; o.when = 'ahora'; }
+    else { o.car = 'Envía'; o.carMine = 0; o.guide = 0; o.last = 'Esperando guía del proveedor'; o.when = 'hace 30 h'; o.waSent = 0; }
     dbTab('ord', 'desp'); if (n === P.ordDesp) return;
     openOrder(o.id); if (n === P.ordDet) return;
     return openGuide(o, n === P.gsDone);
@@ -5905,7 +5904,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v51';
+const APP_V = 'v52';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
