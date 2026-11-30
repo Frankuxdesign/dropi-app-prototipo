@@ -3454,6 +3454,10 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 #ordView .od-tt .wl-back{flex:none;width:36px;height:41px;margin-left:-10px;justify-content:center;color:#fff}
 #ordView .od-tt .wl-back[hidden]{display:none}
 #ordView .od-tt .wl-back svg{width:28px;height:28px;stroke-width:2.6}
+
+/* v69 · sin subtítulo bajo el título en Pedidos, Novedades y Catálogo */
+#ordView .od-head>p,#catView .az-top>p{display:none}
+#ordView .od-head .od-search,#catView .az-top .az-search{margin-top:12px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3944,7 +3948,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
           <section class="od" id="rkView" aria-label="Pedidos en riesgo">
             <div class="od-scroll" id="rkScroll">
               <div class="hd-or"><button class="wl-back" id="rkBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-              <header class="od-head"><h1>En riesgo</h1><p id="rkSub">Despacho de mañana · según Huella Digital</p></header></div>
+              <header class="od-head"><h1>En riesgo</h1></header></div>
               <div id="rkBody"></div>
             </div>
             <div class="rk-foot" id="rkFoot"></div>
@@ -5827,8 +5831,7 @@ function rkRowPick(r, i){
     <div class="rd-seg" role="radiogroup" aria-label="Qué hacer con el pedido de ${n}">
       <button role="radio" data-v="1" aria-checked="${c}">Confirmar${rkSug(r) ? '<small>Sugerido</small>' : ''}</button>
       <button role="radio" data-v="0" aria-checked="${!c}">Despachar${rkSug(r) ? '' : '<small>Sugerido</small>'}</button>
-    </div>
-    <p class="rd-cons">${c ? `Queda en Por confirmar: el proveedor no lo ve hasta que ${n} responda` : 'Pasa a Pendiente ahora y sale en el despacho de mañana'}</p></li>`;
+    </div></li>`;
 }
 function rkRowTrack(r){
   const st = rkSt[r.id], n = r.cli.split(' ')[0], top = `<div class="rd-top"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span></div><strong>${money(r.amt)}</strong></div>`;
@@ -5849,7 +5852,6 @@ function rkRowTrack(r){
 function renderRisk(){
   const B = $('rkBody'), F = $('rkFoot');
   if (!rkDone) {
-    $('rkSub').textContent = 'Despacho de mañana · según Huella Digital';
     B.innerHTML = `<p class="rk-lead">Decide pedido por pedido: confirmas con el cliente los que te generan duda y despachas el resto.</p>
       <div class="rd-sum" aria-live="polite">
         <div><span><i class="c"></i>Confirmar con el cliente</span><b id="rdC">${rkN()} · ${money(rkSum())}</b></div>
@@ -5860,7 +5862,6 @@ function renderRisk(){
   } else {
     const L = RISK.filter((r, i) => rkSel[i] || rkSt[r.id]), sec = (t, list) => list.length ? `<p class="od-cap">${t} · ${list.length}</p><ul class="rd-list">${list.map(rkRowTrack).join('')}</ul>` : '';
     const by = k => L.filter(r => (rkSt[r.id] || 'todo') === k), conf = by('link').concat(by('chat'));
-    $('rkSub').textContent = `${conf.length + by('disp').length} listos para mañana · ${by('wait').length} esperando`;
     B.innerHTML = sec('Por enviar', by('todo')) + sec(rkCut ? 'Sin respuesta' : 'Esperando respuesta', by('wait')) + sec('Confirmados', conf) + sec('Despachados sin confirmar', by('disp')) + sec('Cancelados', by('cancel')) +
       `<div class="db-card rk-how"><p>Cómo se entera Dropi</p>
         <div><i>1</i><span>Si confirma en el link, el pedido pasa solo a Pendiente.</span></div>
@@ -6474,7 +6475,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v68';
+const APP_V = 'v69';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
