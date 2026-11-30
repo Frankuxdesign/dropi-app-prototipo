@@ -3502,7 +3502,7 @@ const P = { qr: 1, ficha: 2, confirmar: 3, descarga: 4, abrir: 5, bienvenida: 6,
 /* ---------- un flujo por JTBD: ?job=empezar|operacion|riesgo|novedades|despachar|productos|plata|avisos ---------- */
 const JOBS = {
   empezar:   { n: 1, t: 'Empezar a usar la app', c: 'Cuando me entero de que Dropi tiene app', q: 'quiero instalarla y entrar a mi negocio en minutos', p: 'para manejar mi operación desde el celular',
-               tp: [['Afiche con QR'], ['App Store'], ['App Dropi']], kpi: '% de quienes escanean el QR que llegan al Inicio el mismo día', steps: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+               tp: [['Afiche con QR'], ['App Store'], ['App Dropi']], kpi: '% de quienes escanean el QR que llegan al Inicio el mismo día', steps: [1, 2, 3, 4, 5, 7, 8, 9] },
   operacion: { n: 2, t: 'Saber cómo va mi operación', c: 'Cuando reviso mi negocio', q: 'quiero ver de un vistazo mi efectividad, devoluciones, tiempo de entrega y lo que tengo por recaudar', p: 'para saber si voy bien y dónde actuar',
                tp: [['Inicio · Tu operación'], ['Detalle de cada métrica']], kpi: '% de vendedores que tocan una métrica y llegan a la acción', steps: [12, 13, 14, 15, 16] },
   riesgo:    { n: 3, t: 'Proteger pedidos que podrían devolverse', c: 'Cuando un pedido podría devolverse', q: 'quiero enterarme a tiempo y confirmarlo con el cliente', p: 'para no perder el flete',
@@ -3522,7 +3522,7 @@ const JOBS = {
 const APP = document.documentElement.classList.contains('app');
 const JOB_ID = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'empezar' : /flujo=2/.test(location.search) ? 'avisos' : 'operacion');
 const JOB = JOBS[JOB_ID] && JOBS[JOB_ID].steps ? JOBS[JOB_ID] : JOBS.operacion;
-const FL = APP ? [5, 6, 7, 8, 9, 10, 11] : JOB.steps;
+const FL = APP ? [5, 7, 8, 9, 10, 11] : JOB.steps;
 const LO = FL[0], HI = FL[FL.length - 1];
 const jobOf = n => Object.keys(JOBS).find(k => JOBS[k].steps && JOBS[k].steps.includes(n));
 const jobUrl = (id, n) => 'appstore.html?job=' + id + '#paso=' + n;
@@ -3791,7 +3791,7 @@ function openApp(fromEl){
   splash.classList.add('on');
   later(() => bot.classList.add('zr-play'), 1050);
   // en la app del celular el splash lleva directo a Iniciar sesión; en el prototipo de escritorio, a la bienvenida
-  later(() => { if (document.documentElement.classList.contains('app')) { showOnboarding(true); obGo(2); openAuth('login', false); } else showOnboarding(false); }, 2900);
+  later(() => { showOnboarding(true); obGo(2); openAuth('login', false); }, 2900);   // sin onboarding: del splash directo a iniciar sesión
 }
 function showOnboarding(instant){
   obGo(0);
@@ -5561,7 +5561,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v34';
+const APP_V = 'v35';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
