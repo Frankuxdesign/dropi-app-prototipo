@@ -2961,6 +2961,26 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 .notes.biz li{background:linear-gradient(180deg,#FFE1CC,#FFD0AE);color:#3D2414}
 .notes li:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
 @media (prefers-reduced-motion:reduce){.notes li{transition:none}}
+
+/* ===== ficha en acordeón: una sección abierta a la vez ===== */
+.ficha{gap:8px;overflow-x:hidden;justify-content:center}
+.acc{border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.acc summary{list-style:none;display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{font-size:16px;line-height:1;display:flex;color:#CC4F01}
+.acc summary span{flex:1}
+.acc summary em{font-style:normal;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;display:grid;place-items:center;background:#F4F5F9;font-size:12px;font-weight:600;color:var(--muted)}
+.acc summary::after{content:"";width:7px;height:7px;margin:0 2px 4px 4px;border-right:2px solid #858EA6;border-bottom:2px solid #858EA6;transform:rotate(45deg);transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+.acc[open] summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+.acc summary:hover{background:#FAFBFC}
+.acc summary:focus-visible{outline:2px solid #FF6102;outline-offset:-2px;border-radius:16px}
+.acc[open] summary{border-bottom:1px solid #EEF0F4}
+.acc .notes{padding:16px 14px 14px;gap:12px 10px}
+.acc .notes li{min-height:0;font-size:13px}
+.acc.fc-kpi ul{list-style:none;margin:0;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.acc[open]>ul{animation:accIn 220ms cubic-bezier(.23,1,.32,1)}
+@keyframes accIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.acc[open]>ul{animation:none}.acc summary::after{transition:none}}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3540,9 +3560,9 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
   </div>
 
   <aside class="ficha" aria-label="Ficha del JTBD">
-    <section class="fc-st"><h2>Objetivos de experiencia</h2><ul class="notes ux" id="fcUx"></ul></section>
-    <section class="fc-st"><h2>Objetivos de negocio</h2><ul class="notes biz" id="fcBiz"></ul></section>
-    <section class="fc fc-kpi"><h2><i class="fi fi-rr-target" aria-hidden="true"></i>KPIs</h2><ul id="fcKpi"></ul></section>
+    <details class="acc" name="ficha" open><summary><i class="fi fi-rr-smile" aria-hidden="true"></i><span>Objetivos de experiencia</span><em id="nUx"></em></summary><ul class="notes ux" id="fcUx"></ul></details>
+    <details class="acc" name="ficha"><summary><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i><span>Objetivos de negocio</span><em id="nBiz"></em></summary><ul class="notes biz" id="fcBiz"></ul></details>
+    <details class="acc fc-kpi" name="ficha"><summary><i class="fi fi-rr-target" aria-hidden="true"></i><span>KPIs</span><em id="nKpi"></em></summary><ul id="fcKpi"></ul></details>
   </aside>
 </div>
 
@@ -3672,6 +3692,9 @@ $('pbMore').textContent = JOB.pb[4];
 $('flowText').innerHTML = [['Cuando', JOB.c], ['Quiero', JOB.q], ['Para', JOB.p]].map(([k, v]) => `<dt>${k}</dt><dd>${cap(v)}</dd>`).join('');
 $('fcUx').innerHTML = JOB.ux.map(x => `<li>${x}</li>`).join('');
 $('fcBiz').innerHTML = JOB.biz.map(x => `<li>${x}</li>`).join('');
+$('nUx').textContent = JOB.ux.length; $('nBiz').textContent = JOB.biz.length; $('nKpi').textContent = JOB.kpi.length;
+// acordeón: solo una sección abierta a la vez (respaldo para navegadores sin <details name>)
+document.querySelectorAll('.ficha .acc').forEach(d => d.addEventListener('toggle', () => { if (d.open) document.querySelectorAll('.ficha .acc').forEach(x => { if (x !== d) x.open = false; }); }));
 $('fcKpi').innerHTML = JOB.kpi.map(([d, k, m]) => `<li><span class="dir ${d}" aria-label="${d === 'up' ? 'Subir' : 'Bajar'}">${d === 'up' ? '↑' : '↓'}</span><span><b>${k}</b><small>${m}</small></span></li>`).join('');
 document.title = JOB.t + ' · DropiAPP';
 const stepsEl = $('steps');
@@ -5709,7 +5732,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v39';
+const APP_V = 'v40';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
