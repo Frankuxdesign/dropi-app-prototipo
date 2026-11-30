@@ -3686,9 +3686,10 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 #dash .oc.ent .oc-p,#dash .oc.dev .oc-p{margin-top:0}
 .oc-tm{display:inline-flex;align-items:center;gap:2px;font-size:12px;color:#858EA6}
 .oc-tm .oc-cv{margin:0 -4px 0 0}
-.bav .disc .bav-ph{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.7);transform-origin:50% 36%}
-#dash .db-head.hd .bav .ring,.dn-stack .bav .ring{padding:0}
-.bav .ring{padding:2px}
+.bav .disc .bav-ph{width:100%;height:100%;object-fit:cover}
+.bav .ring{padding:0!important;background:none!important}
+.bav .ring{position:relative}
+.bav .ring::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(31,36,51,.12);pointer-events:none}   /* sin anillo de color: la foto llena el círculo */
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -6825,7 +6826,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v98';
+const APP_V = 'v99';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
