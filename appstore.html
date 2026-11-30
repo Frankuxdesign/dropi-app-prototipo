@@ -3607,6 +3607,20 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .rp-empty{margin:24px 8px;text-align:center;font-size:14px;color:#69738C}
 .rp-tx .rd-why{display:block;width:max-content;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rp-tx .rd-why .fi{display:inline-flex;vertical-align:-1px;margin-right:3px}
+
+/* v89 · Contexto antes de decidir y pestañas con cantidad + monto separados */
+.rk-ctx{margin:2px 4px 14px}
+.rk-ctx h2{margin:0;font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.01em;color:#1F2433}
+.rk-ctx p{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:#475066}
+.rk-ctx .rk-hint{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:600;color:#9A6B1F}
+.rk-ctx .rk-hint .fi{display:flex}
+.rk-tabs button{gap:2px;padding:8px 12px 9px}
+.rk-tabs .t{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#475066}
+.rk-tabs .t em{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;display:inline-grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:rgba(31,36,51,.08);color:#475066;font-variant-numeric:tabular-nums}
+.rk-tabs .m{font-size:12.5px;font-weight:500;color:#69738C;font-variant-numeric:tabular-nums}
+.rk-tabs [aria-selected="true"] .t{color:#1F2433}
+.rk-tabs [aria-selected="true"] .t em{background:#1F2433;color:#fff}
+.rk-tabs [aria-selected="true"] .m{color:#475066}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -6015,12 +6029,15 @@ function renderRisk(){
   const B = $('rkBody'), F = $('rkFoot');
   if (!rkDone) {
     const inTab = RISK.map((r, i) => [r, i]).filter(([r, i]) => rkSel[i] === (rkTab === 'c'));
-    B.innerHTML = `<div class="rk-tabs" role="tablist" aria-label="Qué hacer con los pedidos">
-        <button role="tab" data-t="c" aria-selected="${rkTab === 'c'}"><span>Confirmar con el cliente</span><b>${rkN()} · ${money(rkSum())}</b></button>
-        <button role="tab" data-t="d" aria-selected="${rkTab === 'd'}"><span>Despachar así</span><b>${RISK.length - rkN()} · ${money(rkDsp())}</b></button></div>
+    B.innerHTML = `<section class="rk-ctx"><h2>${RISK.length} pedidos de mañana podrían devolverse</h2>
+        <p>Confírmalos por WhatsApp: si el cliente no responde, no sale y no pagas flete. Si despachas y lo rechaza, pagas ida y vuelta.</p>
+        <p class="rk-hint"><i class="fi fi-rr-fingerprint" aria-hidden="true"></i>Huella Digital ya sugirió qué hacer con cada uno</p></section>
+      <div class="rk-tabs" role="tablist" aria-label="Qué hacer con los pedidos">
+        <button role="tab" data-t="c" aria-selected="${rkTab === 'c'}"><span class="t">Confirmar<em>${rkN()}</em></span><span class="m">${money(rkSum())}</span></button>
+        <button role="tab" data-t="d" aria-selected="${rkTab === 'd'}"><span class="t">Despachar<em>${RISK.length - rkN()}</em></span><span class="m">${money(rkDsp())}</span></button></div>
       ${inTab.length ? `<ul class="rd-list" aria-label="${rkTab === 'c' ? 'Pedidos para confirmar' : 'Pedidos para despachar'}">${inTab.map(([r, i]) => rkRowPick(r, i)).join('')}</ul>`
         : `<p class="rp-empty">${rkTab === 'c' ? 'No vas a confirmar ningún pedido.' : 'Ningún pedido sale sin confirmar.'}</p>`}
-      <p class="rd-info">Si despachas y el cliente rechaza la entrega, pagas flete de ida y vuelta. Confirmar antes evita ese costo.</p>`;
+`;
     F.innerHTML = `<button class="gs-go" id="rkGo"><span>${rkGoTxt()}</span></button>`;
   } else {
     const L = RISK.filter((r, i) => rkSel[i] || rkSt[r.id]), sec = (t, list, mini) => list.length ? `<p class="od-cap">${t} · ${list.length}</p><ul class="${mini ? 'rm-list' : 'rd-list'}">${list.map(rkRowTrack).join('')}</ul>` : '';
@@ -6702,7 +6719,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v88';
+const APP_V = 'v89';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
