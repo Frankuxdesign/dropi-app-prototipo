@@ -3314,6 +3314,25 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .cd-chip.on b{color:#C2410C}
 .cd-who{margin-top:12px}
 .cd-link{all:unset;cursor:pointer;color:#C2410C;font-weight:700}
+
+/* v63 · Confirmar en riesgo desde el WhatsApp personal: cola uno por uno */
+.rk-fp.wa{background:#25D366;box-shadow:0 6px 14px -6px rgba(37,211,102,.7)}
+.rk-fp.wa .wa-ic{width:20px;height:20px;fill:#fff}
+.rq-bar{height:4px;margin:2px 2px 12px;border-radius:2px;background:rgba(31,36,51,.08);overflow:hidden}
+.rq-bar i{display:block;height:100%;border-radius:2px;background:#25D366;transition:width 400ms cubic-bezier(.23,1,.32,1)}
+.rq-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rq-list li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:20px;background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(31,36,51,.08)}
+.rq-list img{flex:none;width:44px;height:44px;border-radius:10px;object-fit:cover}
+.rq-list li>div{flex:1;min-width:0}
+.rq-list b{display:block;font-size:14px;font-weight:600;color:#1F2433;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq-list span{display:block;margin-top:2px;font-size:12.5px;color:#69738C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq-list em{font-style:normal;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.rq-list em.ok{color:#078560}
+.rq-list em.wait{color:#69738C}
+.rq-list strong{flex:none;margin-right:6px;font-size:14px;font-weight:700;color:#1F2433}
+.rq-go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#25D366;color:#0B2E1F;font-size:13.5px;font-weight:700;transition:transform 160ms ease-out}
+.rq-go .wa-ic{width:16px;height:16px;fill:#0B2E1F}
+.rq-go:active{transform:scale(.96)}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3927,8 +3946,8 @@ const STEPS = [
   ['Pedidos estancados', 'Dónde están detenidos y cómo moverlos'],
   ['Ganancia por cobrar', 'Se paga el mismo día de la entrega'],
   ['Aviso en el Inicio', 'Acceso rápido «En riesgo» con 4 pedidos'],
-  ['Elegir a quién confirmar', 'Dropi les escribe por WhatsApp'],
-  ['Mensajes enviados', 'Qué pasa si confirman o no'],
+  ['Elegir a quién confirmar', 'Les escribes desde tu WhatsApp'],
+  ['Enviar uno por uno', 'Mensaje listo en tu WhatsApp; ves quién confirmó'],
   ['Novedades', 'Las 2 entregas por resolver'],
   ['Detalle de la novedad', 'Qué pasó y cómo resolverla'],
   ['Pendientes del proveedor', 'Pedidos esperando que el proveedor genere la guía'],
@@ -3972,7 +3991,7 @@ const JOBS = {
     biz: ['Menos órdenes estancadas: hoy no hay alertas por tiempo en un estado', 'Proteger la 1.ª orden: si falla, deserta el 80–90 %', '10x usuarios activos en la app, sin mecánicas de presión'],
     kpi: [['dn', '% de órdenes con más de 48 h sin cambio de estado', 'Es cuando se abre el CAS'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Con Huella Digital'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
     tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
-    steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Confirmar pedidos en riesgo', 'Dropi les escribe por WhatsApp'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
+    steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Confirmar pedidos en riesgo', 'Les escribes desde tu WhatsApp'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
   novedad: { n: 2, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
     pb: ['33,2 %', 's', 'Señal · encuesta n = 5.411', 'pidió resolver novedades desde el celular; en 2 de 3 llamadas la novedad se pierde y el pedido vuelve.', 'Hoy se rescata el 15,4 % de las novedades en Colombia; cada devolución es flete perdido.'],
     sol: 'Novedades con qué pasó y cuánto tiempo queda, llamar al cliente y corregir la dirección pidiéndole el dato por WhatsApp.',
@@ -5631,7 +5650,8 @@ const RISK = [
 let rkSel = RISK.map(() => true), rkDone = false;
 const rkSum = () => RISK.reduce((a, r, i) => a + (rkSel[i] ? r.amt : 0), 0);
 const rkN = () => rkSel.filter(Boolean).length;
-const rkGoTxt = () => rkN() ? `Confirmar ${rkN() === RISK.length ? 'los ' + rkN() : rkN()} por WhatsApp` : 'Elige al menos un pedido';
+const rkGoTxt = () => rkN() ? `Escribirles por WhatsApp (${rkN()})` : 'Elige al menos un pedido';
+let rkSt = {};   // id → 'wait' | 'ok'
 function rkPickHtml(){
   return `<header class="gs-h"><span class="rk-fp" aria-hidden="true"><i class="fi fi-rr-fingerprint"></i></span><div><h2>Confirmar en riesgo</h2><p>Según Huella Digital · despacho de mañana</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
   <div class="rk-hero"><span>Puedes proteger</span><b id="rkSum">${money(rkSum())}</b><small>Si el comprador no confirma, el pedido no sale y no pagas flete de ida ni de vuelta.</small></div>
@@ -5639,16 +5659,33 @@ function rkPickHtml(){
     <img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span><em class="rk-why"><i class="fi fi-rr-fingerprint"></i>${r.h}</em></div>
     <strong>${money(r.amt)}</strong><i class="rk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></button></li>`).join('')}</ul>
   <button class="gs-go" id="rkGo"><span>${rkGoTxt()}</span></button>
-  <p class="gs-note">Les escribo desde tu número de negocio · responden con un toque</p>`;
+  <p class="gs-note">Desde tu WhatsApp, uno por uno, con el mensaje listo</p>`;
 }
+const rkMsg = r => `Hola ${r.cli.split(' ')[0]} 👋 Te escribimos de ${biz().name || 'la tienda'}. Tu pedido #${r.id} (${r.prod}, ${money(r.amt)} contra entrega) sale mañana hacia ${r.city}.
+
+¿Nos confirmas que lo recibes y pagas al llegar? Respóndenos:
+✅ SÍ para despacharlo
+📍 DIRECCIÓN si cambió
+❌ NO si ya no lo quieres
+
+¡Gracias! 🙌`;
 function rkDoneHtml(){
-  const n = rkN();
-  return `<header class="gs-h"><span class="gs-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h2>${n} ${n === 1 ? 'mensaje enviado' : 'mensajes enviados'}</h2><p>Te aviso apenas respondan</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
-  <div class="rk-wa"><div class="rk-wa-top"><span class="av">${esc((biz().name || "T")[0])}</span><div><b>${esc(biz().name || 'Tu tienda')}</b><span>Cuenta de empresa</span></div></div>
-    <p class="rk-bub">Hola ${RISK.find((r, i) => rkSel[i]).cli.split(' ')[0]} 👋 Tu <b>${RISK.find((r, i) => rkSel[i]).prod}</b> sale mañana. ¿Confirmas que lo recibes y pagas contra entrega?<span class="rk-tm">9:41 <i>✓✓</i></span></p>
-    <div class="rk-qr"><span>Sí, lo recibo</span><span>Cambiar dirección</span><span>Cancelar</span></div></div>
-  <div class="rk-steps"><div><i>1</i><span>Si confirma, sale en la ruta de mañana.</span></div><div><i>2</i><span>Si no responde en 12 h, lo retengo y no pagas flete.</span></div></div>
-  <button class="gs-go" id="rkOk"><span>Listo</span></button>`;
+  const sel = RISK.filter((r, i) => rkSel[i]), sent = sel.filter(r => rkSt[r.id]).length, ok = sel.filter(r => rkSt[r.id] === 'ok').length, all = sent === sel.length;
+  const row = r => { const st = rkSt[r.id], n = r.cli.split(' ')[0];
+    return `<li class="${st || ''}"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b>
+      <span>${st === 'ok' ? `<em class="ok"><i class="fi fi-rr-check"></i>Confirmó · sale mañana</em>` : st === 'wait' ? `<em class="wait">Enviado · esperando a ${n}…</em>` : esc(r.prod)}</span></div>
+      ${st ? `<strong>${money(r.amt)}</strong>` : `<button class="rq-go" data-id="${r.id}" aria-label="Escribir a ${esc(r.cli)} por WhatsApp">${WA_IC}Enviar</button>`}</li>`; };
+  return `<header class="gs-h"><span class="${all ? 'gs-ck' : 'rk-fp wa'}" aria-hidden="true">${all ? '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : WA_IC}</span><div><h2>${all ? 'Mensajes enviados' : 'Confirmar pedidos'}</h2><p>Desde tu número · ${sent} de ${sel.length} enviados</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
+  <div class="rq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${sel.length}" aria-valuenow="${sent}"><i style="width:${sent / sel.length * 100}%"></i></div>
+  <ul class="rq-list">${sel.map(row).join('')}</ul>
+  <div class="rk-steps"><div><i>1</i><span>Si confirma, sale en la ruta de mañana.</span></div><div><i>2</i><span>Si no responde en 12 h, lo retenemos y no pagas flete.</span></div></div>
+  <button class="gs-go${sent ? '' : ' off'}" id="rkOk"><span>${ok ? `Listo · ${ok} confirmado${ok > 1 ? 's' : ''}` : 'Listo'}</span></button>`;
+}
+function rkWa(id){
+  const r = RISK.find(x => x.id === id), o = { cli: r.cli, tel: (ORDERS.find(x => x.id === id) || {}).tel || '300 555 0100' };
+  waCompose({ o, title: 'Confirmar pedido', ctx: `${r.h}. Pídele que confirme antes de que salga y evitas pagar flete de ida y vuelta.`, msg: rkMsg(r),
+    back: () => { $('gsBody').innerHTML = rkDoneHtml(); bindRisk(); },
+    sent: () => { rkSt[id] = 'wait'; later(() => { rkSt[id] = 'ok'; if ($('rkOk') && $('gsSheet').classList.contains('on')) { $('gsBody').innerHTML = rkDoneHtml(); bindRisk(); } }, 2600); } });
 }
 function openRisk(){
   const sh = $('gsSheet'); sh.classList.remove('done');
@@ -5665,6 +5702,7 @@ function bindRisk(){
   });
   if ($('rkGo')) $('rkGo').onclick = rkSend;
   if ($('rkOk')) $('rkOk').onclick = closeGuide;
+  B.querySelectorAll('.rq-go').forEach(b => b.onclick = () => rkWa(+b.dataset.id));
 }
 function rkSend(){
   const go = $('rkGo'); if (!rkN() || go.classList.contains('loading')) return;
@@ -6218,7 +6256,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v62';
+const APP_V = 'v63';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
