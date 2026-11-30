@@ -3201,6 +3201,9 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
 .ol-m small{font-size:12px;line-height:17px;color:#858EA6}
 .ol-m small.hot{color:#AB8036;font-weight:600}
 .ol-m small.hot.x{color:#AD4B4C}
+
+/* v55: portada sin flechas — dos columnas */
+.vb-hd,.vb-row,.is-cover .vb-hd,.is-cover .vb-row{grid-template-columns:1fr 190px;gap:20px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3216,11 +3219,11 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
     <p class="jb-lead" id="flowText"></p>
     <div class="cover" id="cover" hidden>
       <div class="vb" role="table" aria-label="Qué gana el dropshipper y qué gana Dropi">
-        <div class="vb-hd" role="row"><span role="columnheader"><i class="fi fi-rr-user" aria-hidden="true"></i>El dropshipper gana</span><span aria-hidden="true"></span><span role="columnheader"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Dropi gana</span></div>
-        <div class="vb-row" role="row"><div role="cell"><b>Entra desde su país</b><span class="ev d">48 % de lo instalado está fuera de Colombia</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>3x</b><span>tiempo de uso fuera de Colombia</span></div></div>
-        <div class="vb-row" role="row"><div role="cell"><b>Sigue y resuelve sus pedidos desde el celular</b><span class="ev s">61 % lo pidió en la encuesta</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>+</b><span>pedidos entregados al mes de uso</span></div></div>
-        <div class="vb-row" role="row"><div role="cell"><b>Sabe qué atender hoy</b><span class="ev h">1 de 3 llamadas: pierde el control con el volumen</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>10x</b><span>usuarios activos en la app</span></div></div>
-        <div class="vb-row" role="row"><div role="cell"><b>Ve cuánto gana de verdad</b><span class="ev s">2 de 3 llamadas: vender con ganancia cuesta</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>↑</b><span>ganancia por seller y retención</span></div></div>
+        <div class="vb-hd" role="row"><span role="columnheader"><i class="fi fi-rr-user" aria-hidden="true"></i>El dropshipper gana</span><span role="columnheader"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Dropi gana</span></div>
+        <div class="vb-row" role="row"><div role="cell"><b>Entra desde su país</b><span class="ev d">48 % de lo instalado está fuera de Colombia</span></div><div class="vb-out" role="cell"><b>3x</b><span>tiempo de uso fuera de Colombia</span></div></div>
+        <div class="vb-row" role="row"><div role="cell"><b>Sigue y resuelve sus pedidos desde el celular</b><span class="ev s">61 % lo pidió en la encuesta</span></div><div class="vb-out" role="cell"><b>+</b><span>pedidos entregados al mes de uso</span></div></div>
+        <div class="vb-row" role="row"><div role="cell"><b>Sabe qué atender hoy</b><span class="ev h">1 de 3 llamadas: pierde el control con el volumen</span></div><div class="vb-out" role="cell"><b>10x</b><span>usuarios activos en la app</span></div></div>
+        <div class="vb-row" role="row"><div role="cell"><b>Ve cuánto gana de verdad</b><span class="ev s">2 de 3 llamadas: vender con ganancia cuesta</span></div><div class="vb-out" role="cell"><b>↑</b><span>ganancia por seller y retención</span></div></div>
       </div>
       <p class="vb-ns"><b>North Star: la ganancia real del dropshipper.</b> Si su 1.ª orden se entrega, 60 % sigue vendiendo; si se devuelve, 20 %.</p>
       <p class="vb-foot"><span class="ev d">Dato</span><span class="ev s">Señal</span><span class="ev h">Hipótesis</span>Fuentes: Play Console, Userpilot (n = 5.411), llamadas y Confluence</p>
@@ -5987,7 +5990,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v54';
+const APP_V = 'v55';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
