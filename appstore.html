@@ -3057,6 +3057,40 @@ html:not(.app) .stage{animation:heroUp 800ms var(--ease-out) 120ms both}
 html:not(.app) .device{filter:drop-shadow(0 40px 60px rgba(29,29,31,.18))}
 @media (prefers-reduced-motion:reduce){html:not(.app) .jb>*,html:not(.app) .jb-lead,html:not(.app) .ficha.in-panel .acc,html:not(.app) .stage{animation:heroFade 200ms ease both}}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
+
+/* ===== portada: titular del rediseño + cards de objetivos ===== */
+.cover{display:flex;flex-direction:column;gap:14px}
+.ficha.in-panel[hidden]{display:none}
+.is-cover .panel h1#flowTitle{font-size:56px}
+.is-cover .panel .jb-lead{margin-bottom:28px;color:#424245}
+.cv-card{padding:20px 22px;border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -18px rgba(29,29,31,.22)}
+.cv-card h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:17px;font-weight:600;letter-spacing:-.01em;color:#1D1D1F}
+.cv-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;line-height:1}
+.cv-ic i{display:flex}
+.cv-ux .cv-ic{background:#FFF1E8;color:#FF6102}
+.cv-biz .cv-ic{background:#E7F8F3;color:#078560}
+.cv-card ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.cv-card li b{display:block;font-size:14px;font-weight:600;color:#1D1D1F;letter-spacing:-.01em}
+.cv-card li span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:#86868B}
+.cv-mets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cv-mets div{display:flex;flex-direction:column;gap:4px}
+.cv-mets b{font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;font-size:40px;line-height:1;font-weight:700;letter-spacing:-.04em;background:linear-gradient(135deg,#FF6102,#FF3D01);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cv-mets span{font-size:13px;line-height:1.35;color:#424245}
+html:not(.app) .cv-card{animation:heroUp 640ms var(--ease-out) both}
+html:not(.app) .cv-card:nth-child(1){animation-delay:280ms}
+html:not(.app) .cv-card:nth-child(2){animation-delay:350ms}
+@media (prefers-reduced-motion:reduce){html:not(.app) .cv-card{animation:heroFade 200ms ease both}}
+
+.is-cover .app .panel{width:500px}
+.is-cover .jb{margin-bottom:14px;gap:8px}
+.is-cover .panel h1#flowTitle{font-size:52px}
+.is-cover .panel .jb-lead{font-size:19px;margin-bottom:22px}
+.is-cover .cover{gap:12px}
+.is-cover .cv-card{padding:18px 20px}
+.is-cover .cv-card h2{margin-bottom:12px}
+.is-cover .cv-card ul{gap:12px 22px}
+.is-cover .cv-mets b{font-size:36px}
+.panel h1#flowTitle,.panel .jb-lead{text-wrap:balance}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3070,6 +3104,25 @@ html:not(.app) .device{filter:drop-shadow(0 40px 60px rgba(29,29,31,.18))}
       <h1 id="flowTitle"></h1>
     </div>
     <p class="jb-lead" id="flowText"></p>
+    <div class="cover" id="cover" hidden>
+      <article class="cv-card cv-ux">
+        <h2><span class="cv-ic"><i class="fi fi-rr-smile" aria-hidden="true"></i></span>Objetivos de experiencia</h2>
+        <ul>
+          <li><b>Entrar desde cualquier país</b><span>Con la misma cuenta de la web</span></li>
+          <li><b>Operar antes que mirar</b><span>Seguir pedidos y resolver novedades en un toque</span></li>
+          <li><b>Ganancia real, no solo ventas</b><span>Saber cuánto gana de verdad cada pedido</span></li>
+          <li><b>Avisos cuando el usuario quiera</b><span>Solo lo que elige recibir</span></li>
+        </ul>
+      </article>
+      <article class="cv-card cv-biz">
+        <h2><span class="cv-ic"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i></span>Objetivos de negocio</h2>
+        <div class="cv-mets">
+          <div><b>10x</b><span>usuarios activos en la app</span></div>
+          <div><b>3x</b><span>tiempo de uso fuera de Colombia</span></div>
+          <div><b>+</b><span>pedidos entregados al mes de uso</span></div>
+        </div>
+      </article>
+    </div>
     <div class="ficha in-panel" aria-label="Objetivos y KPIs">
       <details class="acc" name="ficha" open><summary><i class="fi fi-rr-smile" aria-hidden="true"></i><span>Objetivos de experiencia</span><em id="nUx"></em></summary><ul class="faq-l" id="fcUx"></ul></details>
       <details class="acc" name="ficha"><summary><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i><span>Objetivos de negocio</span><em id="nBiz"></em></summary><ul class="faq-l" id="fcBiz"></ul></details>
@@ -3683,6 +3736,9 @@ const P = { qr: 1, ficha: 2, confirmar: 3, descarga: 4, abrir: 5, bienvenida: 6,
   op: 12, opEf: 13, opDev: 14, opT: 15, wal: 16, rkHome: 17, rkPick: 18, rkDone: 19, novList: 20, novDet: 21, ordDesp: 22, ordDet: 23, gsPick: 24, gsDone: 25, cat: 26, pdp: 27, calc: 28, saldo: 29, nvHome: 30, addr: 31, ordTrans: 32, transDet: 33 };
 /* ---------- un flujo por JTBD: ?job=empezar|operacion|riesgo|novedades|despachar|productos|plata|avisos ---------- */
 const JOBS = {
+  portada: { n: 0, cover: true, t: 'Opera tu día desde la app', c: '', q: '', p: '',
+    lead: 'Ve qué pasa con cada pedido, resuélvelo en un toque y sabe cuánto ganas de verdad.',
+    ux: [], biz: [], kpi: [], steps: [9], ov: { 9: ['Inicio', 'La pantalla de inicio de la app'] } },
   ingresar: { n: 1, tab: 'Ingresar', t: 'Ingresar con mi cuenta local',
     pb: ['48 %', 'd', 'Dato · Play Console', 'de lo instalado en Android está fuera de Colombia, y quien tiene cuenta en otro país no puede entrar.', 'Fuera de Colombia se usa 3x menos: 1,2 min frente a 3,6 min por usuario activo.'],
     sol: 'Login con «País de tu cuenta»: entra con la misma cuenta de la web y llega directo al negocio de su país.',
@@ -3741,18 +3797,19 @@ const JOBS = {
 };
 const JOB_ALIAS = { empezar: 'ingresar', avisos: 'atender', riesgo: 'atender', negocios: 'atender', novedades: 'novedad', despachar: 'pedidos', operacion: 'ganancia', productos: 'ganancia', plata: 'ganancia' };
 const APP = document.documentElement.classList.contains('app');
-let JOB_ID = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'ingresar' : 'atender');
+let JOB_ID = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'ingresar' : 'portada');
 JOB_ID = JOB_ALIAS[JOB_ID] || JOB_ID;
-const JOB = JOBS[JOB_ID] || JOBS.atender;
+const JOB = JOBS[JOB_ID] || JOBS.portada;
 const FL = APP ? [5, 7, 8, 9, 10, 11] : JOB.steps;
 const LO = FL[0], HI = FL[FL.length - 1];
-const jobOf = n => Object.keys(JOBS).find(k => JOBS[k].steps.includes(n));
+const jobOf = n => Object.keys(JOBS).find(k => !JOBS[k].cover && JOBS[k].steps.includes(n));
 const jobUrl = (id, n) => 'appstore.html?job=' + id + '#paso=' + n;
 let AUTH0 = /modo=signup/.test(location.hash) ? 'signup' : 'login';   // en Acceso se entra por Iniciar sesión
-$('jbK').textContent = 'JTBD ' + JOB.n + ' de 5';
+$('jbK').textContent = JOB.cover ? 'Rediseño de la app Dropi' : 'JTBD ' + JOB.n + ' de 5';
 $('flowTitle').textContent = JOB.t;
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-$('flowText').innerHTML = `Cuando <b>${JOB.c}</b>, quiero <b>${JOB.q}</b>, para <b>${JOB.p}</b>.`;
+$('flowText').innerHTML = JOB.cover ? JOB.lead : `Cuando <b>${JOB.c}</b>, quiero <b>${JOB.q}</b>, para <b>${JOB.p}</b>.`;
+if (JOB.cover) { $('cover').hidden = false; document.querySelector('.ficha.in-panel').hidden = true; document.body.classList.add('is-cover'); }
 $('fcUx').innerHTML = JOB.ux.map(x => `<li>${x}</li>`).join('');
 $('fcBiz').innerHTML = JOB.biz.map(x => `<li>${x}</li>`).join('');
 $('nUx').textContent = JOB.ux.length; $('nBiz').textContent = JOB.biz.length; $('nKpi').textContent = JOB.kpi.length;
@@ -5795,7 +5852,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v45';
+const APP_V = 'v46';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {

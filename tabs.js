@@ -3,6 +3,7 @@
   if (document.documentElement.classList.contains('app')) return;   // modo app en el celular: sin barra de prototipos
   // una pestaña por JTBD (trabajo del vendedor); push, widget y agrupadas son puntos de contacto dentro de su trabajo
   var TABS = [
+    ['appstore.html?job=portada', 'Portada'],
     ['appstore.html?job=ingresar', 'Ingresar'],
     ['appstore.html?job=atender', 'Qué atender hoy'],
     ['appstore.html?job=novedad', 'Resolver novedades'],
@@ -13,7 +14,7 @@
   var H = 52;
   var here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
   if (here === 'appstore.html') {
-    var j = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'ingresar' : 'atender');
+    var j = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'ingresar' : 'portada');
     here += '?job=' + (ALIAS[j] || j);
   }
   // push, widget y agrupadas son puntos de contacto del JTBD 2
