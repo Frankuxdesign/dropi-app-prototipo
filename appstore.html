@@ -3913,8 +3913,8 @@ const JOBS = {
     ux: ['Entrar con la misma cuenta de la web, sin crear otra', 'Elegir su país sin adivinar dónde está la opción', 'Llegar al negocio correcto en menos de 1 minuto desde la descarga'],
     biz: ['3x el tiempo de uso fuera de Colombia (de 1,2 a 3,6 min)', '10x usuarios activos de la app', 'Activar a quienes ya la instalaron y no pudieron entrar'],
     kpi: [['up', '% de ingresos exitosos con cuenta de otro país', 'Sin línea base: contar los intentos'], ['dn', 'Tiempo desde la descarga hasta el Inicio', 'Meta: menos de 1 min'], ['up', '% de instalaciones que llegan al Inicio el primer día', 'Activación D1']],
-    tp: [['Afiche con QR'], ['App Store'], ['Login por país']],
-    steps: [1, 2, 3, 4, 5, 7, 8, 9], ov: { 7: ['Iniciar sesión con tu país', 'Elige el país de tu cuenta y entra'], 9: ['Inicio', 'Ya dentro de su negocio'] } },
+    tp: [['App Store'], ['Login']],
+    steps: [2, 3, 4, 5, 7, 8, 9], ov: { 2: ['Ficha en App Store', 'Busca Dropi y toca Obtener'], 7: ['Iniciar sesión', 'Con la misma cuenta de la web'], 9: ['Inicio', 'Ya dentro de su negocio'] } },
   atender: { n: 3, tab: 'Qué atender hoy', t: 'Priorizar qué atender hoy',
     pb: ['1 de 3', 'h', 'Hipótesis · llamadas', 'llamadas: con 10 pedidos al día el vendedor siente que pierde el control de lo pendiente.', '28,5 % pidió prevenir devoluciones; los avisos dividen opiniones (uno no los quiere, otro sí).'],
     sol: 'Inicio con lo pendiente y sus contadores, confirmar en un toque los pedidos en riesgo por WhatsApp y avisos solo si el usuario los activa.',
@@ -6069,7 +6069,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v56';
+const APP_V = 'v57';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
