@@ -3491,6 +3491,13 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .ch-bn span{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.75)}
 .ch-bn em{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-style:normal;font-size:13px;font-weight:700;color:#fff}
 .ch-bn em .fi{display:flex;font-size:12px}
+
+/* v72 · Enviar: solo botón redondo de WhatsApp */
+.rt-line{display:flex;align-items:center;gap:8px;margin-top:6px}
+.rt-line .rt-st{flex:1;margin:0 2px}
+.rq-go.rnd{position:relative;width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}
+.rq-go.rnd .wa-ic{width:18px;height:18px}
+.rq-go.rnd::before{content:"";position:absolute;inset:-4px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5879,14 +5886,9 @@ function rkRowTrack(r){
     <p class="rt-st wait"><i class="fi fi-rr-time-quarter-past" aria-hidden="true"></i>${rkCut ? `Sin respuesta · el corte es a las 6 p. m.` : `Enviado · si confirma en el link, Dropi lo registra`}</p>
     <div class="rt-act"><span>${rkCut ? '¿Qué hacemos?' : '¿Te respondió por chat?'}</span>
       <button data-id="${r.id}" data-a="${rkCut ? 'disp' : 'chat'}">${rkCut ? 'Despachar igual' : 'Confirmó'}</button><button data-id="${r.id}" data-a="cancel">${rkCut ? 'Cancelar' : 'Canceló'}</button></div></li>`;
-  return `<li class="rd-row rt">${top}<p class="rt-st"><i class="fi fi-rr-paper-plane" aria-hidden="true"></i>Por enviar · queda en Por confirmar</p>
-    <button class="rq-go wide" data-id="${r.id}">${WA_IC}Enviar a ${n} por WhatsApp</button></li>`;
+  return `<li class="rd-row rt">${top}<div class="rt-line"><p class="rt-st"><i class="fi fi-rr-paper-plane" aria-hidden="true"></i>Por enviar · queda en Por confirmar</p>
+    <button class="rq-go rnd" data-id="${r.id}" aria-label="Enviar a ${n} por WhatsApp">${WA_IC}</button></div></li>`;
 }
-/* Banner: confirmación automática con Chatea Pro (servicio oficial de Dropi) */
-const rkChatea = () => `<a class="ch-bn" href="https://chateapro.com/" target="_blank" rel="noopener">
-  <span class="ch-ic" aria-hidden="true"><i class="fi fi-rr-comment-alt"></i></span>
-  <div><small>Oficial de Dropi</small><b>Confirma en automático con Chatea Pro</b><span>Un agente de IA escribe a tus clientes por WhatsApp, registra su respuesta y te ahorra enviar uno por uno.</span>
-  <em>Conocer Chatea Pro<i class="fi fi-rr-arrow-up-right" aria-hidden="true"></i></em></div></a>`;
 function renderRisk(){
   const B = $('rkBody'), F = $('rkFoot');
   if (!rkDone) {
@@ -5900,7 +5902,7 @@ function renderRisk(){
   } else {
     const L = RISK.filter((r, i) => rkSel[i] || rkSt[r.id]), sec = (t, list) => list.length ? `<p class="od-cap">${t} · ${list.length}</p><ul class="rd-list">${list.map(rkRowTrack).join('')}</ul>` : '';
     const by = k => L.filter(r => (rkSt[r.id] || 'todo') === k), conf = by('link').concat(by('chat'));
-    B.innerHTML = sec('Por enviar', by('todo')) + rkChatea() + sec(rkCut ? 'Sin respuesta' : 'Esperando respuesta', by('wait')) + sec('Confirmados', conf) + sec('Despachados sin confirmar', by('disp')) + sec('Cancelados', by('cancel')) +
+    B.innerHTML = sec('Por enviar', by('todo')) + sec(rkCut ? 'Sin respuesta' : 'Esperando respuesta', by('wait')) + sec('Confirmados', conf) + sec('Despachados sin confirmar', by('disp')) + sec('Cancelados', by('cancel')) +
       `<div class="db-card rk-how"><p>Cómo se entera Dropi</p>
         <div><i>1</i><span>Si confirma en el link, el pedido pasa solo a Pendiente.</span></div>
         <div><i>2</i><span>Si te responde por chat, márcalo aquí.</span></div>
@@ -6513,7 +6515,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v71';
+const APP_V = 'v72';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
