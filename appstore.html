@@ -3438,6 +3438,16 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .cf-thx{margin-top:16px!important;margin-bottom:6px!important}
 .cf-sub{margin:0;text-align:center;font-size:15px;line-height:1.45;color:#475066}
 #iosBanner.tap{pointer-events:auto;cursor:pointer}
+
+/* v67 · internas: solo la flecha, antes del título */
+:is(#walView,#opView,#rkView) .hd-or{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:2px}
+:is(#walView,#opView,#rkView) .hd-or .wl-back{grid-row:1;width:36px;height:41px;margin-left:-10px;justify-content:center}
+:is(#walView,#opView,#rkView) .hd-or .wl-back svg{width:28px;height:28px;stroke-width:2.6}
+:is(#walView,#opView,#rkView) .hd-or .od-head{grid-column:2;grid-row:1}
+.odd-nav{justify-content:flex-start;gap:0}
+.odd-nav>button:first-child{padding:0 2px 0 4px}
+.odd-nav>button:first-child svg{width:28px;height:28px;stroke-width:2.6}
+.odd-nav span{position:static;transform:none;flex:1;min-width:0;margin:0;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3891,7 +3901,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
           <!-- Pedidos: lista con estado de cada pedido + detalle con línea de tiempo -->
           <section class="od" id="walView" aria-label="Wallet">
             <div class="od-scroll">
-              <div class="hd-or"><button class="wl-back" id="walBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Inicio</button>
+              <div class="hd-or"><button class="wl-back" id="walBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
               <header class="od-head"><h1>Wallet</h1><p>Casa Laura Store · <span class="live"><i></i>al día</span></p></header></div>
               <section class="db-card wl-bal">
                 <span class="lb">Saldo disponible</span>
@@ -3919,7 +3929,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
           <!-- Tu operación: detalle de cada métrica (JTBD 2) -->
           <section class="od" id="opView" aria-label="Detalle de tu operación">
             <div class="od-scroll">
-              <div class="hd-or"><button class="wl-back" id="opBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Inicio</button>
+              <div class="hd-or"><button class="wl-back" id="opBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
               <header class="od-head"><h1 id="opT">Tu operación</h1><p id="opP">Casa Laura Store</p></header></div>
               <div id="opBody"></div>
             </div>
@@ -3927,7 +3937,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
           <!-- En riesgo: decidir y seguir la confirmación de cada pedido -->
           <section class="od" id="rkView" aria-label="Pedidos en riesgo">
             <div class="od-scroll" id="rkScroll">
-              <div class="hd-or"><button class="wl-back" id="rkBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Inicio</button>
+              <div class="hd-or"><button class="wl-back" id="rkBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
               <header class="od-head"><h1>En riesgo</h1><p id="rkSub">Despacho de mañana · según Huella Digital</p></header></div>
               <div id="rkBody"></div>
             </div>
@@ -3946,7 +3956,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
             </div>
           </section>
           <section class="odd" id="catDet" aria-label="Detalle del producto">
-            <div class="odd-nav"><button id="cdBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Catálogo</button><span id="cdNavT"></span></div>
+            <div class="odd-nav"><button id="cdBack" aria-label="Volver a Catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span id="cdNavT"></span></div>
             <div class="odd-scroll" id="cdBody"></div>
             <div class="cd-foot"><button class="cd-sec" id="cdSave" data-t="Agregar a mi tienda"><i class="fi fi-rr-shop" aria-hidden="true"></i>A mi tienda</button><button class="cd-pri" id="cdSell" data-t="Crear pedido">Vender ahora</button></div>
           </section>
@@ -3964,12 +3974,12 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
             </div>
           </section>
           <section class="odd" id="ordDet" aria-label="Detalle del pedido">
-            <div class="odd-nav"><button id="oddBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Pedidos</button><span id="oddNavT"></span></div>
+            <div class="odd-nav"><button id="oddBack" aria-label="Volver a Pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span id="oddNavT"></span></div>
             <div class="odd-scroll" id="oddBody"></div>
           </section>
           <!-- Centro de notificaciones -->
           <section class="odd nc" id="ncView" aria-label="Centro de notificaciones">
-            <div class="odd-nav"><button id="ncBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Inicio</button><span>Notificaciones</span><button class="nc-gear" id="ncGear" aria-label="Configurar notificaciones"><i class="fi fi-rr-settings" aria-hidden="true"></i></button></div>
+            <div class="odd-nav"><button id="ncBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span>Notificaciones</span><button class="nc-gear" id="ncGear" aria-label="Configurar notificaciones"><i class="fi fi-rr-settings" aria-hidden="true"></i></button></div>
             <div class="odd-scroll" id="ncScroll">
               <button class="nc-push" id="ncPush" hidden><span class="ic"><i class="fi fi-rr-bell" aria-hidden="true"></i></span><span class="t"><b>Activa los avisos en tu iPhone</b><span>Te llegan aunque no tengas Dropi abierto.</span></span><span class="go">Activar</span></button>
               <div class="nc-chips" id="ncChips" role="tablist" aria-label="Filtrar notificaciones"></div>
@@ -6456,7 +6466,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v66';
+const APP_V = 'v67';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
