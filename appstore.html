@@ -3458,6 +3458,39 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 /* v69 · sin subtítulo bajo el título en Pedidos, Novedades y Catálogo */
 #ordView .od-head>p,#catView .az-top>p{display:none}
 #ordView .od-head .od-search,#catView .az-top .az-search{margin-top:12px}
+
+/* v70 · Cabecero único para internas: mismo alto, misma línea del título, flecha de 44×44 */
+:root{--hd-top:52px;--hd-x:16px}
+/* Flecha: 34px visibles, 44×44 táctiles; misma posición en todas */
+#dash .wl-back,#dash .odd-nav>button:first-child{position:relative;flex:none;width:34px;height:34px;padding:0;margin:0 2px 0 -8px;display:grid;place-items:center;color:#fff;transition:transform 140ms cubic-bezier(.23,1,.32,1),opacity 140ms ease}
+#dash .wl-back::before,#dash .odd-nav>button:first-child::before{content:"";position:absolute;inset:-5px}
+#dash .wl-back svg,#dash .odd-nav>button:first-child svg{width:26px;height:26px;stroke-width:2.6}
+#dash .wl-back:active,#dash .odd-nav>button:first-child:active{transform:scale(.9);opacity:.7}
+#dash .wl-back:focus-visible,#dash .odd-nav>button:first-child:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:10px}
+/* Título grande: misma línea de base con o sin flecha */
+#ordView .od-head,#catView .az-top,:is(#walView,#opView,#rkView) .hd-or{padding:var(--hd-top) 20px 14px}
+:is(#walView,#opView,#rkView) .hd-or{display:flex;align-items:center;gap:0;margin-bottom:14px}
+:is(#walView,#opView,#rkView) .hd-or .od-head{padding:0;margin:0}
+.od-tt{display:flex;align-items:center;gap:0;min-height:34px}
+#ordView .od-tt .wl-back{width:34px;height:34px;margin:0 2px 0 -8px}
+#ordView .od-head h1,#catView .az-top h1,:is(#walView,#opView,#rkView) .od-head h1{font-size:28px;line-height:34px;font-weight:800;letter-spacing:-.02em}
+/* Detalle (pedido, producto, notificaciones): barra compacta con la misma flecha y el título en la misma x */
+.odd-nav{height:calc(var(--hd-top) + 46px);padding:var(--hd-top) 20px 0;align-items:center}
+.odd-nav span{font-size:20px;line-height:26px;margin-left:0}
+#dash :is(#walView,#opView,#rkView,#ordView) .wl-back{width:34px;height:34px;margin:0 2px 0 -8px}
+#dash :is(#walView,#opView,#rkView,#ordView) .wl-back svg{width:26px;height:26px;stroke-width:2.6}
+
+/* v71 · Banner Chatea Pro en En riesgo */
+.ch-bn{display:flex;gap:12px;margin-top:12px;padding:14px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1F2433,#3A2A5C);box-shadow:0 10px 24px -14px rgba(31,36,51,.6);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.ch-bn:active{transform:scale(.98)}
+.ch-bn:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+.ch-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:20px}
+.ch-ic .fi{display:flex}
+.ch-bn small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FFB27A}
+.ch-bn b{display:block;margin-top:2px;font-size:15px;font-weight:700;line-height:1.3}
+.ch-bn span{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.75)}
+.ch-bn em{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-style:normal;font-size:13px;font-weight:700;color:#fff}
+.ch-bn em .fi{display:flex;font-size:12px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3912,7 +3945,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
           <section class="od" id="walView" aria-label="Wallet">
             <div class="od-scroll">
               <div class="hd-or"><button class="wl-back" id="walBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-              <header class="od-head"><h1>Wallet</h1><p>Casa Laura Store · <span class="live"><i></i>al día</span></p></header></div>
+              <header class="od-head"><h1>Wallet</h1></header></div>
               <section class="db-card wl-bal">
                 <span class="lb">Saldo disponible</span>
                 <div class="fin-amt"><b>$18.450</b><small>COP</small></div>
@@ -5670,7 +5703,7 @@ function openProduct(id){
   const ins = DP_INS[p.id], days = DAYS[p.city] || 2, revN = pdRevN(p), sellers = 8 + (pdSold(p) % 23 | 0);
   const rel = PRODUCTS.filter(x => x.id !== p.id && (x.cat === p.cat || x.hot)).slice(0, 6);
   const bars = [[5, 72], [4, 18], [3, 6], [2, 2], [1, 2]];
-  $('cdNavT').textContent = '';
+  $('cdNavT').textContent = p.n;
   $('cdBody').innerHTML = `${pdGallery(p)}
     <section class="pd-top">
       <div class="pd-bdg">${p.tag && p.tag[0] === 'hot' ? '<span class="hot"><i class="fi fi-rr-fire-flame-curved"></i>Más vendido</span>' : p.tag && p.tag[0] === 'new' ? '<span class="new">Nuevo</span>' : ''}${ins ? `<span class="ins"><img src="insignias/${ins}.png" alt="">${DP_INS_L[ins]}</span>` : ''}</div>
@@ -5849,6 +5882,11 @@ function rkRowTrack(r){
   return `<li class="rd-row rt">${top}<p class="rt-st"><i class="fi fi-rr-paper-plane" aria-hidden="true"></i>Por enviar · queda en Por confirmar</p>
     <button class="rq-go wide" data-id="${r.id}">${WA_IC}Enviar a ${n} por WhatsApp</button></li>`;
 }
+/* Banner: confirmación automática con Chatea Pro (servicio oficial de Dropi) */
+const rkChatea = () => `<a class="ch-bn" href="https://chateapro.com/" target="_blank" rel="noopener">
+  <span class="ch-ic" aria-hidden="true"><i class="fi fi-rr-comment-alt"></i></span>
+  <div><small>Oficial de Dropi</small><b>Confirma en automático con Chatea Pro</b><span>Un agente de IA escribe a tus clientes por WhatsApp, registra su respuesta y te ahorra enviar uno por uno.</span>
+  <em>Conocer Chatea Pro<i class="fi fi-rr-arrow-up-right" aria-hidden="true"></i></em></div></a>`;
 function renderRisk(){
   const B = $('rkBody'), F = $('rkFoot');
   if (!rkDone) {
@@ -5862,7 +5900,7 @@ function renderRisk(){
   } else {
     const L = RISK.filter((r, i) => rkSel[i] || rkSt[r.id]), sec = (t, list) => list.length ? `<p class="od-cap">${t} · ${list.length}</p><ul class="rd-list">${list.map(rkRowTrack).join('')}</ul>` : '';
     const by = k => L.filter(r => (rkSt[r.id] || 'todo') === k), conf = by('link').concat(by('chat'));
-    B.innerHTML = sec('Por enviar', by('todo')) + sec(rkCut ? 'Sin respuesta' : 'Esperando respuesta', by('wait')) + sec('Confirmados', conf) + sec('Despachados sin confirmar', by('disp')) + sec('Cancelados', by('cancel')) +
+    B.innerHTML = sec('Por enviar', by('todo')) + rkChatea() + sec(rkCut ? 'Sin respuesta' : 'Esperando respuesta', by('wait')) + sec('Confirmados', conf) + sec('Despachados sin confirmar', by('disp')) + sec('Cancelados', by('cancel')) +
       `<div class="db-card rk-how"><p>Cómo se entera Dropi</p>
         <div><i>1</i><span>Si confirma en el link, el pedido pasa solo a Pendiente.</span></div>
         <div><i>2</i><span>Si te responde por chat, márcalo aquí.</span></div>
@@ -6475,7 +6513,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v69';
+const APP_V = 'v71';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
