@@ -3571,6 +3571,13 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 /* v81 · aviso de tarea completada sin botones */
 .jt-card{padding-bottom:28px}
 .jt-done:focus{outline:none}
+
+/* v83 · Llamar al cliente */
+.cl-tip{margin-top:4px}
+.cl-go{text-decoration:none;background:#34C759;color:#fff;box-shadow:0 10px 24px -10px rgba(52,199,89,.8)}
+.cl-go span{display:flex;align-items:center;gap:8px}
+.cl-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#gsBody .wa-to .gs-x{margin-left:auto}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5009,11 +5016,11 @@ function openOrder(id){
   const o = ORDERS.find(x => x.id === id), s = OST[o.st];
   const flete = Math.round(o.amt * 0.22 / 100) * 100, costo = Math.round(o.amt * 0.45 / 100) * 100, gan = o.amt - flete - costo;
   const act = o.st === 'nov' ? (novType(o) === 'away'
-      ? `<div class="dt-act"><button class="pa" data-coord="1">${nic('cal')}Coordinar entrega</button><button class="pb">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button></div>`
-      : `<div class="dt-act"><button class="pa" data-addr="1">${nic('pin')}Corregir dirección</button><button class="pb">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button></div>`)
+      ? `<div class="dt-act"><button class="pa" data-coord="1">${nic('cal')}Coordinar entrega</button><button class="pb" data-call="1">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button></div>`
+      : `<div class="dt-act"><button class="pa" data-addr="1">${nic('pin')}Corregir dirección</button><button class="pb" data-call="1">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button></div>`)
     : o.st === 'desp' ? (o.guide ? `<div class="dt-act"><button class="pa" data-gs="view">${nic('check')}Ver guía</button><button class="pb" data-wa="1">${WA_IC}${o.waSent ? 'Reenviar' : 'Enviar al cliente'}</button></div>`
                                  : `<div class="dt-act"><button class="pa" data-gs="new">${nic('check')}Torre Logística</button><button class="pb" data-cas="1">${nic('phone')}${/\d+ h$/.test(o.when) && parseInt(o.when.replace(/\D/g, '')) >= 24 ? 'Escribir al proveedor' : 'Llamar'}</button></div>`)
-    : `<div class="dt-act"><button class="pb">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb">Compartir seguimiento</button></div>`;
+    : `<div class="dt-act"><button class="pb" data-call="1">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb">Compartir seguimiento</button></div>`;
   $('oddNavT').textContent = '#' + o.id;
   $('oddBody').style.setProperty('--c', s.c);
   $('oddBody').innerHTML = `
@@ -5029,7 +5036,7 @@ function openOrder(id){
     <div class="db-card dt-rows"><div><span>Nombre</span><b>${o.cli}</b></div><div><span>Teléfono</span><b>${o.tel}</b></div><div><span>Dirección</span><b>${o.dir}, ${o.city}</b></div></div>
     <p class="dt-sec">Pedido</p>
     <div class="db-card dt-rows"><div><span>Producto</span><b>${o.prod}</b></div><div><span>Venta contra entrega</span><b>${money(o.amt)}</b></div><div><span>Costo del producto</span><b class="neg">−${money(costo)}</b></div><div><span>Flete</span><b class="neg">−${money(flete)}</b></div><div><span>Ganancia</span><b class="pos">${money(gan)}</b></div></div>`;
-  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.coord ? openCoord(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : b.dataset.cas && b.textContent.includes('proveedor') ? toast('dbToast', 'Mensaje enviado al proveedor · si pasan 48 h se abre caso en CAS') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
+  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.call ? callCli(o) : b.dataset.addr ? openAddr(o) : b.dataset.coord ? openCoord(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : b.dataset.cas && b.textContent.includes('proveedor') ? toast('dbToast', 'Mensaje enviado al proveedor · si pasan 48 h se abre caso en CAS') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
   $('oddBody').querySelectorAll('.dt-guia').forEach(b => b.onclick = () => {
     copyGuide(b.dataset.g); b.classList.add('ok'); toast('dbToast', `Guía ${b.dataset.g} copiada`);
     clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 1600);
@@ -5088,6 +5095,21 @@ function openGuide(o, view){
   $('gsBody').innerHTML = view ? gsLabel() : gsPickHtml();
   bindGs();
   $('gsDim').classList.add('on'); sh.classList.add('on');
+}
+/* Llamar al cliente: hoja con el número, guion según el caso y llamada nativa (tel:) */
+function callCli(o){
+  const n = o.cli.split(' ')[0], tel = o.tel.replace(/\D/g, ''), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
+  const tip = o.st === 'nov' ? (novType(o) === 'away' ? `Acuerda con ${n} el día y la franja en que puede recibir, y quién recibe si no está.` : `Pídele a ${n} el dato que falta de la dirección: apartamento, torre o casa.`)
+    : o.st === 'desp' ? `Confirma con ${n} que recibe el pedido y paga ${money(o.amt)} contra entrega.` : `Cuéntale a ${n} cuándo llega su pedido y que tenga listos ${money(o.amt)}.`;
+  const sh = $('gsSheet'); sh.classList.remove('done');
+  $('gsBody').innerHTML = `<header class="wa-to"><span class="wa-av" aria-hidden="true">${ini}</span><div><h2>Llamar a ${esc(n)}</h2><p>${esc(o.cli)} · +57 ${o.tel}</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
+    <div class="ad-why cl-tip"><i class="fi fi-rr-comment-info" aria-hidden="true"></i><span><b>Qué decirle:</b> ${tip}</span></div>
+    <a class="gs-go cl-go" id="clGo" href="tel:+57${tel}"><span>${nic('phone')}Llamar · +57 ${o.tel}</span></a>
+    <button class="ad-ok-done" id="clCopy">Copiar número</button>`;
+  $('gsDim').classList.add('on'); sh.classList.add('on');
+  $('gsBody').querySelector('.gs-x').onclick = closeGuide;
+  $('clGo').onclick = () => { later(() => { closeGuide(); toast('dbToast', `Llamada a ${n} · registra lo que acordaron en el pedido`); }, 600); };
+  $('clCopy').onclick = () => { try { navigator.clipboard.writeText('+57' + tel); } catch(e) {} toast('dbToast', 'Número copiado'); };
 }
 /* Aviso de Tarea completada al resolver una novedad (JTBD 2) */
 function novDone(msg){ if (JOB_ID === 'novedad' && !APP) later(() => jtDone(msg), 450); }
@@ -6656,7 +6678,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v82';
+const APP_V = 'v83';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
