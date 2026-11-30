@@ -3290,6 +3290,15 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .wa-ctx .fi{display:flex;margin-top:1px}
 #gsBody .wa-bub textarea{min-height:320px}
 .ad-f:not(.miss) em{display:none}
+
+/* v61 · jerarquía: Guardar es la acción principal; WhatsApp es secundaria; deshabilitado se lee como deshabilitado */
+.gs-go.off{opacity:1;background:#D9DCE4;color:#7D8599;box-shadow:none;pointer-events:none}
+.ad-ask{padding:10px 12px;background:transparent;border:1px solid rgba(31,36,51,.12);color:#1F2433;font-weight:600;font-size:13.5px}
+.ad-ask .wa-ic{fill:#25D366}
+.ad-ask>.fi{color:#69738C}
+.ad-ask:active{background:rgba(31,36,51,.04)}
+.ad-ask.wait{border-color:transparent;background:rgba(105,115,140,.1);color:#69738C}
+.ad-ask.ok{border-color:transparent;background:rgba(7,133,96,.1);color:#078560}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -6105,7 +6114,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v60';
+const APP_V = 'v61';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
