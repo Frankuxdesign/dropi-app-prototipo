@@ -3578,20 +3578,6 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .cl-go span{display:flex;align-items:center;gap:8px}
 .cl-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #gsBody .wa-to .gs-x{margin-left:auto}
-
-/* v85 · Cabecero del Inicio: saldo directo sobre el naranja (referencia: banca móvil) */
-#dash #dsHome .ds-fin.ds-fin{display:block;margin:6px 0 0;padding:14px 4px 22px!important;background:none!important;box-shadow:none!important;border-radius:0;color:#fff}
-#dash #dsHome .ds-fin .fin-ic,#dash #dsHome .ds-fin>.fin-cv{display:none}
-#dash #dsHome .ds-fin .fin-top .lb{font-size:15px;font-weight:600;color:rgba(255,255,255,.88)}
-#dash #dsHome .ds-fin .fin-amt{display:flex;align-items:center;gap:6px;margin-top:2px}
-#dash #dsHome .ds-fin .fin-amt b{font-size:40px;line-height:46px;font-weight:700;letter-spacing:-.03em;color:#fff}
-#dash #dsHome .ds-fin .fin-amt small{align-self:flex-end;margin-bottom:7px;font-size:14px;font-weight:600;color:rgba(255,255,255,.7)}
-#dash #dsHome .ds-fin .fin-chev{display:flex;font-size:26px;color:rgba(255,255,255,.85);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
-#dash #dsHome .ds-fin:active .fin-chev{transform:translateX(3px)}
-#dash #dsHome .ds-fin:active{transform:none;opacity:.85}
-.fin-sub2{display:inline-flex;align-items:center;gap:2px;margin-top:10px;font-size:14px;font-weight:600;color:#FFE2CC}
-.fin-sub2 .fi{display:flex;font-size:16px}
-#dash .db-band.db-band{height:262px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3977,8 +3963,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
               <section class="db-card ds-today ds-fin">
                 <span class="fin-ic fin-fi" aria-hidden="true"><i class="fi fi-rr-wallet"></i></span>
                 <div class="fin-top"><span class="lb">Saldo en wallet</span></div>
-                <div class="fin-amt"><b>$18.450</b><small>COP</small><i class="fin-chev fi fi-rr-angle-small-right" aria-hidden="true"></i></div>
-                <span class="fin-sub2">No cubre los fletes de hoy · Recargar <i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></span>
+                <div class="fin-amt"><b>$18.450</b><small>COP</small></div>
                 <i class="fin-cv fi fi-rr-angle-small-right" aria-hidden="true"></i>
               </section>
               <button class="ds-notif" id="dsNotifCta"><span class="bi" aria-hidden="true"><lord-icon src="https://cdn.lordicon.com/psnhyobz.json" trigger="loop" delay="1200" colors="primary:#ffffff,secondary:#ffffff" stroke="bold" style="width:22px;height:22px"></lord-icon></span><span class="t"><b>Elige qué te avisamos</b><span>Novedades, devoluciones y pagos. Tú decides cuáles.</span></span><span class="go">Elegir</span></button>
@@ -6691,7 +6676,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v85';
+const APP_V = 'v84';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
