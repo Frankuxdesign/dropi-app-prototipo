@@ -3,11 +3,11 @@
   if (document.documentElement.classList.contains('app')) return;   // modo app en el celular: sin barra de prototipos
   // una pestaña por JTBD (trabajo del vendedor); push, widget y agrupadas son puntos de contacto dentro de su trabajo
   var TABS = [
-    ['appstore.html?job=ingresar', '1 · Ingresar'],
-    ['appstore.html?job=atender', '2 · Qué atender hoy'],
-    ['appstore.html?job=novedad', '3 · Resolver novedades'],
-    ['appstore.html?job=pedidos', '4 · Seguir pedidos'],
-    ['appstore.html?job=ganancia', '5 · Escalar o pausar'],
+    ['appstore.html?job=ingresar', 'Ingresar'],
+    ['appstore.html?job=atender', 'Qué atender hoy'],
+    ['appstore.html?job=novedad', 'Resolver novedades'],
+    ['appstore.html?job=pedidos', 'Seguir pedidos'],
+    ['appstore.html?job=ganancia', 'Escalar o pausar'],
   ];
   var ALIAS = { empezar: 'ingresar', avisos: 'atender', riesgo: 'atender', negocios: 'atender', novedades: 'novedad', despachar: 'pedidos', operacion: 'ganancia', productos: 'ganancia', plata: 'ganancia' };
   var H = 52;
