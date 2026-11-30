@@ -2934,6 +2934,7 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 .pb-dep{display:flex;flex-wrap:wrap;gap:6px}
 .pb-dep span{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink)}
 .pb-dep span::before{content:"";width:6px;height:6px;border-radius:2px;background:#3975AB}
+.pnav[hidden]{display:none!important}
 .pnav{margin-top:auto;position:sticky;bottom:0;z-index:2;box-shadow:0 -10px 20px -12px rgba(29,36,63,.18);padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line)}
 .pn-hd{display:flex;flex-direction:column;gap:1px}
 .pn-hd span{font-size:11px;font-weight:600;color:var(--muted)}
@@ -2982,13 +2983,7 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
       <p class="pb-lb">El trabajo por hacer</p>
       <dl class="jb-s" id="flowText"></dl>
     </section>
-    <section class="pb-sol">
-      <p class="pb-lb">Lo que muestra el prototipo</p>
-      <p id="pbSol"></p>
-      <p class="pb-lb pb-dep-lb">Depende de</p>
-      <div class="pb-dep" id="pbDep"></div>
-    </section>
-    <nav class="pnav" aria-label="Pasos del flujo">
+    <nav class="pnav" aria-label="Pasos del flujo" hidden>
       <div class="pn-hd"><span id="pnN"></span><b id="pnT"></b></div>
       <div class="pn-dots" id="steps"></div>
       <div class="pn-btns">
@@ -3675,8 +3670,6 @@ $('pbEv').textContent = JOB.pb[2]; $('pbEv').className = 'pb-ev ' + JOB.pb[1];
 $('pbTx').textContent = JOB.pb[3];
 $('pbMore').textContent = JOB.pb[4];
 $('flowText').innerHTML = [['Cuando', JOB.c], ['Quiero', JOB.q], ['Para', JOB.p]].map(([k, v]) => `<dt>${k}</dt><dd>${cap(v)}</dd>`).join('');
-$('pbSol').textContent = JOB.sol;
-$('pbDep').innerHTML = JOB.dep.map(d => `<span>${d}</span>`).join('');
 $('fcUx').innerHTML = JOB.ux.map(x => `<li>${x}</li>`).join('');
 $('fcBiz').innerHTML = JOB.biz.map(x => `<li>${x}</li>`).join('');
 $('fcKpi').innerHTML = JOB.kpi.map(([d, k, m]) => `<li><span class="dir ${d}" aria-label="${d === 'up' ? 'Subir' : 'Bajar'}">${d === 'up' ? '↑' : '↓'}</span><span><b>${k}</b><small>${m}</small></span></li>`).join('');
@@ -5716,7 +5709,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v38';
+const APP_V = 'v39';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
