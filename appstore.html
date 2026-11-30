@@ -3299,6 +3299,21 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .ad-ask:active{background:rgba(31,36,51,.04)}
 .ad-ask.wait{border-color:transparent;background:rgba(105,115,140,.1);color:#69738C}
 .ad-ask.ok{border-color:transparent;background:rgba(7,133,96,.1);color:#078560}
+
+/* v62 · Coordinar entrega */
+.ad-pin svg,.ad-ok-addr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ad-ok-addr svg{flex:none;color:#69738C;width:18px;height:18px;margin-top:2px}
+#gsBody .ad-ask{margin-top:12px}
+.cd-l{margin:16px 4px 8px;font-size:12px;font-weight:700;color:#69738C;letter-spacing:.01em}
+.cd-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cd-chip{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(31,36,51,.08);transition:transform 160ms ease-out,box-shadow 160ms ease,background-color 160ms ease}
+.cd-chip b{font-size:14.5px;font-weight:700;color:#1F2433}
+.cd-chip span{font-size:12px;color:#69738C}
+.cd-chip:active{transform:scale(.97)}
+.cd-chip.on{background:#FFF4EC;box-shadow:inset 0 0 0 1.5px #FF6102}
+.cd-chip.on b{color:#C2410C}
+.cd-who{margin-top:12px}
+.cd-link{all:unset;cursor:pointer;color:#C2410C;font-weight:700}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4703,7 +4718,9 @@ function renderOrders(){
 function openOrder(id){
   const o = ORDERS.find(x => x.id === id), s = OST[o.st];
   const flete = Math.round(o.amt * 0.22 / 100) * 100, costo = Math.round(o.amt * 0.45 / 100) * 100, gan = o.amt - flete - costo;
-  const act = o.st === 'nov' ? `<div class="dt-act"><button class="pa">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb" data-addr="1">${nic('pin')}Corregir dirección</button></div>`
+  const act = o.st === 'nov' ? (novType(o) === 'away'
+      ? `<div class="dt-act"><button class="pa" data-coord="1">${nic('cal')}Coordinar entrega</button><button class="pb">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button></div>`
+      : `<div class="dt-act"><button class="pa" data-addr="1">${nic('pin')}Corregir dirección</button><button class="pb">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button></div>`)
     : o.st === 'desp' ? (o.guide ? `<div class="dt-act"><button class="pa" data-gs="view">${nic('check')}Ver guía</button><button class="pb" data-wa="1">${WA_IC}${o.waSent ? 'Reenviar' : 'Enviar al cliente'}</button></div>`
                                  : `<div class="dt-act"><button class="pa" data-gs="new">${nic('check')}Torre Logística</button><button class="pb" data-cas="1">${nic('phone')}${/\d+ h$/.test(o.when) && parseInt(o.when.replace(/\D/g, '')) >= 24 ? 'Escribir al proveedor' : 'Llamar'}</button></div>`)
     : `<div class="dt-act"><button class="pb">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb">Compartir seguimiento</button></div>`;
@@ -4722,7 +4739,7 @@ function openOrder(id){
     <div class="db-card dt-rows"><div><span>Nombre</span><b>${o.cli}</b></div><div><span>Teléfono</span><b>${o.tel}</b></div><div><span>Dirección</span><b>${o.dir}, ${o.city}</b></div></div>
     <p class="dt-sec">Pedido</p>
     <div class="db-card dt-rows"><div><span>Producto</span><b>${o.prod}</b></div><div><span>Venta contra entrega</span><b>${money(o.amt)}</b></div><div><span>Costo del producto</span><b class="neg">−${money(costo)}</b></div><div><span>Flete</span><b class="neg">−${money(flete)}</b></div><div><span>Ganancia</span><b class="pos">${money(gan)}</b></div></div>`;
-  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : b.dataset.cas && b.textContent.includes('proveedor') ? toast('dbToast', 'Mensaje enviado al proveedor · si pasan 48 h se abre caso en CAS') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
+  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.addr ? openAddr(o) : b.dataset.coord ? openCoord(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : b.dataset.cas && b.textContent.includes('proveedor') ? toast('dbToast', 'Mensaje enviado al proveedor · si pasan 48 h se abre caso en CAS') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
   $('oddBody').querySelectorAll('.dt-guia').forEach(b => b.onclick = () => {
     copyGuide(b.dataset.g); b.classList.add('ok'); toast('dbToast', `Guía ${b.dataset.g} copiada`);
     clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 1600);
@@ -5058,27 +5075,32 @@ Con esos datos ${o.car} vuelve a pasar mañana, sin costo para ti 🙏`;
 };
 /* Lo que «responde» el cliente: la plantilla diligenciada */
 const adWaReply = o => ({ apto: adParts(o).reply, note: 'Portería azul, timbre 504' });
-function addrWa(){
-  const o = adO, B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
-  const keep = ['adCalle', 'adApto', 'adBarrio', 'adNote'].map(id => $(id).value);
-  B.innerHTML = `<header class="wa-to"><button class="wa-back" aria-label="Volver a la dirección"><i class="fi fi-rr-angle-small-left"></i></button>
-      <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>Pedir la dirección</h2><p>${esc(o.cli)} · WhatsApp +57 ${o.tel}</p></div></header>
-    <div class="wa-ctx"><i class="fi fi-rr-info" aria-hidden="true"></i><span>Le explica la novedad y le pide la dirección con el formato que usan las transportadoras.</span></div>
+/* Composer de WhatsApp reutilizable: vista previa editable + abrir WhatsApp */
+function waCompose({ o, title, ctx, msg, back, sent }){
+  const B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
+  B.innerHTML = `<header class="wa-to"><button class="wa-back" aria-label="Volver"><i class="fi fi-rr-angle-small-left"></i></button>
+      <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>${title}</h2><p>${esc(o.cli)} · WhatsApp +57 ${o.tel}</p></div></header>
+    <div class="wa-ctx"><i class="fi fi-rr-info" aria-hidden="true"></i><span>${ctx}</span></div>
     <div class="wa-chat"><small>Vista previa</small>
-      <div class="wa-bub"><textarea id="waTx" aria-label="Mensaje para ${esc(o.cli)}" spellcheck="false">${esc(adWaMsg(o))}</textarea><time>ahora</time></div></div>
+      <div class="wa-bub"><textarea id="waTx" aria-label="Mensaje para ${esc(o.cli)}" spellcheck="false">${esc(msg)}</textarea><time>ahora</time></div></div>
     <p class="wa-hint"><i class="fi fi-rr-pencil"></i>Toca el mensaje para editarlo antes de enviarlo</p>
     <button class="gs-go wa" id="waGo"><span>${WA_IC}Abrir WhatsApp</span></button>`;
   const tx = $('waTx'), fitTx = () => { tx.style.height = 'auto'; tx.style.height = tx.scrollHeight + 'px'; };
   fitTx(); tx.oninput = fitTx;
-  const back = () => { B.innerHTML = addrHtml(o); ['adCalle', 'adApto', 'adBarrio', 'adNote'].forEach((id, i) => $(id).value = keep[i]); bindAddr(); };
   B.querySelector('.wa-back').onclick = back;
   $('waGo').onclick = () => {
     const t = encodeURIComponent(tx.value);   // sin número: el prototipo usa teléfonos de ejemplo; en producción va el del cliente
     if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
-    o.waAsked = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
+    sent(); toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
     back();
   };
   if (!rm.matches) B.animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EASE_OUT });
+}
+function addrWa(){
+  const o = adO, B = $('gsBody'), keep = ['adCalle', 'adApto', 'adBarrio', 'adNote'].map(id => $(id).value);
+  waCompose({ o, title: 'Pedir la dirección', ctx: 'Le explica la novedad y le pide la dirección con el formato que usan las transportadoras.', msg: adWaMsg(o),
+    back: () => { B.innerHTML = addrHtml(o); ['adCalle', 'adApto', 'adBarrio', 'adNote'].forEach((id, i) => $(id).value = keep[i]); bindAddr(); },
+    sent: () => { o.waAsked = 1; } });
 }
 function adWaitReply(){
   const o = adO, a = $('adAsk'), sync = () => { $('adGo').classList.toggle('off', !adValid()); $('adAptoF').classList.toggle('miss', adParts(o).miss && !$('adApto').value.trim()); };
@@ -5091,6 +5113,88 @@ function adWaitReply(){
       delete o.waAsked;
     }, 2400);
   }
+}
+/* ---------- Coordinar entrega (novedad: no había nadie en casa) ---------- */
+const novType = o => /nadie|ausente|no estaba/i.test(o.last) ? 'away' : 'addr';
+const CD_DAYS = [['man', 'Mañana'], ['pas', 'Pasado mañana']], CD_SLOTS = [['am', 'En la mañana', '8 a. m. – 12 m.'], ['pm', 'En la tarde', '2 – 6 p. m.']];
+let cdO = null, cdSel = { d: '', s: '', who: '' };
+const cdTxt = () => { const d = CD_DAYS.find(x => x[0] === cdSel.d), sl = CD_SLOTS.find(x => x[0] === cdSel.s); return d && sl ? `${d[1].toLowerCase()} ${sl[1].toLowerCase()} (${sl[2]})` : ''; };
+function coordHtml(o){
+  const n = o.cli.split(' ')[0], chip = (g, k, l, sub) => `<button type="button" class="cd-chip${cdSel[g] === k ? ' on' : ''}" data-g="${g}" data-k="${k}" aria-pressed="${cdSel[g] === k}"><b>${l}</b>${sub ? `<span>${sub}</span>` : ''}</button>`;
+  return `<header class="gs-h"><span class="ad-pin" aria-hidden="true">${nic('cal')}</span><div><h2>Coordinar entrega</h2><p>#${o.id} · ${o.cli} · ${o.car}</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
+  <div class="ad-why"><i class="fi fi-rr-info" aria-hidden="true"></i><span><b>${o.car} reportó:</b> no había nadie en casa (intento ${o.att || 1} de 3). Acuerda con ${n} cuándo puede recibir.</span></div>
+  ${o.cdAsked ? `<div class="ad-ask wait" id="cdAsk"><i class="fi fi-rr-spinner" aria-hidden="true"></i><span>Esperando respuesta de ${n}…</span></div>`
+    : cdSel.got ? `<div class="ad-ask ok"><i class="fi fi-rr-check" aria-hidden="true"></i><span>${n} confirmó el horario · revísalo y reprograma</span></div>`
+    : `<button type="button" class="ad-ask" id="cdAsk">${WA_IC}<span>Preguntarle a ${n} cuándo puede recibir</span><i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></button>`}
+  <p class="cd-l">Día del nuevo intento</p>
+  <div class="cd-row">${CD_DAYS.map(([k, l]) => chip('d', k, l)).join('')}</div>
+  <p class="cd-l">Franja</p>
+  <div class="cd-row">${CD_SLOTS.map(([k, l, sub]) => chip('s', k, l, sub)).join('')}</div>
+  <label class="ad-f cd-who"><span>¿Quién recibe? <small>· opcional</small></span><input id="cdWho" value="${esc(cdSel.who)}" placeholder="Ej.: ${n} o el portero del edificio"></label>
+  <button class="gs-go" id="cdGo"><span>Reprogramar entrega</span></button>
+  <p class="gs-note">Sin costo · ¿cambió la dirección? <button type="button" class="cd-link" id="cdAddr">Corregirla</button></p>`;
+}
+function openCoord(o){
+  if (cdO !== o) cdSel = { d: '', s: '', who: '' };
+  cdO = o; const sh = $('gsSheet'); sh.classList.remove('done');
+  $('gsBody').innerHTML = coordHtml(o); bindCoord();
+  $('gsDim').classList.add('on'); sh.classList.add('on');
+}
+function bindCoord(){
+  const B = $('gsBody'), o = cdO, n = o.cli.split(' ')[0];
+  B.querySelectorAll('.gs-x').forEach(b => b.onclick = closeGuide);
+  if ($('cdOk')) {
+    $('cdOk').onclick = () => { closeGuide(); renderOrders(); openOrder(o.id); };
+    $('cdWa').onclick = () => waText(o, `Hola ${n} 👋 Quedó reprogramada tu entrega: ${o.car} pasa ${cdTxt()} a ${o.dir}, ${o.city}.\n\nTen listos ${money(o.amt)} para pagar al recibir 🙌`);
+    if (!rm.matches) B.querySelector('.ad-ok-ic').animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'scale(1)' }], { duration: 520, delay: 120, easing: EASE_OUT, fill: 'backwards' });
+    return;
+  }
+  const sync = () => $('cdGo').classList.toggle('off', !(cdSel.d && cdSel.s));
+  B.querySelectorAll('.cd-chip').forEach(c => c.onclick = () => {
+    cdSel[c.dataset.g] = c.dataset.k;
+    B.querySelectorAll(`.cd-chip[data-g="${c.dataset.g}"]`).forEach(x => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    sync();
+  });
+  $('cdWho').oninput = e => cdSel.who = e.target.value;
+  $('cdAddr').onclick = () => openAddr(o);
+  if ($('cdAsk') && !o.cdAsked && !cdSel.got) $('cdAsk').onclick = () => waCompose({ o, title: 'Coordinar la entrega',
+    ctx: `Le explica que ${o.car} no encontró a nadie y le pide día, franja y quién recibe.`,
+    msg: `Hola ${n} 👋 Te escribimos de ${biz().name || 'la tienda'} por tu pedido #${o.id} (${o.prod}, ${money(o.amt)} contra entrega).\n\n${o.car} pasó hoy a entregarlo, pero no había nadie en casa. Queremos que te llegue en el próximo intento 🙏\n\n¿Cuándo te queda mejor recibirlo?\n📅 Día: mañana o pasado mañana\n🕗 Franja: mañana (8 a. m. – 12 m.) o tarde (2 – 6 p. m.)\n🙋 ¿Quién recibe si no estás?\n\nRespóndenos y lo dejamos programado, sin costo para ti.`,
+    back: () => { $('gsBody').innerHTML = coordHtml(o); bindCoord(); }, sent: () => { o.cdAsked = 1; } });
+  if (o.cdAsked) later(() => {
+    delete o.cdAsked; cdSel = { d: 'man', s: 'pm', who: cdSel.who || 'Su hermana Ana', got: 1 };
+    if (cdO === o && $('cdGo')) { $('gsBody').innerHTML = coordHtml(o); bindCoord(); }
+  }, 2400);
+  sync();
+  $('cdGo').onclick = coordSave;
+}
+function coordSave(){
+  const go = $('cdGo'); if (!(cdSel.d && cdSel.s) || go.classList.contains('loading')) return;
+  go.classList.add('loading');
+  const o = cdO, n = o.cli.split(' ')[0], gan = o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100;
+  later(() => {
+    const when = cdTxt(), d = CD_DAYS.find(x => x[0] === cdSel.d)[1];
+    o.st = 'trans'; o.eta = `Nuevo intento ${when}`; o.last = `Entrega reprogramada · ${d.toLowerCase()}`; o.when = 'ahora'; delete o.att;
+    if (cdSel.who) o.note = 'Recibe: ' + cdSel.who;
+    const sh = $('gsSheet'), B = $('gsBody'), h0 = sh.offsetHeight;
+    B.innerHTML = `<div class="ad-ok">
+      <button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button>
+      <span class="ad-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+      <h2>Entrega coordinada</h2><p>${o.car} ya tiene el nuevo horario</p>
+      <div class="ad-ok-gain"><span>Ganancia protegida</span><b>${money(gan)}</b></div></div>
+    <div class="ad-ok-addr">${nic('cal')}<div><b>${d}, ${CD_SLOTS.find(x => x[0] === cdSel.s)[2]}</b><span>${esc(o.dir)}, ${o.city}${cdSel.who ? ' · recibe ' + esc(cdSel.who) : ''}</span></div></div>
+    <ol class="ad-ok-tl">
+      <li class="done"><i></i><div><b>Hoy</b><span>Horario enviado a ${o.car}</span></div></li>
+      <li><i></i><div><b>${d}</b><span>Segundo intento · ${money(o.amt)} contra entrega</span></div></li>
+      <li><i></i><div><b>Al entregar</b><span>Te pagamos ${money(gan)} ese mismo día</span></div></li>
+    </ol>
+    <button class="gs-go wa" id="cdWa"><span>${WA_IC}Confirmarle a ${n} por WhatsApp</span></button>
+    <button class="ad-ok-done" id="cdOk">Listo</button>`;
+    bindCoord(); sh.classList.add('done');
+    if (rm.matches) return;
+    sh.animate([{ height: h0 + 'px' }, { height: sh.offsetHeight + 'px' }], { duration: 460, easing: EASE_IOS });
+    [...B.children].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 80 + i * 70, easing: EASE_OUT, fill: 'backwards' }));
+  }, 800);
 }
 function adSave(){
   const go = $('adGo'); if (!adValid() || go.classList.contains('loading')) return;
@@ -5873,7 +5977,7 @@ const NOVS = [
     note: 'Primer intento fallido. Confirma un horario con Luisa para el <b>segundo intento</b>.',
     pa: ['check', 'Confirmar intento'], pb: ['phone', 'Llamar'], s: 'Confirmar', ic: 'check', short: 'Luisa P. · Neiva', ok: ['Segundo intento confirmado', 'Coordinadora vuelve mañana entre 2 y 6 p. m.'] },
 ];
-const NIC = { phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>' };
+const NIC = { phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>' };
 const nic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${NIC[k]}</svg>`;
 function syncNov(){
   const left = document.querySelectorAll('#dsNovs .nv:not(.done)').length;
@@ -6114,7 +6218,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v61';
+const APP_V = 'v62';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
