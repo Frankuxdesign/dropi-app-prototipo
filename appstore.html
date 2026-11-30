@@ -3686,6 +3686,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 #dash .oc.ent .oc-p,#dash .oc.dev .oc-p{margin-top:0}
 .oc-tm{display:inline-flex;align-items:center;gap:2px;font-size:12px;color:#858EA6}
 .oc-tm .oc-cv{margin:0 -4px 0 0}
+.bav .disc .bav-ph{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.25);transform-origin:50% 30%}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -6353,7 +6354,7 @@ const flagUrl = c => `https://hatscripts.github.io/circle-flags/flags/${c}.svg`;
 function bav(b, size){
   const el = document.createElement('span'); el.className = 'bav ' + size;
   el.innerHTML = `<span class="ring" style="background:linear-gradient(135deg, ${b.color}, color-mix(in oklab, ${b.color} 38%, #fff))"><span class="disc"></span></span><img class="flag" alt="" src="${flagUrl(b.country)}">`;
-  const d = el.querySelector('.disc'); d.textContent = b.name.trim().charAt(0).toUpperCase(); d.style.color = b.color;
+  el.querySelector('.disc').innerHTML = '<img class="bav-ph" src="perfil/robot.jpg" alt="">';   // foto de perfil del negocio
   return el;
 }
 const bsPop = $('bsPop'), bsT = $('bsTrigger'), bsQ = $('bsQ');
@@ -6822,7 +6823,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v96';
+const APP_V = 'v97';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
