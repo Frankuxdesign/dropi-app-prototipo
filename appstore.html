@@ -3258,6 +3258,25 @@ html:not(.app) .ob2 li{animation:heroUp 560ms var(--ease-out) both}
 html:not(.app) .ob2 li:nth-child(1){animation-delay:260ms}html:not(.app) .ob2 li:nth-child(2){animation-delay:320ms}
 html:not(.app) .ob2 li:nth-child(3){animation-delay:380ms}html:not(.app) .ob2 li:nth-child(4){animation-delay:440ms}
 @media (prefers-reduced-motion:reduce){html:not(.app) .ob2 li{animation:heroFade 200ms ease both}}
+
+/* v58: objetivos emparejados — cada experiencia con el objetivo de negocio que mueve */
+.ob3{display:flex;flex-direction:column}
+.ob3-h,.ob3-r{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.ob3-h{padding-bottom:10px}
+.ob3-h span{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#1D1D1F}
+.ob3-h .fi{align-self:center;display:flex;font-size:15px;color:#FF6102}
+.ob3-h span:last-child .fi{color:#078560}
+.ob3-h small{font-size:12.5px;font-weight:400;color:#86868B}
+.ob3-r{padding:clamp(9px,1.4vh,12px) 0;border-top:1px solid rgba(0,0,0,.08)}
+.ob3-r b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:#1D1D1F}
+.ob3-r div:last-child b{color:#CC4F01}
+.ob3-r span{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#86868B}
+html:not(.app) .ob3-r{animation:heroUp 560ms var(--ease-out) both}
+html:not(.app) .ob3-r:nth-child(2){animation-delay:260ms}html:not(.app) .ob3-r:nth-child(3){animation-delay:320ms}
+html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:nth-child(5){animation-delay:440ms}
+@media (prefers-reduced-motion:reduce){html:not(.app) .ob3-r{animation:heroFade 200ms ease both}}
+.ob3-h span{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 8px}
+.ob3-h small{grid-column:2}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3272,21 +3291,12 @@ html:not(.app) .ob2 li:nth-child(3){animation-delay:380ms}html:not(.app) .ob2 li
     </div>
     <p class="jb-lead" id="flowText"></p>
     <div class="cover" id="cover" hidden>
-        <div class="ob2">
-          <section aria-labelledby="ob2x"><h3 id="ob2x"><i class="fi fi-rr-user" aria-hidden="true"></i>Objetivos de experiencia</h3><p class="ob2-s">Lo que gana el dropshipper</p>
-            <ol>
-              <li><b>Entra con su cuenta local</b><span>48 % de lo instalado está fuera de Colombia</span></li>
-              <li><b>Rescata novedades antes del 3.er intento</b><span>Pierde hasta $18 M al mes en fletes fallidos</span></li>
-              <li><b>Sabe qué atender hoy</b><span>Pendientes, estancados y en riesgo en el Inicio</span></li>
-              <li><b>Ve su ganancia real en cada pedido</b><span>Hoy no aparece en ningún punto del recorrido</span></li>
-            </ol></section>
-          <section aria-labelledby="ob2n"><h3 id="ob2n"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Objetivos de negocio</h3><p class="ob2-s">Lo que gana Dropi</p>
-            <ul>
-              <li><b>Más 1.<sup>as</sup> órdenes entregadas</b><span>Activación neta, hoy 4,1–8,4 %. Si la primera falla, deserta el 80–90 %</span></li>
-              <li><b>Devoluciones bajo 20 %</b><span>Industria COD: 25 %</span></li>
-              <li><b>10x usuarios activos en la app</b><span>57 % no la conoce o no la usa</span></li>
-              <li><b>3x uso fuera de Colombia</b><span>Hoy 1,2 min frente a 3,6 min</span></li>
-            </ul></section>
+        <div class="ob3" role="table" aria-label="Objetivos de experiencia y su objetivo de negocio">
+          <div class="ob3-h" role="row"><span role="columnheader"><i class="fi fi-rr-user" aria-hidden="true"></i>Experiencia<small>lo que gana el dropshipper</small></span><span role="columnheader"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Negocio<small>lo que gana Dropi</small></span></div>
+          <div class="ob3-r" role="row"><div role="cell"><b>Entra con su cuenta local</b><span>48 % de lo instalado está fuera de Colombia</span></div><div role="cell"><b>Activar la base fuera de Colombia</b><span>3x tiempo de uso · hoy 1,2 vs 3,6 min</span></div></div>
+          <div class="ob3-r" role="row"><div role="cell"><b>Rescata novedades antes del 3.er intento</b><span>Pierde hasta $18 M al mes en fletes fallidos</span></div><div role="cell"><b>Devoluciones bajo 20 %</b><span>% resueltas antes del 3.er intento · industria 25 %</span></div></div>
+          <div class="ob3-r" role="row"><div role="cell"><b>Sabe qué atender hoy</b><span>Pendientes, estancados y en riesgo en el Inicio</span></div><div role="cell"><b>Menos órdenes estancadas</b><span>% con más de 48 h sin cambio · 10x activos</span></div></div>
+          <div class="ob3-r" role="row"><div role="cell"><b>Ve su ganancia real en cada pedido</b><span>Hoy no aparece en ningún punto del recorrido</span></div><div role="cell"><b>Subir la ganancia real promedio</b><span>Activación neta · con la 1.ª entregada sigue el 60 %</span></div></div>
         </div>
         <p class="ob2-ns"><b>North Star · ganancia real del dropshipper.</b> Cada pantalla responde: ¿esto hace que gane más dinero?</p>
       </div>
@@ -3910,9 +3920,9 @@ const JOBS = {
     dep: ['Validar la premisa «solo Colombia»', 'Login por país', 'Registro de intentos de ingreso'],
         c: 'abro la app en mi país', q: 'entrar con mi cuenta local', p: 'usarla como uso la plataforma web',
     ev: '<b>Dato:</b> 48 % de lo instalado en Android está fuera de Colombia y las reseñas dicen que no pueden entrar. Es el quick win.',
-    ux: ['Entrar con la misma cuenta de la web, sin crear otra', 'Elegir su país sin adivinar dónde está la opción', 'Llegar al negocio correcto en menos de 1 minuto desde la descarga'],
-    biz: ['3x el tiempo de uso fuera de Colombia (de 1,2 a 3,6 min)', '10x usuarios activos de la app', 'Activar a quienes ya la instalaron y no pudieron entrar'],
-    kpi: [['up', '% de ingresos exitosos con cuenta de otro país', 'Sin línea base: contar los intentos'], ['dn', 'Tiempo desde la descarga hasta el Inicio', 'Meta: menos de 1 min'], ['up', '% de instalaciones que llegan al Inicio el primer día', 'Activación D1']],
+    ux: ['Entrar con la misma cuenta de la web, sin crear otra', 'Llegar al negocio correcto en menos de 1 minuto desde la descarga', 'Ver su primer pedido apenas entra'],
+    biz: ['Activar la base fuera de Colombia: 3x tiempo de uso (de 1,2 a 3,6 min)', 'No perder los 37–40 mil registros al mes que llegan con CAC cero', 'Acortar el Time to Value: 1.ª orden entregada y pagada'],
+    kpi: [['up', '% de instalaciones fuera de Colombia que inician sesión', 'Sin línea base: contar los intentos'], ['dn', 'Tiempo desde la descarga hasta el Inicio', 'Meta: menos de 1 min'], ['up', 'Activación neta', 'Hoy 4,1–8,4 % según la definición']],
     tp: [['App Store'], ['Login']],
     steps: [2, 3, 4, 5, 7, 8, 9], ov: { 2: ['Ficha en App Store', 'Busca Dropi y toca Obtener'], 7: ['Iniciar sesión', 'Con la misma cuenta de la web'], 9: ['Inicio', 'Ya dentro de su negocio'] } },
   atender: { n: 3, tab: 'Qué atender hoy', t: 'Priorizar qué atender hoy',
@@ -3922,8 +3932,8 @@ const JOBS = {
         c: 'mi operación crece', q: 'saber qué requiere mi atención hoy', p: 'no perder el control',
     ev: '<b>Hipótesis:</b> con 10 pedidos al día ya no es sencillo (1 de 3 llamadas). Los avisos dividen: uno no los quiere y otro sí.',
     ux: ['Ver lo pendiente de hoy en 5 segundos al abrir la app', 'Actuar en un toque desde el Inicio o el aviso', 'Recibir solo los avisos que elijo'],
-    biz: ['Más uso diario de la app', 'Menos pedidos devueltos por falta de atención', 'Más pedidos entregados al mes de uso'],
-    kpi: [['dn', 'Probabilidad de dejar sin atender un pedido con novedad', 'Resultado medible del deck'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Prevenir devoluciones · 28,5 % lo pidió'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
+    biz: ['Menos órdenes estancadas: hoy no hay alertas por tiempo en un estado', 'Proteger la 1.ª orden: si falla, deserta el 80–90 %', '10x usuarios activos en la app, sin mecánicas de presión'],
+    kpi: [['dn', '% de órdenes con más de 48 h sin cambio de estado', 'Es cuando se abre el CAS'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Con Huella Digital'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
     tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
     steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Confirmar pedidos en riesgo', 'Dropi les escribe por WhatsApp'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
   novedad: { n: 2, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
@@ -3932,9 +3942,9 @@ const JOBS = {
     dep: ['Novedades de transportadoras en tiempo real', 'Edición de dirección', 'Casos con la transportadora'],
         c: 'la transportadora registra una novedad', q: 'resolverla en el momento', p: 'no perder el flete',
     ev: '<b>Señal:</b> 33,2 % eligió novedades (1.796 de 5.411) y en 2 de 3 llamadas la novedad se pierde entre la transportadora y Dropi.',
-    ux: ['Enterarme apenas la transportadora registra la novedad', 'Entender qué pasó y cuánto tiempo me queda', 'Resolver en pocos toques: llamar, corregir la dirección, seguir el caso'],
-    biz: ['Más pedidos entregados al mes de uso', 'Menos fletes de devolución perdidos', 'Subir el rescate de novedades (hoy 15,4 % en Colombia)'],
-    kpi: [['up', '% de novedades resueltas antes de la devolución', 'Resultado medible del deck'], ['dn', 'Tiempo desde la novedad hasta la solución', 'Meta: dentro del plazo de la transportadora'], ['dn', 'Fletes de devolución pagados', 'Por seller y por mes']],
+    ux: ['Enterarme apenas la transportadora registra la novedad', 'Entender qué pasó y en qué intento va, de 3', 'Resolver en pocos toques: llamar, corregir la dirección, avisar al cliente'],
+    biz: ['Rescatar más novedades antes de la devolución (hoy 15,4 % en Colombia)', 'Devoluciones bajo 20 % (industria COD: 25 %)', 'Menos logística inversa: hoy 11–18 M COP al mes por dropshipper'],
+    kpi: [['dn', 'Tiempo desde la novedad hasta la acción', 'Antes del siguiente intento'], ['up', '% de novedades resueltas antes del 3.er intento', 'Ciclo de 3 intentos'], ['dn', 'Fletes de devolución pagados', 'Por dropshipper y por mes']],
     tp: [['Push'], ['Inicio'], ['App · Novedades'], ['WhatsApp']],
     steps: [30, 20, 21, 31] },
   pedidos: { n: 4, tab: 'Seguir pedidos', t: 'Seguir pedidos en tránsito',
@@ -3943,9 +3953,9 @@ const JOBS = {
     dep: ['Estados por API de transportadoras', 'Torre Logística en la app', 'Compartir por WhatsApp'],
         c: 'tengo pedidos en tránsito lejos del computador', q: 'ver su estado real', p: 'actuar antes de la devolución',
     ev: '<b>Señal:</b> 48 % eligió gestionar pedidos (2.599) y 29,3 % escribió "ver estado de pedidos". 1 de 3 llamadas: "no puedo gestionar mis pedidos".',
-    ux: ['Ver el mismo estado que en la web, al día', 'Saber dónde va y cuándo llega cada pedido', 'Saber qué espera al proveedor y cambiar la transportadora antes de la guía'],
-    biz: ['Que la app reemplace el navegador del celular para operar', 'Más pedidos entregados al mes de uso', 'Menos consultas de "¿dónde está mi pedido?"'],
-    kpi: [['dn', 'Tiempo hasta enterarse de un cambio de estado', 'Resultado medible del deck'], ['up', '% de consultas de pedidos hechas en la app', 'Frente al navegador del celular'], ['up', '% de guías compartidas con el cliente', 'Desde la app por WhatsApp']],
+    ux: ['Ver el mismo estado que en la web, al día', 'Saber dónde va, cuándo llega y cuánto gano con cada pedido', 'Saber qué espera al proveedor y cambiar la transportadora antes de la guía'],
+    biz: ['Que la app reemplace al navegador para operar Mis Pedidos, la página más visitada', 'Ganancia visible en cada orden, como pide la Vista Card', 'Menos abandono en Pendiente (~24 h + 24 h del proveedor)'],
+    kpi: [['dn', 'Tiempo hasta enterarse de un cambio de estado', 'Resultado medible del deck'], ['up', '% de consultas de pedidos hechas en la app', 'Frente al navegador del celular'], ['dn', 'Horas en Pendiente sin guía', 'Torre Logística antes; CAS a las 48 h']],
     tp: [['App · Pedidos'], ['API de transportadoras'], ['WhatsApp']],
     steps: [32, 33, 22, 24, 25], ov: { 22: ['Pendientes del proveedor', 'Esperan que el proveedor genere la guía'], 24: ['Torre Logística', 'Cambia la transportadora antes de la guía'], 25: ['Guía generada por el proveedor', 'Se la envías al cliente por WhatsApp'] } },
   ganancia: { n: 5, tab: 'Escalar o pausar', t: 'Decidir qué escalar o pausar',
@@ -3955,8 +3965,8 @@ const JOBS = {
         c: 'reviso cómo me fue', q: 'conocer mi ganancia neta por orden', p: 'decidir qué producto escalar o pausar',
     ev: '<b>Hipótesis:</b> 20,4 % eligió métricas y rentabilidad; en 2 de 3 llamadas cuesta vender con ganancia y Dropi no descuenta pauta ni devoluciones.',
     ux: ['Ver cómo va la operación de un vistazo', 'Detectar qué producto me hace perder plata', 'Saber cuánto gano de verdad antes de escalar'],
-    biz: ['NSM: ganancia por seller', 'Reducir devoluciones 10 %', 'Retención: sellers que siguen vendiendo con ganancia'],
-    kpi: [['dn', 'Tiempo para conocer la ganancia neta de una orden', 'Resultado medible del deck'], ['up', '% de sellers que revisan Tu operación cada semana', 'Uso recurrente'], ['dn', 'Tasa de devolución de los productos escalados', 'Frente a la red Dropi (8 %)']],
+    biz: ['Subir la North Star: ganancia promedio real del usuario', 'Devoluciones bajo 20 % en lo que se escala', 'Retención: con la 1.ª orden entregada sigue el 60 %, frente al 20 %'],
+    kpi: [['up', 'Ganancia promedio real por usuario', 'North Star'], ['dn', 'Tasa de devolución de los productos escalados', 'Meta Dropi: 20 %'], ['up', '% de sellers que revisan Tu operación cada semana', 'Uso recurrente']],
     tp: [['Inicio · Tu operación'], ['Catálogo'], ['Wallet']],
     steps: [12, 14, 27, 28, 16], ov: { 14: ['Qué se devuelve', 'Productos y ciudades con más devoluciones'], 27: ['Revisar el producto', 'Ficha con ventas y reseñas'], 28: ['Calcular la ganancia', 'Precio menos costo, flete y devolución'], 16: ['Ganancia y por recaudar', 'La Wallet con lo que quedó'] } },
 };
@@ -6069,7 +6079,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v57';
+const APP_V = 'v58';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
