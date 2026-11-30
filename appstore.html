@@ -3678,6 +3678,14 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 
 /* v95 · En riesgo: cobrar el flete por adelantado */
 .rp-fl{margin-top:-6px;font-size:11.5px;font-weight:600;color:#69738C;font-variant-numeric:tabular-nums}
+
+/* v96 · Cards de pedido sin pill de estado: la sección y la pestaña ya lo dicen */
+#dash .oc .oc-h{align-items:flex-start}
+#dash .oc .oc-h .oc-hl{flex:1;min-width:0;margin:0}
+#dash .oc .oc-h time{line-height:21px}
+#dash .oc.ent .oc-p,#dash .oc.dev .oc-p{margin-top:0}
+.oc-tm{display:inline-flex;align-items:center;gap:2px;font-size:12px;color:#858EA6}
+.oc-tm .oc-cv{margin:0 -4px 0 0}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5060,10 +5068,9 @@ const orderCard = o => { const s = OST[o.st], lg = CAR_LG[o.car], extra = o.prod
   const head = o.st === 'desp' && o.guide ? 'Guía lista para enviar al cliente' : o.eta || ODETAIL(o);
   const pill = o.st === 'desp' && o.guide ? 'Guía generada' : OPILL[o.st];
   const right = o.att ? `<span class="oc-att${o.att >= 2 ? ' hot' : ''}">Intento ${o.att} de 3</span>`
-    : o.st === 'ent' || o.st === 'dev' ? '' : `<span class="oc-trk" aria-hidden="true">${STEPS5.map((_, i) => `<i class="${i <= stepOf(o) ? 'on' : ''}"></i>`).join('')}</span>`;
+    : o.st === 'ent' || o.st === 'dev' ? `<span class="oc-tm">${o.when}<i class="oc-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></span>` : `<span class="oc-trk" aria-hidden="true">${STEPS5.map((_, i) => `<i class="${i <= stepOf(o) ? 'on' : ''}"></i>`).join('')}</span>`;
   return `<article class="oc ${o.st}" data-id="${o.id}" tabindex="0" role="button" style="--c:${s.c}" aria-label="Pedido ${o.id}, ${pill}: ${head}, ${o.cli}">
-    <header class="oc-h"><span class="oc-st"><i aria-hidden="true"></i>${pill}</span><time>${o.when}</time><i class="oc-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></header>
-    ${o.st === 'ent' ? '' : `<p class="oc-hl">${head}</p>`}
+    ${o.st === 'ent' || o.st === 'dev' ? '' : `<header class="oc-h"><p class="oc-hl">${head}</p><time>${o.when}</time><i class="oc-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></header>`}
     <div class="oc-p"><span class="oc-img"><img src="productos/${prodImg(o)}.jpg" alt="" loading="lazy">${extra ? '<em>+1</em>' : ''}</span>
       <div class="oc-t"><p class="n">${o.prod}</p><p class="m">${o.cli} · ${o.city}</p></div>
       <b class="oc-amt">${money(o.amt)}<small class="${o.st === 'dev' ? 'neg' : 'gain'}">${o.st === 'dev' ? 'Ganancia perdida' : (o.st === 'ent' ? 'Ganaste ' : 'Ganas ') + money(o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100)}</small></b></div>
@@ -6815,7 +6822,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v95';
+const APP_V = 'v96';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
