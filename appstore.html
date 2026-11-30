@@ -3129,6 +3129,10 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
 .panel .jb-lead{font-size:17px;margin-bottom:32px}
 .is-cover .panel h1#flowTitle{font-size:40px}
 .is-cover .panel .jb-lead{font-size:17px}
+
+/* v50: North Star en la portada */
+.vb-ns{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:#FFF1E8;font-size:14px;line-height:1.45;color:#424245}
+.vb-ns b{color:#CC4F01;font-weight:600}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3150,7 +3154,8 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
         <div class="vb-row" role="row"><div role="cell"><b>Sabe qué atender hoy</b><span class="ev h">1 de 3 llamadas: pierde el control con el volumen</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>10x</b><span>usuarios activos en la app</span></div></div>
         <div class="vb-row" role="row"><div role="cell"><b>Ve cuánto gana de verdad</b><span class="ev s">2 de 3 llamadas: vender con ganancia cuesta</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>↑</b><span>ganancia por seller y retención</span></div></div>
       </div>
-      <p class="vb-foot"><span class="ev d">Dato</span><span class="ev s">Señal</span><span class="ev h">Hipótesis</span>Fuente: Play Console, encuesta Userpilot (n = 5.411) y llamadas 1 a 3</p>
+      <p class="vb-ns"><b>North Star de Dropi: la ganancia real del dropshipper.</b> Si su primera orden se entrega, el 60 % sigue vendiendo; si se devuelve, solo el 20 %.</p>
+      <p class="vb-foot"><span class="ev d">Dato</span><span class="ev s">Señal</span><span class="ev h">Hipótesis</span>Fuente: Play Console, encuesta Userpilot (n = 5.411), llamadas 1 a 3 y Confluence Dropi CORE</p>
     </div>
     <div class="ficha in-panel" aria-label="Objetivos y KPIs">
       <details class="acc" name="ficha" open><summary><i class="fi fi-rr-smile" aria-hidden="true"></i><span>Objetivos de experiencia</span><em id="nUx"></em></summary><ul class="faq-l" id="fcUx"></ul></details>
@@ -3527,26 +3532,26 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
                 <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Confirmar pedidos en riesgo"><span class="qc"><i class="qa-fi fi fi-rr-fingerprint" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
                 <button id="qkTopup" class="qa-t" style="--c:#FF6102;--b:#FFF1E8" aria-label="Recargar wallet: saldo bajo"><span class="qc"><i class="qa-fi fi fi-rr-wallet" aria-hidden="true"></i><em class="qb">!</em></span><span class="ql">Recargar</span></button>
                 <button id="qkCat" class="qa-t" style="--c:#078560;--b:#E7F8F3" aria-label="Buscar productos para vender"><span class="qc"><i class="qa-fi fi fi-rr-box-open" aria-hidden="true"></i></span><span class="ql">Productos</span></button>
-                <button id="qkHelp" class="qa-t" style="--c:#475066;--b:#F4F5F9" data-t="Soporte" aria-label="Soporte"><span class="qc"><i class="qa-fi fi fi-rr-headset" aria-hidden="true"></i></span><span class="ql">Soporte</span></button>
+                <button id="qkHelp" class="qa-t" style="--c:#475066;--b:#F4F5F9" data-t="CAS · casos con proveedor y transportadora" aria-label="CAS: casos con proveedor y transportadora"><span class="qc"><i class="qa-fi fi fi-rr-headset" aria-hidden="true"></i></span><span class="ql">CAS</span></button>
                 </div>
               </nav>
 
               <!-- 2 · Salud de la operación (no listas: indicadores) -->
               <div class="db-sec" id="opSec"><h2>Tu operación</h2><span class="hm-per">Últimos 7 días</span></div>
               <div class="hm-kpis" id="opKpis">
-                <button class="db-card op-k" data-op="ef"><span class="l">Efectividad de entrega</span><b data-v>86%</b><em class="up" data-d>▲ 2 pts</em><div class="mb"><i style="width:86%"></i></div><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="db-card op-k" data-op="ef"><span class="l">Tasa de entrega</span><b data-v>86%</b><em class="up" data-d>▲ 2 pts</em><div class="mb"><i style="width:86%"></i></div><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
                 <button class="db-card op-k" data-op="dev"><span class="l">Devoluciones</span><b data-v>6%</b><em class="up" data-d>▼ 1 pt</em><div class="mb warn"><i style="width:6%"></i></div><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
-                <button class="db-card op-k" data-op="t"><span class="l">Tiempo de entrega</span><b data-v>2,8 <small>días</small></b><em data-d>Promedio nacional 3,4</em><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
-                <button class="db-card op-k hm-cash" id="hmCash"><span class="l">Por recaudar</span><b data-v>$1,24 M</b><em data-d>Próximo pago: viernes</em><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="db-card op-k" data-op="t"><span class="l">Pedidos estancados</span><b data-v>5</b><em data-d>Más de 48 h sin cambiar de estado</em><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="db-card op-k hm-cash" id="hmCash"><span class="l">Ganancia por cobrar</span><b data-v>$1,24 M</b><em data-d>Se paga el día que se entrega</em><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
               </div>
 
               <!-- 3 · Decisión logística: con quién enviar a cada ciudad -->
-              <div class="db-sec"><h2>Mejor transportadora</h2><button data-t="Transportadoras">Ver todas</button></div>
+              <div class="db-sec"><h2>Tus transportadoras</h2><button data-t="Transportadoras">Ver todas</button></div>
               <div class="db-card hm-car">
                 <div class="cr"><img class="lg" src="transportadoras/inter.png" alt=""><div class="tx"><b>Bogotá</b><span>Inter Rapidísimo · 1,9 días</span></div><div class="pc"><b>94%</b><div class="mb"><i style="width:94%"></i></div></div></div>
                 <div class="cr"><img class="lg fit" src="transportadoras/envia.png" alt=""><div class="tx"><b>Medellín</b><span>Envía · 2,1 días</span></div><div class="pc"><b>91%</b><div class="mb"><i style="width:91%"></i></div></div></div>
                 <div class="cr"><img class="lg fit" src="transportadoras/coordinadora.png" alt=""><div class="tx"><b>Cali</b><span>Coordinadora · 2,4 días</span></div><div class="pc"><b>89%</b><div class="mb"><i style="width:89%"></i></div></div></div>
-                <p class="cr-foot">Según tus envíos y los de la red Dropi en los últimos 30 días.</p>
+                <p class="cr-foot">Tu tasa de entrega por ciudad en tus envíos de los últimos 30 días.</p>
               </div>
 
               <div class="ds-legacy" hidden aria-hidden="true">
@@ -3590,11 +3595,11 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
                 <p class="wl-note">Alcanza para despachar 2 de tus 12 pedidos pendientes.</p>
                 <div class="wl-acts">
                   <button class="wl-pri" data-t="Recargar billetera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Recargar</button>
-                  <button class="wl-sec" data-t="Retirar a tu banco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Retirar</button>
+                  <button class="wl-sec" data-t="Retiro a tu banco en 24 h · instantáneo con DropiCard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Retirar</button>
                 </div>
               </section>
               <div class="wl-kpis">
-                <div class="db-card"><span>Por recaudar</span><b>$1.240.000</b><em>22 pedidos en tránsito</em></div>
+                <div class="db-card"><span>Ganancia por cobrar</span><b>$1.240.000</b><em>22 en camino · se paga al entregar</em></div>
                 <div class="db-card"><span>Ganancia neta · 7 días</span><b>$1.086.400</b><em class="up">▲ 12 % vs. semana pasada</em></div>
               </div>
               <p class="od-cap">Movimientos</p>
@@ -3699,7 +3704,7 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
                   <p class="bs-empty" id="bsEmpty" hidden></p>
                   <p class="bs-group-h">Elige con cuál quieres trabajar</p>
                   <div class="bs-list" id="bsList"></div>
-                  <div class="bs-foot"><button class="bs-add" id="pmTrigger" aria-haspopup="menu" aria-expanded="false"><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Mi perfil y ajustes</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="bs-add" id="bsAdd"><span class="a"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2m0 18.333A8.333 8.333 0 1 1 20.333 12 8.34 8.34 0 0 1 12 20.333M16.167 12a.833.833 0 0 1-.834.833h-2.5v2.5a.834.834 0 0 1-1.666 0v-2.5h-2.5a.834.834 0 0 1 0-1.666h2.5v-2.5a.834.834 0 0 1 1.666 0v2.5h2.5a.834.834 0 0 1 .834.833" /></svg></span><span>Añadir nuevo negocio</span></button><button class="bs-add bs-all" id="bsAll"><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span>Ver todos los negocios</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+                  <div class="bs-foot"><button class="bs-add" id="pmTrigger" aria-haspopup="menu" aria-expanded="false"><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Mi perfil y ajustes</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="bs-add" id="bsAdd"><span class="a"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2m0 18.333A8.333 8.333 0 1 1 20.333 12 8.34 8.34 0 0 1 12 20.333M16.167 12a.833.833 0 0 1-.834.833h-2.5v2.5a.834.834 0 0 1-1.666 0v-2.5h-2.5a.834.834 0 0 1 0-1.666h2.5v-2.5a.834.834 0 0 1 1.666 0v2.5h2.5a.834.834 0 0 1 .834.833" /></svg></span><span>Añadir nuevo negocio</span></button></div>
                 </div>
           <div class="ob-toast" id="dbToast" role="status" style="bottom:104px"></div>
         </div>
@@ -3737,10 +3742,10 @@ const STEPS = [
   ['Permiso de notificaciones', 'Alerta de iOS al tocar el banner'],
   ['Tipos de notificación', 'Elige qué avisos recibir'],
   ['Tu operación', 'Las 4 métricas de la semana en el Inicio'],
-  ['Efectividad de entrega', 'Tendencia y efectividad por transportadora'],
+  ['Tasa de entrega', 'Tendencia y tasa por transportadora · meta ≥ 70 %'],
   ['Devoluciones', 'Qué se devuelve y qué hacer hoy'],
-  ['Tiempo de entrega', 'Tu tiempo frente al promedio nacional'],
-  ['Por recaudar', 'Abre la Wallet con el próximo pago'],
+  ['Pedidos estancados', 'Dónde están detenidos y cómo moverlos'],
+  ['Ganancia por cobrar', 'Se paga el mismo día de la entrega'],
   ['Aviso en el Inicio', 'Acceso rápido «En riesgo» con 4 pedidos'],
   ['Elegir a quién confirmar', 'Dropi les escribe por WhatsApp'],
   ['Mensajes enviados', 'Qué pasa si confirman o no'],
@@ -4414,25 +4419,25 @@ if ($('dbAsk')) $('dbAsk').onclick = () => toast('dbToast', 'Conversación con D
 dash.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => toast('dbToast', `${b.dataset.t}: pantalla por diseñar`)));
 /* ---------- Pedidos: estados, lista, filtros y detalle ---------- */
 const OST = {
-  desp:  { n: 'Por despachar', c: '#858EA6', step: 0, total: 12 },
+  desp:  { n: 'Pendiente', c: '#858EA6', step: 0, total: 12 },
   trans: { n: 'En tránsito',   c: '#50A5F1', step: 3, total: 22 },
   rep:   { n: 'En reparto',    c: '#FF8033', step: 4, total: 8 },
   nov:   { n: 'Novedad',       c: '#E5484D', step: 4, total: 3 },
   ent:   { n: 'Entregado',     c: '#0ABB87', step: 5, total: 31 },
   dev:   { n: 'Devuelto',      c: '#F5A524', step: 5, total: 4 },
 };
-const STEPS5 = ['Creado', 'Guía generada', 'Despachado', 'En tránsito', 'En reparto', 'Entregado'];
-// paso real del pedido: «Por despachar» queda en Creado hasta que se genera la guía
+const STEPS5 = ['Pendiente', 'Guía generada', 'Recogido', 'En tránsito', 'En reparto', 'Entregado'];
+// paso real del pedido: queda en Pendiente hasta que se genera la guía
 const stepOf = o => o.st === 'desp' && o.guide ? 1 : OST[o.st].step;
 const ORDERS = [
-  { id: 48311, cli: 'Carolina R.', city: 'Bogotá', amt: 64900, car: 'Inter Rapidísimo', st: 'nov', last: 'Novedad: cliente no desea el envío', when: 'hace 2 h', due: 4, prod: 'Lámpara LED de escritorio', tel: '310 555 0142', dir: 'Cra 15 # 82-41, apto 302' },
+  { id: 48311, cli: 'Carolina R.', city: 'Bogotá', amt: 64900, car: 'Inter Rapidísimo', st: 'nov', last: 'Novedad: cliente no desea el envío', when: 'hace 2 h', att: 2, prod: 'Lámpara LED de escritorio', tel: '310 555 0142', dir: 'Cra 15 # 82-41, apto 302' },
   { id: 48318, cli: 'Andrés T.', city: 'Cali', amt: 52900, car: 'Coordinadora', st: 'rep', last: 'Salió a reparto · llega hoy', when: 'hace 40 min', prod: 'Termo de acero inoxidable 1 L', tel: '315 555 0199', dir: 'Cl 5 # 38-20' },
   { id: 48322, cli: 'Luisa M.', city: 'Neiva', amt: 74900, car: 'Envía', st: 'ent', last: 'Entregado · recaudo $74.900', when: 'hace 15 min', prod: 'Audífonos inalámbricos', tel: '318 555 0110', dir: 'Cl 9 # 4-15' },
   { id: 48320, cli: 'Mateo G.', city: 'Bogotá', amt: 89900, car: 'Por asignar', st: 'desp', last: 'Listo para despachar · recogida 3:00 p. m.', when: 'hace 1 h', prod: 'Lámpara LED + Termo 1 L', tel: '301 555 0177', dir: 'Av 68 # 22-10' },
-  { id: 48302, cli: 'Jhon M.', city: 'Medellín', amt: 79900, car: 'Envía', st: 'nov', last: 'Novedad: dirección incompleta', when: 'hace 3 h', due: 2, prod: 'Audífonos inalámbricos', tel: '304 555 0123', dir: 'Cl 33 # 70-12 (falta apto)' },
+  { id: 48302, cli: 'Jhon M.', city: 'Medellín', amt: 79900, car: 'Envía', st: 'nov', last: 'Novedad: dirección incompleta', when: 'hace 3 h', att: 1, prod: 'Audífonos inalámbricos', tel: '304 555 0123', dir: 'Cl 33 # 70-12 (falta apto)' },
   { id: 48305, cli: 'Valentina S.', city: 'Pereira', amt: 45900, car: 'Envía', st: 'trans', eta: 'Llega mañana', last: 'Salió de bodega Medellín', when: 'hace 1 h', prod: 'Termo de acero inoxidable 1 L', tel: '312 555 0164', dir: 'Cra 7 # 19-44' },
   { id: 48290, cli: 'Carolina P.', city: 'Barranquilla', amt: 25900, car: 'Inter Rapidísimo', st: 'ent', last: 'Entregado · recaudo $25.900', when: 'hace 22 min', prod: 'Smartwatch deportivo', tel: '300 555 0108', dir: 'Cl 84 # 51-30' },
-  { id: 48297, cli: 'Luisa P.', city: 'Neiva', amt: 74900, car: 'Coordinadora', st: 'nov', last: 'Novedad: no había nadie en casa', when: 'hace 5 h', due: 7, prod: 'Audífonos inalámbricos', tel: '317 555 0151', dir: 'Cra 2 # 11-08' },
+  { id: 48297, cli: 'Luisa P.', city: 'Neiva', amt: 74900, car: 'Coordinadora', st: 'nov', last: 'Novedad: no había nadie en casa', when: 'hace 5 h', att: 1, prod: 'Audífonos inalámbricos', tel: '317 555 0151', dir: 'Cra 2 # 11-08' },
   { id: 48316, cli: 'Diego R.', city: 'Ibagué', amt: 72300, car: 'Inter Rapidísimo', st: 'trans', eta: 'Llega sáb 28', last: 'En centro de distribución Ibagué', when: 'hace 2 h', prod: 'Lámpara LED de escritorio', tel: '316 555 0186', dir: 'Cl 60 # 5-22' },
   { id: 48321, cli: 'Paula V.', city: 'Bucaramanga', amt: 58900, car: 'Por asignar', st: 'desp', last: 'Esperando guía', when: 'hace 30 min', prod: 'Termo de acero inoxidable 1 L', tel: '311 555 0193', dir: 'Cra 27 # 48-15' },
   { id: 48288, cli: 'Jhon F.', city: 'Medellín', amt: 27900, car: 'Envía', st: 'ent', last: 'Entregado · recaudo $27.900', when: 'hace 40 min', prod: 'Smartwatch deportivo', tel: '305 555 0131', dir: 'Cl 10 # 43-60' },
@@ -4445,7 +4450,7 @@ const orderRow = o => { const s = OST[o.st]; return `<button class="or" data-id=
     <div class="r2"><span class="st ${o.st}"><i></i>${s.n}</span><span class="where">${o.city} · ${o.car}</span></div>
     <div class="trk" aria-hidden="true">${STEPS5.map((_, i) => `<i class="${i <= stepOf(o) ? 'on' : ''}"></i>`).join('')}</div>
     <div class="r3"><span>${o.last}</span><span>${o.when}</span></div></button>`; };
-const TASKS = [['nov', 'Por resolver', ['nov']], ['desp', 'Por despachar', ['desp']], ['cam', 'En camino', ['trans', 'rep']], ['ent', 'Entregados', ['ent']], ['dev', 'Devueltos', ['dev']]];
+const TASKS = [['nov', 'Por resolver', ['nov']], ['desp', 'Pendientes', ['desp']], ['cam', 'En camino', ['trans', 'rep']], ['ent', 'Entregados', ['ent']], ['dev', 'Devueltos', ['dev']]];
 const inTask = (o, f) => f === 'all' || (TASKS.find(t => t[0] === f) || [, , [f]])[2].includes(o.st);
 const chipsHtml = (sel) => { const total = Object.values(OST).reduce((a, s) => a + s.total, 0);
   return [['all', 'Todos', total, '']].concat(TASKS.map(([k, n, sts]) => [k, n, sts.reduce((a, x) => a + OST[x].total, 0), OST[sts[0]].c]))
@@ -4465,7 +4470,7 @@ function copyGuide(g){
   const ok = () => {}; try { navigator.clipboard.writeText(g).then(ok, () => legacyCopy(g)); } catch(e) { legacyCopy(g); }
 }
 function legacyCopy(g){ const t = document.createElement('textarea'); t.value = g; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch(e) {} t.remove(); }
-const OHEAD = { desp: 'Por despachar', trans: 'En camino', rep: 'Llega hoy', nov: 'Novedad en la entrega', ent: 'Entregado', dev: 'Devuelto a bodega' };
+const OHEAD = { desp: 'Pendiente', trans: 'En camino', rep: 'Llega hoy', nov: 'Novedad en la entrega', ent: 'Entregado', dev: 'Devuelto a bodega' };
 const ODETAIL = o => o.last.replace(/^Novedad:\s*/,'').replace(/^Entregado · /,'').replace(/^Salió a reparto · llega hoy$/,'Salió a reparto con el mensajero').replace(/^./, c => c.toUpperCase());
 const OACT = { nov: 'Resolver novedad', desp: 'Generar guía' };
 const orderCard = o => { const s = OST[o.st], lg = CAR_LG[o.car], extra = o.prod.includes('+');
@@ -4475,7 +4480,7 @@ const orderCard = o => { const s = OST[o.st], lg = CAR_LG[o.car], extra = o.prod
       <div class="oc-t"><p class="n">${o.prod}</p><p class="m">${o.cli} · ${o.city}</p>
         <p class="c">${lg ? `<img src="transportadoras/${lg}.png" alt="">` : '<i class="fi fi-rr-truck-side"></i>'}${o.car} · #${o.id}</p></div>
       <b class="oc-amt">${money(o.amt)}<small>${o.st === 'ent' ? 'recaudado' : 'contra entrega'}</small></b></div>
-    ${o.due ? `<p class="oc-due${o.due <= 2 ? ' hot' : ''}"><i class="fi fi-rr-hourglass-end"></i><span>Resuelve en <b>${o.due} h</b> o se devuelve a bodega</span></p>` : ''}
+    ${o.att ? `<p class="oc-due${o.att >= 2 ? ' hot' : ''}"><i class="fi fi-rr-hourglass-end"></i><span><b>Intento ${o.att} de 3</b> · al tercero se devuelve a bodega</span></p>` : ''}
     ${o.st === 'ent' || o.st === 'dev' || o.st === 'nov' ? '' : `<div class="oc-trk" aria-hidden="true">${STEPS5.map((_, i) => `<i class="${i <= stepOf(o) ? 'on' : ''}"></i>`).join('')}</div>`}
   </article>`; };
 const ocGroup = (t, list, n, sub) => list.length ? `<h3 class="oc-g">${t}${n ? `<em>${list.length}</em>` : ''}${sub ? `<span>${sub}</span>` : ''}</h3>${list.map(orderCard).join('')}` : '';
@@ -4491,7 +4496,7 @@ function renderHomeOrders(){
   $('hoMore').textContent = hoFilter === 'all' ? 'Ver los 80 pedidos' : 'Ver pedidos';
 }
 function orderEvents(o){
-  const base = [['Pedido creado', 'Ayer · 9:12 a. m.'], ['Guía generada', `Con ${o.car}`], ['Despachado', 'Recogido por la transportadora'], ['En tránsito', 'Salió de bodega'], ['En reparto', 'Con el mensajero'], ['Entregado', 'Recibido por el cliente']];
+  const base = [['Pendiente', 'Ayer · 9:12 a. m. · el proveedor ya lo ve'], ['Guía generada', `Con ${o.car}`], ['Recogido', 'Por la transportadora'], ['En tránsito', 'Salió de bodega'], ['En reparto', 'Con el mensajero'], ['Entregado', 'Recibido por el cliente']];
   const n = stepOf(o) + 1;
   const ev = base.slice(0, n).map(e => e.slice());
   ev[ev.length - 1] = [o.last, o.when];
@@ -4551,7 +4556,7 @@ function openOrder(id){
 function nextStep(o){
   const fl = money(11900);
   const m = {
-    nov: ['hourglass-end', 'warn', `Tienes ${o.due} h para resolver`, `Si no confirmas con ${o.cli.split(' ')[0]}, ${o.car} hace el último intento mañana. Si falla, el pedido vuelve a bodega y pagas ${fl} de flete de devolución.`],
+    nov: ['hourglass-end', 'warn', `Intento ${o.att || 1} de 3`, `Si no hablas con ${o.cli.split(' ')[0]}, ${o.car} vuelve a intentar. Al tercer intento fallido el pedido se devuelve: pierdes la ganancia y pagas ${fl} de flete.`],
     desp: ['clock', 'info', 'Recogida hoy a las 3:00 p. m.', 'Genera la guía antes de la 1:00 p. m. para que salga hoy. Si no, pasa a la recogida de mañana.'],
     trans: ['truck-side', 'info', o.eta || 'En camino', `Si se retrasa más de un día te avisamos y hablamos con ${o.car} por ti.`],
     rep: ['truck-side', 'info', 'Llega hoy', `El mensajero intentará entregar hasta las 6:00 p. m. Si no hay nadie, ${o.car} reprograma para mañana y te avisamos.`],
@@ -4805,7 +4810,7 @@ function adParts(o){
 function addrHtml(o){
   const p = adParts(o), n = o.cli.split(' ')[0];
   return `<header class="gs-h"><span class="ad-pin" aria-hidden="true"><i class="fi fi-rr-marker"></i></span><div><h2>Corregir dirección</h2><p>#${o.id} · ${o.cli} · ${o.car}</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
-  ${p.miss ? `<div class="ad-why"><i class="fi fi-rr-info" aria-hidden="true"></i><span><b>${o.car} reportó:</b> falta el número de apartamento. Corrígelo antes de ${o.due} h para que salga en la ruta de mañana.</span></div>` : ''}
+  ${p.miss ? `<div class="ad-why"><i class="fi fi-rr-info" aria-hidden="true"></i><span><b>${o.car} reportó:</b> falta el número de apartamento. Corrígelo hoy para que salga en el próximo intento.</span></div>` : ''}
   <form class="ad-form" id="adForm" autocomplete="off">
     <label class="ad-f"><span>Dirección</span><input id="adCalle" value="${esc(p.calle)}"></label>
     <label class="ad-f${p.miss ? ' miss' : ''}" id="adAptoF"><span>Apto, torre o casa${p.miss ? ' <em>Falta</em>' : ''}</span><input id="adApto" value="${esc(p.apto)}" placeholder="Ej.: Apto 504, torre 2"></label>
@@ -4853,7 +4858,7 @@ function adSave(){
   const o = adO, old = o.dir.replace(/\s*\(.*\)\s*$/, '') + ', ' + o.city, apto = $('adApto').value.trim(), note = $('adNote').value.trim();
   later(() => {
     o.dir = $('adCalle').value.trim() + (apto ? ', ' + apto : '') + ($('adBarrio').value.trim() ? ' · ' + $('adBarrio').value.trim() : '');
-    o.st = 'trans'; o.eta = 'Nuevo intento mañana'; o.last = 'Dirección corregida · sale mañana'; o.when = 'ahora'; delete o.due;
+    o.st = 'trans'; o.eta = 'Nuevo intento mañana'; o.last = 'Dirección corregida · sale mañana'; o.when = 'ahora'; delete o.att;
     if (note) o.note = note;
     const sh = $('gsSheet'), B = $('gsBody'), h0 = sh.offsetHeight;
     const out = B.animate([{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(6px)', transform: 'scale(.98)' }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
@@ -5223,27 +5228,27 @@ $('walBack').addEventListener('click', () => dbTab('home'));
 /* ---------- Tu operación (JTBD 2): periodo y detalle de cada métrica ---------- */
 const OP_PER = { 7: 'Últimos 7 días', 30: 'Últimos 30 días', m: 'Este mes' };
 const OP_VAL = {
-  7:  { ef: ['86%', '▲ 2 pts', 86], dev: ['6%', '▼ 1 pt', 6], t: ['2,8 <small>días</small>', 'Promedio nacional 3,4'], cash: ['$1,24 M', 'Próximo pago: viernes'] },
-  30: { ef: ['84%', '▲ 1 pt', 84], dev: ['7%', '▼ 1 pt', 7], t: ['2,9 <small>días</small>', 'Promedio nacional 3,4'], cash: ['$4,86 M', '96 pedidos en camino'] },
-  m:  { ef: ['85%', '▲ 3 pts', 85], dev: ['6%', '▼ 2 pts', 6], t: ['2,9 <small>días</small>', 'Promedio nacional 3,4'], cash: ['$3,10 M', 'Próximo pago: viernes'] },
+  7:  { ef: ['86%', '▲ 2 pts', 86], dev: ['6%', '▼ 1 pt', 6], t: ['5', 'Más de 48 h sin cambiar de estado'], cash: ['$1,24 M', 'Se paga el día que se entrega'] },
+  30: { ef: ['84%', '▲ 1 pt', 84], dev: ['7%', '▼ 1 pt', 7], t: ['9', 'Más de 48 h sin cambiar de estado'], cash: ['$4,86 M', 'Se paga el día que se entrega'] },
+  m:  { ef: ['85%', '▲ 3 pts', 85], dev: ['6%', '▼ 2 pts', 6], t: ['9', 'Más de 48 h sin cambiar de estado'], cash: ['$3,10 M', 'Se paga el día que se entrega'] },
 };
 let opPer = '7';
 const OP = {
-  ef: { t: 'Efectividad de entrega', v: () => OP_VAL[opPer].ef[0], d: 'vs. semana pasada', up: 1, unit: '%',
-        w: [80, 82, 81, 83, 84, 83, 84, 86], ref: [84, 'Promedio de la red Dropi: 84 %'], cap: 'Por transportadora',
+  ef: { t: 'Tasa de entrega', v: () => OP_VAL[opPer].ef[0], d: 'vs. semana pasada', up: 1, unit: '%',
+        w: [80, 82, 81, 83, 84, 83, 84, 86], ref: [70, 'Meta de Dropi: 70 % o más'], cap: 'Por transportadora',
         rows: [['inter', 'Inter Rapidísimo', '312 envíos · 1,9 días', 94], ['envia', 'Envía', '186 envíos · 2,1 días', 91], ['coordinadora', 'Coordinadora', '141 envíos · 2,4 días', 79]],
-        ins: 'Coordinadora te entrega <b>79 %</b> en Cali, 12 pts menos que Envía. Si cambias esa ruta subes tu efectividad a <b>88 %</b>.',
+        ins: 'Coordinadora te entrega <b>79 %</b> en Cali, 12 pts menos que Envía. Cámbiala con Torre Logística antes de generar la guía y tu tasa sube a <b>88 %</b>.',
         cta: ['Resolver 3 novedades', () => dbTab('nov')] },
   dev: { t: 'Devoluciones', v: () => OP_VAL[opPer].dev[0], d: 'vs. semana pasada', up: 1, unit: '%', low: 1,
-        w: [9, 8, 8, 7, 8, 7, 7, 6], ref: [8, 'Promedio de la red Dropi: 8 %'], cap: 'Lo que más se devuelve',
+        w: [9, 8, 8, 7, 8, 7, 7, 6], ref: [20, 'Meta de Dropi: menos de 20 %'], cap: 'Lo que más se devuelve',
         rows: [['p3', 'Audífonos inalámbricos', '9 de 64 pedidos · Neiva y Cali', 14, 1], ['p1', 'Lámpara LED de escritorio', '5 de 62 pedidos', 8, 1], ['p2', 'Termo de acero 1 L', '2 de 71 pedidos', 3]],
         ins: '<b>4 pedidos de mañana</b> son de compradores que ya devolvieron antes. Confírmalos hoy y protege <b>$312.000</b>.',
         cta: ['Confirmar pedidos en riesgo', () => openRisk()] },
-  t:  { t: 'Tiempo de entrega', v: () => OP_VAL[opPer].t[0], d: '0,6 días menos que el promedio nacional', up: 1, unit: ' d', low: 1,
-        w: [3.4, 3.2, 3.1, 3.0, 3.0, 2.9, 2.9, 2.8], ref: [3.4, 'Promedio nacional: 3,4 días'], cap: 'Por ciudad',
-        rows: [['BO', 'Bogotá', '214 envíos · Inter Rapidísimo', '1,9 d'], ['ME', 'Medellín', '132 envíos · Envía', '2,1 d'], ['CA', 'Cali', '98 envíos · Coordinadora', '2,4 d'], ['NE', 'Neiva', '27 envíos · Coordinadora', '4,2 d', 1]],
-        ins: 'A <b>Neiva</b> tus pedidos tardan 4,2 días, 1,4 más que tu promedio. Ahí también están tus devoluciones más altas.',
-        cta: ['Ver 22 pedidos en camino', () => dbTab('ord', 'trans')] },
+  t:  { t: 'Pedidos estancados', v: () => OP_VAL[opPer].t[0], d: 'llevan más de 48 h sin cambiar de estado', up: 1, unit: '', low: 1,
+        w: [9, 8, 8, 7, 7, 6, 6, 5], ref: [0, 'Desde las 48 h puedes abrir un caso en CAS'], cap: 'Dónde están detenidos',
+        rows: [['PE', 'Pendiente', 'El proveedor no ha confirmado · 3 días', '2', 1], ['GG', 'Guía generada', 'Sin recogida de la transportadora', '2', 1], ['BD', 'En bodega destino', 'Neiva · Coordinadora', '1']],
+        ins: 'El proveedor suele confirmar en unas 24 h. <b>2 pedidos</b> llevan 3 días en Pendiente: abre un caso en CAS para moverlos antes de que el cliente cancele.',
+        cta: ['Abrir caso en CAS', () => toast('dbToast', 'CAS: caso abierto con el proveedor')] },
 };
 const fmtN = (x, u) => (Number.isInteger(x) ? x : x.toFixed(1).replace('.', ',')) + u;
 function renderOp(k){
@@ -5274,17 +5279,17 @@ $('qkNov').addEventListener('click', () => dbTab('nov'));
 $('qkGuides').addEventListener('click', () => dbTab('ord', 'desp'));
 /* ---------- Confirmar en riesgo: compradores con historial de devoluciones ---------- */
 const RISK = [
-  { id: 48320, cli: 'Andrés G.', city: 'Cali', prod: 'Freidora de aire digital 4,5 L', img: 'p9', amt: 89900, h: 'Devolvió 2 de sus 3 pedidos' },
-  { id: 48318, cli: 'Paola V.', city: 'Barranquilla', prod: 'Mini proyector portátil HD', img: 'p10', amt: 79900, h: 'Rechazó 1 entrega este mes' },
-  { id: 48317, cli: 'Kevin R.', city: 'Soacha', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, h: 'Su zona devuelve el 31 %' },
-  { id: 48314, cli: 'Diana M.', city: 'Pereira', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, h: 'WhatsApp sin verificar' },
+  { id: 48320, cli: 'Andrés G.', city: 'Cali', prod: 'Freidora de aire digital 4,5 L', img: 'p9', amt: 89900, h: 'Alerta · devolvió 2 de sus 3 pedidos' },
+  { id: 48318, cli: 'Paola V.', city: 'Barranquilla', prod: 'Mini proyector portátil HD', img: 'p10', amt: 79900, h: 'Alerta · rechazó 1 entrega este mes' },
+  { id: 48317, cli: 'Kevin R.', city: 'Soacha', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, h: 'Precaución · comprador esporádico' },
+  { id: 48314, cli: 'Diana M.', city: 'Pereira', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, h: 'Precaución · sin historial de compras' },
 ];
 let rkSel = RISK.map(() => true), rkDone = false;
 const rkSum = () => RISK.reduce((a, r, i) => a + (rkSel[i] ? r.amt : 0), 0);
 const rkN = () => rkSel.filter(Boolean).length;
 const rkGoTxt = () => rkN() ? `Confirmar ${rkN() === RISK.length ? 'los ' + rkN() : rkN()} por WhatsApp` : 'Elige al menos un pedido';
 function rkPickHtml(){
-  return `<header class="gs-h"><span class="rk-fp" aria-hidden="true"><i class="fi fi-rr-fingerprint"></i></span><div><h2>Confirmar en riesgo</h2><p>Despacho de mañana · revisa antes de las 6:00 p. m.</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
+  return `<header class="gs-h"><span class="rk-fp" aria-hidden="true"><i class="fi fi-rr-fingerprint"></i></span><div><h2>Confirmar en riesgo</h2><p>Según Huella Digital · despacho de mañana</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
   <div class="rk-hero"><span>Puedes proteger</span><b id="rkSum">${money(rkSum())}</b><small>Si el comprador no confirma, el pedido no sale y no pagas flete de ida ni de vuelta.</small></div>
   <ul class="rk-list" role="group" aria-label="Pedidos en riesgo">${RISK.map((r, i) => `<li><button role="checkbox" aria-checked="${rkSel[i]}" data-i="${i}">
     <img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span><em class="rk-why"><i class="fi fi-rr-fingerprint"></i>${r.h}</em></div>
@@ -5536,7 +5541,6 @@ $('hdBell').onclick = e => { e.stopPropagation(); openNC(); };
   $('hmBell').onclick = e => { e.stopPropagation(); openNC(); };
   window.__hdMiniReset = () => { mini.classList.remove('on'); fin.style.transform = fin.style.opacity = head.style.opacity = ''; };
 })();
-$('bsAll').onclick = () => { bsOpen(false); toast('dbToast', 'Tus negocios: pantalla por diseñar'); };
 $('bsAdd').onclick = () => { bsOpen(false); toast('dbToast', 'Añadir nuevo negocio: onboarding por diseñar'); };
 pmT.addEventListener('click', () => bsOpen(false));
 function selectBiz(id){
@@ -5622,13 +5626,13 @@ function renderHero(){
   hero.style.animation = 'none'; [...hero.children].forEach(c => { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; });
 }
 const NOVS = [
-  { car: 'Inter Rapidísimo', guia: '240019883', due: 'Vence en 6 h', hot: true, t: 'Cliente no desea el envío', who: 'Pedido #48311 · Carolina R. · Bogotá · $64.900',
+  { car: 'Inter Rapidísimo', guia: '240019883', due: 'Intento 2 de 3', hot: true, t: 'Cliente no desea el envío', who: 'Pedido #48311 · Carolina R. · Bogotá · $64.900',
     note: 'La transportadora anotó <b>«no desea el envío»</b>. Puede que solo faltara el dinero listo: confírmalo antes de que pase a devolución.',
     pa: ['phone', 'Llamar a Carolina'], pb: ['pin', 'Dirección'], s: 'Llamar', ic: 'phone', short: 'Carolina R. · Bogotá', ok: ['Reprogramé la entrega para mañana', 'Carolina confirmó y tendrá el dinero listo.'] },
-  { car: 'Envía', guia: '018822410', due: 'Vence mañana', hot: false, t: 'Dirección incompleta', who: 'Pedido #48302 · Jhon M. · Medellín · $79.900',
+  { car: 'Envía', guia: '018822410', due: 'Intento 1 de 3', hot: false, t: 'Dirección incompleta', who: 'Pedido #48302 · Jhon M. · Medellín · $79.900',
     note: 'Falta el <b>número de apartamento</b>. Si lo corriges hoy, sale en la ruta de mañana.',
     pa: ['pin', 'Corregir dirección'], pb: ['phone', 'Llamar'], s: 'Corregir', ic: 'pin', short: 'Jhon M. · Medellín', ok: ['Dirección corregida', 'Envía la tiene y sale en la ruta de mañana.'] },
-  { car: 'Coordinadora', guia: '77310452', due: 'Vence en 2 días', hot: false, t: 'No había nadie en casa', who: 'Pedido #48297 · Luisa P. · Neiva · $74.900',
+  { car: 'Coordinadora', guia: '77310452', due: 'Intento 1 de 3', hot: false, t: 'No había nadie en casa', who: 'Pedido #48297 · Luisa P. · Neiva · $74.900',
     note: 'Primer intento fallido. Confirma un horario con Luisa para el <b>segundo intento</b>.',
     pa: ['check', 'Confirmar intento'], pb: ['phone', 'Llamar'], s: 'Confirmar', ic: 'check', short: 'Luisa P. · Neiva', ok: ['Segundo intento confirmado', 'Coordinadora vuelve mañana entre 2 y 6 p. m.'] },
 ];
@@ -5873,7 +5877,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v49';
+const APP_V = 'v50';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
