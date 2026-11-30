@@ -1,20 +1,25 @@
 /* Shared tab bar to move between the DropiAPP prototypes. Include right after <body>. */
 (function () {
   if (document.documentElement.classList.contains('app')) return;   // modo app en el celular: sin barra de prototipos
+  // una pestaña por JTBD (trabajo del vendedor); push, widget y agrupadas son puntos de contacto dentro de su trabajo
   var TABS = [
-    ['appstore.html?flujo=1', 'Descubrimiento y descarga'],
-    ['appstore.html?flujo=2', 'Acceso y activación de notificaciones'],
-    ['push.html', 'Push Notification'],
-    ['agrupadas.html', 'Agrupadas'],
-    ['widget.html', 'Widget'],
-    // Hidden for now — the pages still exist:
-    // ['flujo-riesgo.html', 'Flujo Z1 → Z3'],
-    // ['index.html', 'Todas las pantallas'],
+    ['appstore.html?job=empezar', 'Empezar'],
+    ['appstore.html?job=operacion', 'Mi operación'],
+    ['appstore.html?job=riesgo', 'Pedidos en riesgo'],
+    ['appstore.html?job=novedades', 'Novedades'],
+    ['appstore.html?job=despachar', 'Despachar'],
+    ['appstore.html?job=productos', 'Elegir productos'],
+    ['appstore.html?job=plata', 'Mi plata'],
+    ['agrupadas.html', 'Varios negocios'],
+    ['appstore.html?job=avisos', 'Elegir avisos'],
   ];
   var H = 52;
   var here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
-  // App Store se divide en dos pestañas por flujo (?flujo=1|2) sobre la misma página
-  if (here === 'appstore.html') here += '?flujo=' + (/flujo=1/.test(location.search) ? '1' : '2');
+  if (here === 'appstore.html') {
+    var j = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'empezar' : /flujo=2/.test(location.search) ? 'avisos' : 'operacion');
+    here += '?job=' + j;
+  }
+  if (here === 'push.html' || here === 'widget.html') here = 'appstore.html?job=riesgo';
 
   var css = document.createElement('style');
   css.textContent =

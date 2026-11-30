@@ -1288,10 +1288,10 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 #dash .db-tabs .tb-av{width:26px;height:26px;border-radius:50%;display:grid!important;place-items:center;background:linear-gradient(222deg,#FF6102,#FF3D01);color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 0 2px #fff}
 #dash .db-tabs #tabMe[aria-expanded="true"] .tb-av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #FF6102}
 #dash .pm.from-tab{top:auto;bottom:100px;right:16px;transform-origin:bottom right}
-#walView .od-head{margin-bottom:14px}
+:is(#walView,#opView) .od-head{margin-bottom:14px}
 #dash .ds-fin .fin-amt + .fin-list{margin-top:14px}
 #ordView.nov-mode .od-chips{display:none}
-#walView .od-scroll{padding-top:50px}
+:is(#walView,#opView) .od-scroll{padding-top:50px}
 .wl-back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:2px;height:36px;margin-left:-6px;font-size:17px;color:#CC4F01;transition:opacity 120ms ease}
 .wl-back:active{opacity:.5}
 .wl-back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1396,7 +1396,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 /* ================= Pedidos (interna) ================= */
 .od,.odd{position:absolute;inset:0;z-index:3;background:#F4F5F9;visibility:hidden}
 .od.on{visibility:visible}
-.screen:has(#ordView.on) .sbar,.screen:has(#walView.on) .sbar{color:#000}
+.screen:has(#ordView.on) .sbar,.screen:has(:is(#walView,#opView).on) .sbar{color:#000}
 .od-scroll,.odd-scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:54px 16px 124px}
 .od-scroll::-webkit-scrollbar,.odd-scroll::-webkit-scrollbar{display:none}
 .od-head{padding:10px 4px 0}
@@ -1750,16 +1750,16 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
   transition:opacity 180ms ease-out,transform 240ms cubic-bezier(.23,1,.32,1),visibility 0s 240ms}
 #dash .od.on{opacity:1;transform:none;transition:opacity 200ms ease-out,transform 240ms cubic-bezier(.23,1,.32,1),visibility 0s}
 #dash .od.on.under{transform:translateX(-22%);transition:transform 380ms cubic-bezier(.32,.72,0,1)}
-#dash #walView{opacity:1;--dx:100%;box-shadow:-12px 0 32px -16px rgba(31,36,51,.25);
+#dash :is(#walView,#opView){opacity:1;--dx:100%;box-shadow:-12px 0 32px -16px rgba(31,36,51,.25);
   transition:transform 400ms cubic-bezier(.32,.72,0,1),visibility 0s 400ms}
-#dash #walView.on{transition:transform 400ms cubic-bezier(.32,.72,0,1),visibility 0s}
+#dash :is(#walView,#opView).on{transition:transform 400ms cubic-bezier(.32,.72,0,1),visibility 0s}
 #dash #dbBody{transition:transform 400ms cubic-bezier(.32,.72,0,1),filter 400ms cubic-bezier(.32,.72,0,1)}
-#dash:has(#walView.on) #dbBody{transform:translateX(-22%);filter:brightness(.94)}
+#dash:has(:is(#walView,#opView).on) #dbBody{transform:translateX(-22%);filter:brightness(.94)}
 @media (prefers-reduced-motion:reduce){
-  #dash .od,#dash #walView{transform:none!important;transition:opacity 160ms ease,visibility 0s 160ms}
-  #dash .od.on,#dash #walView.on{transition:opacity 160ms ease,visibility 0s}
-  #dash #walView{opacity:0}#dash #walView.on{opacity:1}
-  #dash:has(#walView.on) #dbBody{transform:none;filter:none}
+  #dash .od,#dash :is(#walView,#opView){transform:none!important;transition:opacity 160ms ease,visibility 0s 160ms}
+  #dash .od.on,#dash :is(#walView,#opView).on{transition:opacity 160ms ease,visibility 0s}
+  #dash :is(#walView,#opView){opacity:0}#dash :is(#walView,#opView).on{opacity:1}
+  #dash:has(:is(#walView,#opView).on) #dbBody{transform:none;filter:none}
 }
 
 /* fotos reales de producto */
@@ -2061,17 +2061,17 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 
 /* ===== Header naranja unificado en todas las secciones ===== */
 .screen:has(#dash.on) .sbar{color:#fff!important}
-#ordView .od-scroll,#walView .od-scroll{padding-top:0}
-#ordView .od-head,#walView .hd-or{position:sticky;top:0;z-index:5;margin:0 -16px;padding:54px 20px 14px;background:linear-gradient(222deg,#FF6102,#FF3D01)}
-#walView .hd-or{padding-top:50px;margin-bottom:14px}
-#walView .hd-or .od-head{padding:0 0 0;margin:0}
-#ordView .od-head h1,#walView .od-head h1{color:#fff;font-size:30px}
-#ordView .od-head p,#walView .od-head p{color:rgba(255,255,255,.86)}
-#ordView .od-head .live,#walView .od-head .live{color:#fff}
-#ordView .od-head .live i,#walView .od-head .live i{background:#fff}
+#ordView .od-scroll,:is(#walView,#opView) .od-scroll{padding-top:0}
+#ordView .od-head,:is(#walView,#opView) .hd-or{position:sticky;top:0;z-index:5;margin:0 -16px;padding:54px 20px 14px;background:linear-gradient(222deg,#FF6102,#FF3D01)}
+:is(#walView,#opView) .hd-or{padding-top:50px;margin-bottom:14px}
+:is(#walView,#opView) .hd-or .od-head{padding:0 0 0;margin:0}
+#ordView .od-head h1,:is(#walView,#opView) .od-head h1{color:#fff;font-size:30px}
+#ordView .od-head p,:is(#walView,#opView) .od-head p{color:rgba(255,255,255,.86)}
+#ordView .od-head .live,:is(#walView,#opView) .od-head .live{color:#fff}
+#ordView .od-head .live i,:is(#walView,#opView) .od-head .live i{background:#fff}
 #ordView .od-head p .risk{color:#fff;font-weight:700}
 #ordView .od-search{background:#fff;box-shadow:0 2px 6px -2px rgba(31,36,51,.25)}
-#walView .wl-back{color:#fff}
+:is(#walView,#opView) .wl-back{color:#fff}
 .odd-nav{background:linear-gradient(222deg,#FF6102,#FF3D01);box-shadow:none}
 .odd-nav button{color:#fff}
 .odd-nav span{color:#fff}
@@ -2100,10 +2100,10 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 
 /* ===== Sistema de header único (todas las secciones) =====
    fondo: degradado de marca · padding 20px laterales · título 28/800 · subtítulo 13px · buscador 44px */
-#ordView .od-head,#catView .az-top,#walView .hd-or{padding:58px 20px 14px}
-#walView .hd-or{padding-top:50px}
-#ordView .od-head h1,#walView .od-head h1,#catView .az-top h1,#dash .db-head h1{margin:0;font-size:28px;font-weight:800;line-height:34px;letter-spacing:-.03em;color:#fff}
-#ordView .od-head p,#walView .od-head p,#catView .az-top p,#dash .db-head small{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:13px;line-height:18px;color:rgba(255,255,255,.86)}
+#ordView .od-head,#catView .az-top,:is(#walView,#opView) .hd-or{padding:58px 20px 14px}
+:is(#walView,#opView) .hd-or{padding-top:50px}
+#ordView .od-head h1,:is(#walView,#opView) .od-head h1,#catView .az-top h1,#dash .db-head h1{margin:0;font-size:28px;font-weight:800;line-height:34px;letter-spacing:-.03em;color:#fff}
+#ordView .od-head p,:is(#walView,#opView) .od-head p,#catView .az-top p,#dash .db-head small{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:13px;line-height:18px;color:rgba(255,255,255,.86)}
 #ordView .od-search,#catView .az-search{box-sizing:border-box;height:44px;margin-top:12px;border-radius:12px;background:#fff;box-shadow:0 2px 6px -2px rgba(31,36,51,.25)}
 #ordView .od-search{padding:0 14px}
 /* Inicio: mismo orden que el resto (título arriba, subtítulo abajo) */
@@ -2795,6 +2795,94 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 #done .dn-in h2{margin:0;padding:0;font-size:44px;line-height:48px;font-weight:700}
 #done .dn-in #dnText{margin:8px 0 0;padding:0;font-size:20px;line-height:26px;font-weight:500;letter-spacing:-.01em;color:rgba(255,255,255,.92)}
 
+
+/* ===== JTBD: el panel muestra el trabajo del vendedor; Tu operación abre el detalle de cada métrica ===== */
+.jb{display:flex;flex-direction:column;gap:6px}
+.jb-k{align-self:flex-start;padding:3px 8px;border-radius:6px;background:#FFF1E8;color:#CC4F01;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.app:has(.jb) .panel{width:320px;gap:18px}
+.panel h1#flowTitle{font-size:22px;line-height:1.2}
+.jb-s{display:grid;grid-template-columns:64px 1fr;gap:0;margin:6px 0 0;border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.jb-s dt,.jb-s dd{margin:0;padding:10px 12px;font-size:13px;line-height:1.45}
+.jb-s dt{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#CC4F01;background:#FFF7F2;padding-top:12px}
+.jb-s dd{color:var(--ink)}
+.jb-s dt:not(:first-of-type),.jb-s dd:not(:first-of-type){border-top:1px solid var(--line)}
+.jb-kpi{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#E7F8F3}
+.jb-kpi svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:#078560;stroke-width:1.8}
+.jb-kpi span{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#078560}
+.panel .jb-kpi p{margin:2px 0 0;padding:0;border:0;background:none;font-size:13px;line-height:1.4;color:#1F2433}
+.jb-acts{display:grid;grid-template-columns:40px 1fr;gap:8px}
+.jb-acts .btn.secondary{font-size:18px;padding:0}
+.jb-tp{display:flex;flex-wrap:wrap;gap:6px}
+.jb-tp span,.jb-tp a{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--ink);text-decoration:none}
+.jb-tp a{color:#CC4F01;transition:background 120ms ease}
+.jb-tp a:hover{background:#FFF1E8}
+.jb-tp a:active{transform:scale(.97)}
+
+.hm-seg{display:flex;gap:2px;padding:2px;border-radius:9px;background:#E9EDF3}
+.hm-seg button{all:unset;cursor:pointer;height:26px;padding:0 9px;border-radius:7px;font-size:12px;font-weight:600;color:#69738C;transition:background 160ms ease,color 160ms ease}
+.hm-seg button[aria-selected="true"]{background:#fff;color:#1F2433;box-shadow:0 1px 2px rgba(31,36,51,.12)}
+.hm-seg button:focus-visible{outline:2px solid #FF6102;outline-offset:1px}
+.hm-kpis button.db-card{font:inherit;color:inherit;text-align:left;border:0;width:100%;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.hm-kpis button.db-card:active{transform:scale(.97)}
+.hm-kpis button.db-card:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+.op-cv{position:absolute;top:12px;right:10px;font-size:16px;line-height:1;color:#C3C9D9}
+.hm-kpis.hl .db-card{animation:opHl 1.4s cubic-bezier(.23,1,.32,1) both}
+@keyframes opHl{0%,100%{box-shadow:0 0 0 0 rgba(255,97,2,0)}30%{box-shadow:0 0 0 3px rgba(255,97,2,.45)}}
+.jb-pulse{animation:opHl 1.4s cubic-bezier(.23,1,.32,1) 2 both;border-radius:16px}
+.hm-kpis [data-v],.hm-kpis [data-d]{transition:opacity 160ms ease}
+.hm-kpis.swap [data-v],.hm-kpis.swap [data-d]{opacity:0}
+
+#opView .od-scroll{padding-bottom:120px}
+.op-hero{padding:16px}
+.op-hero .lb{font-size:13px;font-weight:500;color:#69738C}
+.op-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+.op-v b{font-size:34px;font-weight:700;letter-spacing:-.03em;color:#1F2433;font-variant-numeric:tabular-nums}
+.op-v b small{font-size:15px;font-weight:600;color:#858EA6;letter-spacing:0}
+.op-v em{font-style:normal;font-size:12px;font-weight:600;color:#69738C}
+.op-v em.up{color:#078560}
+.op-ch{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:112px;margin-top:16px}
+.op-ch div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.op-ch i{display:block;width:100%;max-width:24px;border-radius:5px 5px 2px 2px;background:#E4E7EE;transform-origin:bottom;animation:opBar 600ms cubic-bezier(.23,1,.32,1) var(--d) both}
+.op-ch div.now i{background:#FF6102}
+.op-ch small{font-size:10px;color:#858EA6;white-space:nowrap}
+.op-ch div.now small{color:#CC4F01;font-weight:700}
+.op-ch em{font-style:normal;font-size:11px;font-weight:700;color:#CC4F01}
+@keyframes opBar{from{transform:scaleY(.08)}to{transform:none}}
+.op-ref{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#69738C}
+.op-ref i{width:14px;height:0;border-top:2px dashed #A6AFC2}
+.op-list{padding:4px 16px}
+.op-row{display:grid;grid-template-columns:36px 1fr auto;column-gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EEF0F4}
+.op-row:last-child{border-bottom:0}
+.op-row .lg{width:36px;height:36px;border-radius:8px;object-fit:contain;background:#fff;box-shadow:inset 0 0 0 1px #EEF0F4}
+.op-row .lg.ph{object-fit:cover}
+.op-row .lg.tx{display:grid;place-items:center;font-size:13px;font-weight:700;color:#475066;background:#F4F5F9;box-shadow:none}
+.op-row .tx b{display:block;font-size:15px;font-weight:600;color:#1F2433}
+.op-row .tx span{display:block;font-size:12px;color:#858EA6;margin-top:1px}
+.op-row .pc{display:flex;flex-direction:column;align-items:flex-end;gap:6px;width:76px}
+.op-row .pc b{font-size:15px;font-weight:700;color:#1F2433;font-variant-numeric:tabular-nums}
+.op-row .pc .mb{width:100%}
+.op-row .pc b.bad{color:#AB8036}
+.op-ins{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:14px 16px;background:#FFF7F2!important;box-shadow:inset 0 0 0 1px #FFE0CC!important}
+.op-ins i{flex:none;font-size:20px;line-height:1;color:#FF6102;margin-top:1px}
+.op-ins p{margin:0;font-size:14px;line-height:1.45;color:#32394D}
+.op-ins p b{font-weight:700}
+.op-cta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:50px;margin-top:12px;border-radius:14px;background:#FF6102;color:#fff;font-size:16px;font-weight:700;transition:transform 160ms cubic-bezier(.23,1,.32,1),background 160ms ease}
+.op-cta:active{transform:scale(.97);background:#CC4F01}
+.op-cta:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.op-ch i,.hm-kpis.hl .db-card,.jb-pulse{animation:none}}
+
+/* ===== Ajustes de notificaciones: ícono en mosaico; activo = animado y naranja, inactivo = quieto y gris ===== */
+#notif .st-group{border-radius:20px}
+#notif .st-row{gap:12px;padding:12px 14px;align-items:center}
+#notif .st-ic{width:40px;height:40px;border-radius:12px;background:#FFF1E8;transition:background 200ms ease}
+#notif .st-row.off .st-ic{background:#F2F2F7}
+#notif .st-row + .st-row::before{left:66px}
+#notif .st-row.noicon + .st-row::before,#notif .st-row.noicon::before{left:16px}
+#notif .st-tx b{font-size:16px;font-weight:600;line-height:1.25;color:#1F2433;transition:color 200ms ease}
+#notif .st-tx span{margin-top:3px;font-size:13px;line-height:1.35;color:#69738C}
+#notif .st-row.off .st-tx b{color:#69738C}
+#notif .st-row.off .st-tx span{color:#A6AFC2}
+#notif .ios-sw{margin-left:4px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -2803,17 +2891,23 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 <script src="tabs.js"></script>
 <div class="app">
   <div class="panel">
-    <div>
+    <div class="jb">
+      <span class="jb-k" id="jbK">JTBD</span>
       <h1 id="flowTitle">Descubrimiento y descarga</h1>
-      <p style="margin-top:6px" id="flowText">Un vendedor escanea el QR del afiche, llega directo a Dropi en el App Store, lo descarga y lo abre por primera vez.</p>
+      <dl class="jb-s" id="flowText"></dl>
+      <div class="jb-kpi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><div><span>Señal de éxito</span><p id="jbKpi"></p></div></div>
+    </div>
+    <div class="group">
+      <span class="label">Puntos de contacto</span>
+      <div class="jb-tp" id="jbTp"></div>
     </div>
     <div class="group">
       <span class="label">Pasos</span>
       <ol class="steps" id="steps"></ol>
     </div>
-    <div class="group">
+    <div class="jb-acts">
+      <button class="btn secondary" id="reset" aria-label="Reiniciar" title="Reiniciar (R)">↻</button>
       <button class="btn" id="next">Siguiente paso →</button>
-      <button class="btn secondary" id="reset">↻ Reiniciar</button>
     </div>
     <p class="hint">Toca dentro del teléfono para avanzar · <kbd>→</kbd> siguiente · <kbd>←</kbd> anterior · <kbd>R</kbd> reiniciar</p>
   </div>
@@ -3181,12 +3275,12 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
               </nav>
 
               <!-- 2 · Salud de la operación (no listas: indicadores) -->
-              <div class="db-sec"><h2>Tu operación</h2><span class="hm-per">Últimos 7 días</span></div>
-              <div class="hm-kpis">
-                <div class="db-card"><span class="l">Efectividad de entrega</span><b>86%</b><em class="up">▲ 2 pts</em><div class="mb"><i style="width:86%"></i></div></div>
-                <div class="db-card"><span class="l">Devoluciones</span><b>6%</b><em class="up">▼ 1 pt</em><div class="mb warn"><i style="width:6%"></i></div></div>
-                <div class="db-card"><span class="l">Tiempo de entrega</span><b>2,8 <small>días</small></b><em>Promedio nacional 3,4</em></div>
-                <div class="db-card hm-cash" id="hmCash"><span class="l">Por recaudar</span><b>$1,24 M</b><em>Próximo pago: viernes</em></div>
+              <div class="db-sec" id="opSec"><h2>Tu operación</h2><span class="hm-per">Últimos 7 días</span></div>
+              <div class="hm-kpis" id="opKpis">
+                <button class="db-card op-k" data-op="ef"><span class="l">Efectividad de entrega</span><b data-v>86%</b><em class="up" data-d>▲ 2 pts</em><div class="mb"><i style="width:86%"></i></div><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="db-card op-k" data-op="dev"><span class="l">Devoluciones</span><b data-v>6%</b><em class="up" data-d>▼ 1 pt</em><div class="mb warn"><i style="width:6%"></i></div><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="db-card op-k" data-op="t"><span class="l">Tiempo de entrega</span><b data-v>2,8 <small>días</small></b><em data-d>Promedio nacional 3,4</em><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="db-card op-k hm-cash" id="hmCash"><span class="l">Por recaudar</span><b data-v>$1,24 M</b><em data-d>Próximo pago: viernes</em><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
               </div>
 
               <!-- 3 · Decisión logística: con quién enviar a cada ciudad -->
@@ -3254,6 +3348,14 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
                 <div class="wl-mv"><span class="tx"><b>Devolución #48290</b><span>Ayer · 3:30 p. m.</span></span><b>−$14.500</b></div>
                 <div class="wl-mv"><span class="tx"><b>Retiro a Bancolombia</b><span>Lun · 10:00 a. m.</span></span><b>−$420.000</b></div>
               </div>
+            </div>
+          </section>
+          <!-- Tu operación: detalle de cada métrica (JTBD 2) -->
+          <section class="od" id="opView" aria-label="Detalle de tu operación">
+            <div class="od-scroll">
+              <div class="hd-or"><button class="wl-back" id="opBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Inicio</button>
+              <header class="od-head"><h1 id="opT">Tu operación</h1><p id="opP">Casa Laura Store</p></header></div>
+              <div id="opBody"></div>
             </div>
           </section>
           <!-- Catálogo: grilla de productos + detalle -->
@@ -3376,41 +3478,87 @@ const STEPS = [
   ['Inicio', 'Qué atender hoy, novedades y ganancia'],
   ['Permiso de notificaciones', 'Alerta de iOS al tocar el banner'],
   ['Tipos de notificación', 'Elige qué avisos recibir'],
+  ['Tu operación', 'Las 4 métricas de la semana en el Inicio'],
+  ['Efectividad de entrega', 'Tendencia y efectividad por transportadora'],
+  ['Devoluciones', 'Qué se devuelve y qué hacer hoy'],
+  ['Tiempo de entrega', 'Tu tiempo frente al promedio nacional'],
+  ['Por recaudar', 'Abre la Wallet con el próximo pago'],
+  ['Aviso en el Inicio', 'Acceso rápido «En riesgo» con 4 pedidos'],
+  ['Elegir a quién confirmar', 'Dropi les escribe por WhatsApp'],
+  ['Mensajes enviados', 'Qué pasa si confirman o no'],
+  ['Novedades', 'Las 3 entregas por resolver'],
+  ['Detalle de la novedad', 'Qué pasó y cómo resolverla'],
+  ['Pedidos por despachar', 'Los que esperan guía'],
+  ['Detalle del pedido', 'Cliente, producto y estado'],
+  ['Generar guía', 'Elige transportadora según flete y efectividad'],
+  ['Guía lista', 'Se envía al cliente por WhatsApp'],
+  ['Catálogo', 'Productos con costo y ganancia'],
+  ['Ficha del producto', 'Fotos, video, ganancia y reseñas'],
+  ['Calcular ganancia', 'Cuánto ganas según tu precio'],
+  ['Saldo en el Inicio', 'Lo primero que ves al entrar'],
 ];
-const P = { qr: 1, ficha: 2, confirmar: 3, descarga: 4, abrir: 5, bienvenida: 6, cuenta: 7, lista: 8, inicio: 9, permiso: 10, tipos: 11 };
-/* la pestaña App Store se divide en dos flujos sobre la misma página: ?flujo=1 (pasos 1–6) y ?flujo=2 (pasos 7–11) */
-const FLOW = /flujo=1/.test(location.search) ? 1 : 2;   // por defecto: Acceso y notificaciones
+const P = { qr: 1, ficha: 2, confirmar: 3, descarga: 4, abrir: 5, bienvenida: 6, cuenta: 7, lista: 8, inicio: 9, permiso: 10, tipos: 11,
+  op: 12, opEf: 13, opDev: 14, opT: 15, wal: 16, rkHome: 17, rkPick: 18, rkDone: 19, novList: 20, novDet: 21, ordDesp: 22, ordDet: 23, gsPick: 24, gsDone: 25, cat: 26, pdp: 27, calc: 28, saldo: 29 };
+/* ---------- un flujo por JTBD: ?job=empezar|operacion|riesgo|novedades|despachar|productos|plata|avisos ---------- */
+const JOBS = {
+  empezar:   { n: 1, t: 'Empezar a usar la app', c: 'Cuando me entero de que Dropi tiene app', q: 'quiero instalarla y entrar a mi negocio en minutos', p: 'para manejar mi operación desde el celular',
+               tp: [['Afiche con QR'], ['App Store'], ['App Dropi']], kpi: '% de quienes escanean el QR que llegan al Inicio el mismo día', steps: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+  operacion: { n: 2, t: 'Saber cómo va mi operación', c: 'Cuando reviso mi negocio', q: 'quiero ver de un vistazo mi efectividad, devoluciones, tiempo de entrega y lo que tengo por recaudar', p: 'para saber si voy bien y dónde actuar',
+               tp: [['Inicio · Tu operación'], ['Detalle de cada métrica']], kpi: '% de vendedores que tocan una métrica y llegan a la acción', steps: [12, 13, 14, 15, 16] },
+  riesgo:    { n: 3, t: 'Proteger pedidos que podrían devolverse', c: 'Cuando un pedido podría devolverse', q: 'quiero enterarme a tiempo y confirmarlo con el cliente', p: 'para no perder el flete',
+               tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['App'], ['WhatsApp']], kpi: '% de pedidos en riesgo confirmados antes del despacho', steps: [17, 18, 19] },
+  novedades: { n: 4, t: 'Resolver novedades de entrega', c: 'Cuando una entrega tiene una novedad', q: 'quiero resolverla rápido con el cliente', p: 'para rescatar la venta',
+               tp: [['Notificación'], ['App'], ['WhatsApp']], kpi: '% de novedades rescatadas (hoy 15,4 % en Colombia)', steps: [20, 21] },
+  despachar: { n: 5, t: 'Despachar y avisarle al cliente', c: 'Cuando tengo pedidos listos para salir', q: 'quiero generar la guía y mandársela al cliente por WhatsApp', p: 'para que sepa cuándo le llega y lo reciba',
+               tp: [['App'], ['WhatsApp']], kpi: '% de guías generadas en la app que se comparten con el cliente', steps: [22, 23, 24, 25] },
+  productos: { n: 6, t: 'Elegir qué vender', c: 'Cuando busco qué vender', q: 'quiero ver productos con su ganancia y si se venden', p: 'para escoger sin arriesgar mi plata',
+               tp: [['App · Catálogo']], kpi: '% de fichas vistas que terminan en «Agregar a mi tienda»', steps: [26, 27, 28] },
+  plata:     { n: 7, t: 'Saber cuánta plata tengo', c: 'Cuando quiero saber cómo va mi plata', q: 'quiero ver mi saldo, lo que tengo por recaudar y cuándo me pagan', p: 'para planear mis compras y mi pauta',
+               tp: [['Inicio'], ['Wallet'], ['Push de pagos']], kpi: '% de recargas hechas antes de que un pedido se quede sin despachar', steps: [29, 16], ov: { 16: ['Wallet', 'Saldo, por recaudar y movimientos'] } },
+  negocios:  { n: 8, t: 'Llevar varios negocios', url: 'agrupadas.html' },
+  avisos:    { n: 9, t: 'Elegir qué avisos recibir', c: 'Cuando empiezo a usar la app', q: 'quiero escoger qué notificaciones me llegan', p: 'para enterarme de lo importante sin ruido',
+               tp: [['App'], ['Permiso de iOS']], kpi: '% que activa notificaciones y las mantiene a los 30 días', steps: [9, 10, 11], ov: { 9: ['Inicio', 'Banner «Activa tus notificaciones»'] } },
+};
 const APP = document.documentElement.classList.contains('app');
-const LO = APP ? P.abrir : FLOW === 1 ? 1 : 7, HI = APP ? STEPS.length : FLOW === 1 ? 6 : STEPS.length;
-const flowUrl = (f, n) => 'appstore.html?flujo=' + f + '#paso=' + n;
+const JOB_ID = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'empezar' : /flujo=2/.test(location.search) ? 'avisos' : 'operacion');
+const JOB = JOBS[JOB_ID] && JOBS[JOB_ID].steps ? JOBS[JOB_ID] : JOBS.operacion;
+const FL = APP ? [5, 6, 7, 8, 9, 10, 11] : JOB.steps;
+const LO = FL[0], HI = FL[FL.length - 1];
+const jobOf = n => Object.keys(JOBS).find(k => JOBS[k].steps && JOBS[k].steps.includes(n));
+const jobUrl = (id, n) => 'appstore.html?job=' + id + '#paso=' + n;
 let AUTH0 = /modo=signup/.test(location.hash) ? 'signup' : 'login';   // en Acceso se entra por Iniciar sesión
-if (FLOW === 2) {
-  $('flowTitle').textContent = 'Acceso y activación de notificaciones';
-  $('flowText').textContent = 'El vendedor crea su cuenta o inicia sesión, elige su negocio y, desde el Inicio, activa las notificaciones para estar al tanto de su operación.';
-}
-document.title = (FLOW === 1 ? 'Descubrimiento y descarga' : 'Acceso y notificaciones') + ' · DropiAPP';
+$('jbK').textContent = 'JTBD ' + JOB.n;
+$('flowTitle').textContent = JOB.t;
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+$('flowText').innerHTML = [['Cuando', JOB.c.replace(/^Cuando /, '')], ['Quiero', JOB.q.replace(/^quiero /, '')], ['Para', JOB.p.replace(/^para /, '')]]
+  .map(([k, v]) => `<dt>${k}</dt><dd>${cap(v)}</dd>`).join('');
+$('jbTp').innerHTML = JOB.tp.map(([t, u]) => u ? `<a href="${u}">${t}<span aria-hidden="true">↗</span></a>` : `<span>${t}</span>`).join('');
+$('jbTp').querySelectorAll('a span').forEach(x => { x.style.cssText = 'all:unset;font-size:11px'; });
+$('jbKpi').textContent = JOB.kpi;
+document.title = JOB.t + ' · DropiAPP';
 const stepsEl = $('steps');
-STEPS.forEach(([t, s], i) => {
-  if (i + 1 < LO || i + 1 > HI) return;
+FL.forEach((n, i) => {
+  const [t, sub] = (JOB.ov && JOB.ov[n]) || STEPS[n - 1];
   const li = document.createElement('li');
-  li.innerHTML = '<button data-n="' + (i + 1) + '"><i></i><div><b></b><span></span></div></button>';
-  li.querySelector('i').textContent = i + 2 - LO;
+  li.innerHTML = '<button data-n="' + n + '"><i></i><div><b></b><span></span></div></button>';
+  li.querySelector('i').textContent = i + 1;
   li.querySelector('b').textContent = t;
-  li.querySelector('span').textContent = s;
-  li.firstChild.onclick = () => go(i + 1);
+  li.querySelector('span').textContent = sub;
+  li.firstChild.onclick = () => go(n);
   stepsEl.appendChild(li);
 });
 let step = LO, jumping = false;
 function mark(n){
-  // si el recorrido dentro del teléfono sale del rango de esta pestaña, sigue en la otra
-  if (!jumping && (n < LO || n > HI)) { location.replace(flowUrl(n < LO ? 1 : 2, n) + (n > HI && auth.dataset.mode === 'signup' ? '&modo=signup' : '')); return; }
+  // si el recorrido dentro del teléfono pasa a otro trabajo, sigue en su pestaña
+  if (!jumping && !APP && !FL.includes(n)) { const j = jobOf(n); if (j) { location.replace(jobUrl(j, n) + (auth.dataset.mode === 'signup' ? '&modo=signup' : '')); return; } }
   step = n;
+  const at = FL.indexOf(n);
   stepsEl.querySelectorAll('button').forEach(b => {
-    const k = +b.dataset.n;
-    b.setAttribute('aria-current', k === n ? 'step' : 'false');
-    b.classList.toggle('done', k < n);
+    const k = FL.indexOf(+b.dataset.n);
+    b.setAttribute('aria-current', k === at ? 'step' : 'false');
+    b.classList.toggle('done', at > -1 && k < at);
   });
-  $('next').textContent = n < HI ? 'Siguiente paso →' : FLOW === 1 ? 'Continuar: acceso →' : '↻ Ver de nuevo';
+  $('next').textContent = at < FL.length - 1 ? 'Siguiente paso →' : '↻ Ver de nuevo';
   try { history.replaceState(null, '', '#paso=' + n); } catch(e) {}
 }
 
@@ -3887,7 +4035,13 @@ function syncIcon(row){
   if (!ic || !sw) return;
   const on = sw.getAttribute('aria-checked') === 'true';
   ic.setAttribute('colors', on ? ICON_ON : ICON_OFF);
-  {
+  row.classList.toggle('off', !on);
+  if (on && !matchMedia('(prefers-reduced-motion: reduce)').matches) {   // activa: el ícono se mueve en bucle, como un gif (escalonado para que no se muevan todos a la vez)
+    const i = [...document.querySelectorAll('#notif .st-row')].indexOf(row);
+    ic.setAttribute('delay', String(1800 + (i % 3) * 400));
+    if (ic.getAttribute('trigger') !== 'loop') ic.setAttribute('trigger', 'loop');
+    const pl = ic.playerInstance; if (pl) { try { pl.play(); } catch(e) {} }
+  } else {                   // desactivada: quieta en su primer cuadro y en gris
     ic.removeAttribute('trigger'); ic.removeAttribute('delay');
     const pl = ic.playerInstance; if (pl) { try { pl.pause(); pl.goToFirstFrame(); } catch(e) {} }
   }
@@ -4441,6 +4595,7 @@ function dbTab(t, filter){
   const isOrd = t === 'ord' || t === 'nov';
   $('ordView').classList.toggle('on', isOrd);
   $('walView').classList.toggle('on', t === 'wal');
+  $('opView').classList.toggle('on', t === 'op');
   closeProduct(); $('catView').classList.toggle('on', t === 'cat');
   if (t === 'cat') { $('ctQ').value = ''; renderCatalog(); $('ctScroll').scrollTop = 0; }
   if (t === 'wal') $('walView').querySelector('.od-scroll').scrollTop = 0;
@@ -4454,21 +4609,22 @@ function dbTab(t, filter){
 
 /* dirección de la transición según el orden de las pestañas */
 const TAB_ORDER = { home: 0, ord: 1, nov: 2, cat: 3 };
-const VIEW_OF = { ord: 'ordView', nov: 'ordView', cat: 'catView', wal: 'walView' };
+const VIEW_OF = { ord: 'ordView', nov: 'ordView', cat: 'catView', wal: 'walView', op: 'opView' };
 const rm = matchMedia('(prefers-reduced-motion: reduce)');
 let curTab = 'home';
 function swapViews(t){
   const prev = curTab; curTab = t;
   if (prev === t) return;
-  const dir = t === 'wal' || prev === 'wal' ? 0 : Math.sign((TAB_ORDER[t] ?? 0) - (TAB_ORDER[prev] ?? 0)), D = 28;
+  const isPush = v => v === 'wal' || v === 'op';
+  const dir = isPush(t) || isPush(prev) ? 0 : Math.sign((TAB_ORDER[t] ?? 0) - (TAB_ORDER[prev] ?? 0)), D = 28;
   const inV = VIEW_OF[t] && $(VIEW_OF[t]), outV = VIEW_OF[prev] && $(VIEW_OF[prev]);
   if (inV && inV === outV) {            // Pedidos ↔ Novedades: misma vista, solo se renueva el contenido
     if (!rm.matches) inV.querySelector('.od-scroll').animate([{ opacity: 0, transform: `translateX(${dir * 16}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
     return;
   }
-  if (inV && inV.id !== 'walView') { inV.style.transition = 'none'; inV.style.setProperty('--dx', `${dir * D}px`); void inV.offsetWidth; inV.style.transition = ''; }
-  if (outV && outV.id !== 'walView') outV.style.setProperty('--dx', `${-dir * D}px`);
-  if (t === 'home' && prev !== 'wal' && !rm.matches) $('dbBody').animate([{ opacity: .4, transform: `translateX(${dir * D}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)' });
+  if (inV && !['walView', 'opView'].includes(inV.id)) { inV.style.transition = 'none'; inV.style.setProperty('--dx', `${dir * D}px`); void inV.offsetWidth; inV.style.transition = ''; }
+  if (outV && !['walView', 'opView'].includes(outV.id)) outV.style.setProperty('--dx', `${-dir * D}px`);
+  if (t === 'home' && !isPush(prev) && !rm.matches) $('dbBody').animate([{ opacity: .4, transform: `translateX(${dir * D}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)' });
 }
 /* indicador del navbar: se desliza hasta la pestaña activa */
 function moveInd(instant){
@@ -4757,6 +4913,56 @@ $('ctQ').addEventListener('input', renderCatalog);
 dash.querySelectorAll('[data-nav="cat"]').forEach(b => b.addEventListener('click', () => dbTab('cat')));
 dash.querySelectorAll('.ds-win button').forEach((b, i) => { b.removeAttribute('data-t'); b.addEventListener('click', () => { dbTab('cat'); openProduct(['p1','p2','p3'][i]); }); });
 $('walBack').addEventListener('click', () => dbTab('home'));
+/* ---------- Tu operación (JTBD 2): periodo y detalle de cada métrica ---------- */
+const OP_PER = { 7: 'Últimos 7 días', 30: 'Últimos 30 días', m: 'Este mes' };
+const OP_VAL = {
+  7:  { ef: ['86%', '▲ 2 pts', 86], dev: ['6%', '▼ 1 pt', 6], t: ['2,8 <small>días</small>', 'Promedio nacional 3,4'], cash: ['$1,24 M', 'Próximo pago: viernes'] },
+  30: { ef: ['84%', '▲ 1 pt', 84], dev: ['7%', '▼ 1 pt', 7], t: ['2,9 <small>días</small>', 'Promedio nacional 3,4'], cash: ['$4,86 M', '96 pedidos en camino'] },
+  m:  { ef: ['85%', '▲ 3 pts', 85], dev: ['6%', '▼ 2 pts', 6], t: ['2,9 <small>días</small>', 'Promedio nacional 3,4'], cash: ['$3,10 M', 'Próximo pago: viernes'] },
+};
+let opPer = '7';
+const OP = {
+  ef: { t: 'Efectividad de entrega', v: () => OP_VAL[opPer].ef[0], d: 'vs. semana pasada', up: 1, unit: '%',
+        w: [80, 82, 81, 83, 84, 83, 84, 86], ref: [84, 'Promedio de la red Dropi: 84 %'], cap: 'Por transportadora',
+        rows: [['inter', 'Inter Rapidísimo', '312 envíos · 1,9 días', 94], ['envia', 'Envía', '186 envíos · 2,1 días', 91], ['coordinadora', 'Coordinadora', '141 envíos · 2,4 días', 79]],
+        ins: 'Coordinadora te entrega <b>79 %</b> en Cali, 12 pts menos que Envía. Si cambias esa ruta subes tu efectividad a <b>88 %</b>.',
+        cta: ['Resolver 3 novedades', () => dbTab('nov')] },
+  dev: { t: 'Devoluciones', v: () => OP_VAL[opPer].dev[0], d: 'vs. semana pasada', up: 1, unit: '%', low: 1,
+        w: [9, 8, 8, 7, 8, 7, 7, 6], ref: [8, 'Promedio de la red Dropi: 8 %'], cap: 'Lo que más se devuelve',
+        rows: [['p3', 'Audífonos inalámbricos', '9 de 64 pedidos · Neiva y Cali', 14, 1], ['p1', 'Lámpara LED de escritorio', '5 de 62 pedidos', 8, 1], ['p2', 'Termo de acero 1 L', '2 de 71 pedidos', 3]],
+        ins: '<b>4 pedidos de mañana</b> son de compradores que ya devolvieron antes. Confírmalos hoy y protege <b>$312.000</b>.',
+        cta: ['Confirmar pedidos en riesgo', () => openRisk()] },
+  t:  { t: 'Tiempo de entrega', v: () => OP_VAL[opPer].t[0], d: '0,6 días menos que el promedio nacional', up: 1, unit: ' d', low: 1,
+        w: [3.4, 3.2, 3.1, 3.0, 3.0, 2.9, 2.9, 2.8], ref: [3.4, 'Promedio nacional: 3,4 días'], cap: 'Por ciudad',
+        rows: [['BO', 'Bogotá', '214 envíos · Inter Rapidísimo', '1,9 d'], ['ME', 'Medellín', '132 envíos · Envía', '2,1 d'], ['CA', 'Cali', '98 envíos · Coordinadora', '2,4 d'], ['NE', 'Neiva', '27 envíos · Coordinadora', '4,2 d', 1]],
+        ins: 'A <b>Neiva</b> tus pedidos tardan 4,2 días, 1,4 más que tu promedio. Ahí también están tus devoluciones más altas.',
+        cta: ['Ver 22 pedidos en camino', () => dbTab('ord', 'trans')] },
+};
+const fmtN = (x, u) => (Number.isInteger(x) ? x : x.toFixed(1).replace('.', ',')) + u;
+function renderOp(k){
+  const M = OP[k], max = Math.max(...M.w), min = Math.min(...M.w), hOf = x => Math.round(22 + (x - min) / ((max - min) || 1) * 58);
+  const WK = ['6 oct', '13 oct', '20 oct', '27 oct', '3 nov', '10 nov', '17 nov', 'Esta'];
+  $('opT').textContent = M.t;
+  $('opP').textContent = OP_PER[opPer] + ' · Casa Laura Store';
+  const row = r => {
+    const [a, n, sub, v, bad] = r, isPct = typeof v === 'number';
+    const lg = CAR_LG[n] || ['inter', 'envia', 'coordinadora'].includes(a) ? `<img class="lg${a === 'inter' ? '' : ' fit'}" src="transportadoras/${a}.png" alt="">`
+      : /^p\d+$/.test(a) ? `<img class="lg ph" src="productos/${a}.jpg" alt="">` : `<span class="lg tx">${a}</span>`;
+    return `<div class="op-row">${lg}<div class="tx"><b>${n}</b><span>${sub}</span></div><div class="pc"><b class="${bad ? 'bad' : ''}">${isPct ? v + '%' : v}</b>${isPct ? `<div class="mb${M.low ? ' warn' : ''}"><i style="width:${M.low ? Math.min(100, v * 5) : v}%"></i></div>` : ''}</div></div>`;
+  };
+  $('opBody').innerHTML = `<section class="db-card op-hero"><span class="lb">${OP_PER[opPer]}</span>
+      <div class="op-v"><b>${M.v()}</b><em class="${M.up ? 'up' : ''}">${k === 't' ? M.d : OP_VAL[opPer][k][1] + ' ' + M.d}</em></div>
+      <div class="op-ch" role="img" aria-label="${M.t} de las últimas 8 semanas">${M.w.map((x, i) => `<div class="${i === 7 ? 'now' : ''}">${i === 7 ? `<em>${fmtN(x, M.unit)}</em>` : ''}<i style="height:${hOf(x)}px;--d:${i * 40}ms"></i><small>${WK[i]}</small></div>`).join('')}</div>
+      <p class="op-ref"><i aria-hidden="true"></i>${M.ref[1]}</p></section>
+    <p class="od-cap">${M.cap}</p>
+    <div class="db-card op-list">${M.rows.map(row).join('')}</div>
+    <div class="db-card op-ins"><i class="fi fi-rr-bulb" aria-hidden="true"></i><p>${M.ins}</p></div>
+    <button class="op-cta" id="opCta">${M.cta[0]}<i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></button>`;
+  $('opCta').onclick = M.cta[1];
+}
+function openOp(k){ renderOp(k); dbTab('op'); $('opView').querySelector('.od-scroll').scrollTop = 0; }
+$('opKpis').querySelectorAll('[data-op]').forEach(c => c.addEventListener('click', () => openOp(c.dataset.op)));
+$('opBack').addEventListener('click', () => dbTab('home'));
 $('qkNov').addEventListener('click', () => dbTab('nov'));
 $('qkGuides').addEventListener('click', () => dbTab('ord', 'desp'));
 /* ---------- Confirmar en riesgo: compradores con historial de devoluciones ---------- */
@@ -4847,7 +5053,7 @@ function bindProps(){ dash.querySelectorAll('.db-prop').forEach(card => {
   card.querySelector('.pd').onclick = () => toast('dbToast', 'Detalle de la propuesta: pantalla por diseñar');
 }); syncProps(); }
 function resetDash(){
-  protectedSum = 0; rkSel = RISK.map(() => true); rkDone = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
+  protectedSum = 0; rkSel = RISK.map(() => true); rkDone = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('opView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
   dash.querySelectorAll('.db-prop').forEach(c => { c.classList.remove('done'); });
   syncProps();
 }
@@ -5240,7 +5446,7 @@ function openDetailInstant(){
   cam.classList.add('found');
 }
 function go(n){
-  if (n < LO || n > HI) { location.replace(flowUrl(n < LO ? 1 : 2, Math.max(1, Math.min(STEPS.length, n)))); return; }
+  if (!APP && !FL.includes(n)) { const j = jobOf(n); if (j) { location.replace(jobUrl(j, n)); return; } n = LO; }
   jumping = true;
   try { goTo(n); } finally { jumping = false; }
   mark(n);
@@ -5265,14 +5471,46 @@ function goTo(n){
   openDash(true);
   if (n === P.permiso) later(askPermission, 400);
   if (n === P.tipos) { permitted = true; openNotif(true); }
+  if (n >= P.op) jobStep(n);
+}
+/* estados de la app para los pasos de cada JTBD */
+function jobStep(n){
+  const sc = $('dbBody'), toY = el => { sc.scrollTop = Math.max(0, el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 96); };
+  const pulse = el => { el.classList.remove('jb-pulse'); void el.offsetWidth; el.classList.add('jb-pulse'); later(() => el.classList.remove('jb-pulse'), 3000); };
+  const ord = id => ORDERS.find(o => o.id === id);
+  if (n === P.op) { toY($('opSec')); const k = $('opKpis'); k.classList.remove('hl'); void k.offsetWidth; k.classList.add('hl'); later(() => k.classList.remove('hl'), 1500); return; }
+  if (n === P.opEf || n === P.opDev || n === P.opT) return openOp(['ef', 'dev', 't'][n - P.opEf]);
+  if (n === P.wal) return dbTab('wal');
+  if (n === P.rkHome) { sc.scrollTop = 0; return pulse($('qkRisk')); }
+  if (n === P.rkPick) return openRisk();
+  if (n === P.rkDone) { rkDone = true; $('qkRiskN').hidden = true; $('qkRisk').classList.add('ok'); return openRisk(); }
+  if (n === P.novList) return dbTab('nov');
+  if (n === P.novDet) { dbTab('nov'); return openOrder(48311); }
+  if (n >= P.ordDesp && n <= P.gsDone) {
+    const o = ord(48321);
+    if (n === P.gsDone) { o.car = GS_CARS[0].n; o.guide = 1; o.last = 'Guía generada · recogida 3:00 p. m.'; o.when = 'ahora'; }
+    else { o.car = 'Por asignar'; o.guide = 0; o.last = 'Esperando guía'; o.when = 'hace 30 min'; o.waSent = 0; }
+    dbTab('ord', 'desp'); if (n === P.ordDesp) return;
+    openOrder(o.id); if (n === P.ordDet) return;
+    return openGuide(o, n === P.gsDone);
+  }
+  if (n === P.cat) return dbTab('cat');
+  if (n === P.pdp || n === P.calc) {
+    dbTab('cat'); openProduct('p3'); if (n === P.pdp) return;
+    return later(() => { const c = $('cdCalc') || $('cdGain'); if (!c) return; const box = c.closest('section') || c;
+      let el = box.parentElement; while (el && el !== document.body && !(el.scrollHeight > el.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(el).overflowY))) el = el.parentElement;
+      if (el && el !== document.body) el.scrollTop += box.getBoundingClientRect().top - el.getBoundingClientRect().top - 70; pulse(box); }, 450);
+  }
+  if (n === P.saldo) { sc.scrollTop = 0; return pulse(dash.querySelector('.ds-fin')); }
 }
 
-$('next').onclick = () => step < HI ? go(step + 1) : FLOW === 1 ? location.replace(flowUrl(2, LO + 6)) : go(LO);
+const fIdx = () => Math.max(0, FL.indexOf(step));
+$('next').onclick = () => go(FL[(fIdx() + 1) % FL.length]);
 $('reset').onclick = () => { AUTH0 = 'login'; go(LO); };
 addEventListener('keydown', e => {
   if (e.target === q) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); $('next').click(); }
-  else if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); if (fIdx() > 0) go(FL[fIdx() - 1]); }
   else if (e.key === 'r' || e.key === 'R') go(LO);
 });
 
@@ -5303,7 +5541,7 @@ function fit(){
     if (standalone) { document.documentElement.style.height = H + 'px'; document.body.style.height = H + 'px'; }
     return;
   }
-  const panelW = innerWidth > 820 ? 260 + 48 : 0;
+  const panelW = innerWidth > 820 ? document.querySelector('.panel').offsetWidth + 48 : 0;
   const s = Math.min(1, (document.body.clientHeight - 48) / 898, (innerWidth - panelW - 48) / 426);
   device.style.transform = `scale(${s})`;
   stage.style.width = 426 * s + 'px'; stage.style.height = 898 * s + 'px';
@@ -5323,7 +5561,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v33';
+const APP_V = 'v34';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
@@ -5350,7 +5588,7 @@ if (APP) {
     const t = performance.now(); taps = taps.filter(x => t - x < 600); taps.push(t);
     if (taps.length >= 3) { taps = []; startApp(); appDiag(); }
   });
-} else go(m ? +m[1] : FLOW === 2 ? P.inicio : LO);   // flujo 2 arranca en el Inicio   // flujo 2 arranca en el Inicio
+} else go(m && FL.includes(+m[1]) ? +m[1] : LO);   // cada JTBD arranca en su primer paso
 })();
 </script>
 </body>
