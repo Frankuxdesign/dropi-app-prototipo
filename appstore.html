@@ -3584,6 +3584,29 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 #dash:has(#rkView.on) nav.db-tabs{transform:translateY(120%);opacity:0;pointer-events:none}
 #rkView .rk-foot{bottom:0;padding:16px 16px 34px;background:linear-gradient(rgba(244,245,249,0),#F4F5F9 26%)}
 #rkView .od-scroll{padding-bottom:140px}
+
+/* v88 · En riesgo: pestañas arriba en vez de un selector por card; foto más grande y menos redondeada */
+.rk-tabs{position:sticky;top:98px;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:0 0 12px;padding:3px;border-radius:14px;background:rgba(31,36,51,.07)}
+.rk-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:11px;transition:background-color 180ms ease,box-shadow 180ms ease}
+.rk-tabs span{font-size:12px;font-weight:600;color:#69738C}
+.rk-tabs b{font-size:15px;font-weight:700;color:#475066;font-variant-numeric:tabular-nums}
+.rk-tabs [aria-selected="true"]{background:#fff;box-shadow:0 1px 3px rgba(31,36,51,.14)}
+.rk-tabs [aria-selected="true"] b{color:#1F2433}
+.rk-tabs button:focus-visible{outline:2px solid #FF6102;outline-offset:1px}
+#rkView .rd-row.rp{display:flex;align-items:flex-start;gap:12px;padding:10px}
+.rd-row.rp img{flex:none;width:60px;height:60px;border-radius:6px;object-fit:cover}
+.rp-tx{flex:1;min-width:0}
+.rp-tx b{display:block;font-size:14.5px;font-weight:600;color:#1F2433;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-tx span{display:block;margin-top:1px;font-size:12.5px;color:#69738C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-tx .rd-why{margin:6px 0 0}
+.rp-end{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.rp-end strong{font-size:14px;font-weight:700;color:#1F2433;font-variant-numeric:tabular-nums}
+.rd-mv{all:unset;cursor:pointer;position:relative;padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:600;color:#475066;box-shadow:inset 0 0 0 1px #D5DAE4;transition:transform 120ms ease-out,background-color 150ms ease}
+.rd-mv::before{content:"";position:absolute;inset:-8px -4px}
+.rd-mv:active{transform:scale(.95);background:rgba(31,36,51,.05)}
+.rp-empty{margin:24px 8px;text-align:center;font-size:14px;color:#69738C}
+.rp-tx .rd-why{display:block;width:max-content;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-tx .rd-why .fi{display:inline-flex;vertical-align:-1px;margin-right:3px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5947,10 +5970,10 @@ $('qkNov').addEventListener('click', () => dbTab('nov'));
 $('qkGuides').addEventListener('click', () => dbTab('ord', 'desp'));
 /* ---------- Confirmar en riesgo: compradores con historial de devoluciones ---------- */
 const RISK = [
-  { id: 48320, cli: 'Andrés G.', city: 'Cali', prod: 'Freidora de aire digital 4,5 L', img: 'p9', amt: 89900, h: 'Alerta · devolvió 2 de sus 3 pedidos' },
-  { id: 48318, cli: 'Paola V.', city: 'Barranquilla', prod: 'Mini proyector portátil HD', img: 'p10', amt: 79900, h: 'Alerta · rechazó 1 entrega este mes' },
-  { id: 48317, cli: 'Kevin R.', city: 'Soacha', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, h: 'Precaución · comprador esporádico' },
-  { id: 48314, cli: 'Diana M.', city: 'Pereira', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, h: 'Precaución · sin historial de compras' },
+  { id: 48320, cli: 'Andrés G.', city: 'Cali', prod: 'Freidora de aire digital 4,5 L', img: 'p9', amt: 89900, h: 'Alerta · devolvió 2 de 3' },
+  { id: 48318, cli: 'Paola V.', city: 'Barranquilla', prod: 'Mini proyector portátil HD', img: 'p10', amt: 79900, h: 'Alerta · rechazó 1 este mes' },
+  { id: 48317, cli: 'Kevin R.', city: 'Soacha', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, h: 'Precaución · compra poco' },
+  { id: 48314, cli: 'Diana M.', city: 'Pereira', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, h: 'Precaución · sin historial' },
 ];
 /* Sugerencia de Huella Digital: Alerta → confirmar; Precaución → puede seguir. El dropshipper decide. */
 const rkSug = r => /^Alerta/.test(r.h);
@@ -5971,15 +5994,12 @@ const rkFill = (t, r) => t.replace(/\{(\w+)\}/g, (m, k) => ({ nombre: r.cli.spli
 const rkMsg = r => rkFill(rkTpl, r);
 const waGo = t => { t = encodeURIComponent(t); if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank'); };
 const rkTone = r => /^Alerta/.test(r.h) ? 'al' : 'pc';
+let rkTab = 'c';
 function rkRowPick(r, i){
-  const n = r.cli.split(' ')[0], c = rkSel[i];
-  return `<li class="rd-row${c ? ' c' : ''}" data-i="${i}">
-    <div class="rd-top"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span></div><strong>${money(r.amt)}</strong></div>
-    <em class="rd-why ${rkTone(r)}"><i class="fi fi-rr-fingerprint" aria-hidden="true"></i>${r.h}</em>
-    <div class="rd-seg" role="radiogroup" aria-label="Qué hacer con el pedido de ${n}">
-      <button role="radio" data-v="1" aria-checked="${c}">Confirmar${rkSug(r) ? '<small>Sugerido</small>' : ''}</button>
-      <button role="radio" data-v="0" aria-checked="${!c}">Despachar${rkSug(r) ? '' : '<small>Sugerido</small>'}</button>
-    </div></li>`;
+  const c = rkSel[i], n = r.cli.split(' ')[0];
+  return `<li class="rd-row rp" data-i="${i}"><img src="productos/${r.img}.jpg" alt="">
+    <div class="rp-tx"><b>${r.cli} · ${r.city}</b><span>${r.prod}</span><em class="rd-why ${rkTone(r)}"><i class="fi fi-rr-fingerprint" aria-hidden="true"></i>${r.h}</em></div>
+    <div class="rp-end"><strong>${money(r.amt)}</strong><button class="rd-mv" data-i="${i}" aria-label="${c ? `Despachar el pedido de ${n} sin confirmar` : `Confirmar el pedido de ${n} con el cliente`}">${c ? 'Despachar' : 'Confirmar'}</button></div></li>`;
 }
 function rkRowTrack(r){
   const st = rkSt[r.id], n = r.cli.split(' ')[0];
@@ -5994,11 +6014,12 @@ function rkRowTrack(r){
 function renderRisk(){
   const B = $('rkBody'), F = $('rkFoot');
   if (!rkDone) {
-    B.innerHTML = `<p class="rk-lead">Decide pedido por pedido: confirmas con el cliente los que te generan duda y despachas el resto.</p>
-      <div class="rd-sum" aria-live="polite">
-        <div><span><i class="c"></i>Confirmar con el cliente</span><b id="rdC">${rkN()} · ${money(rkSum())}</b></div>
-        <div><span><i class="d"></i>Despachar así</span><b id="rdD">${RISK.length - rkN()} · ${money(rkDsp())}</b></div></div>
-      <ul class="rd-list" aria-label="Pedidos en riesgo">${RISK.map(rkRowPick).join('')}</ul>
+    const inTab = RISK.map((r, i) => [r, i]).filter(([r, i]) => rkSel[i] === (rkTab === 'c'));
+    B.innerHTML = `<div class="rk-tabs" role="tablist" aria-label="Qué hacer con los pedidos">
+        <button role="tab" data-t="c" aria-selected="${rkTab === 'c'}"><span>Confirmar con el cliente</span><b>${rkN()} · ${money(rkSum())}</b></button>
+        <button role="tab" data-t="d" aria-selected="${rkTab === 'd'}"><span>Despachar así</span><b>${RISK.length - rkN()} · ${money(rkDsp())}</b></button></div>
+      ${inTab.length ? `<ul class="rd-list" aria-label="${rkTab === 'c' ? 'Pedidos para confirmar' : 'Pedidos para despachar'}">${inTab.map(([r, i]) => rkRowPick(r, i)).join('')}</ul>`
+        : `<p class="rp-empty">${rkTab === 'c' ? 'No vas a confirmar ningún pedido.' : 'Ningún pedido sale sin confirmar.'}</p>`}
       <p class="rd-info">Si despachas y el cliente rechaza la entrega, pagas flete de ida y vuelta. Confirmar antes evita ese costo.</p>`;
     F.innerHTML = `<button class="gs-go" id="rkGo"><span>${rkGoTxt()}</span></button>`;
   } else {
@@ -6016,12 +6037,11 @@ function renderRisk(){
 function openRisk(){ renderRisk(); dbTab('rk'); $('rkScroll').scrollTop = 0; if (rkPaused && rkLeft().length) later(() => rkBurstCard(), 350); }
 function bindRisk(){
   const B = $('rkBody');
-  B.querySelectorAll('.rd-seg button').forEach(b => b.onclick = () => {
-    const li = b.closest('.rd-row'), i = +li.dataset.i, v = b.dataset.v === '1';
-    if (rkSel[i] === v) return;
-    rkSel[i] = v; li.outerHTML = rkRowPick(RISK[i], i); bindRisk();
-    $('rdC').textContent = `${rkN()} · ${money(rkSum())}`; $('rdD').textContent = `${RISK.length - rkN()} · ${money(rkDsp())}`;
-    $('rkGo').querySelector('span').textContent = rkGoTxt();
+  B.querySelectorAll('.rk-tabs button').forEach(b => b.onclick = () => { if (rkTab === b.dataset.t) return; rkTab = b.dataset.t; renderRisk(); });
+  B.querySelectorAll('.rd-mv').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, li = b.closest('.rd-row'), go = () => { rkSel[i] = !rkSel[i]; renderRisk(); };
+    if (rm.matches) return go();
+    li.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${rkTab === 'c' ? 24 : -24}px)` }], { duration: 180, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' }).onfinish = go;
   });
   B.querySelectorAll('.rq-go').forEach(b => b.onclick = () => rkWa(+b.dataset.id));
   B.querySelectorAll('.rt-act button').forEach(b => b.onclick = () => {
@@ -6173,7 +6193,7 @@ function bindProps(){ dash.querySelectorAll('.db-prop').forEach(card => {
   card.querySelector('.pd').onclick = () => toast('dbToast', 'Detalle de la propuesta: pantalla por diseñar');
 }); syncProps(); }
 function resetDash(){
-  protectedSum = 0; rkSel = RISK.map(rkSug); rkDone = false; rkSt = {}; rkCut = false; rkQ = []; rkI = 0; rkAway = null; rkPaused = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('opView').classList.remove('on'); $('rkView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
+  protectedSum = 0; rkTab = 'c'; rkSel = RISK.map(rkSug); rkDone = false; rkSt = {}; rkCut = false; rkQ = []; rkI = 0; rkAway = null; rkPaused = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('opView').classList.remove('on'); $('rkView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
   dash.querySelectorAll('.db-prop').forEach(c => { c.classList.remove('done'); });
   syncProps();
 }
@@ -6682,7 +6702,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v87';
+const APP_V = 'v88';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
