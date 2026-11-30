@@ -3335,7 +3335,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .rq-go:active{transform:scale(.96)}
 
 /* v64 · Tarea completada */
-.jt-done{position:absolute;inset:0;z-index:80;display:none;align-items:flex-end;padding:0 12px 34px;background:rgba(18,22,33,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.jt-done{cursor:pointer;position:absolute;inset:0;z-index:80;display:none;align-items:flex-end;padding:0 12px 34px;background:rgba(18,22,33,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .jt-done.on{display:flex}
 .jt-card{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 20px 16px;border-radius:32px;background:rgba(255,255,255,.94);box-shadow:0 24px 60px -20px rgba(18,22,33,.5)}
 .jt-ic{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#0ABB87;box-shadow:0 10px 24px -8px rgba(10,187,135,.7)}
@@ -3567,6 +3567,10 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 #ordView .od-chips button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 #ordView .od-head{padding-bottom:14px}
 #ordView .od-cap{margin-top:16px}
+
+/* v81 · aviso de tarea completada sin botones */
+.jt-card{padding-bottom:28px}
+.jt-done:focus{outline:none}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4301,6 +4305,7 @@ FL.forEach((n, i) => {
 });
 let step = LO, jumping = false;
 function mark(n){
+  if (n !== P.inicio && $('jtDone')) $('jtDone').classList.remove('on');
   // si el recorrido dentro del teléfono pasa a otro trabajo, sigue en su pestaña
   if (!jumping && !APP && !FL.includes(n)) { const j = jobOf(n); if (j) { location.replace(jobUrl(j, n) + (auth.dataset.mode === 'signup' ? '&modo=signup' : '')); return; } }
   step = n;
@@ -4856,7 +4861,7 @@ function openDash(instant){
   dash.classList.toggle('instant', !!instant);
   dash.classList.add('on'); $('dbBody').scrollTop = 0;
   mark(P.inicio);
-  if (JOB_ID === 'ingresar' && !jumping && !APP) later(jtDone, 2500);
+  if (JOB_ID === 'ingresar' && !APP) later(jtDone, 1400);
 }
 /* ---------- Tarea completada (cierre del JTBD Ingresar) ---------- */
 function jtDone(){
@@ -4867,17 +4872,17 @@ function jtDone(){
     <small>JTBD ${JOB.n} · ${JOB.tab}</small>
     <h2 id="jtDoneT">Tarea completada</h2>
     <p>Entraste a <b>${esc(biz().name || 'tu negocio')}</b> con la misma cuenta de la web y llegaste a tu Inicio.</p>
-    <button class="jt-go" id="jtNext">Siguiente tarea: Resolver novedades</button>
-    <button class="jt-again" id="jtAgain">Repetir la tarea</button></div>`;
+    </div>`;
   el.classList.add('on');
-  $('jtNext').onclick = () => location.href = jobUrl('novedad', JOBS.novedad.steps[0]);
-  $('jtAgain').onclick = () => location.href = jobUrl('ingresar', FL[0]);
+  const off = () => el.classList.remove('on');
+  el.onclick = off; el.onkeydown = e => { if (e.key === 'Escape') off(); }; el.tabIndex = -1;
+  later(off, 4000);
   if (!rm.matches) {
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
     el.querySelector('.jt-card').animate([{ opacity: 0, transform: 'translateY(24px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE_OUT });
     el.querySelector('.jt-ic').animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'scale(1)' }], { duration: 520, delay: 160, easing: EASE_OUT, fill: 'backwards' });
   }
-  try { $('jtNext').focus({ preventScroll: true }); } catch(e) {}
+  try { el.focus({ preventScroll: true }); } catch(e) {}
 }
 if ($('dbAsk')) $('dbAsk').onclick = () => toast('dbToast', 'Conversación con DropiAPP: pantalla por diseñar');
 dash.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => toast('dbToast', `${b.dataset.t}: pantalla por diseñar`)));
@@ -6647,7 +6652,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v79';
+const APP_V = 'v81';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
