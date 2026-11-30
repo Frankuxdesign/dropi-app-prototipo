@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<title>Confirma tu pedido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F9; --card:#FFFFFF; --ink:#1F2433; --ink-2:#475066; --muted:#69738C; --line:rgba(31,36,51,.09);
+  --brand:#FF6102; --ok:#0ABB87; --ok-ink:#078560; --ok-bg:#E7F8F3; --no:#B42318; --field:#FFFFFF; --field-line:#D5DAE4;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#121520;--card:#1C2030;--ink:#F1F3F8;--ink-2:#C3C9D9;--muted:#9AA1B2;--line:rgba(255,255,255,.08);--ok-bg:rgba(10,187,135,.14);--ok-ink:#3FD3A5;--no:#F2777A;--field:#151925;--field-line:#323850}
+}
+:root[data-theme="dark"]{--bg:#121520;--card:#1C2030;--ink:#F1F3F8;--ink-2:#C3C9D9;--muted:#9AA1B2;--line:rgba(255,255,255,.08);--ok-bg:rgba(10,187,135,.14);--ok-ink:#3FD3A5;--no:#F2777A;--field:#151925;--field-line:#323850}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+main{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 20px)}
+.store{display:flex;align-items:center;gap:10px;margin:4px 4px 18px}
+.store .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:800;font-size:15px}
+.store b{display:block;font-size:15px;font-weight:700}
+.store span{display:block;font-size:12.5px;color:var(--muted)}
+h1{margin:0 4px;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.lead{margin:8px 4px 18px;font-size:15px;color:var(--ink-2)}
+.card{background:var(--card);border-radius:20px;box-shadow:0 0 0 .5px var(--line),0 1px 2px rgba(31,36,51,.04)}
+.prod{display:flex;align-items:center;gap:14px;padding:12px}
+.prod img{flex:none;width:72px;height:72px;border-radius:8px;object-fit:cover;background:var(--bg)}
+.prod b{display:block;font-size:16px;font-weight:700;line-height:1.3}
+.prod span{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.rows{margin-top:10px;padding:2px 16px}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0}
+.rows div+div{border-top:.5px solid var(--line)}
+.rows span{color:var(--muted);font-size:14px}
+.rows b{text-align:right;font-size:14.5px;font-weight:600}
+.rows .pay b{font-size:18px;font-weight:800}
+.acts{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:8px}
+button{font:inherit;color:inherit}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;height:54px;border-radius:27px;font-size:16.5px;font-weight:700;text-align:center;transition:transform 140ms var(--ease),opacity 140ms ease}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.btn.yes{background:var(--ok);color:#fff;box-shadow:0 12px 24px -12px rgba(10,187,135,.8)}
+.btn.alt{height:50px;background:var(--card);box-shadow:inset 0 0 0 1px var(--field-line);font-size:15.5px}
+.btn.no{height:46px;color:var(--no);font-size:15px;font-weight:600}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.foot{margin:18px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.foot b{color:var(--brand);font-weight:800}
+.back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin:0 0 14px;padding:6px 4px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.back svg,.ic svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.back svg{width:20px;height:20px}
+form{display:flex;flex-direction:column;gap:10px}
+label.f{display:block;padding:9px 14px;border-radius:16px;background:var(--field);box-shadow:inset 0 0 0 1px var(--field-line);transition:box-shadow 160ms ease}
+label.f:focus-within{box-shadow:inset 0 0 0 2px var(--brand)}
+label.f span{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+label.f input,label.f select{all:unset;display:block;width:100%;padding-top:2px;font-size:16px;color:var(--ink)}
+label.f input::placeholder{color:var(--muted);opacity:.7}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{margin:2px 2px 0;font-size:12.5px;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--field-line);font-size:15px;transition:box-shadow 140ms ease}
+.opt i{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--field-line);transition:box-shadow 140ms ease}
+.opt[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.opt[aria-checked="true"] i{box-shadow:inset 0 0 0 6px var(--ink)}
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 8px}
+.ic{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--ok);box-shadow:0 14px 30px -12px rgba(10,187,135,.8)}
+.ic svg{width:42px;height:42px;stroke:#fff;stroke-width:2.6}
+.ic.neutral{background:var(--card);box-shadow:inset 0 0 0 1px var(--field-line)}
+.ic.neutral svg{stroke:var(--ink-2)}
+.done h1{margin-top:20px}
+.done p{margin:10px 8px 0;font-size:15.5px;color:var(--ink-2)}
+.done .card{width:100%;margin-top:22px;text-align:left}
+.view{animation:in 320ms var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}.btn:active{transform:none}}
+h1:focus{outline:none}
+.err{flex:1;display:grid;place-items:center;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+/* Página pública de confirmación (la abre el cliente final desde el link del WhatsApp).
+   Datos de ejemplo del prototipo; en producción se cargan con un token firmado por pedido. */
+(function(){
+  var STORE = 'Casa Laura Store';
+  var ORDERS = {
+    48320: { cli: 'Andrés', prod: 'Freidora de aire digital 4,5 L', img: 'p9', amt: 89900, dir: 'Av 68 # 22-10', barrio: 'El Ingenio', city: 'Cali', eta: 'Mañana, entre 8 a. m. y 6 p. m.' },
+    48318: { cli: 'Paola', prod: 'Mini proyector portátil HD', img: 'p10', amt: 79900, dir: 'Cra 54 # 72-115', barrio: 'El Prado', city: 'Barranquilla', eta: 'Mañana, entre 8 a. m. y 6 p. m.' },
+    48317: { cli: 'Kevin', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, dir: 'Cl 13 # 7-45', barrio: 'Centro', city: 'Soacha', eta: 'En 2 días' },
+    48314: { cli: 'Diana', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, dir: 'Cra 8 # 21-30', barrio: 'Álamos', city: 'Pereira', eta: 'En 2 días' }
+  };
+  var q = new URLSearchParams(location.search), id = q.get('p') || '48320', o = ORDERS[id];
+  var app = document.getElementById('app');
+  var money = function(n){ return '$' + n.toLocaleString('es-CO'); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
+  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg>';
+  var BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+  var store = '<div class="store"><span class="av" aria-hidden="true">' + STORE[0] + '</span><div><b>' + STORE + '</b><span>Pedido #' + id + '</span></div></div>';
+  var foot = '<p class="foot">Pago seguro contra entrega · con tecnología de <b>dropi</b></p>';
+  function show(html){ app.innerHTML = '<div class="view" style="display:flex;flex-direction:column;flex:1">' + html + '</div>'; window.scrollTo(0, 0); var h = app.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  function prod(){ return '<div class="card prod"><img src="productos/' + o.img + '.jpg" alt=""><div><b>' + esc(o.prod) + '</b><span>1 unidad</span></div></div>'; }
+  function addr(){ return esc(o.dir) + (o.apto ? ', ' + esc(o.apto) : '') + '<br>' + esc(o.barrio) + ', ' + esc(o.city); }
+
+  function home(){
+    show(store + '<h1>Hola ' + esc(o.cli) + ', confirma tu pedido</h1><p class="lead">Así lo despachamos y te llega sin contratiempos.</p>' + prod() +
+      '<div class="card rows"><div class="pay"><span>Pagas al recibir</span><b>' + money(o.amt) + '</b></div><div><span>Entrega en</span><b>' + addr() + '</b></div><div><span>Llega</span><b>' + o.eta + '</b></div></div>' +
+      '<div class="acts"><button class="btn yes" id="yes">Sí, lo recibo</button><button class="btn alt" id="chg">Cambiar dirección</button><button class="btn no" id="no">Ya no lo quiero</button></div>' + foot);
+    document.getElementById('yes').onclick = confirmed;
+    document.getElementById('chg').onclick = change;
+    document.getElementById('no').onclick = cancel;
+  }
+  function confirmed(changed){
+    show('<div class="done"><span class="ic" aria-hidden="true">' + CHECK + '</span><h1>¡Listo, ' + esc(o.cli) + '!</h1><p>' + (changed === true ? 'Actualizamos tu dirección y confirmamos tu pedido.' : 'Tu pedido quedó confirmado.') + ' Ten listos <b>' + money(o.amt) + '</b> para pagar al recibir.</p>' +
+      '<div class="card rows"><div><span>Llega</span><b>' + o.eta + '</b></div><div><span>Entrega en</span><b>' + addr() + '</b></div></div></div>' + foot);
+  }
+  function change(){
+    show('<button class="back" id="bk">' + BACK + 'Volver</button><h1>¿Dónde lo recibes?</h1><p class="lead">Escríbela completa para que el mensajero la encuentre a la primera.</p>' +
+      '<form id="f" novalidate><label class="f"><span>Calle o carrera y número</span><input id="d" autocomplete="street-address" value="' + esc(o.dir) + '" required></label>' +
+      '<label class="f"><span>Apto, torre o casa</span><input id="a" placeholder="Ej.: Apto 504, torre 2" value="' + esc(o.apto || '') + '"></label>' +
+      '<div class="two"><label class="f"><span>Barrio</span><input id="b" value="' + esc(o.barrio) + '" required></label><label class="f"><span>Ciudad</span><input id="c" value="' + esc(o.city) + '" required></label></div>' +
+      '<label class="f"><span>Referencia para el mensajero</span><input id="r" placeholder="Ej.: portería azul, frente al parque"></label>' +
+      '<p class="tip">Con apartamento y referencia, la entrega sale a la primera.</p></form>' +
+      '<div class="acts"><button class="btn yes" id="go">Guardar y confirmar</button></div>');
+    var v = function(i){ return document.getElementById(i).value.trim(); }, go = document.getElementById('go');
+    var sync = function(){ go.disabled = !(v('d') && v('b') && v('c')); };
+    document.getElementById('f').addEventListener('input', sync); sync();
+    document.getElementById('bk').onclick = home;
+    go.onclick = function(){ o.dir = v('d'); o.apto = v('a'); o.barrio = v('b'); o.city = v('c'); confirmed(true); };
+  }
+  function cancel(){
+    var R = ['Ya no lo necesito', 'Lo compré en otro lugar', 'No voy a estar para recibirlo', 'No hice este pedido', 'Otro motivo'], pick = null;
+    show('<button class="back" id="bk">' + BACK + 'Volver</button><h1>¿Por qué lo cancelas?</h1><p class="lead">Nos ayuda a mejorar. No tienes que pagar nada.</p>' +
+      '<div class="opts" role="radiogroup" aria-label="Motivo">' + R.map(function(t, i){ return '<button class="opt" role="radio" aria-checked="false" data-i="' + i + '"><i aria-hidden="true"></i>' + t + '</button>'; }).join('') + '</div>' +
+      '<div class="acts"><button class="btn dark" id="go" disabled>Cancelar pedido</button><button class="btn alt" id="keep">Mejor sí lo quiero</button></div>');
+    var go = document.getElementById('go');
+    app.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){ pick = +b.dataset.i; app.querySelectorAll('.opt').forEach(function(x){ x.setAttribute('aria-checked', x === b); }); go.disabled = false;
+      if (pick === 2) { go.textContent = 'Cambiar la dirección o el día'; go.className = 'btn yes'; go.onclick = change; } else { go.textContent = 'Cancelar pedido'; go.className = 'btn dark'; go.onclick = cancelled; } }; });
+    document.getElementById('bk').onclick = home;
+    document.getElementById('keep').onclick = home;
+  }
+  function cancelled(){
+    show('<div class="done"><span class="ic neutral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><h1>Pedido cancelado</h1><p>No te lo enviaremos y no tienes que pagar nada. Gracias por avisarnos, ' + esc(o.cli) + '.</p></div>' + foot);
+  }
+  if (!o) { app.innerHTML = '<div class="err"><div><h1>Este enlace no es válido</h1><p class="lead">Pídele a la tienda que te lo envíe de nuevo.</p></div></div>'; return; }
+  home();
+})();
+</script>
+</body>
+</html>

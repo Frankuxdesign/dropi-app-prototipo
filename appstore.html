@@ -3433,6 +3433,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .cf-alt{margin-top:8px;height:46px;background:#fff;color:#1F2433;box-shadow:inset 0 0 0 1px #C3C9D9;font-size:15px}
 .cf-alt.no{box-shadow:none;background:transparent;color:#B42318}
 .cf-yes:active,.cf-alt:active{transform:scale(.97)}
+.cf-note a{color:#C2410C;font-weight:600}
 .cf-note{margin:16px 0 0;text-align:center;font-size:11.5px;color:#9AA1B2}
 .cf-in .jt-ic{align-self:center;margin-top:40px}
 .cf-thx{margin-top:16px!important;margin-bottom:6px!important}
@@ -6248,7 +6249,7 @@ function rkPeek(r){
       <div class="cf-card"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.prod}</b><span>Pedido #${r.id}</span></div></div>
       <div class="cf-rows"><div><span>Pagas al recibir</span><b>${money(r.amt)}</b></div><div><span>Entrega en</span><b>${o.dir ? esc(o.dir) + ', ' : ''}${r.city}</b></div><div><span>Llega</span><b>En 2 a 3 días</b></div></div>
       <button class="cf-yes">Sí, lo recibo</button><button class="cf-alt">Cambiar dirección</button><button class="cf-alt no">Ya no lo quiero</button>
-      <p class="cf-note">Vista previa · así lo ve tu cliente al tocar el link</p></div>`;
+      <p class="cf-note">Vista previa · así lo ve tu cliente al tocar el link · <a href="c.html?p=${r.id}" target="_blank" rel="noopener">abrir la página real</a></p></div>`;
   el.classList.add('on');
   el.querySelector('.cf-x').onclick = () => el.classList.remove('on');
   el.querySelector('.cf-yes').onclick = () => { el.querySelector('.cf-in').innerHTML = `<span class="jt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><h2 class="cf-thx">¡Gracias, ${r.cli.split(' ')[0]}!</h2><p class="cf-sub">Tu pedido queda confirmado y sale pronto. Ten listos ${money(r.amt)} al recibir.</p><p class="cf-note">Vista previa · en ese momento el pedido pasa a Pendiente en la app</p>`; };
@@ -6807,7 +6808,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v92';
+const APP_V = 'v93';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
