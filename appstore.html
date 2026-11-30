@@ -4814,7 +4814,7 @@ function addrHtml(o){
   <form class="ad-form" id="adForm" autocomplete="off">
     <label class="ad-f"><span>Dirección</span><input id="adCalle" value="${esc(p.calle)}"></label>
     <label class="ad-f${p.miss ? ' miss' : ''}" id="adAptoF"><span>Apto, torre o casa${p.miss ? ' <em>Falta</em>' : ''}</span><input id="adApto" value="${esc(p.apto)}" placeholder="Ej.: Apto 504, torre 2"></label>
-    ${p.miss ? `<button type="button" class="ad-ask" id="adAsk"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i><span>No lo sé · pedírselo a ${n} por WhatsApp</span></button>` : ''}
+    ${p.miss ? `<button type="button" class="ad-ask" id="adAsk"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i><span>No lo sé · escribirle a ${n} por WhatsApp</span></button>` : ''}
     <div class="ad-two"><label class="ad-f"><span>Barrio</span><input id="adBarrio" value="${esc(p.barrio)}" placeholder="Barrio"></label><div class="ad-f ro"><span>Ciudad</span><b>${o.city}</b></div></div>
     <label class="ad-f"><span>Indicaciones para el mensajero <small>· opcional</small></span><input id="adNote" placeholder="Ej.: portería azul, timbre 504"></label>
   </form>
@@ -4841,16 +4841,44 @@ function bindAddr(){
   const sync = () => { $('adGo').classList.toggle('off', !adValid()); $('adAptoF').classList.toggle('miss', adParts(o).miss && !$('adApto').value.trim()); };
   B.querySelectorAll('input').forEach(i => i.addEventListener('input', sync)); sync();
   $('adForm').onsubmit = e => { e.preventDefault(); adSave(); };
-  if ($('adAsk')) $('adAsk').onclick = () => {
-    const a = $('adAsk'); if (a.classList.contains('wait')) return;
+  if ($('adAsk')) $('adAsk').onclick = () => { if (!$('adAsk').classList.contains('wait')) addrWa(); };
+  if (o.waAsked && $('adAsk') && !$('adAsk').classList.contains('ok')) adWaitReply();
+  $('adGo').onclick = adSave;
+}
+/* «No lo sé»: mensaje listo para que el cliente final responda el dato que falta */
+const adWaMsg = o => `Hola ${o.cli.split(' ')[0]} 👋 Te escribimos de ${biz().name || 'la tienda'}. Tu pedido #${o.id} (${o.prod}) va en camino con ${o.car}, pero a la dirección le falta el número de apartamento.\n\n¿Nos confirmas apto y torre? Así te lo entregan en el próximo intento 🙏`;
+function addrWa(){
+  const o = adO, B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
+  const keep = ['adCalle', 'adApto', 'adBarrio', 'adNote'].map(id => $(id).value);
+  B.innerHTML = `<header class="wa-to"><button class="wa-back" aria-label="Volver a la dirección"><i class="fi fi-rr-angle-small-left"></i></button>
+      <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>Escribir a ${esc(o.cli)}</h2><p>WhatsApp · +57 ${o.tel}</p></div></header>
+    <div class="wa-chat"><small>Vista previa</small>
+      <div class="wa-bub"><textarea id="waTx" aria-label="Mensaje para ${esc(o.cli)}" spellcheck="false">${esc(adWaMsg(o))}</textarea><time>ahora</time></div></div>
+    <p class="wa-hint"><i class="fi fi-rr-pencil"></i>Toca el mensaje para editarlo antes de enviarlo</p>
+    <button class="gs-go wa" id="waGo"><span>${WA_IC}Abrir WhatsApp</span></button>`;
+  const tx = $('waTx'), fitTx = () => { tx.style.height = 'auto'; tx.style.height = tx.scrollHeight + 'px'; };
+  fitTx(); tx.oninput = fitTx;
+  const back = () => { B.innerHTML = addrHtml(o); ['adCalle', 'adApto', 'adBarrio', 'adNote'].forEach((id, i) => $(id).value = keep[i]); bindAddr(); };
+  B.querySelector('.wa-back').onclick = back;
+  $('waGo').onclick = () => {
+    const t = encodeURIComponent(tx.value);   // sin número: el prototipo usa teléfonos de ejemplo; en producción va el del cliente
+    if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
+    o.waAsked = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
+    back();
+  };
+  if (!rm.matches) B.animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EASE_OUT });
+}
+function adWaitReply(){
+  const o = adO, a = $('adAsk'), sync = () => { $('adGo').classList.toggle('off', !adValid()); $('adAptoF').classList.toggle('miss', adParts(o).miss && !$('adApto').value.trim()); };
+  {
     a.classList.add('wait'); a.querySelector('span').textContent = `Esperando respuesta de ${o.cli.split(' ')[0]}…`;
     later(() => {
       const inp = $('adApto'); inp.value = adParts(o).reply; sync();
       $('adAptoF').classList.add('got'); a.classList.replace('wait', 'ok');
       a.innerHTML = `<i class="fi fi-rr-check" aria-hidden="true"></i><span>${o.cli.split(' ')[0]} respondió hace un momento</span>`;
-    }, 1600);
-  };
-  $('adGo').onclick = adSave;
+      delete o.waAsked;
+    }, 2400);
+  }
 }
 function adSave(){
   const go = $('adGo'); if (!adValid() || go.classList.contains('loading')) return;
@@ -5877,7 +5905,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v50';
+const APP_V = 'v51';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
