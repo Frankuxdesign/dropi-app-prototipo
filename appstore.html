@@ -3554,6 +3554,19 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .rb-card .gs-go{margin-top:16px}
 .rb-links{display:flex;justify-content:center;gap:20px;margin-top:8px}
 .rb-links button,.rb-card .ad-ok-done{all:unset;cursor:pointer;padding:10px 4px;font-size:14px;font-weight:600;color:#475066}
+
+/* v78 · Pedidos: pestañas de texto en franja (referencia: barra de categorías bajo el buscador) */
+#ordView .od-chips{gap:4px;margin:0 -16px;padding:0 10px;height:48px;align-items:stretch;background:#C93A02;box-shadow:none}
+#ordView .od-chips.stuck{box-shadow:0 10px 14px -12px rgba(31,36,51,.35)}
+#ordView .od-chips button{position:relative;height:auto;padding:0 10px;border-radius:0;background:none;box-shadow:none;font-size:15px;font-weight:700;letter-spacing:-.01em;color:rgba(255,255,255,.72);gap:5px;transition:color 150ms ease}
+#ordView .od-chips button em{font-size:13px;font-weight:600;color:inherit;opacity:.8;font-variant-numeric:tabular-nums}
+#ordView .od-chips button::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#fff;transform:scaleX(0);transition:transform 220ms cubic-bezier(.23,1,.32,1)}
+#ordView .od-chips button[aria-selected="true"]{background:none;color:#fff}
+#ordView .od-chips button[aria-selected="true"]::after{transform:scaleX(1)}
+#ordView .od-chips button:active{transform:none;opacity:.7}
+#ordView .od-chips button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+#ordView .od-head{padding-bottom:14px}
+#ordView .od-cap{margin-top:16px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4904,7 +4917,7 @@ const TASKS = [['nov', 'Por resolver', ['nov']], ['desp', 'Pendientes', ['desp']
 const inTask = (o, f) => f === 'all' || (TASKS.find(t => t[0] === f) || [, , [f]])[2].includes(o.st);
 const chipsHtml = (sel) => { const total = Object.values(OST).reduce((a, s) => a + s.total, 0);
   return [['all', 'Todos', total, '']].concat(TASKS.map(([k, n, sts]) => [k, n, sts.reduce((a, x) => a + OST[x].total, 0), OST[sts[0]].c]))
-    .map(([k, n, t, c]) => `<button role="tab" data-f="${k}" aria-selected="${k === sel}">${c ? `<i style="background:${c}"></i>` : ''}${n}<em>${t}</em></button>`).join(''); };
+    .map(([k, n, t, c]) => `<button role="tab" data-f="${k}" aria-selected="${k === sel}">${n}<em>${t}</em></button>`).join(''); };
 
 /* tarjeta de pedido (patrón marketplace: estado → producto → acción) */
 const PIMG = [['Lámpara','p1'],['Termo','p2'],['Audífonos','p3'],['Sérum','p4'],['Organizador','p5'],['Cama','p6'],['Smartwatch','p7'],['brochas','p8']];
@@ -4972,6 +4985,7 @@ function renderOrders(){
   const list = all.filter(o => inTask(o, odFilter));
   $('odChips').innerHTML = chipsHtml(odFilter);
   $('odChips').querySelectorAll('button').forEach(b => b.onclick = () => { odFilter = b.dataset.f; renderOrders(); });
+  { const on = $('odChips').querySelector('[aria-selected="true"]'), c = $('odChips'); if (on) c.scrollTo({ left: Math.max(0, on.offsetLeft - 16), behavior: rm.matches ? 'auto' : 'smooth' }); }
   $('odCap').hidden = true;
   const act = list.filter(o => OACT[o.st]).sort(byUrgency), rest = list.filter(o => !OACT[o.st]);
   const today = rest.filter(o => o.when !== 'ayer'), yday = rest.filter(o => o.when === 'ayer');
@@ -6633,7 +6647,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v77';
+const APP_V = 'v78';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
