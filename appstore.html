@@ -3448,6 +3448,12 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .odd-nav>button:first-child{padding:0 2px 0 4px}
 .odd-nav>button:first-child svg{width:28px;height:28px;stroke-width:2.6}
 .odd-nav span{position:static;transform:none;flex:1;min-width:0;margin:0;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
+
+/* v68 · flecha antes de «Novedades» */
+.od-tt{display:flex;align-items:center;gap:2px}
+#ordView .od-tt .wl-back{flex:none;width:36px;height:41px;margin-left:-10px;justify-content:center;color:#fff}
+#ordView .od-tt .wl-back[hidden]{display:none}
+#ordView .od-tt .wl-back svg{width:28px;height:28px;stroke-width:2.6}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3964,7 +3970,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
             <!-- barra compacta: aparece cuando el título grande y el buscador salen de vista -->
             <div class="od-mini" id="odMini" aria-hidden="true"><span id="odMiniT">Pedidos</span><button class="hd-ic sm" id="odMiniQ" tabindex="-1" aria-label="Buscar pedidos"><i class="fi fi-rr-search" aria-hidden="true"></i></button></div>
             <div class="od-scroll" id="odScroll">
-              <header class="od-head"><h1>Pedidos</h1><p>80 pedidos · últimos 7 días · <span class="live"><i></i>al día</span></p>
+              <header class="od-head"><div class="od-tt"><button class="wl-back" id="novBack" aria-label="Volver a Inicio" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Pedidos</h1></div><p>80 pedidos · últimos 7 días · <span class="live"><i></i>al día</span></p>
                 <label class="od-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="odQ" type="search" placeholder="Cliente, ciudad, guía o # de pedido" aria-label="Buscar pedidos"></label>
               </header>
               <div class="od-chips" id="odChips" role="tablist" aria-label="Filtrar por estado"></div>
@@ -5425,6 +5431,7 @@ function dbTab(t, filter){
   if (t === 'wal') $('walView').querySelector('.od-scroll').scrollTop = 0;
   const ov = $('ordView'), nv = t === 'nov';
   ov.querySelector('.od-head h1').textContent = nv ? 'Novedades' : 'Pedidos';
+  $('novBack').hidden = !nv;
   ov.querySelector('.od-head p').innerHTML = nv ? `${ORDERS.filter(o => o.st === 'nov').length} por resolver · <b class="risk">${riskLine(ORDERS)}</b>` : '80 pedidos · últimos 7 días · <span class="live"><i></i>al día</span>';
   ov.classList.toggle('nov-mode', nv);
   if (isOrd) { odFilter = filter || 'all'; $('odQ').value = ''; renderOrders(); $('odScroll').scrollTop = 0; }
@@ -5933,6 +5940,7 @@ function rkFinish(){
   }, 2500);
 }
 $('rkBack').addEventListener('click', () => dbTab('home'));
+$('novBack').addEventListener('click', () => dbTab('home'));
 $('qkRisk').addEventListener('click', openRisk);
 $('qkTopup').addEventListener('click', () => dbTab('wal'));
 $('qkCat').addEventListener('click', () => dbTab('cat'));
@@ -6466,7 +6474,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v67';
+const APP_V = 'v68';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
