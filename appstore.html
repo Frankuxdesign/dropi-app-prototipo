@@ -3574,7 +3574,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 
 /* v83 · Llamar al cliente */
 .cl-tip{margin-top:4px}
-.cl-go{text-decoration:none;background:#34C759;color:#fff;box-shadow:0 10px 24px -10px rgba(52,199,89,.8)}
+.cl-go{margin-bottom:8px;text-decoration:none;background:#34C759;color:#fff;box-shadow:0 10px 24px -10px rgba(52,199,89,.8)}
 .cl-go span{display:flex;align-items:center;gap:8px}
 .cl-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #gsBody .wa-to .gs-x{margin-left:auto}
@@ -5104,12 +5104,10 @@ function callCli(o){
   const sh = $('gsSheet'); sh.classList.remove('done');
   $('gsBody').innerHTML = `<header class="wa-to"><span class="wa-av" aria-hidden="true">${ini}</span><div><h2>Llamar a ${esc(n)}</h2><p>${esc(o.cli)} · +57 ${o.tel}</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
     <div class="ad-why cl-tip"><i class="fi fi-rr-comment-info" aria-hidden="true"></i><span><b>Qué decirle:</b> ${tip}</span></div>
-    <a class="gs-go cl-go" id="clGo" href="tel:+57${tel}"><span>${nic('phone')}Llamar · +57 ${o.tel}</span></a>
-    <button class="ad-ok-done" id="clCopy">Copiar número</button>`;
+    <a class="gs-go cl-go" id="clGo" href="tel:+57${tel}"><span>${nic('phone')}Llamar · +57 ${o.tel}</span></a>`;
   $('gsDim').classList.add('on'); sh.classList.add('on');
   $('gsBody').querySelector('.gs-x').onclick = closeGuide;
   $('clGo').onclick = () => { later(() => { closeGuide(); toast('dbToast', `Llamada a ${n} · registra lo que acordaron en el pedido`); }, 600); };
-  $('clCopy').onclick = () => { try { navigator.clipboard.writeText('+57' + tel); } catch(e) {} toast('dbToast', 'Número copiado'); };
 }
 /* Aviso de Tarea completada al resolver una novedad (JTBD 2) */
 function novDone(msg){ if (JOB_ID === 'novedad' && !APP) later(() => jtDone(msg), 450); }
@@ -6678,7 +6676,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v83';
+const APP_V = 'v84';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
