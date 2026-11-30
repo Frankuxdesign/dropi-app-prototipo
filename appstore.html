@@ -3656,6 +3656,20 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .nb-tip b{font-weight:700}
 @media (prefers-reduced-motion:no-preference){#walView.on .nb-bar::after{animation:nbGrow 520ms cubic-bezier(.23,1,.32,1) both}}
 @keyframes nbGrow{from{width:0}}
+
+/* v92 · Accesos rápidos resueltos + mensaje que motiva */
+#dash .hm-quick .qa-t.ok{--c:#078560;--b:#E7F8F3}
+#dash .hm-quick .qa-t.ok .qc:has(.qa-fi){background:#E7F8F3;box-shadow:inset 0 0 0 1px #C9EFE2}
+#dash .hm-quick .qa-t.ok .qa-fi{color:#078560}
+#dash .hm-quick .qa-t.ok .ql{color:#078560}
+#dash .hm-quick .qb.ok{background:#0ABB87;color:#fff}
+.qk-cheer{position:absolute;left:12px;right:12px;bottom:96px;z-index:45;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#1F2433;color:#fff;box-shadow:0 16px 36px -12px rgba(18,22,33,.55);opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity 220ms ease,transform 320ms cubic-bezier(.23,1,.32,1)}
+.qk-cheer.on{opacity:1;transform:none}
+.qk-cheer .ck{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0ABB87}
+.qk-cheer .ck svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.qk-cheer b{display:block;font-size:14.5px;font-weight:700}
+.qk-cheer span:not(.ck){display:block;margin-top:1px;font-size:12.5px;color:rgba(255,255,255,.75)}
+@media (prefers-reduced-motion:reduce){.qk-cheer{transform:none;transition:opacity 160ms ease}}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4051,7 +4065,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
                 <div class="qa-row">
                 <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Confirmar pedidos en riesgo"><span class="qc"><i class="qa-fi fi fi-rr-fingerprint" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
                 <button id="qkNov" class="qa-t" style="--c:#AD4B4C;--b:#FEF0F0" aria-label="Resolver novedades"><span class="qc"><i class="qa-fi fi fi-rr-triangle-warning" aria-hidden="true"></i><em class="qb" id="qkNovN">2</em></span><span class="ql">Novedades</span></button>
-                <button id="qkGuides" class="qa-t" style="--c:#3975AB;--b:#EEF6FE" aria-label="Pedidos esperando la guía del proveedor"><span class="qc"><i class="qa-fi fi fi-rr-hourglass-end" aria-hidden="true"></i><em class="qb">3</em></span><span class="ql">Pendientes</span></button>
+                <button id="qkGuides" class="qa-t" style="--c:#3975AB;--b:#EEF6FE" aria-label="Pedidos esperando la guía del proveedor"><span class="qc"><i class="qa-fi fi fi-rr-hourglass-end" aria-hidden="true"></i><em class="qb" id="qkGuidesN">2</em></span><span class="ql">Pendientes</span></button>
                 <button id="qkTopup" class="qa-t" style="--c:#FF6102;--b:#FFF1E8" aria-label="Recargar wallet: saldo bajo"><span class="qc"><i class="qa-fi fi fi-rr-wallet" aria-hidden="true"></i><em class="qb">!</em></span><span class="ql">Recargar</span></button>
                 <button id="qkCat" class="qa-t" style="--c:#078560;--b:#E7F8F3" aria-label="Buscar productos para vender"><span class="qc"><i class="qa-fi fi fi-rr-box-open" aria-hidden="true"></i></span><span class="ql">Productos</span></button>
                 <button id="qkHelp" class="qa-t" style="--c:#475066;--b:#F4F5F9" data-t="Ayuda · casos con proveedor y transportadora (CAS)" aria-label="Ayuda: casos con proveedor y transportadora"><span class="qc"><i class="qa-fi fi fi-rr-headset" aria-hidden="true"></i></span><span class="ql">Ayuda</span></button>
@@ -5194,6 +5208,36 @@ function callCli(o){
   $('gsBody').querySelector('.gs-x').onclick = closeGuide;
   $('clGo').onclick = () => { later(() => { closeGuide(); toast('dbToast', `Llamada a ${n} · registra lo que acordaron en el pedido`); }, 600); };
 }
+/* Accesos rápidos resueltos: verde + check + mensaje que motiva */
+const QK_MSG = {
+  qkRisk: ['¡Pedidos en riesgo al día!', 'Así cuidas tu ganancia antes del despacho 💪'],
+  qkNov: ['¡Novedades al día!', 'Rescataste tus entregas. Sigue así 🚀'],
+  qkGuides: ['¡Pendientes revisados!', 'Tus pedidos salen con la mejor transportadora 🙌'],
+};
+function qkDone(id){
+  const el = $(id); if (!el || el.classList.contains('ok')) return;
+  const b = el.querySelector('.qb');
+  el.classList.add('ok'); if (b) { b.hidden = false; b.textContent = '✓'; b.classList.add('ok'); }
+  if (!rm.matches) el.querySelector('.qc').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)', offset: .4 }, { transform: 'scale(1)' }], { duration: 420, easing: EASE_OUT });
+  cheer(...QK_MSG[id]);
+}
+function cheer(t, sub){
+  let c = $('qkCheer');
+  if (!c) { c = document.createElement('div'); c.id = 'qkCheer'; c.className = 'qk-cheer'; c.setAttribute('role', 'status'); c.setAttribute('aria-live', 'polite'); dash.appendChild(c); }
+  c.innerHTML = `<span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><div><b>${t}</b><span>${sub}</span></div>`;
+  c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
+  clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove('on'), 3400);
+}
+function qkSync(){
+  const nv = ORDERS.filter(o => o.st === 'nov').length, gd = ORDERS.filter(o => o.st === 'desp' && !o.carMine && !o.guide).length;
+  if ($('qkNovN') && !$('qkNov').classList.contains('ok')) { $('qkNovN').textContent = nv; if (!nv) qkDone('qkNov'); }
+  if ($('qkGuidesN') && !$('qkGuides').classList.contains('ok')) { $('qkGuidesN').textContent = gd; if (!gd) qkDone('qkGuides'); }
+}
+function qkReset(){
+  ['qkRisk', 'qkNov', 'qkGuides'].forEach(id => { const el = $(id); if (!el) return; el.classList.remove('ok'); const b = el.querySelector('.qb'); if (b) { b.classList.remove('ok'); b.hidden = false; } });
+  $('qkRiskN').textContent = RISK.length; $('qkNovN').textContent = ORDERS.filter(o => o.st === 'nov').length;
+  $('qkGuidesN').textContent = ORDERS.filter(o => o.st === 'desp' && !o.carMine && !o.guide).length;
+}
 /* Aviso de Tarea completada al resolver una novedad (JTBD 2) */
 function novDone(msg){ if (JOB_ID === 'novedad' && !APP) later(() => jtDone(msg), 450); }
 function closeGuide(){ $('gsDim').classList.remove('on'); $('gsSheet').classList.remove('on'); }
@@ -5349,7 +5393,7 @@ function gsGenerate(){
   go.classList.add('loading');
   const o = gsO, c = gsCar(), same = c.n === o.car;
   later(() => {
-    o.car = c.n; o.carMine = 1; o.last = 'Esperando guía del proveedor';
+    o.car = c.n; o.carMine = 1; o.last = 'Esperando guía del proveedor'; later(qkSync, 1200);
     const sh = $('gsSheet'), B = $('gsBody'), h0 = sh.offsetHeight;
     B.innerHTML = `<header class="gs-h ok"><span class="gs-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><div><h2>${same ? 'Transportadora confirmada' : 'Transportadora cambiada'}</h2><p>${c.n} · ganas ${money(gsGain(o))}</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
       <div class="rk-steps"><div><i>1</i><span>El proveedor genera la guía con ${c.n}, normalmente en unas 24 h.</span></div><div><i>2</i><span>Te aviso apenas esté lista para que se la envíes a ${o.cli.split(' ')[0]} por WhatsApp.</span></div><div><i>3</i><span>Si pasan 48 h sin guía, abre un caso en CAS desde el pedido.</span></div></div>
@@ -5575,7 +5619,7 @@ function coordSave(){
   const o = cdO, n = o.cli.split(' ')[0], gan = o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100;
   later(() => {
     const when = cdTxt(), d = CD_DAYS.find(x => x[0] === cdSel.d)[1];
-    o.st = 'trans'; o.eta = `Nuevo intento ${when}`; o.last = `Entrega reprogramada · ${d.toLowerCase()}`; o.when = 'ahora'; delete o.att;
+    o.st = 'trans'; later(qkSync, 1200); o.eta = `Nuevo intento ${when}`; o.last = `Entrega reprogramada · ${d.toLowerCase()}`; o.when = 'ahora'; delete o.att;
     if (cdSel.who) o.note = 'Recibe: ' + cdSel.who;
     const sh = $('gsSheet'), B = $('gsBody'), h0 = sh.offsetHeight;
     B.innerHTML = `<div class="ad-ok">
@@ -5603,7 +5647,7 @@ function adSave(){
   const o = adO, old = o.dir.replace(/\s*\(.*\)\s*$/, '') + ', ' + o.city, apto = $('adApto').value.trim(), note = $('adNote').value.trim();
   later(() => {
     o.dir = $('adCalle').value.trim() + (apto ? ', ' + apto : '') + ($('adBarrio').value.trim() ? ' · ' + $('adBarrio').value.trim() : '');
-    o.st = 'trans'; o.eta = 'Nuevo intento mañana'; o.last = 'Dirección corregida · sale mañana'; o.when = 'ahora'; delete o.att;
+    o.st = 'trans'; later(qkSync, 1200); o.eta = 'Nuevo intento mañana'; o.last = 'Dirección corregida · sale mañana'; o.when = 'ahora'; delete o.att;
     if (note) o.note = note;
     const sh = $('gsSheet'), B = $('gsBody'), h0 = sh.offsetHeight;
     const out = B.animate([{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(6px)', transform: 'scale(.98)' }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
@@ -6114,8 +6158,7 @@ function bindRisk(){
 }
 function rkSend(){
   RISK.forEach((r, i) => { if (!rkSel[i]) rkSt[r.id] = 'disp'; });
-  $('qkRiskN').hidden = true; $('qkRisk').classList.add('ok');
-  if (!rkN()) { dbTab('home'); return toast('dbToast', `${RISK.length} pedidos pasaron a Pendiente`); }
+  if (!rkN()) { dbTab('home'); return qkDone('qkRisk'); }
   rkQ = RISK.filter((r, i) => rkSel[i] && !rkSt[r.id]).map(r => r.id); rkI = 0;
   rkTplSheet();
 }
@@ -6167,6 +6210,7 @@ function rkBurstCard(justSent){
     return;
   }
   if (!nx) {
+    qkDone('qkRisk');
     B.innerHTML = `<div class="rb-card"><span class="ad-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><h2>${total} ${total === 1 ? 'mensaje enviado' : 'mensajes enviados'}</h2><p>Si confirman en el link, Dropi lo registra solo. Antes del corte te aviso los que sigan sin respuesta.</p>${bar}
       <button class="gs-go" id="rbEnd"><span>Ver seguimiento</span></button></div>`;
     $('rbEnd').onclick = () => { closeGuide(); renderRisk(); };
@@ -6181,7 +6225,7 @@ function rkBurstCard(justSent){
     <div class="rb-links">${js ? `<button id="rbUndo">No lo envié</button>` : ''}<button id="rbLater">Terminar después</button></div></div>`;
   $('rbNext').onclick = rkBurstNext;
   if ($('rbUndo')) $('rbUndo').onclick = () => { delete rkSt[js.id]; renderRisk(); rkBurstCard(); };
-  $('rbLater').onclick = () => { rkPaused = true; closeGuide(); renderRisk(); const k = rkLeft().length; $('qkRiskN').textContent = k; $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); toast('dbToast', `Te ${k === 1 ? 'falta 1 mensaje' : 'faltan ' + k + ' mensajes'} · sigue cuando quieras`); };
+  $('rbLater').onclick = () => { rkPaused = true; closeGuide(); renderRisk(); const k = rkLeft().length; $('qkRiskN').textContent = k; $('qkRiskN').hidden = false; toast('dbToast', `Te ${k === 1 ? 'falta 1 mensaje' : 'faltan ' + k + ' mensajes'} · sigue cuando quieras`); };
   if (!rm.matches && js) B.querySelector('.rb-ok').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_OUT });
 }
 function rkSheet(){ const sh = $('gsSheet'); sh.classList.remove('done'); $('gsDim').classList.add('on'); sh.classList.add('on'); }
@@ -6254,7 +6298,7 @@ function bindProps(){ dash.querySelectorAll('.db-prop').forEach(card => {
   card.querySelector('.pd').onclick = () => toast('dbToast', 'Detalle de la propuesta: pantalla por diseñar');
 }); syncProps(); }
 function resetDash(){
-  protectedSum = 0; rkTab = 'c'; rkSel = RISK.map(rkSug); rkDone = false; rkSt = {}; rkCut = false; rkQ = []; rkI = 0; rkAway = null; rkPaused = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('opView').classList.remove('on'); $('rkView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
+  qkReset && setTimeout(qkReset); protectedSum = 0; rkTab = 'c'; rkSel = RISK.map(rkSug); rkDone = false; rkSt = {}; rkCut = false; rkQ = []; rkI = 0; rkAway = null; rkPaused = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('opView').classList.remove('on'); $('rkView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
   dash.querySelectorAll('.db-prop').forEach(c => { c.classList.remove('done'); });
   syncProps();
 }
@@ -6763,7 +6807,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v91';
+const APP_V = 'v92';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
