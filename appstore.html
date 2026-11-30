@@ -3012,6 +3012,16 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
 .jb-big dd{position:relative;padding-left:16px;font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .jb-big dd::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:2px;background:#FFC7A3}
 .jb-big dt:first-of-type + dd::before{background:#FF6102}
+
+/* ===== una sola columna: JTBD compacto + objetivos y KPIs debajo ===== */
+.app .panel{width:340px;gap:16px}
+.panel h1#flowTitle{font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:800}
+.jb-big{gap:12px}
+.jb-big dt{font-size:11px;margin-bottom:-9px}
+.jb-big dd{padding-left:12px;font-size:15px;line-height:1.4;font-weight:600}
+.ficha.in-panel{width:auto;max-height:none;overflow:visible;padding:0;justify-content:flex-start}
+.ficha.in-panel .acc summary{min-height:46px;font-size:14px}
+.faq-l li,.ficha .fc-kpi b{font-size:13px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3025,6 +3035,11 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
       <h1 id="flowTitle"></h1>
     </div>
     <dl class="jb-s jb-big" id="flowText"></dl>
+    <div class="ficha in-panel" aria-label="Objetivos y KPIs">
+      <details class="acc" name="ficha" open><summary><i class="fi fi-rr-smile" aria-hidden="true"></i><span>Objetivos de experiencia</span><em id="nUx"></em></summary><ul class="faq-l" id="fcUx"></ul></details>
+      <details class="acc" name="ficha"><summary><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i><span>Objetivos de negocio</span><em id="nBiz"></em></summary><ul class="faq-l" id="fcBiz"></ul></details>
+      <details class="acc fc-kpi" name="ficha"><summary><i class="fi fi-rr-target" aria-hidden="true"></i><span>KPIs</span><em id="nKpi"></em></summary><ul id="fcKpi"></ul></details>
+    </div>
     <nav class="pnav" aria-label="Pasos del flujo" hidden>
       <div class="pn-hd"><span id="pnN"></span><b id="pnT"></b></div>
       <div class="pn-dots" id="steps"></div>
@@ -3581,11 +3596,6 @@ html.app:not(.sa) #dash nav.db-tabs.db-tabs{bottom:10px}
     </div>
   </div>
 
-  <aside class="ficha" aria-label="Ficha del JTBD">
-    <details class="acc" name="ficha" open><summary><i class="fi fi-rr-smile" aria-hidden="true"></i><span>Objetivos de experiencia</span><em id="nUx"></em></summary><ul class="faq-l" id="fcUx"></ul></details>
-    <details class="acc" name="ficha"><summary><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i><span>Objetivos de negocio</span><em id="nBiz"></em></summary><ul class="faq-l" id="fcBiz"></ul></details>
-    <details class="acc fc-kpi" name="ficha"><summary><i class="fi fi-rr-target" aria-hidden="true"></i><span>KPIs</span><em id="nKpi"></em></summary><ul id="fcKpi"></ul></details>
-  </aside>
 </div>
 
 <script>
@@ -5750,7 +5760,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v43';
+const APP_V = 'v44';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
