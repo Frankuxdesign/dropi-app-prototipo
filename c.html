@@ -78,6 +78,7 @@ label.f input::placeholder{color:var(--muted);opacity:.7}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.view{animation:none}.btn:active{transform:none}}
 h1:focus{outline:none}
+.sec{margin:20px 4px 8px;font-size:13px;font-weight:700;color:var(--muted)}
 .err{flex:1;display:grid;place-items:center;text-align:center;color:var(--muted)}
 </style>
 </head>
@@ -89,19 +90,19 @@ h1:focus{outline:none}
 (function(){
   var STORE = 'Casa Laura Store';
   var ORDERS = {
-    48320: { cli: 'Andrés', prod: 'Freidora de aire digital 4,5 L', img: 'p9', amt: 89900, dir: 'Av 68 # 22-10', barrio: 'El Ingenio', city: 'Cali', eta: 'Mañana, entre 8 a. m. y 6 p. m.' },
-    48318: { cli: 'Paola', prod: 'Mini proyector portátil HD', img: 'p10', amt: 79900, dir: 'Cra 54 # 72-115', barrio: 'El Prado', city: 'Barranquilla', eta: 'Mañana, entre 8 a. m. y 6 p. m.' },
-    48317: { cli: 'Kevin', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, dir: 'Cl 13 # 7-45', barrio: 'Centro', city: 'Soacha', eta: 'En 2 días' },
-    48314: { cli: 'Diana', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, dir: 'Cra 8 # 21-30', barrio: 'Álamos', city: 'Pereira', eta: 'En 2 días' }
+    48320: { cli: 'Andrés', prod: 'Freidora de aire digital 4,5 L', img: 'p9', amt: 89900, fl: 12900, dir: 'Av 68 # 22-10', barrio: 'El Ingenio', city: 'Cali', eta: 'Mañana, entre 8 a. m. y 6 p. m.' },
+    48318: { cli: 'Paola', prod: 'Mini proyector portátil HD', img: 'p10', amt: 79900, fl: 14900, dir: 'Cra 54 # 72-115', barrio: 'El Prado', city: 'Barranquilla', eta: 'Mañana, entre 8 a. m. y 6 p. m.' },
+    48317: { cli: 'Kevin', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, fl: 10900, dir: 'Cl 13 # 7-45', barrio: 'Centro', city: 'Soacha', eta: 'En 2 días' },
+    48314: { cli: 'Diana', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, fl: 11900, dir: 'Cra 8 # 21-30', barrio: 'Álamos', city: 'Pereira', eta: 'En 2 días' }
   };
-  var q = new URLSearchParams(location.search), id = q.get('p') || '48320', o = ORDERS[id];
+  var q = new URLSearchParams(location.search), id = q.get('p') || '48320', o = ORDERS[id], PAY = q.get('m') === 'pago';
   var app = document.getElementById('app');
   var money = function(n){ return '$' + n.toLocaleString('es-CO'); };
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg>';
   var BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
   var store = '<div class="store"><span class="av" aria-hidden="true">' + STORE[0] + '</span><div><b>' + STORE + '</b><span>Pedido #' + id + '</span></div></div>';
-  var foot = '<p class="foot">Pago seguro contra entrega · con tecnología de <b>dropi</b></p>';
+  var foot = '<p class="foot">' + (PAY ? 'Pago seguro' : 'Pago seguro contra entrega') + ' · con tecnología de <b>dropi</b></p>';
   function show(html){ app.innerHTML = '<div class="view" style="display:flex;flex-direction:column;flex:1">' + html + '</div>'; window.scrollTo(0, 0); var h = app.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   function prod(){ return '<div class="card prod"><img src="productos/' + o.img + '.jpg" alt=""><div><b>' + esc(o.prod) + '</b><span>1 unidad</span></div></div>'; }
   function addr(){ return esc(o.dir) + (o.apto ? ', ' + esc(o.apto) : '') + '<br>' + esc(o.barrio) + ', ' + esc(o.city); }
@@ -113,6 +114,22 @@ h1:focus{outline:none}
     document.getElementById('yes').onclick = confirmed;
     document.getElementById('chg').onclick = change;
     document.getElementById('no').onclick = cancel;
+  }
+  /* Modo pago: el cliente paga el flete por adelantado y el resto al recibir */
+  function pay(){
+    var M = [['nequi', 'Nequi'], ['pse', 'PSE · cuenta bancaria'], ['card', 'Tarjeta débito o crédito'], ['davi', 'Daviplata']], pick = null;
+    show(store + '<h1>Hola ' + esc(o.cli) + ', asegura tu pedido</h1><p class="lead">Paga el envío por adelantado y tu pedido sale mañana.</p>' + prod() +
+      '<div class="card rows"><div class="pay"><span>Pagas ahora · envío</span><b>' + money(o.fl) + '</b></div><div><span>Pagas al recibir</span><b>' + money(o.amt - o.fl) + '</b></div><div><span>Entrega en</span><b>' + addr() + '</b></div></div>' +
+      '<p class="sec">¿Cómo quieres pagar?</p><div class="opts" role="radiogroup" aria-label="Medio de pago">' + M.map(function(m){ return '<button class="opt" role="radio" aria-checked="false" data-m="' + m[0] + '"><i aria-hidden="true"></i>' + m[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="acts"><button class="btn yes" id="go" disabled>Pagar ' + money(o.fl) + '</button><button class="btn no" id="no">Ya no lo quiero</button></div>' + foot);
+    var go = document.getElementById('go');
+    app.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){ pick = b.dataset.m; app.querySelectorAll('.opt').forEach(function(x){ x.setAttribute('aria-checked', x === b); }); go.disabled = false; }; });
+    go.onclick = function(){ go.disabled = true; go.textContent = 'Procesando pago…'; setTimeout(paid, 1200); };
+    document.getElementById('no').onclick = cancel;
+  }
+  function paid(){
+    show('<div class="done"><span class="ic" aria-hidden="true">' + CHECK + '</span><h1>¡Pago recibido!</h1><p>Gracias, ' + esc(o.cli) + '. Tu pedido sale mañana. Al recibirlo pagas <b>' + money(o.amt - o.fl) + '</b>.</p>' +
+      '<div class="card rows"><div><span>Pagaste (envío)</span><b>' + money(o.fl) + '</b></div><div><span>Llega</span><b>' + o.eta + '</b></div><div><span>Entrega en</span><b>' + addr() + '</b></div></div></div>' + foot);
   }
   function confirmed(changed){
     show('<div class="done"><span class="ic" aria-hidden="true">' + CHECK + '</span><h1>¡Listo, ' + esc(o.cli) + '!</h1><p>' + (changed === true ? 'Actualizamos tu dirección y confirmamos tu pedido.' : 'Tu pedido quedó confirmado.') + ' Ten listos <b>' + money(o.amt) + '</b> para pagar al recibir.</p>' +
@@ -140,14 +157,14 @@ h1:focus{outline:none}
     var go = document.getElementById('go');
     app.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){ pick = +b.dataset.i; app.querySelectorAll('.opt').forEach(function(x){ x.setAttribute('aria-checked', x === b); }); go.disabled = false;
       if (pick === 2) { go.textContent = 'Cambiar la dirección o el día'; go.className = 'btn yes'; go.onclick = change; } else { go.textContent = 'Cancelar pedido'; go.className = 'btn dark'; go.onclick = cancelled; } }; });
-    document.getElementById('bk').onclick = home;
-    document.getElementById('keep').onclick = home;
+    document.getElementById('bk').onclick = PAY ? pay : home;
+    document.getElementById('keep').onclick = PAY ? pay : home;
   }
   function cancelled(){
     show('<div class="done"><span class="ic neutral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><h1>Pedido cancelado</h1><p>No te lo enviaremos y no tienes que pagar nada. Gracias por avisarnos, ' + esc(o.cli) + '.</p></div>' + foot);
   }
   if (!o) { app.innerHTML = '<div class="err"><div><h1>Este enlace no es válido</h1><p class="lead">Pídele a la tienda que te lo envíe de nuevo.</p></div></div>'; return; }
-  home();
+  PAY ? pay() : home();
 })();
 </script>
 </body>

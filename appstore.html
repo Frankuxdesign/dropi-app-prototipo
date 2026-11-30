@@ -3675,6 +3675,9 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 /* v94 · Entregado: sin titular de recaudo; recaudo en tinta neutra, ganancia en verde */
 #dash .oc.ent .oc-amt{color:#1F2433}
 #dash .oc.ent .oc-p{margin-top:12px}
+
+/* v95 · En riesgo: cobrar el flete por adelantado */
+.rp-fl{margin-top:-6px;font-size:11.5px;font-weight:600;color:#69738C;font-variant-numeric:tabular-nums}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4068,7 +4071,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
               <!-- 1 · Accesos rápidos ordenados por urgencia: en riesgo (antes del corte) → novedades (antes del 3.er intento) → pendientes → ayuda -->
               <nav class="db-card hm-quick qa" aria-label="Accesos rápidos">
                 <div class="qa-row">
-                <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Confirmar pedidos en riesgo"><span class="qc"><i class="qa-fi fi fi-rr-fingerprint" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
+                <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Pedidos en riesgo: cobrar el flete por adelantado"><span class="qc"><i class="qa-fi fi fi-rr-fingerprint" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
                 <button id="qkNov" class="qa-t" style="--c:#AD4B4C;--b:#FEF0F0" aria-label="Resolver novedades"><span class="qc"><i class="qa-fi fi fi-rr-triangle-warning" aria-hidden="true"></i><em class="qb" id="qkNovN">2</em></span><span class="ql">Novedades</span></button>
                 <button id="qkGuides" class="qa-t" style="--c:#3975AB;--b:#EEF6FE" aria-label="Pedidos esperando la guía del proveedor"><span class="qc"><i class="qa-fi fi fi-rr-hourglass-end" aria-hidden="true"></i><em class="qb" id="qkGuidesN">2</em></span><span class="ql">Pendientes</span></button>
                 <button id="qkTopup" class="qa-t" style="--c:#FF6102;--b:#FFF1E8" aria-label="Recargar wallet: saldo bajo"><span class="qc"><i class="qa-fi fi fi-rr-wallet" aria-hidden="true"></i><em class="qb">!</em></span><span class="ql">Recargar</span></button>
@@ -4148,7 +4151,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
                 <div class="nb-top"><span>Ventas entregadas</span><b>$3.420.000</b></div>
                 <ul class="nb-list"><li><div class="nb-r"><span><b>Costo del proveedor</b><small>Lo que pagas por los productos</small></span><em>−$1.539.000</em></div><i class="nb-bar" style="--w:45.0%" aria-hidden="true"></i><small class="nb-pc">45 % de tus ventas</small></li><li><div class="nb-r"><span><b>Fletes</b><small>Envíos entregados</small></span><em>−$615.600</em></div><i class="nb-bar" style="--w:18.0%" aria-hidden="true"></i><small class="nb-pc">18 % de tus ventas</small></li><li><div class="nb-r"><span><b>Devoluciones</b><small>Flete de ida y vuelta de 9 pedidos</small></span><em>−$148.000</em></div><i class="nb-bar" style="--w:4.3%" aria-hidden="true"></i><small class="nb-pc">4 % de tus ventas</small></li><li><div class="nb-r"><span><b>Otros cargos</b><small>4x1000 y retiros</small></span><em>−$31.000</em></div><i class="nb-bar" style="--w:0.9%" aria-hidden="true"></i><small class="nb-pc">1 % de tus ventas</small></li></ul>
                 <div class="nb-net"><div class="nb-r"><span><b>Ganancia neta</b><small>Lo que de verdad te queda</small></span><strong>$1.086.400</strong></div><i class="nb-bar g" style="--w:31.8%" aria-hidden="true"></i><small class="nb-pc">Margen de 32 %</small></div>
-                <button class="nb-tip" id="nbRisk"><i class="fi fi-rr-fingerprint" aria-hidden="true"></i><span>Las devoluciones te costaron <b>$148.000</b>. Confirma los pedidos en riesgo antes de despacharlos.</span><i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="nb-tip" id="nbRisk"><i class="fi fi-rr-fingerprint" aria-hidden="true"></i><span>Las devoluciones te costaron <b>$148.000</b>. Cobra el flete por adelantado a los pedidos en riesgo.</span><i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
               </section>
               <p class="od-cap">Movimientos</p>
               <div class="db-card wl-list">
@@ -4304,8 +4307,8 @@ const STEPS = [
   ['Pedidos estancados', 'Dónde están detenidos y cómo moverlos'],
   ['Ganancia por cobrar', 'Se paga el mismo día de la entrega'],
   ['Aviso en el Inicio', 'Acceso rápido «En riesgo» con 4 pedidos'],
-  ['Decidir y revisar el mensaje', 'Confirmar con el cliente o despachar así'],
-  ['Enviar en ráfaga', 'Un chat tras otro: tocas Enviar y vuelves'],
+  ['Decidir y revisar el mensaje', 'Cobrar el flete por adelantado o despachar así'],
+  ['Enviar links de pago', 'Un chat tras otro: tocas Enviar y vuelves'],
   ['Novedades', 'Las 2 entregas por resolver'],
   ['Detalle de la novedad', 'Qué pasó y cómo resolverla'],
   ['Pendientes del proveedor', 'Pedidos esperando que el proveedor genere la guía'],
@@ -4349,7 +4352,7 @@ const JOBS = {
     biz: ['Menos órdenes estancadas: hoy no hay alertas por tiempo en un estado', 'Proteger la 1.ª orden: si falla, deserta el 80–90 %', '10x usuarios activos en la app, sin mecánicas de presión'],
     kpi: [['dn', '% de órdenes con más de 48 h sin cambio de estado', 'Es cuando se abre el CAS'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Con Huella Digital'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
     tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
-    steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Decidir y revisar el mensaje', 'Confirmar con el cliente o despachar así'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
+    steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Decidir y revisar el mensaje', 'Cobrar el flete por adelantado o despachar así'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
   novedad: { n: 2, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
     pb: ['33,2 %', 's', 'Señal · encuesta n = 5.411', 'pidió resolver novedades desde el celular; en 2 de 3 llamadas la novedad se pierde y el pedido vuelve.', 'Hoy se rescata el 15,4 % de las novedades en Colombia; cada devolución es flete perdido.'],
     sol: 'Novedades con qué pasó y cuánto tiempo queda, llamar al cliente y corregir la dirección pidiéndole el dato por WhatsApp.',
@@ -4788,7 +4791,7 @@ const notif = $('notif');
 document.querySelectorAll('#iosBanner .robot-slot').forEach(el => el.innerHTML = $('splashBot').querySelector('svg').outerHTML);
 const PUSH = {
   alerta:       { title: 'Recarga para despachar hoy', body: 'Tu saldo no cubre los fletes de 12 pedidos. Recarga $86.000 antes de las 4:00 p. m. y salen hoy.' },
-  advertencia:  { title: '4 pedidos podrían devolverse', body: 'Sus compradores ya han devuelto antes. Confírmalos hoy y protege $312.000 en el despacho de mañana.' },
+  advertencia:  { title: '4 pedidos podrían devolverse', body: 'Sus compradores ya han devuelto antes. Cóbrales el flete por adelantado y protege $312.000.' },
   recordatorio: { title: 'Confirma 4 pedidos hoy', body: 'El corte de despacho es a las 6:00 p. m. Una llamada rápida a cada comprador evita una devolución.' },
   informativa:  { title: 'Tus 40 guías están listas', body: 'Ya puedes imprimir el manifiesto. Los pedidos salen con la recogida de las 3:00 p. m.' },
 };
@@ -5215,7 +5218,7 @@ function callCli(o){
 }
 /* Accesos rápidos resueltos: verde + check + mensaje que motiva */
 const QK_MSG = {
-  qkRisk: ['¡Pedidos en riesgo al día!', 'Así cuidas tu ganancia antes del despacho 💪'],
+  qkRisk: ['¡Links de pago enviados!', 'Te aviso cuando paguen el flete. Así cuidas tu ganancia 💪'],
   qkNov: ['¡Novedades al día!', 'Rescataste tus entregas. Sigue así 🚀'],
   qkGuides: ['¡Pendientes revisados!', 'Tus pedidos salen con la mejor transportadora 🙌'],
 };
@@ -6039,8 +6042,8 @@ const OP = {
   dev: { t: 'Devoluciones', v: () => OP_VAL[opPer].dev[0], d: 'vs. semana pasada', up: 1, unit: '%', low: 1,
         w: [9, 8, 8, 7, 8, 7, 7, 6], ref: [20, 'Meta de Dropi: menos de 20 %'], cap: 'Lo que más se devuelve',
         rows: [['p3', 'Audífonos inalámbricos', '9 de 64 pedidos · Neiva y Cali', 14, 1], ['p1', 'Lámpara LED de escritorio', '5 de 62 pedidos', 8, 1], ['p2', 'Termo de acero 1 L', '2 de 71 pedidos', 3]],
-        ins: '<b>4 pedidos de mañana</b> son de compradores que ya devolvieron antes. Confírmalos hoy y protege <b>$312.000</b>.',
-        cta: ['Confirmar pedidos en riesgo', () => openRisk()] },
+        ins: '<b>4 pedidos de mañana</b> son de compradores que ya devolvieron antes. Cóbrales el flete por adelantado y protege <b>$312.000</b>.',
+        cta: ['Cobrar flete por adelantado', () => openRisk()] },
   t:  { t: 'Pedidos estancados', v: () => OP_VAL[opPer].t[0], d: 'llevan más de 48 h sin cambiar de estado', up: 1, unit: '', low: 1,
         w: [9, 8, 8, 7, 7, 6, 6, 5], ref: [0, 'Desde las 48 h puedes abrir un caso en CAS'], cap: 'Dónde están detenidos',
         rows: [['PE', 'Pendiente', 'El proveedor no ha confirmado · 3 días', '2', 1], ['GG', 'Guía generada', 'Sin recogida de la transportadora', '2', 1], ['BD', 'En bodega destino', 'Neiva · Coordinadora', '1']],
@@ -6076,27 +6079,28 @@ $('qkNov').addEventListener('click', () => dbTab('nov'));
 $('qkGuides').addEventListener('click', () => dbTab('ord', 'desp'));
 /* ---------- Confirmar en riesgo: compradores con historial de devoluciones ---------- */
 const RISK = [
-  { id: 48320, cli: 'Andrés G.', city: 'Cali', prod: 'Freidora de aire digital 4,5 L', img: 'p9', amt: 89900, h: 'Alerta · devolvió 2 de 3' },
-  { id: 48318, cli: 'Paola V.', city: 'Barranquilla', prod: 'Mini proyector portátil HD', img: 'p10', amt: 79900, h: 'Alerta · rechazó 1 este mes' },
-  { id: 48317, cli: 'Kevin R.', city: 'Soacha', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, h: 'Precaución · compra poco' },
-  { id: 48314, cli: 'Diana M.', city: 'Pereira', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, h: 'Precaución · sin historial' },
+  { id: 48320, cli: 'Andrés G.', city: 'Cali', prod: 'Freidora de aire digital 4,5 L', img: 'p9', amt: 89900, fl: 12900, h: 'Alerta · devolvió 2 de 3' },
+  { id: 48318, cli: 'Paola V.', city: 'Barranquilla', prod: 'Mini proyector portátil HD', img: 'p10', amt: 79900, fl: 14900, h: 'Alerta · rechazó 1 este mes' },
+  { id: 48317, cli: 'Kevin R.', city: 'Soacha', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, fl: 10900, h: 'Precaución · compra poco' },
+  { id: 48314, cli: 'Diana M.', city: 'Pereira', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, fl: 11900, h: 'Precaución · sin historial' },
 ];
 /* Sugerencia de Huella Digital: Alerta → confirmar; Precaución → puede seguir. El dropshipper decide. */
 const rkSug = r => /^Alerta/.test(r.h);
 let rkSel = RISK.map(rkSug), rkDone = false;
 const rkSum = () => RISK.reduce((a, r, i) => a + (rkSel[i] ? r.amt : 0), 0);
 const rkN = () => rkSel.filter(Boolean).length;
-const rkGoTxt = () => rkN() ? `Confirmar ${rkN()} por WhatsApp` : `Despachar ${RISK.length === 1 ? 'el pedido' : 'los ' + RISK.length}`;
+const rkGoTxt = () => rkN() ? `Enviar ${rkN() === 1 ? 'link de pago' : rkN() + ' links de pago'} por WhatsApp` : `Despachar ${RISK.length === 1 ? 'el pedido' : 'los ' + RISK.length}`;
 const rkNote = () => { const d = RISK.length - rkN(); return rkN() && d ? `${d === 1 ? 'El otro pasa' : 'Los otros ' + d + ' pasan'} a Pendiente y siguen al despacho` : rkN() ? 'Desde tu WhatsApp, uno por uno, con el mensaje listo' : 'Todos pasan a Pendiente y salen mañana'; };
 const rkDsp = () => RISK.reduce((a, r, i) => a + (rkSel[i] ? 0 : r.amt), 0);
 let rkSt = {}, rkCut = false;   // id → 'wait' | 'link' | 'chat' | 'cancel' | 'disp'
-const rkLink = r => `dropi.co/c/${r.id}`;
-let rkTpl = `Hola {nombre} 👋 Te escribimos de {tienda}. Tu pedido #{pedido} ({producto}, {valor} contra entrega) está listo para salir hacia {ciudad}.
+const rkLink = r => `dropi.co/p/${r.id}`;
+const rkFl = () => RISK.reduce((a, r, i) => a + (rkSel[i] ? r.fl : 0), 0);
+let rkTpl = `Hola {nombre} 👋 Te escribimos de {tienda}. Tu pedido #{pedido} ({producto}) está listo para salir hacia {ciudad}.
 
-Confírmalo con un toque aquí 👉 {link}
+Para despacharlo, paga el envío por adelantado ({flete}) aquí 👉 {link}
 
-O respóndenos SÍ para despacharlo, o NO si ya no lo quieres. ¡Gracias! 🙌`;
-const rkFill = (t, r) => t.replace(/\{(\w+)\}/g, (m, k) => ({ nombre: r.cli.split(' ')[0], tienda: biz().name || 'la tienda', pedido: r.id, producto: r.prod, valor: money(r.amt), ciudad: r.city, link: rkLink(r) })[k] ?? m);
+Al recibir pagas solo {resto}. ¡Gracias! 🙌`;
+const rkFill = (t, r) => t.replace(/\{(\w+)\}/g, (m, k) => ({ nombre: r.cli.split(' ')[0], tienda: biz().name || 'la tienda', pedido: r.id, producto: r.prod, valor: money(r.amt), flete: money(r.fl), resto: money(r.amt - r.fl), ciudad: r.city, link: rkLink(r) })[k] ?? m);
 const rkMsg = r => rkFill(rkTpl, r);
 const waGo = t => { t = encodeURIComponent(t); if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank'); };
 const rkTone = r => /^Alerta/.test(r.h) ? 'al' : 'pc';
@@ -6105,40 +6109,40 @@ function rkRowPick(r, i){
   const c = rkSel[i], n = r.cli.split(' ')[0];
   return `<li class="rd-row rp" data-i="${i}"><img src="productos/${r.img}.jpg" alt="">
     <div class="rp-tx"><b>${r.cli} · ${r.city}</b><span>${r.prod}</span><em class="rd-why ${rkTone(r)}"><i class="fi fi-rr-fingerprint" aria-hidden="true"></i>${r.h}</em></div>
-    <div class="rp-end"><strong>${money(r.amt)}</strong><button class="rd-mv" data-i="${i}" aria-label="${c ? `Despachar el pedido de ${n} sin confirmar` : `Confirmar el pedido de ${n} con el cliente`}">${c ? 'Despachar' : 'Confirmar'}</button></div></li>`;
+    <div class="rp-end"><strong>${money(r.amt)}</strong>${c ? `<small class="rp-fl">Flete ${money(r.fl)}</small>` : ''}<button class="rd-mv" data-i="${i}" aria-label="${c ? `Despachar el pedido de ${n} sin cobrar el flete` : `Cobrar el flete a ${n} por adelantado`}">${c ? 'Despachar' : 'Cobrar flete'}</button></div></li>`;
 }
 function rkRowTrack(r){
   const st = rkSt[r.id], n = r.cli.split(' ')[0];
   const head = act => `<div class="rd-top"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod} · ${money(r.amt)}</span></div>${act || ''}</div>`;
   if (st === 'disp' || st === 'cancel') return `<li class="rm-row"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span></div><strong>${money(r.amt)}</strong></li>`;
-  if (st === 'link' || st === 'chat') return `<li class="rd-row rt">${head()}<p class="rt-st ok"><i class="fi fi-rr-check" aria-hidden="true"></i>${st === 'link' ? 'Confirmó en el link' : 'Confirmó por chat'}<span class="rt-tag${st === 'chat' ? ' me' : ''}">${st === 'link' ? 'Dropi lo registró' : 'Marcado por ti'}</span></p></li>`;
+  if (st === 'link' || st === 'chat') return `<li class="rd-row rt">${head()}<p class="rt-st ok"><i class="fi fi-rr-check" aria-hidden="true"></i>${st === 'link' ? `Pagó el flete · ${money(r.fl)}` : 'Pagó por otro medio'}<span class="rt-tag${st === 'chat' ? ' me' : ''}">${st === 'link' ? 'Dropi lo registró' : 'Marcado por ti'}</span></p></li>`;
   if (st === 'wait') return `<li class="rd-row rt">${head()}
-    <div class="rt-act"><span>${rkCut ? 'Sin respuesta · corte 6 p. m.' : '¿Te respondió por chat?'}</span>
-      <button data-id="${r.id}" data-a="${rkCut ? 'disp' : 'chat'}">${rkCut ? 'Despachar igual' : 'Confirmó'}</button><button data-id="${r.id}" data-a="cancel">${rkCut ? 'Cancelar' : 'Canceló'}</button></div></li>`;
+    <div class="rt-act"><span>${rkCut ? 'Sin pago · corte 6 p. m.' : '¿Te pagó por otro medio?'}</span>
+      <button data-id="${r.id}" data-a="${rkCut ? 'disp' : 'chat'}">${rkCut ? 'Despachar igual' : 'Pagó'}</button><button data-id="${r.id}" data-a="cancel">${rkCut ? 'Cancelar' : 'Canceló'}</button></div></li>`;
   return `<li class="rd-row rt">${head(`<button class="rq-go rnd" data-id="${r.id}" aria-label="Enviar a ${n} por WhatsApp">${WA_IC}</button>`)}</li>`;
 }
 function renderRisk(){
   const B = $('rkBody'), F = $('rkFoot');
   if (!rkDone) {
     const inTab = RISK.map((r, i) => [r, i]).filter(([r, i]) => rkSel[i] === (rkTab === 'c'));
-    B.innerHTML = `<section class="rk-ctx"><h2>${RISK.length} pedidos de mañana podrían devolverse</h2>
-        <p>Confírmalos por WhatsApp: si el cliente no responde, no sale y no pagas flete. Si despachas y lo rechaza, pagas ida y vuelta.</p>
+    B.innerHTML = `<section class="rk-ctx"><h2>${RISK.length} pedidos nuevos con riesgo de devolución</h2>
+        <p>Huella Digital detectó compradores que ya devolvieron pedidos. Envíales un link para pagar el flete por adelantado: si pagan, el pedido sale; si no, no pierdes el envío.</p>
         <p class="rk-hint"><i class="fi fi-rr-fingerprint" aria-hidden="true"></i>Huella Digital ya sugirió qué hacer con cada uno</p></section>
       <div class="rk-tabs" role="tablist" aria-label="Qué hacer con los pedidos">
-        <button role="tab" data-t="c" aria-selected="${rkTab === 'c'}"><span class="t">Confirmar<em>${rkN()}</em></span><span class="m">${money(rkSum())}</span></button>
+        <button role="tab" data-t="c" aria-selected="${rkTab === 'c'}"><span class="t">Cobrar flete<em>${rkN()}</em></span><span class="m">${money(rkFl())} por adelantado</span></button>
         <button role="tab" data-t="d" aria-selected="${rkTab === 'd'}"><span class="t">Despachar<em>${RISK.length - rkN()}</em></span><span class="m">${money(rkDsp())}</span></button></div>
       ${inTab.length ? `<ul class="rd-list" aria-label="${rkTab === 'c' ? 'Pedidos para confirmar' : 'Pedidos para despachar'}">${inTab.map(([r, i]) => rkRowPick(r, i)).join('')}</ul>`
-        : `<p class="rp-empty">${rkTab === 'c' ? 'No vas a confirmar ningún pedido.' : 'Ningún pedido sale sin confirmar.'}</p>`}
+        : `<p class="rp-empty">${rkTab === 'c' ? 'No vas a cobrar el flete por adelantado.' : 'Ningún pedido sale sin el pago del flete.'}</p>`}
 `;
     F.innerHTML = `<button class="gs-go" id="rkGo"><span>${rkGoTxt()}</span></button>`;
   } else {
     const L = RISK.filter((r, i) => rkSel[i] || rkSt[r.id]), sec = (t, list, mini) => list.length ? `<p class="od-cap">${t} · ${list.length}</p><ul class="${mini ? 'rm-list' : 'rd-list'}">${list.map(rkRowTrack).join('')}</ul>` : '';
     const by = k => L.filter(r => (rkSt[r.id] || 'todo') === k), conf = by('link').concat(by('chat'));
-    B.innerHTML = sec('Por enviar', by('todo')) + sec(rkCut ? 'Sin respuesta' : 'Esperando respuesta', by('wait')) + sec('Confirmados', conf) + sec('Despachados sin confirmar', by('disp'), 1) + sec('Cancelados', by('cancel'), 1) +
+    B.innerHTML = sec('Por enviar', by('todo')) + sec(rkCut ? 'Sin pago' : 'Esperando el pago', by('wait')) + sec('Flete pagado', conf) + sec('Despachados sin cobrar el flete', by('disp'), 1) + sec('Cancelados', by('cancel'), 1) +
       `<div class="rk-how"><p>Cómo se entera Dropi</p>
-        <div><i>1</i><span>Si confirma en el link, el pedido pasa solo a Pendiente.</span></div>
-        <div><i>2</i><span>Si te responde por chat, márcalo aquí.</span></div>
-        <div><i>3</i><span>Antes del corte te aviso con un push los que sigan sin respuesta.</span></div></div>`;
+        <div><i>1</i><span>Si paga en el link, el pedido pasa solo a Pendiente.</span></div>
+        <div><i>2</i><span>Si te pagó por otro medio, márcalo aquí.</span></div>
+        <div><i>3</i><span>Antes del corte te aviso con un push los que no han pagado.</span></div></div>`;
     F.innerHTML = `<button class="gs-go" id="rkOk"><span>Listo</span></button>`;
   }
   bindRisk();
@@ -6177,7 +6181,7 @@ function rkTplSheet(){
     <div class="wa-chat"><small>Así le llega a ${first.cli.split(' ')[0]}</small><div class="wa-bub"><p class="rb-prev" id="rbPrev">${esc(rkMsg(first))}</p><time>ahora</time></div></div>
     <details class="rb-edit"><summary><i class="fi fi-rr-pencil" aria-hidden="true"></i>Editar el mensaje para todos</summary>
       <textarea id="rbTpl" spellcheck="false" aria-label="Plantilla del mensaje">${esc(rkTpl)}</textarea>
-      <p>Lo que va entre llaves se completa solo: {nombre}, {pedido}, {valor}, {link}…</p></details>
+      <p>Lo que va entre llaves se completa solo: {nombre}, {pedido}, {flete}, {resto}, {link}…</p></details>
     <button class="gs-go wa" id="rbGo"><span>${WA_IC}Empezar · 1 de ${n}</span></button>
     <p class="gs-note">Se abre WhatsApp con el chat listo: tocas Enviar y vuelves</p>`;
   B.querySelector('.gs-x').onclick = closeGuide;
@@ -6196,7 +6200,7 @@ function rkBurstNext(){
 function rkBurstReturn(){
   const id = rkAway; if (!id || Date.now() - rkAwayT < 700) return;
   rkAway = null; rkSt[id] = 'wait';
-  if (id === RISK[0].id) later(() => { if (rkSt[id] !== 'wait') return; rkSt[id] = 'link'; if ($('rkView').classList.contains('on')) renderRisk(); toast('dbToast', `${RISK[0].cli.split(' ')[0]} confirmó en el link · pasó a Pendiente`); }, 2600);
+  if (id === RISK[0].id) later(() => { if (rkSt[id] !== 'wait') return; rkSt[id] = 'link'; if ($('rkView').classList.contains('on')) renderRisk(); toast('dbToast', `${RISK[0].cli.split(' ')[0]} pagó el flete · pasó a Pendiente`); }, 2600);
   renderRisk(); rkBurstCard(id);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') rkBurstReturn(); });
@@ -6216,7 +6220,7 @@ function rkBurstCard(justSent){
   }
   if (!nx) {
     qkDone('qkRisk');
-    B.innerHTML = `<div class="rb-card"><span class="ad-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><h2>${total} ${total === 1 ? 'mensaje enviado' : 'mensajes enviados'}</h2><p>Si confirman en el link, Dropi lo registra solo. Antes del corte te aviso los que sigan sin respuesta.</p>${bar}
+    B.innerHTML = `<div class="rb-card"><span class="ad-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><h2>${total} ${total === 1 ? 'mensaje enviado' : 'mensajes enviados'}</h2><p>Cuando paguen el flete, Dropi lo registra solo. Antes del corte te aviso los que no han pagado.</p>${bar}
       <button class="gs-go" id="rbEnd"><span>Ver seguimiento</span></button></div>`;
     $('rbEnd').onclick = () => { closeGuide(); renderRisk(); };
     if (!rm.matches) B.querySelector('.ad-ok-ic').animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'scale(1)' }], { duration: 520, easing: EASE_OUT, fill: 'backwards' });
@@ -6237,27 +6241,26 @@ function rkSheet(){ const sh = $('gsSheet'); sh.classList.remove('done'); $('gsD
 function rkWa(id){
   const r = RISK.find(x => x.id === id), o = { cli: r.cli, tel: (ORDERS.find(x => x.id === id) || {}).tel || '300 555 0100' };
   rkSheet();
-  waCompose({ o, title: 'Confirmar pedido', ctx: `${r.h}. El mensaje lleva un link: si ${r.cli.split(' ')[0]} confirma ahí, Dropi lo registra solo.`, msg: rkMsg(r),
+  waCompose({ o, title: 'Cobrar el flete', ctx: `${r.h}. El mensaje lleva un link de pago de ${money(r.fl)}: si ${r.cli.split(' ')[0]} paga, Dropi lo registra solo.`, msg: rkMsg(r),
     back: () => { closeGuide(); renderRisk(); },
     peek: () => rkPeek(r),
     sent: () => { rkSt[id] = 'wait';
-      if (id === RISK[0].id) later(() => { if (rkSt[id] !== 'wait') return; rkSt[id] = 'link'; if ($('rkView').classList.contains('on')) renderRisk(); toast('dbToast', `${r.cli.split(' ')[0]} confirmó en el link · pasó a Pendiente`); }, 2600); } });
+      if (id === RISK[0].id) later(() => { if (rkSt[id] !== 'wait') return; rkSt[id] = 'link'; if ($('rkView').classList.contains('on')) renderRisk(); toast('dbToast', `${r.cli.split(' ')[0]} pagó el flete · pasó a Pendiente`); }, 2600); } });
 }
 /* Página pública que abre el cliente final desde el link (vista previa) */
 function rkPeek(r){
   let el = $('cfPage');
-  if (!el) { el = document.createElement('div'); el.id = 'cfPage'; el.className = 'cf-page'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Página de confirmación del cliente'); dash.parentElement.appendChild(el); }
-  const o = ORDERS.find(x => x.id === r.id) || {};
+  if (!el) { el = document.createElement('div'); el.id = 'cfPage'; el.className = 'cf-page'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Página de pago del cliente'); dash.parentElement.appendChild(el); }
   el.innerHTML = `<div class="cf-url"><button class="cf-x" aria-label="Cerrar vista previa"><i class="fi fi-rr-cross-small"></i></button><span><i class="fi fi-rr-lock" aria-hidden="true"></i>${rkLink(r)}</span></div>
-    <div class="cf-in"><p class="cf-biz">${esc(biz().name || 'Tu tienda')}</p><h2>Hola ${r.cli.split(' ')[0]}, confirma tu pedido</h2>
+    <div class="cf-in"><p class="cf-biz">${esc(biz().name || 'Tu tienda')}</p><h2>Hola ${r.cli.split(' ')[0]}, asegura tu pedido</h2>
       <div class="cf-card"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.prod}</b><span>Pedido #${r.id}</span></div></div>
-      <div class="cf-rows"><div><span>Pagas al recibir</span><b>${money(r.amt)}</b></div><div><span>Entrega en</span><b>${o.dir ? esc(o.dir) + ', ' : ''}${r.city}</b></div><div><span>Llega</span><b>En 2 a 3 días</b></div></div>
-      <button class="cf-yes">Sí, lo recibo</button><button class="cf-alt">Cambiar dirección</button><button class="cf-alt no">Ya no lo quiero</button>
-      <p class="cf-note">Vista previa · así lo ve tu cliente al tocar el link · <a href="c.html?p=${r.id}" target="_blank" rel="noopener">abrir la página real</a></p></div>`;
+      <div class="cf-rows"><div><span>Pagas ahora (envío)</span><b>${money(r.fl)}</b></div><div><span>Pagas al recibir</span><b>${money(r.amt - r.fl)}</b></div><div><span>Llega</span><b>En 2 a 3 días</b></div></div>
+      <button class="cf-yes">Pagar ${money(r.fl)}</button><button class="cf-alt no">Ya no lo quiero</button>
+      <p class="cf-note">Vista previa · así lo ve tu cliente al tocar el link · <a href="c.html?p=${r.id}&m=pago" target="_blank" rel="noopener">abrir la página real</a></p></div>`;
   el.classList.add('on');
   el.querySelector('.cf-x').onclick = () => el.classList.remove('on');
-  el.querySelector('.cf-yes').onclick = () => { el.querySelector('.cf-in').innerHTML = `<span class="jt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><h2 class="cf-thx">¡Gracias, ${r.cli.split(' ')[0]}!</h2><p class="cf-sub">Tu pedido queda confirmado y sale pronto. Ten listos ${money(r.amt)} al recibir.</p><p class="cf-note">Vista previa · en ese momento el pedido pasa a Pendiente en la app</p>`; };
-  el.querySelectorAll('.cf-alt').forEach(b => b.onclick = () => toast('dbToast', `${b.textContent}: el cliente lo hace en esta página y te avisamos`));
+  el.querySelector('.cf-yes').onclick = () => { el.querySelector('.cf-in').innerHTML = `<span class="jt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><h2 class="cf-thx">¡Pago recibido, ${r.cli.split(' ')[0]}!</h2><p class="cf-sub">Tu pedido sale pronto. Al recibir pagas ${money(r.amt - r.fl)}.</p><p class="cf-note">Vista previa · en ese momento el pedido pasa a Pendiente en la app</p>`; };
+  el.querySelector('.cf-alt').onclick = () => toast('dbToast', 'El cliente cancela en esta página y te avisamos');
   if (!rm.matches) el.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 420, easing: EASE_IOS });
 }
 /* Al salir con pedidos sin respuesta: push antes del corte */
@@ -6268,8 +6271,8 @@ function rkFinish(){
   later(() => {
     rkCut = true;
     const names = w.map(r => r.cli.split(' ')[0]);
-    $('bnTitle').textContent = `${w.length} ${w.length === 1 ? 'pedido sin confirmar' : 'pedidos sin confirmar'}`;
-    $('bnBody').textContent = `${names.join(' y ')} no ${w.length === 1 ? 'ha' : 'han'} respondido. El corte es a las 6 p. m. ¿Lo despachas o lo cancelas?`;
+    $('bnTitle').textContent = `${w.length} ${w.length === 1 ? 'pedido sin pago del flete' : 'pedidos sin pago del flete'}`;
+    $('bnBody').textContent = `${names.join(' y ')} no ${w.length === 1 ? 'ha' : 'han'} pagado el flete. El corte es a las 6 p. m. ¿Lo despachas o lo cancelas?`;
     const b = $('iosBanner'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); try { chime(); } catch(e) {}
     b.classList.add('tap');
     b.onclick = () => { b.classList.remove('on', 'tap'); b.onclick = null; openRisk(); };
@@ -6398,7 +6401,7 @@ bsQ.addEventListener('input', renderList);
 const NC_TONE = { error: ['#AD4B4C', '#FEF0F0'], warning: ['#AB8036', '#FEF8ED'], info: ['#3975AB', '#EEF6FE'], success: ['#078560', '#E7F8F3'], brand: ['#FF6102', '#FFF1E8'], neutral: ['#475066', '#F4F5F9'] };
 const NC = [
   { id: 1, g: 'Hoy', cat: 'pagos', tone: 'error', ic: 'wallet', t: 'Recarga para despachar hoy', b: 'Tu saldo no cubre los fletes de 12 pedidos. Si recargas antes de las 4:00 p. m., salen hoy.', at: '9:40 a. m.', unread: 1, cta: 'Recargar $86.000', go: 'wal' },
-  { id: 2, g: 'Hoy', cat: 'pedidos', tone: 'warning', ic: 'fingerprint', t: '4 pedidos podrían devolverse', b: 'Sus compradores ya devolvieron antes. Confírmalos por WhatsApp y protege $312.000.', at: '8:15 a. m.', unread: 1, cta: 'Confirmar los 4', go: 'risk' },
+  { id: 2, g: 'Hoy', cat: 'pedidos', tone: 'warning', ic: 'fingerprint', t: '4 pedidos podrían devolverse', b: 'Sus compradores ya devolvieron antes. Cóbrales el flete por adelantado con un link de pago.', at: '8:15 a. m.', unread: 1, cta: 'Revisar los 4', go: 'risk' },
   { id: 3, g: 'Hoy', cat: 'novedades', tone: 'error', ic: 'marker', t: 'Novedad en #48302 · Dirección incompleta', b: 'Jhon M. · Medellín. Resuélvela en 2 h o el pedido vuelve a bodega.', at: '7:02 a. m.', unread: 1, cta: 'Corregir dirección', go: 'ord:48302' },
   { id: 4, g: 'Hoy', cat: 'pedidos', tone: 'info', ic: 'barcode-read', t: 'Tus 40 guías están listas', b: 'Imprime el manifiesto antes de la recogida de las 3:00 p. m.', at: '6:12 a. m.', go: 'desp' },
   { id: 5, g: 'Ayer', cat: 'pagos', tone: 'success', ic: 'sack-dollar', t: 'Te pagamos $642.300', b: 'Liquidamos 31 pedidos entregados en tu wallet.', at: '6:00 p. m.', go: 'wal' },
@@ -6507,7 +6510,7 @@ const PROFILE = {
     tips: [['💡', 'Confirma 4 pedidos y protege <b>$312.000</b>'], ['🔥', 'La Lámpara LED subió <b>40 %</b> en búsquedas'], ['🚚', 'Recarga antes de las <b>4:00 p. m.</b> y despacha hoy'], ['⭐', 'Entregas <b>3 pts</b> sobre el promedio']],
     m: [['Ventas', '$642.300', '▲ 12 %'], ['Pedidos', '38', '▲ 5 nuevos'], ['Entregados', '92 %', '▲ 3 pts']],
     props: [
-      { p: 'riesgo', tone: 'warning', t: '4 pedidos podrían devolverse', d: 'Sus compradores ya devolvieron antes. Les escribo por WhatsApp para confirmar la entrega.', imp: 'Protege <b>$312.000</b> del despacho de mañana', cta: 'Confirmar los 4', v: 312000 },
+      { p: 'riesgo', tone: 'warning', t: '4 pedidos podrían devolverse', d: 'Sus compradores ya devolvieron antes. Les envías un link para pagar el flete por adelantado.', imp: 'Protege <b>$312.000</b> del despacho de mañana', cta: 'Revisar los 4', v: 312000 },
       { p: 'saldo', tone: 'error', t: 'Recarga para despachar hoy', d: 'Tu saldo no cubre los fletes de 12 pedidos. Si recargas antes de las 4:00 p. m., salen hoy.', imp: '12 pedidos salen hoy · <b>$86.000</b>', cta: 'Recargar $86.000', v: 86000 },
       { p: 'precio', tone: 'info', t: 'Sube el precio de la Lámpara LED', d: 'La demanda creció 40 % esta semana y tu precio está por debajo del promedio.', imp: 'Ganarías <b>+$3.000</b> por venta', cta: 'Subir a $52.900', v: 0 },
     ],
@@ -6812,7 +6815,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v94';
+const APP_V = 'v95';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
