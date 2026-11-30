@@ -3173,6 +3173,34 @@ html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-ou
 .is-cover .vb-ns{margin-top:clamp(8px,1.4vh,12px);padding:9px 14px;font-size:13px;line-height:1.4;border-radius:12px}
 .is-cover .vb-foot{margin-top:8px;gap:4px 10px;font-size:11.5px}
 @media (max-height:700px){.is-cover .vb-hd{height:30px}.is-cover .vb-row .ev{font-size:11.5px}.is-cover .vb-foot{display:none}}
+
+/* v54: Pedidos como lista agrupada — 8–9 pedidos por pantalla, estado en el encabezado de sección */
+#odList.ol-mode{gap:0}
+.ol-s{margin-top:14px}
+.ol-s:first-child{margin-top:4px}
+.ol-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:7px;margin:0 -16px;padding:8px 20px 6px;font-size:13px;font-weight:600;letter-spacing:-.005em;color:#1F2433;
+  background:rgba(244,245,249,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ol-h i{width:7px;height:7px;border-radius:50%;background:#858EA6}
+.ol-s.nov .ol-h i{background:#E5484D}.ol-s.desp .ol-h i{background:#858EA6}.ol-s.cam .ol-h i{background:#50A5F1}.ol-s.ent .ol-h i{background:#0ABB87}.ol-s.dev .ol-h i{background:#F5A524}
+.ol-h em{font-style:normal;font-weight:500;color:#858EA6}
+.ol-h span{margin-left:auto;font-size:12px;font-weight:600;color:#AD4B4C}
+.ol{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 .5px rgba(31,36,51,.08)}
+.ol-r{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;cursor:pointer;transition:background-color 120ms ease}
+.ol-r+.ol-r::before{content:"";position:absolute;left:66px;right:0;top:0;height:.5px;background:rgba(60,60,67,.16)}
+.ol-r:active{background:#F2F2F7}
+.ol-r:focus-visible{box-shadow:inset 0 0 0 2px #FF6102;border-radius:14px}
+.ol-img{flex:none;width:40px;height:40px;border-radius:9px;overflow:hidden;background:#F4F5F9;box-shadow:0 0 0 .5px rgba(31,36,51,.1)}
+.ol-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ol-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ol-t b{font-size:15px;font-weight:600;line-height:20px;letter-spacing:-.01em;color:#1F2433;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ol-t span{display:flex;align-items:center;gap:5px;font-size:13px;line-height:17px;color:#858EA6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ol-t span img{flex:none;width:14px;height:14px;border-radius:4px;object-fit:cover;box-shadow:0 0 0 .5px rgba(31,36,51,.12)}
+.ol-m{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ol-m b{font-size:15px;font-weight:600;line-height:20px;color:#1F2433;font-variant-numeric:tabular-nums}
+.ol-r.ent .ol-m b{color:#078560}
+.ol-m small{font-size:12px;line-height:17px;color:#858EA6}
+.ol-m small.hot{color:#AB8036;font-weight:600}
+.ol-m small.hot.x{color:#AD4B4C}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4547,6 +4575,15 @@ function orderEvents(o){
   if (o.st === 'nov' || o.st === 'dev') ev.splice(ev.length - 1, 0, ['En reparto', 'Intento de entrega']);
   return ev.reverse();
 }
+/* Pedidos: lista agrupada por estado (iOS inset grouped). El estado va una vez en el encabezado de la sección, no en cada fila */
+const olHead = o => o.st === 'desp' ? (o.guide ? 'Guía lista para enviar al cliente' : 'Esperando guía del proveedor') : o.st === 'rep' ? 'Llega hoy · en reparto' : o.st === 'ent' ? 'Entregado y recaudado' : o.st === 'dev' ? o.last.replace(/^Devuelto a bodega · /, '').replace(/^./, c => c.toUpperCase()) : o.eta || ODETAIL(o);
+const olRow = o => { const lg = CAR_LG[o.car];
+  const meta = o.att ? `<small class="hot${o.att >= 2 ? ' x' : ''}">Intento ${o.att} de 3</small>` : `<small>${o.when}</small>`;
+  return `<button class="ol-r ${o.st}" data-id="${o.id}" style="--c:${OST[o.st].c}" aria-label="Pedido ${o.id}: ${olHead(o)}. ${o.prod}, ${o.cli}, ${o.city}, ${money(o.amt)}">
+    <span class="ol-img"><img src="productos/${prodImg(o)}.jpg" alt="" loading="lazy"></span>
+    <span class="ol-t"><b>${olHead(o)}</b><span>${lg ? `<img src="transportadoras/${lg}.png" alt="">` : ''}${o.cli} · ${o.city}</span></span>
+    <span class="ol-m"><b>${money(o.amt)}</b>${meta}</span></button>`; };
+const olGroup = (t, list, k) => list.length ? `<section class="ol-s ${k}"><h3 class="ol-h"><i aria-hidden="true"></i>${t}<em>${TASKS.find(x => x[0] === k)[2].reduce((a, st) => a + OST[st].total, 0)}</em>${k === 'nov' ? `<span>${riskLine(list)}</span>` : ''}</h3><div class="ol">${list.map(olRow).join('')}</div></section>` : '';
 function renderOrders(){
   const q = $('odQ').value.trim().toLowerCase();
   const all = ORDERS.filter(o => !q || `${o.id} ${o.cli} ${o.city} ${o.car} ${o.prod}`.toLowerCase().includes(q));
@@ -4556,10 +4593,12 @@ function renderOrders(){
   $('odCap').hidden = true;
   const act = list.filter(o => OACT[o.st]).sort(byUrgency), rest = list.filter(o => !OACT[o.st]);
   const today = rest.filter(o => o.when !== 'ayer'), yday = rest.filter(o => o.when === 'ayer');
-  $('odList').innerHTML = odFilter === 'all'
-    ? ocGroup('Requieren tu acción', act, 1, riskLine(act)) + ocGroup('Hoy', today) + ocGroup('Ayer', yday)
-    : list.slice().sort(byUrgency).map(orderCard).join('');
+  const novMode = $('ordView').classList.contains('nov-mode');
+  $('odList').classList.toggle('ol-mode', !novMode);
+  $('odList').innerHTML = novMode ? list.slice().sort(byUrgency).map(orderCard).join('')
+    : TASKS.map(([k, t, sts]) => olGroup(t, list.filter(o => sts.includes(o.st)).sort(byUrgency), k)).join('');
   $('odList').hidden = !list.length; $('odEmpty').hidden = !!list.length;
+  $('odList').querySelectorAll('.ol-r').forEach(c => c.onclick = () => openOrder(+c.dataset.id));
   $('odList').querySelectorAll('.oc').forEach(c => {
     c.onclick = () => openOrder(+c.dataset.id);
     c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOrder(+c.dataset.id); } };
@@ -5948,7 +5987,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v53';
+const APP_V = 'v54';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
