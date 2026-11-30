@@ -3957,12 +3957,12 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
               </section>
               <button class="ds-notif" id="dsNotifCta"><span class="bi" aria-hidden="true"><lord-icon src="https://cdn.lordicon.com/psnhyobz.json" trigger="loop" delay="1200" colors="primary:#ffffff,secondary:#ffffff" stroke="bold" style="width:22px;height:22px"></lord-icon></span><span class="t"><b>Elige qué te avisamos</b><span>Novedades, devoluciones y pagos. Tú decides cuáles.</span></span><span class="go">Elegir</span></button>
 
-              <!-- 1 · Accesos rápidos (patrón fintech): acciones frecuentes de la operación -->
+              <!-- 1 · Accesos rápidos ordenados por urgencia: en riesgo (antes del corte) → novedades (antes del 3.er intento) → pendientes → ayuda -->
               <nav class="db-card hm-quick qa" aria-label="Accesos rápidos">
                 <div class="qa-row">
+                <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Confirmar pedidos en riesgo"><span class="qc"><i class="qa-fi fi fi-rr-fingerprint" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
                 <button id="qkNov" class="qa-t" style="--c:#AD4B4C;--b:#FEF0F0" aria-label="Resolver novedades"><span class="qc"><i class="qa-fi fi fi-rr-triangle-warning" aria-hidden="true"></i><em class="qb" id="qkNovN">2</em></span><span class="ql">Novedades</span></button>
                 <button id="qkGuides" class="qa-t" style="--c:#3975AB;--b:#EEF6FE" aria-label="Pedidos esperando la guía del proveedor"><span class="qc"><i class="qa-fi fi fi-rr-hourglass-end" aria-hidden="true"></i><em class="qb">3</em></span><span class="ql">Pendientes</span></button>
-                <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Confirmar pedidos en riesgo"><span class="qc"><i class="qa-fi fi fi-rr-fingerprint" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
                 <button id="qkTopup" class="qa-t" style="--c:#FF6102;--b:#FFF1E8" aria-label="Recargar wallet: saldo bajo"><span class="qc"><i class="qa-fi fi fi-rr-wallet" aria-hidden="true"></i><em class="qb">!</em></span><span class="ql">Recargar</span></button>
                 <button id="qkCat" class="qa-t" style="--c:#078560;--b:#E7F8F3" aria-label="Buscar productos para vender"><span class="qc"><i class="qa-fi fi fi-rr-box-open" aria-hidden="true"></i></span><span class="ql">Productos</span></button>
                 <button id="qkHelp" class="qa-t" style="--c:#475066;--b:#F4F5F9" data-t="Ayuda · casos con proveedor y transportadora (CAS)" aria-label="Ayuda: casos con proveedor y transportadora"><span class="qc"><i class="qa-fi fi fi-rr-headset" aria-hidden="true"></i></span><span class="ql">Ayuda</span></button>
@@ -6647,7 +6647,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v78';
+const APP_V = 'v79';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
