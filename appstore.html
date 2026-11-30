@@ -3277,6 +3277,19 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 @media (prefers-reduced-motion:reduce){html:not(.app) .ob3-r{animation:heroFade 200ms ease both}}
 .ob3-h span{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 8px}
 .ob3-h small{grid-column:2}
+
+/* v60 · «No lo sé» como acción de WhatsApp + contexto del mensaje */
+.ad-ask{margin:0 0 2px;padding:11px 12px;border-radius:14px;background:rgba(37,211,102,.1);color:#0B7A3E;font-size:13.5px;transition:transform 160ms ease-out,opacity 160ms ease}
+.ad-ask .wa-ic{width:18px;height:18px;flex:none;fill:#25D366}
+.ad-ask span{flex:1}
+.ad-ask>.fi{font-size:16px;opacity:.6}
+.ad-ask:active{transform:scale(.98);opacity:1}
+.ad-ask.wait{background:rgba(105,115,140,.1)}
+.ad-ask.ok{background:rgba(7,133,96,.1)}
+.wa-ctx{display:flex;gap:8px;align-items:flex-start;margin:0 2px 12px;font-size:12.5px;line-height:1.35;color:#69738C}
+.wa-ctx .fi{display:flex;margin-top:1px}
+#gsBody .wa-bub textarea{min-height:320px}
+.ad-f:not(.miss) em{display:none}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4970,7 +4983,7 @@ function addrHtml(o){
   <form class="ad-form" id="adForm" autocomplete="off">
     <label class="ad-f"><span>Dirección</span><input id="adCalle" value="${esc(p.calle)}"></label>
     <label class="ad-f${p.miss ? ' miss' : ''}" id="adAptoF"><span>Apto, torre o casa${p.miss ? ' <em>Falta</em>' : ''}</span><input id="adApto" value="${esc(p.apto)}" placeholder="Ej.: Apto 504, torre 2"></label>
-    ${p.miss ? `<button type="button" class="ad-ask" id="adAsk"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i><span>No lo sé · escribirle a ${n} por WhatsApp</span></button>` : ''}
+    ${p.miss ? `<button type="button" class="ad-ask" id="adAsk">${WA_IC}<span>No lo sé · pedirle la dirección a ${n}</span><i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></button>` : ''}
     <div class="ad-two"><label class="ad-f"><span>Barrio</span><input id="adBarrio" value="${esc(p.barrio)}" placeholder="Barrio"></label><div class="ad-f ro"><span>Ciudad</span><b>${o.city}</b></div></div>
     <label class="ad-f"><span>Indicaciones para el mensajero <small>· opcional</small></span><input id="adNote" placeholder="Ej.: portería azul, timbre 504"></label>
   </form>
@@ -5019,12 +5032,29 @@ function bindAddr(){
   $('adGo').onclick = adSave;
 }
 /* «No lo sé»: mensaje listo para que el cliente final responda el dato que falta */
-const adWaMsg = o => `Hola ${o.cli.split(' ')[0]} 👋 Te escribimos de ${biz().name || 'la tienda'}. Tu pedido #${o.id} (${o.prod}) va en camino con ${o.car}, pero a la dirección le falta el número de apartamento.\n\n¿Nos confirmas apto y torre? Así te lo entregan en el próximo intento 🙏`;
+const adWaMsg = o => {
+  const p = adParts(o), n = o.cli.split(' ')[0];
+  return `Hola ${n} 👋 Te escribimos de ${biz().name || 'la tienda'} por tu pedido #${o.id} (${o.prod}, ${money(o.amt)} contra entrega).
+
+${o.car} intentó entregarlo, pero no pudo: a la dirección le falta el número de apartamento. Para que salga en el próximo intento, ¿nos la envías completa así? 👇
+
+📍 Calle o carrera y número: ${p.calle}
+🏢 Apto, torre o casa: 
+🏘️ Barrio: ${p.barrio || ''}
+🏙️ Ciudad: ${o.city}
+🔎 Referencia para el mensajero: (ej.: portería azul, frente al parque)
+📞 Quién recibe y su celular: 
+
+Con esos datos ${o.car} vuelve a pasar mañana, sin costo para ti 🙏`;
+};
+/* Lo que «responde» el cliente: la plantilla diligenciada */
+const adWaReply = o => ({ apto: adParts(o).reply, note: 'Portería azul, timbre 504' });
 function addrWa(){
   const o = adO, B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
   const keep = ['adCalle', 'adApto', 'adBarrio', 'adNote'].map(id => $(id).value);
   B.innerHTML = `<header class="wa-to"><button class="wa-back" aria-label="Volver a la dirección"><i class="fi fi-rr-angle-small-left"></i></button>
-      <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>Escribir a ${esc(o.cli)}</h2><p>WhatsApp · +57 ${o.tel}</p></div></header>
+      <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>Pedir la dirección</h2><p>${esc(o.cli)} · WhatsApp +57 ${o.tel}</p></div></header>
+    <div class="wa-ctx"><i class="fi fi-rr-info" aria-hidden="true"></i><span>Le explica la novedad y le pide la dirección con el formato que usan las transportadoras.</span></div>
     <div class="wa-chat"><small>Vista previa</small>
       <div class="wa-bub"><textarea id="waTx" aria-label="Mensaje para ${esc(o.cli)}" spellcheck="false">${esc(adWaMsg(o))}</textarea><time>ahora</time></div></div>
     <p class="wa-hint"><i class="fi fi-rr-pencil"></i>Toca el mensaje para editarlo antes de enviarlo</p>
@@ -5046,9 +5076,9 @@ function adWaitReply(){
   {
     a.classList.add('wait'); a.querySelector('span').textContent = `Esperando respuesta de ${o.cli.split(' ')[0]}…`;
     later(() => {
-      const inp = $('adApto'); inp.value = adParts(o).reply; sync();
+      const rp = adWaReply(o); $('adApto').value = rp.apto; if (!$('adNote').value.trim()) $('adNote').value = rp.note; sync();
       $('adAptoF').classList.add('got'); a.classList.replace('wait', 'ok');
-      a.innerHTML = `<i class="fi fi-rr-check" aria-hidden="true"></i><span>${o.cli.split(' ')[0]} respondió hace un momento</span>`;
+      a.innerHTML = `<i class="fi fi-rr-check" aria-hidden="true"></i><span>${o.cli.split(' ')[0]} envió la dirección completa · revísala y guarda</span>`;
       delete o.waAsked;
     }, 2400);
   }
@@ -6075,7 +6105,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v59';
+const APP_V = 'v60';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
