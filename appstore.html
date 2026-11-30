@@ -3091,6 +3091,39 @@ html:not(.app) .cv-card:nth-child(2){animation-delay:350ms}
 .is-cover .cv-card ul{gap:12px 22px}
 .is-cover .cv-mets b{font-size:36px}
 .panel h1#flowTitle,.panel .jb-lead{text-wrap:balance}
+
+/* ===== portada como intercambio de valor: qué gana el dropshipper → qué gana Dropi ===== */
+.is-cover .panel h1#flowTitle{font-size:46px}
+.vb{display:flex;flex-direction:column;border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -18px rgba(29,29,31,.22);overflow:hidden}
+.vb-hd,.vb-row{display:grid;grid-template-columns:1fr 28px 150px;align-items:center;gap:10px;padding:0 20px}
+.vb-hd{height:46px;background:#FAFAFC;border-bottom:1px solid rgba(0,0,0,.06)}
+.vb-hd span{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#86868B}
+.vb-hd span i{display:flex;font-size:14px}
+.vb-hd span:first-child i{color:#FF6102}
+.vb-hd span:last-child i{color:#078560}
+.vb-row{min-height:76px;padding-top:12px;padding-bottom:12px;border-top:1px solid rgba(0,0,0,.06)}
+.vb-hd + .vb-row{border-top:0}
+.vb-row b{display:block;font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:#1D1D1F}
+.vb-row .ev{margin-top:6px}
+.ev{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1.35;color:#6E6E73}
+.ev::before{content:"";flex:none;width:7px;height:7px;border-radius:50%}
+.ev.d::before{background:#0ABB87}
+.ev.s::before{background:#50A5F1}
+.ev.h::before{background:#F5A524}
+.vb-ar{position:relative;height:2px;background:linear-gradient(90deg,#FFC7A3,#FF6102);border-radius:1px}
+.vb-ar::after{content:"";position:absolute;right:-1px;top:-4px;width:8px;height:8px;border-top:2px solid #FF6102;border-right:2px solid #FF6102;transform:rotate(45deg)}
+.vb-out{display:flex;flex-direction:column;gap:2px}
+.vb-out b{font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;font-size:30px;line-height:1;font-weight:700;letter-spacing:-.03em;background:linear-gradient(135deg,#FF6102,#FF3D01);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vb-out span{font-size:12.5px;line-height:1.35;color:#424245}
+.vb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 4px 0;font-size:12px;color:#86868B}
+html:not(.app) .vb-row{animation:heroUp 600ms var(--ease-out) both}
+html:not(.app) .vb-row:nth-child(2){animation-delay:300ms}
+html:not(.app) .vb-row:nth-child(3){animation-delay:360ms}
+html:not(.app) .vb-row:nth-child(4){animation-delay:420ms}
+html:not(.app) .vb-row:nth-child(5){animation-delay:480ms}
+html:not(.app) .vb-ar{transform-origin:left;animation:arGrow 500ms var(--ease-out) both;animation-delay:inherit}
+@keyframes arGrow{from{transform:scaleX(.2);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){html:not(.app) .vb-row,html:not(.app) .vb-ar{animation:heroFade 200ms ease both}}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3105,23 +3138,14 @@ html:not(.app) .cv-card:nth-child(2){animation-delay:350ms}
     </div>
     <p class="jb-lead" id="flowText"></p>
     <div class="cover" id="cover" hidden>
-      <article class="cv-card cv-ux">
-        <h2><span class="cv-ic"><i class="fi fi-rr-smile" aria-hidden="true"></i></span>Objetivos de experiencia</h2>
-        <ul>
-          <li><b>Entrar desde cualquier país</b><span>Con la misma cuenta de la web</span></li>
-          <li><b>Operar antes que mirar</b><span>Seguir pedidos y resolver novedades en un toque</span></li>
-          <li><b>Ganancia real, no solo ventas</b><span>Saber cuánto gana de verdad cada pedido</span></li>
-          <li><b>Avisos cuando el usuario quiera</b><span>Solo lo que elige recibir</span></li>
-        </ul>
-      </article>
-      <article class="cv-card cv-biz">
-        <h2><span class="cv-ic"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i></span>Objetivos de negocio</h2>
-        <div class="cv-mets">
-          <div><b>10x</b><span>usuarios activos en la app</span></div>
-          <div><b>3x</b><span>tiempo de uso fuera de Colombia</span></div>
-          <div><b>+</b><span>pedidos entregados al mes de uso</span></div>
-        </div>
-      </article>
+      <div class="vb" role="table" aria-label="Qué gana el dropshipper y qué gana Dropi">
+        <div class="vb-hd" role="row"><span role="columnheader"><i class="fi fi-rr-user" aria-hidden="true"></i>El dropshipper gana</span><span aria-hidden="true"></span><span role="columnheader"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Dropi gana</span></div>
+        <div class="vb-row" role="row"><div role="cell"><b>Entra desde su país</b><span class="ev d">48 % de lo instalado está fuera de Colombia</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>3x</b><span>tiempo de uso fuera de Colombia</span></div></div>
+        <div class="vb-row" role="row"><div role="cell"><b>Sigue y resuelve sus pedidos desde el celular</b><span class="ev s">61 % lo pidió en la encuesta</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>+</b><span>pedidos entregados al mes de uso</span></div></div>
+        <div class="vb-row" role="row"><div role="cell"><b>Sabe qué atender hoy</b><span class="ev h">1 de 3 llamadas: pierde el control con el volumen</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>10x</b><span>usuarios activos en la app</span></div></div>
+        <div class="vb-row" role="row"><div role="cell"><b>Ve cuánto gana de verdad</b><span class="ev s">2 de 3 llamadas: vender con ganancia cuesta</span></div><i class="vb-ar" aria-hidden="true"></i><div class="vb-out" role="cell"><b>↑</b><span>ganancia por seller y retención</span></div></div>
+      </div>
+      <p class="vb-foot"><span class="ev d">Dato</span><span class="ev s">Señal</span><span class="ev h">Hipótesis</span>Fuente: Play Console, encuesta Userpilot (n = 5.411) y llamadas 1 a 3</p>
     </div>
     <div class="ficha in-panel" aria-label="Objetivos y KPIs">
       <details class="acc" name="ficha" open><summary><i class="fi fi-rr-smile" aria-hidden="true"></i><span>Objetivos de experiencia</span><em id="nUx"></em></summary><ul class="faq-l" id="fcUx"></ul></details>
@@ -3736,8 +3760,8 @@ const P = { qr: 1, ficha: 2, confirmar: 3, descarga: 4, abrir: 5, bienvenida: 6,
   op: 12, opEf: 13, opDev: 14, opT: 15, wal: 16, rkHome: 17, rkPick: 18, rkDone: 19, novList: 20, novDet: 21, ordDesp: 22, ordDet: 23, gsPick: 24, gsDone: 25, cat: 26, pdp: 27, calc: 28, saldo: 29, nvHome: 30, addr: 31, ordTrans: 32, transDet: 33 };
 /* ---------- un flujo por JTBD: ?job=empezar|operacion|riesgo|novedades|despachar|productos|plata|avisos ---------- */
 const JOBS = {
-  portada: { n: 0, cover: true, t: 'Opera tu día desde la app', c: '', q: '', p: '',
-    lead: 'Ve qué pasa con cada pedido, resuélvelo en un toque y sabe cuánto ganas de verdad.',
+  portada: { n: 0, cover: true, t: 'Cuando el dropshipper gana, Dropi gana', c: '', q: '', p: '',
+    lead: 'La apuesta: si el vendedor puede operar su día desde el celular, entrega más pedidos y vuelve a la app cada día.',
     ux: [], biz: [], kpi: [], steps: [9], ov: { 9: ['Inicio', 'La pantalla de inicio de la app'] } },
   ingresar: { n: 1, tab: 'Ingresar', t: 'Ingresar con mi cuenta local',
     pb: ['48 %', 'd', 'Dato · Play Console', 'de lo instalado en Android está fuera de Colombia, y quien tiene cuenta en otro país no puede entrar.', 'Fuera de Colombia se usa 3x menos: 1,2 min frente a 3,6 min por usuario activo.'],
@@ -5852,7 +5876,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v46';
+const APP_V = 'v47';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
