@@ -3578,6 +3578,12 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .cl-go span{display:flex;align-items:center;gap:8px}
 .cl-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #gsBody .wa-to .gs-x{margin-left:auto}
+
+/* v87 · En riesgo es una tarea enfocada: sin navbar; el botón baja al borde inferior */
+#dash nav.db-tabs{transition:transform 320ms cubic-bezier(.32,.72,0,1),opacity 200ms ease}
+#dash:has(#rkView.on) nav.db-tabs{transform:translateY(120%);opacity:0;pointer-events:none}
+#rkView .rk-foot{bottom:0;padding:16px 16px 34px;background:linear-gradient(rgba(244,245,249,0),#F4F5F9 26%)}
+#rkView .od-scroll{padding-bottom:140px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -6676,7 +6682,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v86';
+const APP_V = 'v87';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
