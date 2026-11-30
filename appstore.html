@@ -3498,6 +3498,29 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .rq-go.rnd{position:relative;width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}
 .rq-go.rnd .wa-ic{width:18px;height:18px}
 .rq-go.rnd::before{content:"";position:absolute;inset:-4px}
+
+/* v73 · glifo oficial de WhatsApp: blanco sobre el verde de la app */
+.rq-go.rnd{background:#25D366}
+.rq-go.rnd .wa-ic{width:20px;height:20px;fill:#fff}
+
+/* v74 · Jerarquía de las cards de seguimiento */
+#rkView .rt .rd-top b{font-size:15px;font-weight:600}
+#rkView .rt .rd-top span{margin-top:2px;font-variant-numeric:tabular-nums}
+#rkView .rt .rd-top img{width:44px;height:44px}
+#rkView .rt .rt-st{margin:8px 0 0 54px;font-size:12.5px}
+#rkView .rt .rt-act{margin-top:10px}
+.rm-list{list-style:none;margin:0;padding:2px 12px;border-radius:18px;background:rgba(255,255,255,.55);box-shadow:0 0 0 .5px rgba(31,36,51,.07)}
+.rm-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+.rm-row+.rm-row{border-top:.5px solid rgba(31,36,51,.08)}
+.rm-row img{flex:none;width:32px;height:32px;border-radius:8px;object-fit:cover;opacity:.85}
+.rm-row div{flex:1;min-width:0}
+.rm-row b{display:block;font-size:13.5px;font-weight:600;color:#475066;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-row span{display:block;font-size:12px;color:#9AA1B2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-row strong{flex:none;font-size:13px;font-weight:600;color:#69738C;font-variant-numeric:tabular-nums}
+.rk-how{margin:20px 4px 0;padding:0;background:none;box-shadow:none;gap:6px}
+.rk-how p{font-size:12px;font-weight:700;color:#69738C;text-transform:uppercase;letter-spacing:.04em}
+.rk-how div{font-size:12px;color:#69738C}
+.rk-how i{width:16px;height:16px;font-size:10px;background:rgba(31,36,51,.06);color:#69738C}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5016,7 +5039,7 @@ function openGuide(o, view){
 }
 function closeGuide(){ $('gsDim').classList.remove('on'); $('gsSheet').classList.remove('on'); }
 /* ---------- compartir la guía con el cliente por WhatsApp, con mensaje prescrito y editable ---------- */
-const WA_IC = '<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+const WA_IC = '<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>';
 function waMsg(o){
   const c = GS_CARS.find(x => x.n === o.car) || GS_CARS[0], g = '2400' + o.id, w = CAR_WEB[o.car];
   const dias = Math.max(1, Math.ceil(parseFloat(c.d.replace(',', '.'))));
@@ -5874,20 +5897,14 @@ function rkRowPick(r, i){
     </div></li>`;
 }
 function rkRowTrack(r){
-  const st = rkSt[r.id], n = r.cli.split(' ')[0], top = `<div class="rd-top"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span></div><strong>${money(r.amt)}</strong></div>`;
-  const line = {
-    link: `<p class="rt-st ok"><i class="fi fi-rr-check" aria-hidden="true"></i>Confirmó en el link · pasó a Pendiente<span class="rt-tag">Dropi lo registró</span></p>`,
-    chat: `<p class="rt-st ok"><i class="fi fi-rr-check" aria-hidden="true"></i>Confirmó por chat · pasó a Pendiente<span class="rt-tag me">Marcado por ti</span></p>`,
-    disp: `<p class="rt-st"><i class="fi fi-rr-truck-side" aria-hidden="true"></i>Pasó a Pendiente sin confirmar</p>`,
-    cancel: `<p class="rt-st no"><i class="fi fi-rr-cross-small" aria-hidden="true"></i>Cancelado · sin confirmación del cliente</p>`,
-  }[st];
-  if (line) return `<li class="rd-row rt">${top}${line}</li>`;
-  if (st === 'wait') return `<li class="rd-row rt">${top}
-    <p class="rt-st wait"><i class="fi fi-rr-time-quarter-past" aria-hidden="true"></i>${rkCut ? `Sin respuesta · el corte es a las 6 p. m.` : `Enviado · si confirma en el link, Dropi lo registra`}</p>
-    <div class="rt-act"><span>${rkCut ? '¿Qué hacemos?' : '¿Te respondió por chat?'}</span>
+  const st = rkSt[r.id], n = r.cli.split(' ')[0];
+  const head = act => `<div class="rd-top"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod} · ${money(r.amt)}</span></div>${act || ''}</div>`;
+  if (st === 'disp' || st === 'cancel') return `<li class="rm-row"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span></div><strong>${money(r.amt)}</strong></li>`;
+  if (st === 'link' || st === 'chat') return `<li class="rd-row rt">${head()}<p class="rt-st ok"><i class="fi fi-rr-check" aria-hidden="true"></i>${st === 'link' ? 'Confirmó en el link' : 'Confirmó por chat'}<span class="rt-tag${st === 'chat' ? ' me' : ''}">${st === 'link' ? 'Dropi lo registró' : 'Marcado por ti'}</span></p></li>`;
+  if (st === 'wait') return `<li class="rd-row rt">${head()}
+    <div class="rt-act"><span>${rkCut ? 'Sin respuesta · corte 6 p. m.' : '¿Te respondió por chat?'}</span>
       <button data-id="${r.id}" data-a="${rkCut ? 'disp' : 'chat'}">${rkCut ? 'Despachar igual' : 'Confirmó'}</button><button data-id="${r.id}" data-a="cancel">${rkCut ? 'Cancelar' : 'Canceló'}</button></div></li>`;
-  return `<li class="rd-row rt">${top}<div class="rt-line"><p class="rt-st"><i class="fi fi-rr-paper-plane" aria-hidden="true"></i>Por enviar · queda en Por confirmar</p>
-    <button class="rq-go rnd" data-id="${r.id}" aria-label="Enviar a ${n} por WhatsApp">${WA_IC}</button></div></li>`;
+  return `<li class="rd-row rt">${head(`<button class="rq-go rnd" data-id="${r.id}" aria-label="Enviar a ${n} por WhatsApp">${WA_IC}</button>`)}</li>`;
 }
 function renderRisk(){
   const B = $('rkBody'), F = $('rkFoot');
@@ -5900,10 +5917,10 @@ function renderRisk(){
       <p class="rd-info">Si despachas y el cliente rechaza la entrega, pagas flete de ida y vuelta. Confirmar antes evita ese costo.</p>`;
     F.innerHTML = `<button class="gs-go" id="rkGo"><span>${rkGoTxt()}</span></button><p class="gs-note" id="rkNote">${rkNote()}</p>`;
   } else {
-    const L = RISK.filter((r, i) => rkSel[i] || rkSt[r.id]), sec = (t, list) => list.length ? `<p class="od-cap">${t} · ${list.length}</p><ul class="rd-list">${list.map(rkRowTrack).join('')}</ul>` : '';
+    const L = RISK.filter((r, i) => rkSel[i] || rkSt[r.id]), sec = (t, list, mini) => list.length ? `<p class="od-cap">${t} · ${list.length}</p><ul class="${mini ? 'rm-list' : 'rd-list'}">${list.map(rkRowTrack).join('')}</ul>` : '';
     const by = k => L.filter(r => (rkSt[r.id] || 'todo') === k), conf = by('link').concat(by('chat'));
-    B.innerHTML = sec('Por enviar', by('todo')) + sec(rkCut ? 'Sin respuesta' : 'Esperando respuesta', by('wait')) + sec('Confirmados', conf) + sec('Despachados sin confirmar', by('disp')) + sec('Cancelados', by('cancel')) +
-      `<div class="db-card rk-how"><p>Cómo se entera Dropi</p>
+    B.innerHTML = sec('Por enviar', by('todo')) + sec(rkCut ? 'Sin respuesta' : 'Esperando respuesta', by('wait')) + sec('Confirmados', conf) + sec('Despachados sin confirmar', by('disp'), 1) + sec('Cancelados', by('cancel'), 1) +
+      `<div class="rk-how"><p>Cómo se entera Dropi</p>
         <div><i>1</i><span>Si confirma en el link, el pedido pasa solo a Pendiente.</span></div>
         <div><i>2</i><span>Si te responde por chat, márcalo aquí.</span></div>
         <div><i>3</i><span>Antes del corte te aviso con un push los que sigan sin respuesta.</span></div></div>`;
@@ -6515,7 +6532,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v72';
+const APP_V = 'v74';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
