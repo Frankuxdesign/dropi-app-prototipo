@@ -1288,10 +1288,10 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 #dash .db-tabs .tb-av{width:26px;height:26px;border-radius:50%;display:grid!important;place-items:center;background:linear-gradient(222deg,#FF6102,#FF3D01);color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 0 2px #fff}
 #dash .db-tabs #tabMe[aria-expanded="true"] .tb-av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #FF6102}
 #dash .pm.from-tab{top:auto;bottom:100px;right:16px;transform-origin:bottom right}
-:is(#walView,#opView) .od-head{margin-bottom:14px}
+:is(#walView,#opView,#rkView) .od-head{margin-bottom:14px}
 #dash .ds-fin .fin-amt + .fin-list{margin-top:14px}
 #ordView.nov-mode .od-chips{display:none}
-:is(#walView,#opView) .od-scroll{padding-top:50px}
+:is(#walView,#opView,#rkView) .od-scroll{padding-top:50px}
 .wl-back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:2px;height:36px;margin-left:-6px;font-size:17px;color:#CC4F01;transition:opacity 120ms ease}
 .wl-back:active{opacity:.5}
 .wl-back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1396,7 +1396,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 /* ================= Pedidos (interna) ================= */
 .od,.odd{position:absolute;inset:0;z-index:3;background:#F4F5F9;visibility:hidden}
 .od.on{visibility:visible}
-.screen:has(#ordView.on) .sbar,.screen:has(:is(#walView,#opView).on) .sbar{color:#000}
+.screen:has(#ordView.on) .sbar,.screen:has(:is(#walView,#opView,#rkView).on) .sbar{color:#000}
 .od-scroll,.odd-scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:54px 16px 124px}
 .od-scroll::-webkit-scrollbar,.odd-scroll::-webkit-scrollbar{display:none}
 .od-head{padding:10px 4px 0}
@@ -1750,16 +1750,16 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
   transition:opacity 180ms ease-out,transform 240ms cubic-bezier(.23,1,.32,1),visibility 0s 240ms}
 #dash .od.on{opacity:1;transform:none;transition:opacity 200ms ease-out,transform 240ms cubic-bezier(.23,1,.32,1),visibility 0s}
 #dash .od.on.under{transform:translateX(-22%);transition:transform 380ms cubic-bezier(.32,.72,0,1)}
-#dash :is(#walView,#opView){opacity:1;--dx:100%;box-shadow:-12px 0 32px -16px rgba(31,36,51,.25);
+#dash :is(#walView,#opView,#rkView){opacity:1;--dx:100%;box-shadow:-12px 0 32px -16px rgba(31,36,51,.25);
   transition:transform 400ms cubic-bezier(.32,.72,0,1),visibility 0s 400ms}
-#dash :is(#walView,#opView).on{transition:transform 400ms cubic-bezier(.32,.72,0,1),visibility 0s}
+#dash :is(#walView,#opView,#rkView).on{transition:transform 400ms cubic-bezier(.32,.72,0,1),visibility 0s}
 #dash #dbBody{transition:transform 400ms cubic-bezier(.32,.72,0,1),filter 400ms cubic-bezier(.32,.72,0,1)}
-#dash:has(:is(#walView,#opView).on) #dbBody{transform:translateX(-22%);filter:brightness(.94)}
+#dash:has(:is(#walView,#opView,#rkView).on) #dbBody{transform:translateX(-22%);filter:brightness(.94)}
 @media (prefers-reduced-motion:reduce){
-  #dash .od,#dash :is(#walView,#opView){transform:none!important;transition:opacity 160ms ease,visibility 0s 160ms}
-  #dash .od.on,#dash :is(#walView,#opView).on{transition:opacity 160ms ease,visibility 0s}
-  #dash :is(#walView,#opView){opacity:0}#dash :is(#walView,#opView).on{opacity:1}
-  #dash:has(:is(#walView,#opView).on) #dbBody{transform:none;filter:none}
+  #dash .od,#dash :is(#walView,#opView,#rkView){transform:none!important;transition:opacity 160ms ease,visibility 0s 160ms}
+  #dash .od.on,#dash :is(#walView,#opView,#rkView).on{transition:opacity 160ms ease,visibility 0s}
+  #dash :is(#walView,#opView,#rkView){opacity:0}#dash :is(#walView,#opView,#rkView).on{opacity:1}
+  #dash:has(:is(#walView,#opView,#rkView).on) #dbBody{transform:none;filter:none}
 }
 
 /* fotos reales de producto */
@@ -2061,17 +2061,17 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 
 /* ===== Header naranja unificado en todas las secciones ===== */
 .screen:has(#dash.on) .sbar{color:#fff!important}
-#ordView .od-scroll,:is(#walView,#opView) .od-scroll{padding-top:0}
-#ordView .od-head,:is(#walView,#opView) .hd-or{position:sticky;top:0;z-index:5;margin:0 -16px;padding:54px 20px 14px;background:linear-gradient(222deg,#FF6102,#FF3D01)}
-:is(#walView,#opView) .hd-or{padding-top:50px;margin-bottom:14px}
-:is(#walView,#opView) .hd-or .od-head{padding:0 0 0;margin:0}
-#ordView .od-head h1,:is(#walView,#opView) .od-head h1{color:#fff;font-size:30px}
-#ordView .od-head p,:is(#walView,#opView) .od-head p{color:rgba(255,255,255,.86)}
-#ordView .od-head .live,:is(#walView,#opView) .od-head .live{color:#fff}
-#ordView .od-head .live i,:is(#walView,#opView) .od-head .live i{background:#fff}
+#ordView .od-scroll,:is(#walView,#opView,#rkView) .od-scroll{padding-top:0}
+#ordView .od-head,:is(#walView,#opView,#rkView) .hd-or{position:sticky;top:0;z-index:5;margin:0 -16px;padding:54px 20px 14px;background:linear-gradient(222deg,#FF6102,#FF3D01)}
+:is(#walView,#opView,#rkView) .hd-or{padding-top:50px;margin-bottom:14px}
+:is(#walView,#opView,#rkView) .hd-or .od-head{padding:0 0 0;margin:0}
+#ordView .od-head h1,:is(#walView,#opView,#rkView) .od-head h1{color:#fff;font-size:30px}
+#ordView .od-head p,:is(#walView,#opView,#rkView) .od-head p{color:rgba(255,255,255,.86)}
+#ordView .od-head .live,:is(#walView,#opView,#rkView) .od-head .live{color:#fff}
+#ordView .od-head .live i,:is(#walView,#opView,#rkView) .od-head .live i{background:#fff}
 #ordView .od-head p .risk{color:#fff;font-weight:700}
 #ordView .od-search{background:#fff;box-shadow:0 2px 6px -2px rgba(31,36,51,.25)}
-:is(#walView,#opView) .wl-back{color:#fff}
+:is(#walView,#opView,#rkView) .wl-back{color:#fff}
 .odd-nav{background:linear-gradient(222deg,#FF6102,#FF3D01);box-shadow:none}
 .odd-nav button{color:#fff}
 .odd-nav span{color:#fff}
@@ -2100,10 +2100,10 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 
 /* ===== Sistema de header único (todas las secciones) =====
    fondo: degradado de marca · padding 20px laterales · título 28/800 · subtítulo 13px · buscador 44px */
-#ordView .od-head,#catView .az-top,:is(#walView,#opView) .hd-or{padding:58px 20px 14px}
-:is(#walView,#opView) .hd-or{padding-top:50px}
-#ordView .od-head h1,:is(#walView,#opView) .od-head h1,#catView .az-top h1,#dash .db-head h1{margin:0;font-size:28px;font-weight:800;line-height:34px;letter-spacing:-.03em;color:#fff}
-#ordView .od-head p,:is(#walView,#opView) .od-head p,#catView .az-top p,#dash .db-head small{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:13px;line-height:18px;color:rgba(255,255,255,.86)}
+#ordView .od-head,#catView .az-top,:is(#walView,#opView,#rkView) .hd-or{padding:58px 20px 14px}
+:is(#walView,#opView,#rkView) .hd-or{padding-top:50px}
+#ordView .od-head h1,:is(#walView,#opView,#rkView) .od-head h1,#catView .az-top h1,#dash .db-head h1{margin:0;font-size:28px;font-weight:800;line-height:34px;letter-spacing:-.03em;color:#fff}
+#ordView .od-head p,:is(#walView,#opView,#rkView) .od-head p,#catView .az-top p,#dash .db-head small{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:13px;line-height:18px;color:rgba(255,255,255,.86)}
 #ordView .od-search,#catView .az-search{box-sizing:border-box;height:44px;margin-top:12px;border-radius:12px;background:#fff;box-shadow:0 2px 6px -2px rgba(31,36,51,.25)}
 #ordView .od-search{padding:0 14px}
 /* Inicio: mismo orden que el resto (título arriba, subtítulo abajo) */
@@ -3348,6 +3348,96 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .jt-go:active,.jt-again:active{transform:scale(.97)}
 .jt-again{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:44px;margin-top:6px;display:grid;place-items:center;font-size:15px;font-weight:600;color:#475066;transition:transform 160ms ease-out}
 .jt-go:focus-visible,.jt-again:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+
+/* v65 · En riesgo: decidir por pedido Confirmar o Despachar */
+.rd-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rd-sum>div{padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(31,36,51,.06)}
+.rd-sum span{display:flex;align-items:center;gap:6px;font-size:12px;color:#69738C}
+.rd-sum span i{width:8px;height:8px;border-radius:50%;background:#25D366}
+.rd-sum span i.d{background:#9AA1B2}
+.rd-sum b{display:block;margin-top:2px;font-size:17px;font-weight:800;letter-spacing:-.02em;color:#1F2433;font-variant-numeric:tabular-nums}
+.rd-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rd-row{padding:8px;border-radius:20px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 .5px rgba(31,36,51,.07);transition:box-shadow 200ms ease,background-color 200ms ease}
+.rd-row.c{background:rgba(255,255,255,.85)}
+.rd-top{display:flex;align-items:center;gap:10px}
+.rd-top img{flex:none;width:40px;height:40px;border-radius:10px;object-fit:cover}
+.rd-top>div{flex:1;min-width:0}
+.rd-top b{display:block;font-size:14px;font-weight:600;color:#1F2433;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-top span{display:block;font-size:12px;color:#69738C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-top strong{flex:none;margin-right:4px;font-size:14px;font-weight:700;color:#1F2433;font-variant-numeric:tabular-nums}
+.rd-why{display:inline-flex;align-items:center;gap:4px;margin:6px 0 0 50px;padding:2px 6px;border-radius:6px;font-style:normal;font-size:11px;font-weight:600}
+.rd-why .fi{display:flex;font-size:11px}
+.rd-why.al{background:#FDECEC;color:#B42318}
+.rd-why.pc{background:#FEF8ED;color:#9A6B1F}
+.rd-seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:8px;padding:2px;border-radius:12px;background:rgba(31,36,51,.06)}
+.rd-seg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;height:32px;border-radius:10px;font-size:13px;font-weight:600;color:#69738C;transition:background-color 180ms ease,color 180ms ease,box-shadow 180ms ease,transform 120ms ease-out}
+.rd-seg button:active{transform:scale(.97)}
+.rd-seg button[aria-checked="true"]{background:#fff;color:#1F2433;box-shadow:0 1px 3px rgba(31,36,51,.14)}
+.rd-seg button[data-v="1"][aria-checked="true"]{color:#0B7A3E}
+.rd-seg small{font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(255,97,2,.12);color:#C2410C}
+.rd-seg button:focus-visible{outline:2px solid #FF6102;outline-offset:1px}
+.rd-row.sent{opacity:.6}
+.rd-info{margin:10px 4px 0;font-size:12px;line-height:1.45;color:#69738C}
+.rd-left{display:flex;align-items:center;gap:6px;margin:10px 4px 0;font-size:12.5px;color:#69738C}
+.rd-left .fi{display:flex}
+.rd-left button{all:unset;cursor:pointer;color:#C2410C;font-weight:700}
+
+/* v66 · En riesgo como interna */
+#rkView .od-scroll{padding-bottom:210px}
+.rk-foot{position:absolute;left:0;right:0;bottom:83px;z-index:2;padding:16px 16px 6px;background:linear-gradient(rgba(244,245,249,0),#F4F5F9 22%)}
+.rk-foot .gs-go{margin-top:0}
+.rk-foot .gs-note{margin:6px 0 0}
+.rk-lead{margin:0 4px 12px;font-size:14px;line-height:1.45;color:#475066}
+#rkView .rd-row{background:#fff;box-shadow:0 0 0 .5px rgba(31,36,51,.08),0 1px 2px rgba(31,36,51,.04)}
+#rkView .rd-row:not(.c):not(.rt){background:rgba(255,255,255,.7)}
+#rkView .od-cap{margin:18px 4px 8px}
+.rd-cons{margin:6px 2px 0;font-size:11.5px;line-height:1.35;color:#69738C}
+.rt-st{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 2px 0;font-size:12.5px;font-weight:600;color:#475066}
+.rt-st .fi{display:flex}
+.rt-st.ok{color:#078560}
+.rt-st.no{color:#B42318}
+.rt-st.wait{color:#9A6B1F}
+.rt-tag{margin-left:2px;padding:1px 6px;border-radius:5px;background:#E7F8F3;color:#078560;font-size:10.5px;font-weight:700}
+.rt-tag.me{background:rgba(31,36,51,.06);color:#475066}
+.rt-act{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:.5px solid rgba(31,36,51,.08)}
+.rt-act span{flex:1;font-size:12px;color:#69738C}
+.rt-act button{all:unset;box-sizing:border-box;cursor:pointer;height:32px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;background:rgba(31,36,51,.06);color:#1F2433;transition:transform 120ms ease-out}
+.rt-act button:first-of-type{background:#E7F8F3;color:#078560}
+.rt-act button:active{transform:scale(.96)}
+.rq-go.wide{width:100%;justify-content:center;margin-top:8px}
+.rk-how{margin-top:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.rk-how p{margin:0 0 2px;font-size:13px;font-weight:700;color:#1F2433}
+.rk-how div{display:flex;gap:8px;font-size:12.5px;line-height:1.4;color:#475066}
+.rk-how i{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#FFF4EC;color:#C2410C;font-style:normal;font-size:11px;font-weight:700}
+.wa-peek{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;margin:10px 4px 0;font-size:13px;font-weight:700;color:#0B7A3E}
+.wa-peek .fi{display:flex}
+.cf-page{position:absolute;inset:0;z-index:60;display:none;flex-direction:column;background:#F4F5F9}
+.cf-page.on{display:flex}
+.cf-url{display:flex;align-items:center;gap:10px;padding:54px 12px 10px;background:#fff;border-bottom:.5px solid rgba(31,36,51,.1)}
+.cf-url span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:10px;background:rgba(31,36,51,.06);font-size:13px;color:#475066;margin-right:42px}
+.cf-x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;font-size:20px;color:#475066}
+.cf-in{flex:1;overflow-y:auto;padding:24px 20px;display:flex;flex-direction:column;align-items:stretch}
+.cf-biz{margin:0;font-size:13px;font-weight:700;color:#FF6102;text-align:center}
+.cf-in h2{margin:6px 0 18px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#1F2433;text-align:center}
+.cf-card{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:#fff;box-shadow:0 0 0 .5px rgba(31,36,51,.08)}
+.cf-card img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.cf-card b{display:block;font-size:15px;color:#1F2433}
+.cf-card span{font-size:12.5px;color:#69738C}
+.cf-rows{margin-top:10px;padding:4px 14px;border-radius:18px;background:#fff;box-shadow:0 0 0 .5px rgba(31,36,51,.08)}
+.cf-rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px}
+.cf-rows div+div{border-top:.5px solid rgba(31,36,51,.08)}
+.cf-rows span{color:#69738C}
+.cf-rows b{color:#1F2433;text-align:right}
+.cf-yes,.cf-alt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;height:52px;border-radius:26px;font-size:16px;font-weight:700;transition:transform 140ms ease-out}
+.cf-yes{margin-top:20px;background:#0ABB87;color:#fff;box-shadow:0 10px 22px -10px rgba(10,187,135,.8)}
+.cf-alt{margin-top:8px;height:46px;background:#fff;color:#1F2433;box-shadow:inset 0 0 0 1px #C3C9D9;font-size:15px}
+.cf-alt.no{box-shadow:none;background:transparent;color:#B42318}
+.cf-yes:active,.cf-alt:active{transform:scale(.97)}
+.cf-note{margin:16px 0 0;text-align:center;font-size:11.5px;color:#9AA1B2}
+.cf-in .jt-ic{align-self:center;margin-top:40px}
+.cf-thx{margin-top:16px!important;margin-bottom:6px!important}
+.cf-sub{margin:0;text-align:center;font-size:15px;line-height:1.45;color:#475066}
+#iosBanner.tap{pointer-events:auto;cursor:pointer}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3834,6 +3924,15 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
               <div id="opBody"></div>
             </div>
           </section>
+          <!-- En riesgo: decidir y seguir la confirmación de cada pedido -->
+          <section class="od" id="rkView" aria-label="Pedidos en riesgo">
+            <div class="od-scroll" id="rkScroll">
+              <div class="hd-or"><button class="wl-back" id="rkBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Inicio</button>
+              <header class="od-head"><h1>En riesgo</h1><p id="rkSub">Despacho de mañana · según Huella Digital</p></header></div>
+              <div id="rkBody"></div>
+            </div>
+            <div class="rk-foot" id="rkFoot"></div>
+          </section>
           <!-- Catálogo: grilla de productos + detalle -->
           <section class="od" id="catView" aria-label="Catálogo">
             <div class="od-scroll" id="ctScroll">
@@ -3961,8 +4060,8 @@ const STEPS = [
   ['Pedidos estancados', 'Dónde están detenidos y cómo moverlos'],
   ['Ganancia por cobrar', 'Se paga el mismo día de la entrega'],
   ['Aviso en el Inicio', 'Acceso rápido «En riesgo» con 4 pedidos'],
-  ['Elegir a quién confirmar', 'Les escribes desde tu WhatsApp'],
-  ['Enviar uno por uno', 'Mensaje listo en tu WhatsApp; ves quién confirmó'],
+  ['Decidir pedido por pedido', 'Confirmar con el cliente o despachar así'],
+  ['Seguir la confirmación', 'Link, marcado a mano y push antes del corte'],
   ['Novedades', 'Las 2 entregas por resolver'],
   ['Detalle de la novedad', 'Qué pasó y cómo resolverla'],
   ['Pendientes del proveedor', 'Pedidos esperando que el proveedor genere la guía'],
@@ -4006,7 +4105,7 @@ const JOBS = {
     biz: ['Menos órdenes estancadas: hoy no hay alertas por tiempo en un estado', 'Proteger la 1.ª orden: si falla, deserta el 80–90 %', '10x usuarios activos en la app, sin mecánicas de presión'],
     kpi: [['dn', '% de órdenes con más de 48 h sin cambio de estado', 'Es cuando se abre el CAS'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Con Huella Digital'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
     tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
-    steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Confirmar pedidos en riesgo', 'Les escribes desde tu WhatsApp'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
+    steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: novedades, guías, en riesgo'], 18: ['Decidir pedido por pedido', 'Confirmar con el cliente o despachar así'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
   novedad: { n: 2, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
     pb: ['33,2 %', 's', 'Señal · encuesta n = 5.411', 'pidió resolver novedades desde el celular; en 2 de 3 llamadas la novedad se pierde y el pedido vuelve.', 'Hoy se rescata el 15,4 % de las novedades en Colombia; cada devolución es flete perdido.'],
     sol: 'Novedades con qué pasó y cuánto tiempo queda, llamar al cliente y corregir la dirección pidiéndole el dato por WhatsApp.',
@@ -5132,7 +5231,7 @@ Con esos datos ${o.car} vuelve a pasar mañana, sin costo para ti 🙏`;
 /* Lo que «responde» el cliente: la plantilla diligenciada */
 const adWaReply = o => ({ apto: adParts(o).reply, note: 'Portería azul, timbre 504' });
 /* Composer de WhatsApp reutilizable: vista previa editable + abrir WhatsApp */
-function waCompose({ o, title, ctx, msg, back, sent }){
+function waCompose({ o, title, ctx, msg, back, sent, peek }){
   const B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
   B.innerHTML = `<header class="wa-to"><button class="wa-back" aria-label="Volver"><i class="fi fi-rr-angle-small-left"></i></button>
       <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>${title}</h2><p>${esc(o.cli)} · WhatsApp +57 ${o.tel}</p></div></header>
@@ -5140,7 +5239,9 @@ function waCompose({ o, title, ctx, msg, back, sent }){
     <div class="wa-chat"><small>Vista previa</small>
       <div class="wa-bub"><textarea id="waTx" aria-label="Mensaje para ${esc(o.cli)}" spellcheck="false">${esc(msg)}</textarea><time>ahora</time></div></div>
     <p class="wa-hint"><i class="fi fi-rr-pencil"></i>Toca el mensaje para editarlo antes de enviarlo</p>
+    ${peek ? `<button type="button" class="wa-peek" id="waPeek"><i class="fi fi-rr-link-alt" aria-hidden="true"></i>Ver lo que ve ${esc(o.cli.split(' ')[0])} al abrir el link</button>` : ''}
     <button class="gs-go wa" id="waGo"><span>${WA_IC}Abrir WhatsApp</span></button>`;
+  if (peek) $('waPeek').onclick = peek;
   const tx = $('waTx'), fitTx = () => { tx.style.height = 'auto'; tx.style.height = tx.scrollHeight + 'px'; };
   fitTx(); tx.oninput = fitTx;
   B.querySelector('.wa-back').onclick = back;
@@ -5308,6 +5409,7 @@ function dbTab(t, filter){
   $('ordView').classList.toggle('on', isOrd);
   $('walView').classList.toggle('on', t === 'wal');
   $('opView').classList.toggle('on', t === 'op');
+  $('rkView').classList.toggle('on', t === 'rk');
   closeProduct(); $('catView').classList.toggle('on', t === 'cat');
   if (t === 'cat') { $('ctQ').value = ''; renderCatalog(); $('ctScroll').scrollTop = 0; }
   if (t === 'wal') $('walView').querySelector('.od-scroll').scrollTop = 0;
@@ -5321,21 +5423,21 @@ function dbTab(t, filter){
 
 /* dirección de la transición según el orden de las pestañas */
 const TAB_ORDER = { home: 0, ord: 1, nov: 2, cat: 3 };
-const VIEW_OF = { ord: 'ordView', nov: 'ordView', cat: 'catView', wal: 'walView', op: 'opView' };
+const VIEW_OF = { ord: 'ordView', nov: 'ordView', cat: 'catView', wal: 'walView', op: 'opView', rk: 'rkView' };
 const rm = matchMedia('(prefers-reduced-motion: reduce)');
 let curTab = 'home';
 function swapViews(t){
   const prev = curTab; curTab = t;
   if (prev === t) return;
-  const isPush = v => v === 'wal' || v === 'op';
+  const isPush = v => v === 'wal' || v === 'op' || v === 'rk';
   const dir = isPush(t) || isPush(prev) ? 0 : Math.sign((TAB_ORDER[t] ?? 0) - (TAB_ORDER[prev] ?? 0)), D = 28;
   const inV = VIEW_OF[t] && $(VIEW_OF[t]), outV = VIEW_OF[prev] && $(VIEW_OF[prev]);
   if (inV && inV === outV) {            // Pedidos ↔ Novedades: misma vista, solo se renueva el contenido
     if (!rm.matches) inV.querySelector('.od-scroll').animate([{ opacity: 0, transform: `translateX(${dir * 16}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
     return;
   }
-  if (inV && !['walView', 'opView'].includes(inV.id)) { inV.style.transition = 'none'; inV.style.setProperty('--dx', `${dir * D}px`); void inV.offsetWidth; inV.style.transition = ''; }
-  if (outV && !['walView', 'opView'].includes(outV.id)) outV.style.setProperty('--dx', `${-dir * D}px`);
+  if (inV && !['walView', 'opView', 'rkView'].includes(inV.id)) { inV.style.transition = 'none'; inV.style.setProperty('--dx', `${dir * D}px`); void inV.offsetWidth; inV.style.transition = ''; }
+  if (outV && !['walView', 'opView', 'rkView'].includes(outV.id)) outV.style.setProperty('--dx', `${-dir * D}px`);
   if (t === 'home' && !isPush(prev) && !rm.matches) $('dbBody').animate([{ opacity: .4, transform: `translateX(${dir * D}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)' });
 }
 /* indicador del navbar: se desliza hasta la pestaña activa */
@@ -5684,82 +5786,143 @@ const RISK = [
   { id: 48317, cli: 'Kevin R.', city: 'Soacha', prod: 'Pistola masajeadora muscular', img: 'p13', amt: 74900, h: 'Precaución · comprador esporádico' },
   { id: 48314, cli: 'Diana M.', city: 'Pereira', prod: 'Smartwatch deportivo', img: 'p3', amt: 67300, h: 'Precaución · sin historial de compras' },
 ];
-let rkSel = RISK.map(() => true), rkDone = false;
+/* Sugerencia de Huella Digital: Alerta → confirmar; Precaución → puede seguir. El dropshipper decide. */
+const rkSug = r => /^Alerta/.test(r.h);
+let rkSel = RISK.map(rkSug), rkDone = false;
 const rkSum = () => RISK.reduce((a, r, i) => a + (rkSel[i] ? r.amt : 0), 0);
 const rkN = () => rkSel.filter(Boolean).length;
-const rkGoTxt = () => rkN() ? `Escribirles por WhatsApp (${rkN()})` : 'Elige al menos un pedido';
-let rkSt = {};   // id → 'wait' | 'ok'
-function rkPickHtml(){
-  return `<header class="gs-h"><span class="rk-fp" aria-hidden="true"><i class="fi fi-rr-fingerprint"></i></span><div><h2>Confirmar en riesgo</h2><p>Según Huella Digital · despacho de mañana</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
-  <div class="rk-hero"><span>Puedes proteger</span><b id="rkSum">${money(rkSum())}</b><small>Si el comprador no confirma, el pedido no sale y no pagas flete de ida ni de vuelta.</small></div>
-  <ul class="rk-list" role="group" aria-label="Pedidos en riesgo">${RISK.map((r, i) => `<li><button role="checkbox" aria-checked="${rkSel[i]}" data-i="${i}">
-    <img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span><em class="rk-why"><i class="fi fi-rr-fingerprint"></i>${r.h}</em></div>
-    <strong>${money(r.amt)}</strong><i class="rk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></button></li>`).join('')}</ul>
-  <button class="gs-go" id="rkGo"><span>${rkGoTxt()}</span></button>
-  <p class="gs-note">Desde tu WhatsApp, uno por uno, con el mensaje listo</p>`;
-}
-const rkMsg = r => `Hola ${r.cli.split(' ')[0]} 👋 Te escribimos de ${biz().name || 'la tienda'}. Tu pedido #${r.id} (${r.prod}, ${money(r.amt)} contra entrega) sale mañana hacia ${r.city}.
+const rkGoTxt = () => rkN() ? `Confirmar ${rkN()} por WhatsApp` : `Despachar ${RISK.length === 1 ? 'el pedido' : 'los ' + RISK.length}`;
+const rkNote = () => { const d = RISK.length - rkN(); return rkN() && d ? `${d === 1 ? 'El otro pasa' : 'Los otros ' + d + ' pasan'} a Pendiente y siguen al despacho` : rkN() ? 'Desde tu WhatsApp, uno por uno, con el mensaje listo' : 'Todos pasan a Pendiente y salen mañana'; };
+const rkDsp = () => RISK.reduce((a, r, i) => a + (rkSel[i] ? 0 : r.amt), 0);
+let rkSt = {}, rkCut = false;   // id → 'wait' | 'link' | 'chat' | 'cancel' | 'disp'
+const rkLink = r => `dropi.co/c/${r.id}`;
+const rkMsg = r => `Hola ${r.cli.split(' ')[0]} 👋 Te escribimos de ${biz().name || 'la tienda'}. Tu pedido #${r.id} (${r.prod}, ${money(r.amt)} contra entrega) está listo para salir hacia ${r.city}.
 
-¿Nos confirmas que lo recibes y pagas al llegar? Respóndenos:
-✅ SÍ para despacharlo
-📍 DIRECCIÓN si cambió
-❌ NO si ya no lo quieres
+Confírmalo con un toque aquí 👉 ${rkLink(r)}
 
-¡Gracias! 🙌`;
-function rkDoneHtml(){
-  const sel = RISK.filter((r, i) => rkSel[i]), sent = sel.filter(r => rkSt[r.id]).length, ok = sel.filter(r => rkSt[r.id] === 'ok').length, all = sent === sel.length;
-  const row = r => { const st = rkSt[r.id], n = r.cli.split(' ')[0];
-    return `<li class="${st || ''}"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b>
-      <span>${st === 'ok' ? `<em class="ok"><i class="fi fi-rr-check"></i>Confirmó · sale mañana</em>` : st === 'wait' ? `<em class="wait">Enviado · esperando a ${n}…</em>` : esc(r.prod)}</span></div>
-      ${st ? `<strong>${money(r.amt)}</strong>` : `<button class="rq-go" data-id="${r.id}" aria-label="Escribir a ${esc(r.cli)} por WhatsApp">${WA_IC}Enviar</button>`}</li>`; };
-  return `<header class="gs-h"><span class="${all ? 'gs-ck' : 'rk-fp wa'}" aria-hidden="true">${all ? '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : WA_IC}</span><div><h2>${all ? 'Mensajes enviados' : 'Confirmar pedidos'}</h2><p>Desde tu número · ${sent} de ${sel.length} enviados</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
-  <div class="rq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${sel.length}" aria-valuenow="${sent}"><i style="width:${sent / sel.length * 100}%"></i></div>
-  <ul class="rq-list">${sel.map(row).join('')}</ul>
-  <div class="rk-steps"><div><i>1</i><span>Si confirma, sale en la ruta de mañana.</span></div><div><i>2</i><span>Si no responde en 12 h, lo retenemos y no pagas flete.</span></div></div>
-  <button class="gs-go${sent ? '' : ' off'}" id="rkOk"><span>${ok ? `Listo · ${ok} confirmado${ok > 1 ? 's' : ''}` : 'Listo'}</span></button>`;
+O respóndenos SÍ para despacharlo, o NO si ya no lo quieres. ¡Gracias! 🙌`;
+const rkTone = r => /^Alerta/.test(r.h) ? 'al' : 'pc';
+function rkRowPick(r, i){
+  const n = r.cli.split(' ')[0], c = rkSel[i];
+  return `<li class="rd-row${c ? ' c' : ''}" data-i="${i}">
+    <div class="rd-top"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span></div><strong>${money(r.amt)}</strong></div>
+    <em class="rd-why ${rkTone(r)}"><i class="fi fi-rr-fingerprint" aria-hidden="true"></i>${r.h}</em>
+    <div class="rd-seg" role="radiogroup" aria-label="Qué hacer con el pedido de ${n}">
+      <button role="radio" data-v="1" aria-checked="${c}">Confirmar${rkSug(r) ? '<small>Sugerido</small>' : ''}</button>
+      <button role="radio" data-v="0" aria-checked="${!c}">Despachar${rkSug(r) ? '' : '<small>Sugerido</small>'}</button>
+    </div>
+    <p class="rd-cons">${c ? `Queda en Por confirmar: el proveedor no lo ve hasta que ${n} responda` : 'Pasa a Pendiente ahora y sale en el despacho de mañana'}</p></li>`;
 }
-function rkWa(id){
-  const r = RISK.find(x => x.id === id), o = { cli: r.cli, tel: (ORDERS.find(x => x.id === id) || {}).tel || '300 555 0100' };
-  waCompose({ o, title: 'Confirmar pedido', ctx: `${r.h}. Pídele que confirme antes de que salga y evitas pagar flete de ida y vuelta.`, msg: rkMsg(r),
-    back: () => { $('gsBody').innerHTML = rkDoneHtml(); bindRisk(); },
-    sent: () => { rkSt[id] = 'wait'; later(() => { rkSt[id] = 'ok'; if ($('rkOk') && $('gsSheet').classList.contains('on')) { $('gsBody').innerHTML = rkDoneHtml(); bindRisk(); } }, 2600); } });
+function rkRowTrack(r){
+  const st = rkSt[r.id], n = r.cli.split(' ')[0], top = `<div class="rd-top"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.cli} · ${r.city}</b><span>${r.prod}</span></div><strong>${money(r.amt)}</strong></div>`;
+  const line = {
+    link: `<p class="rt-st ok"><i class="fi fi-rr-check" aria-hidden="true"></i>Confirmó en el link · pasó a Pendiente<span class="rt-tag">Dropi lo registró</span></p>`,
+    chat: `<p class="rt-st ok"><i class="fi fi-rr-check" aria-hidden="true"></i>Confirmó por chat · pasó a Pendiente<span class="rt-tag me">Marcado por ti</span></p>`,
+    disp: `<p class="rt-st"><i class="fi fi-rr-truck-side" aria-hidden="true"></i>Pasó a Pendiente sin confirmar</p>`,
+    cancel: `<p class="rt-st no"><i class="fi fi-rr-cross-small" aria-hidden="true"></i>Cancelado · sin confirmación del cliente</p>`,
+  }[st];
+  if (line) return `<li class="rd-row rt">${top}${line}</li>`;
+  if (st === 'wait') return `<li class="rd-row rt">${top}
+    <p class="rt-st wait"><i class="fi fi-rr-time-quarter-past" aria-hidden="true"></i>${rkCut ? `Sin respuesta · el corte es a las 6 p. m.` : `Enviado · si confirma en el link, Dropi lo registra`}</p>
+    <div class="rt-act"><span>${rkCut ? '¿Qué hacemos?' : '¿Te respondió por chat?'}</span>
+      <button data-id="${r.id}" data-a="${rkCut ? 'disp' : 'chat'}">${rkCut ? 'Despachar igual' : 'Confirmó'}</button><button data-id="${r.id}" data-a="cancel">${rkCut ? 'Cancelar' : 'Canceló'}</button></div></li>`;
+  return `<li class="rd-row rt">${top}<p class="rt-st"><i class="fi fi-rr-paper-plane" aria-hidden="true"></i>Por enviar · queda en Por confirmar</p>
+    <button class="rq-go wide" data-id="${r.id}">${WA_IC}Enviar a ${n} por WhatsApp</button></li>`;
 }
-function openRisk(){
-  const sh = $('gsSheet'); sh.classList.remove('done');
-  $('gsBody').innerHTML = rkDone ? rkDoneHtml() : rkPickHtml(); bindRisk();
-  $('gsDim').classList.add('on'); sh.classList.add('on');
+function renderRisk(){
+  const B = $('rkBody'), F = $('rkFoot');
+  if (!rkDone) {
+    $('rkSub').textContent = 'Despacho de mañana · según Huella Digital';
+    B.innerHTML = `<p class="rk-lead">Decide pedido por pedido: confirmas con el cliente los que te generan duda y despachas el resto.</p>
+      <div class="rd-sum" aria-live="polite">
+        <div><span><i class="c"></i>Confirmar con el cliente</span><b id="rdC">${rkN()} · ${money(rkSum())}</b></div>
+        <div><span><i class="d"></i>Despachar así</span><b id="rdD">${RISK.length - rkN()} · ${money(rkDsp())}</b></div></div>
+      <ul class="rd-list" aria-label="Pedidos en riesgo">${RISK.map(rkRowPick).join('')}</ul>
+      <p class="rd-info">Si despachas y el cliente rechaza la entrega, pagas flete de ida y vuelta. Confirmar antes evita ese costo.</p>`;
+    F.innerHTML = `<button class="gs-go" id="rkGo"><span>${rkGoTxt()}</span></button><p class="gs-note" id="rkNote">${rkNote()}</p>`;
+  } else {
+    const L = RISK.filter((r, i) => rkSel[i] || rkSt[r.id]), sec = (t, list) => list.length ? `<p class="od-cap">${t} · ${list.length}</p><ul class="rd-list">${list.map(rkRowTrack).join('')}</ul>` : '';
+    const by = k => L.filter(r => (rkSt[r.id] || 'todo') === k), conf = by('link').concat(by('chat'));
+    $('rkSub').textContent = `${conf.length + by('disp').length} listos para mañana · ${by('wait').length} esperando`;
+    B.innerHTML = sec('Por enviar', by('todo')) + sec(rkCut ? 'Sin respuesta' : 'Esperando respuesta', by('wait')) + sec('Confirmados', conf) + sec('Despachados sin confirmar', by('disp')) + sec('Cancelados', by('cancel')) +
+      `<div class="db-card rk-how"><p>Cómo se entera Dropi</p>
+        <div><i>1</i><span>Si confirma en el link, el pedido pasa solo a Pendiente.</span></div>
+        <div><i>2</i><span>Si te responde por chat, márcalo aquí.</span></div>
+        <div><i>3</i><span>Antes del corte te aviso con un push los que sigan sin respuesta.</span></div></div>`;
+    F.innerHTML = `<button class="gs-go" id="rkOk"><span>Listo</span></button>`;
+  }
+  bindRisk();
 }
+function openRisk(){ renderRisk(); dbTab('rk'); $('rkScroll').scrollTop = 0; }
 function bindRisk(){
-  const B = $('gsBody');
-  B.querySelectorAll('.gs-x').forEach(b => b.onclick = closeGuide);
-  B.querySelectorAll('.rk-list button').forEach(b => b.onclick = () => {
-    const i = +b.dataset.i, s0 = rkSum(); rkSel[i] = !rkSel[i];
-    b.setAttribute('aria-checked', rkSel[i]); tweenMoney($('rkSum'), s0, rkSum());
-    const go = $('rkGo'); go.querySelector('span').textContent = rkGoTxt(); go.classList.toggle('off', !rkN());
+  const B = $('rkBody');
+  B.querySelectorAll('.rd-seg button').forEach(b => b.onclick = () => {
+    const li = b.closest('.rd-row'), i = +li.dataset.i, v = b.dataset.v === '1';
+    if (rkSel[i] === v) return;
+    rkSel[i] = v; li.outerHTML = rkRowPick(RISK[i], i); bindRisk();
+    $('rdC').textContent = `${rkN()} · ${money(rkSum())}`; $('rdD').textContent = `${RISK.length - rkN()} · ${money(rkDsp())}`;
+    $('rkGo').querySelector('span').textContent = rkGoTxt(); $('rkNote').textContent = rkNote();
+  });
+  B.querySelectorAll('.rq-go').forEach(b => b.onclick = () => rkWa(+b.dataset.id));
+  B.querySelectorAll('.rt-act button').forEach(b => b.onclick = () => {
+    const id = +b.dataset.id, a = b.dataset.a, n = RISK.find(r => r.id === id).cli.split(' ')[0];
+    rkSt[id] = a; renderRisk();
+    toast('dbToast', a === 'chat' ? `${n} confirmó · pasó a Pendiente` : a === 'disp' ? `Pedido de ${n} pasó a Pendiente` : `Pedido de ${n} cancelado · no pagas flete`);
   });
   if ($('rkGo')) $('rkGo').onclick = rkSend;
-  if ($('rkOk')) $('rkOk').onclick = closeGuide;
-  B.querySelectorAll('.rq-go').forEach(b => b.onclick = () => rkWa(+b.dataset.id));
+  if ($('rkOk')) $('rkOk').onclick = rkFinish;
 }
 function rkSend(){
-  const go = $('rkGo'); if (!rkN() || go.classList.contains('loading')) return;
-  go.classList.add('loading');
-  const rows = [...$('gsBody').querySelectorAll('.rk-list button')].filter((b, i) => rkSel[i]);
-  rows.forEach((b, k) => later(() => { b.classList.add('sent'); b.querySelector('.rk-why').innerHTML = '<i class="fi fi-rr-paper-plane"></i>Mensaje enviado'; }, 180 + k * 220));
-  later(() => {
-    rkDone = true; $('qkRiskN').hidden = true; $('qkRisk').classList.add('ok');
-    const sh = $('gsSheet'), B = $('gsBody'), h0 = sh.offsetHeight;
-    const out = B.animate([{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(6px)', transform: 'scale(.98)' }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
-    const swap = () => {
-      B.innerHTML = rkDoneHtml(); bindRisk(); sh.classList.add('done'); out.cancel();
-      if (rm.matches) return;
-      const h1 = sh.offsetHeight;
-      sh.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 460, easing: EASE_IOS });
-      [...B.children].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 80 + i * 70, easing: EASE_OUT, fill: 'backwards' }));
-    };
-    out.onfinish = swap; setTimeout(() => { if (!sh.classList.contains('done')) swap(); }, 260);
-  }, 420 + rows.length * 220);
+  RISK.forEach((r, i) => { if (!rkSel[i]) rkSt[r.id] = 'disp'; });
+  $('qkRiskN').hidden = true; $('qkRisk').classList.add('ok');
+  if (!rkN()) { dbTab('home'); return toast('dbToast', `${RISK.length} pedidos pasaron a Pendiente`); }
+  rkDone = true; renderRisk(); $('rkScroll').scrollTop = 0;
+  if (!rm.matches) $('rkBody').animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_OUT });
 }
+function rkSheet(){ const sh = $('gsSheet'); sh.classList.remove('done'); $('gsDim').classList.add('on'); sh.classList.add('on'); }
+function rkWa(id){
+  const r = RISK.find(x => x.id === id), o = { cli: r.cli, tel: (ORDERS.find(x => x.id === id) || {}).tel || '300 555 0100' };
+  rkSheet();
+  waCompose({ o, title: 'Confirmar pedido', ctx: `${r.h}. El mensaje lleva un link: si ${r.cli.split(' ')[0]} confirma ahí, Dropi lo registra solo.`, msg: rkMsg(r),
+    back: () => { closeGuide(); renderRisk(); },
+    peek: () => rkPeek(r),
+    sent: () => { rkSt[id] = 'wait';
+      if (id === RISK[0].id) later(() => { if (rkSt[id] !== 'wait') return; rkSt[id] = 'link'; if ($('rkView').classList.contains('on')) renderRisk(); toast('dbToast', `${r.cli.split(' ')[0]} confirmó en el link · pasó a Pendiente`); }, 2600); } });
+}
+/* Página pública que abre el cliente final desde el link (vista previa) */
+function rkPeek(r){
+  let el = $('cfPage');
+  if (!el) { el = document.createElement('div'); el.id = 'cfPage'; el.className = 'cf-page'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Página de confirmación del cliente'); dash.parentElement.appendChild(el); }
+  const o = ORDERS.find(x => x.id === r.id) || {};
+  el.innerHTML = `<div class="cf-url"><button class="cf-x" aria-label="Cerrar vista previa"><i class="fi fi-rr-cross-small"></i></button><span><i class="fi fi-rr-lock" aria-hidden="true"></i>${rkLink(r)}</span></div>
+    <div class="cf-in"><p class="cf-biz">${esc(biz().name || 'Tu tienda')}</p><h2>Hola ${r.cli.split(' ')[0]}, confirma tu pedido</h2>
+      <div class="cf-card"><img src="productos/${r.img}.jpg" alt=""><div><b>${r.prod}</b><span>Pedido #${r.id}</span></div></div>
+      <div class="cf-rows"><div><span>Pagas al recibir</span><b>${money(r.amt)}</b></div><div><span>Entrega en</span><b>${o.dir ? esc(o.dir) + ', ' : ''}${r.city}</b></div><div><span>Llega</span><b>En 2 a 3 días</b></div></div>
+      <button class="cf-yes">Sí, lo recibo</button><button class="cf-alt">Cambiar dirección</button><button class="cf-alt no">Ya no lo quiero</button>
+      <p class="cf-note">Vista previa · así lo ve tu cliente al tocar el link</p></div>`;
+  el.classList.add('on');
+  el.querySelector('.cf-x').onclick = () => el.classList.remove('on');
+  el.querySelector('.cf-yes').onclick = () => { el.querySelector('.cf-in').innerHTML = `<span class="jt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><h2 class="cf-thx">¡Gracias, ${r.cli.split(' ')[0]}!</h2><p class="cf-sub">Tu pedido queda confirmado y sale pronto. Ten listos ${money(r.amt)} al recibir.</p><p class="cf-note">Vista previa · en ese momento el pedido pasa a Pendiente en la app</p>`; };
+  el.querySelectorAll('.cf-alt').forEach(b => b.onclick = () => toast('dbToast', `${b.textContent}: el cliente lo hace en esta página y te avisamos`));
+  if (!rm.matches) el.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 420, easing: EASE_IOS });
+}
+/* Al salir con pedidos sin respuesta: push antes del corte */
+function rkFinish(){
+  dbTab('home');
+  const w = RISK.filter(r => rkSt[r.id] === 'wait');
+  if (!w.length || rkCut) return;
+  later(() => {
+    rkCut = true;
+    const names = w.map(r => r.cli.split(' ')[0]);
+    $('bnTitle').textContent = `${w.length} ${w.length === 1 ? 'pedido sin confirmar' : 'pedidos sin confirmar'}`;
+    $('bnBody').textContent = `${names.join(' y ')} no ${w.length === 1 ? 'ha' : 'han'} respondido. El corte es a las 6 p. m. ¿Lo despachas o lo cancelas?`;
+    const b = $('iosBanner'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); try { chime(); } catch(e) {}
+    b.classList.add('tap');
+    b.onclick = () => { b.classList.remove('on', 'tap'); b.onclick = null; openRisk(); };
+    later(() => b.classList.remove('on', 'tap'), 6000);
+  }, 2500);
+}
+$('rkBack').addEventListener('click', () => dbTab('home'));
 $('qkRisk').addEventListener('click', openRisk);
 $('qkTopup').addEventListener('click', () => dbTab('wal'));
 $('qkCat').addEventListener('click', () => dbTab('cat'));
@@ -5784,7 +5947,7 @@ function bindProps(){ dash.querySelectorAll('.db-prop').forEach(card => {
   card.querySelector('.pd').onclick = () => toast('dbToast', 'Detalle de la propuesta: pantalla por diseñar');
 }); syncProps(); }
 function resetDash(){
-  protectedSum = 0; rkSel = RISK.map(() => true); rkDone = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('opView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
+  protectedSum = 0; rkSel = RISK.map(rkSug); rkDone = false; rkSt = {}; rkCut = false; if ($('qkRiskN')) { $('qkRiskN').hidden = false; $('qkRisk').classList.remove('ok'); } if ($('ordView')) { $('ordView').classList.remove('on'); curTab = 'home'; $('walView').classList.remove('on'); $('opView').classList.remove('on'); $('rkView').classList.remove('on'); $('catView').classList.remove('on'); closeProduct(); closeOrder && closeOrder(); dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === 'home'; b.setAttribute('aria-selected', String(on)); const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257'); }); moveInd(); }
   dash.querySelectorAll('.db-prop').forEach(c => { c.classList.remove('done'); });
   syncProps();
 }
@@ -6210,7 +6373,7 @@ function jobStep(n){
   if (n === P.wal) return dbTab('wal');
   if (n === P.rkHome) { sc.scrollTop = 0; return pulse($('qkRisk')); }
   if (n === P.rkPick) return openRisk();
-  if (n === P.rkDone) { rkDone = true; $('qkRiskN').hidden = true; $('qkRisk').classList.add('ok'); return openRisk(); }
+  if (n === P.rkDone) { rkDone = true; rkSt = {}; RISK.forEach((r, i) => { if (rkSel[i]) rkSt[r.id] = 'wait'; else rkSt[r.id] = 'disp'; }); rkSt[RISK[0].id] = 'link'; $('qkRiskN').hidden = true; $('qkRisk').classList.add('ok'); return openRisk(); }
   if (n === P.novList) return dbTab('nov');
   if (n === P.novDet) { dbTab('nov'); return openOrder(48302); }
   if (n >= P.ordDesp && n <= P.gsDone) {
@@ -6293,7 +6456,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v64';
+const APP_V = 'v66';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
