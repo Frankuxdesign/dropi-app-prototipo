@@ -6357,7 +6357,7 @@ const flagUrl = c => `https://hatscripts.github.io/circle-flags/flags/${c}.svg`;
 function bav(b, size){
   const el = document.createElement('span'); el.className = 'bav ' + size;
   el.innerHTML = `<span class="ring" style="background:linear-gradient(135deg, ${b.color}, color-mix(in oklab, ${b.color} 38%, #fff))"><span class="disc"></span></span><img class="flag" alt="" src="${flagUrl(b.country)}">`;
-  el.querySelector('.disc').innerHTML = '<img class="bav-ph" src="perfil/robot.jpg" alt="">';   // foto de perfil del negocio
+  el.querySelector('.disc').innerHTML = '<img class="bav-ph" src="perfil/logo-3d.jpg" alt="">';   // foto de perfil del negocio
   return el;
 }
 const bsPop = $('bsPop'), bsT = $('bsTrigger'), bsQ = $('bsQ');
@@ -6826,7 +6826,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v99';
+const APP_V = 'v100';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
