@@ -4365,6 +4365,209 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 .ol-s.conf .ol-h i{background:#FF6102}
 #odList:not(.f-all) .ol-s:not(.res) .ol-h{display:none}
 #odList:not(.f-all) .ol-s:not(.res) .oc-stack{padding-top:4px}
+/* v172 · barra de estados: ícono a la izquierda del nombre, en una sola fila (más baja y escaneable) */
+#ordView .od-chips button{flex-direction:row;align-items:center;gap:6px;min-width:0;padding:0 12px;height:48px;font-size:13px;line-height:18px}
+#ordView .od-chips button .fi{height:18px;font-size:17px}
+#ordView .od-chips button::after{left:12px;right:12px}
+/* v173 · sin encabezados de grupo ("● Por confirmar 6") en ninguna pestaña: el estado ya lo dicen la barra y la pill de cada tarjeta */
+#odList .ol-h{display:none}
+#odList .ol-s + .ol-s{margin-top:10px}
+/* v176 · Calculadora de ventas: mobile first y minimalista */
+.sv-hero{display:flex;flex-direction:column;gap:2px}
+.sv-lb{font-size:13px;color:#69738C}
+.sv-g{font-size:36px;line-height:42px;font-weight:800;letter-spacing:-.02em;color:#078560;font-variant-numeric:tabular-nums;transition:color 150ms ease}
+.sv.loss .sv-g{color:#AD4B4C}
+.sv.low .sv-g,.sv.nocover .sv-g{color:#85632A}
+.sv-u{font-size:13px;color:#69738C;font-variant-numeric:tabular-nums}
+.sv-bar{display:flex;gap:2px;height:6px;margin-top:16px;border-radius:3px;overflow:hidden}
+.sv-bar i{flex:1 1 0;min-width:2px;transition:flex-grow 200ms cubic-bezier(.23,1,.32,1)}
+.sv-bar .pr,.sv-leg .pr i{background:#858EA6}.sv-bar .en,.sv-leg .en i{background:#50A5F1}.sv-bar .ad,.sv-leg .ad i{background:#FF8033}.sv-bar .dv,.sv-leg .dv i{background:#F1B44C}.sv-bar .ok,.sv-leg .ok i{background:#0ABB87}
+.sv.loss .sv-bar .ok,.sv.loss .sv-leg .ok i{background:#F46A6B}
+.sv-msg{margin:12px 0 0;font-size:13px;line-height:18px;color:#475066}
+.sv-msg b{font-weight:600;color:#078560}
+.sv.low .sv-msg b,.sv.nocover .sv-msg b{color:#85632A}
+.sv.loss .sv-msg b{color:#AD4B4C}
+.sv-dt{border-bottom:1px solid #EFF2F9}
+.sv-dt summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:600;color:#475066;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sv-dt summary::-webkit-details-marker{display:none}
+.sv-dt summary::after{content:'';width:6px;height:6px;border-right:1.5px solid #858EA6;border-bottom:1.5px solid #858EA6;transform:translateY(-2px) rotate(45deg);transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+.sv-dt[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.sv-dt summary:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:4px}
+.sv-leg{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.sv-leg li{display:flex;align-items:center;gap:8px;font-size:13px;color:#475066}
+.sv-leg li i{flex:none;width:8px;height:8px;border-radius:2px}
+.sv-leg li b{margin-left:auto;font-weight:600;color:#1F2433;font-variant-numeric:tabular-nums}
+.sv-leg li.ok b{color:#078560;font-weight:700}
+.sv.loss .sv-leg li.ok b{color:#AD4B4C}
+.sv-f{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:20px;font-size:14px;color:#32394D}
+.sv-f b{font-size:15px;font-weight:700;color:#1F2433;font-variant-numeric:tabular-nums}
+.sv-r{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.sv-r::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#FF6102 var(--f,50%),#E9EEF5 var(--f,50%))}
+.sv-r.sv-z::-webkit-slider-runnable-track{background:var(--z)}
+.sv-r::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(31,36,51,.25),0 0 0 .5px rgba(31,36,51,.12);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.sv-r:active::-webkit-slider-thumb{transform:scale(1.1)}
+.sv-r::-moz-range-track{height:4px;border-radius:2px;background:var(--z,#E9EEF5)}
+.sv-r::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(31,36,51,.25)}
+.sv-r:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:4px}
+.sv-n{margin:0;min-height:17px;font-size:12px;line-height:17px;color:#858EA6}
+.sv-lk{all:unset;cursor:pointer;display:inline-block;padding:6px 0;margin:-6px 0;font-weight:600;color:#CC4F01;-webkit-tap-highlight-color:transparent}
+.sv-lk:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:4px}
+.sv-sel{position:relative;align-items:center;min-height:52px;margin-top:16px;border-top:1px solid #EFF2F9}
+.sv-sel select{-webkit-appearance:none;appearance:none;min-width:0;height:44px;padding:0 22px 0 0;border:0;background:transparent;font:inherit;font-size:16px;font-weight:700;color:#1F2433;text-align:right;text-align-last:right;cursor:pointer}
+.sv-sel select:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:4px}
+.sv-sel .fi{position:absolute;right:0;top:50%;display:flex;font-size:18px;color:#858EA6;transform:translateY(-50%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.sv-bar i,.sv-dt summary::after,.sv-r::-webkit-slider-thumb{transition:none}}
+/* v179 · Menos color: la ganancia es lo único con color semántico; el naranja solo marca lo que se toca */
+.sv-bar .pr,.sv-leg .pr i{background:#32394D}.sv-bar .en,.sv-leg .en i{background:#69738C}.sv-bar .ad,.sv-leg .ad i{background:#A3ABBF}.sv-bar .dv,.sv-leg .dv i{background:#C3C9D9}.sv-bar .ok,.sv-leg .ok i{background:#0ABB87}
+.sv-msg b{color:#1F2433!important}
+.sv-wrap{position:relative}
+.sv-r.sv-z::-webkit-slider-runnable-track{background:linear-gradient(90deg,#FF6102 var(--f,50%),#E9EEF5 var(--f,50%))}
+.sv-r.sv-z::-moz-range-track{background:linear-gradient(90deg,#FF6102 var(--f,50%),#E9EEF5 var(--f,50%))}
+.sv-mk{position:absolute;top:50%;left:calc(14px + (100% - 28px) * var(--m,50) / 100);width:2px;height:12px;margin:-6px 0 0 -1px;border-radius:1px;background:#1F2433;pointer-events:none;z-index:0}
+.sv-wrap .sv-r{position:relative;z-index:1}
+/* ¿Es un producto ganador? */
+.pw-v{display:flex;align-items:baseline;gap:8px;margin:0}
+.pw-v b{font-size:20px;font-weight:700;letter-spacing:-.01em;color:#1F2433}
+.pw-v span{font-size:13px;color:#69738C}
+.pw-chart{margin-top:16px}
+.pw-k{display:flex;align-items:baseline;gap:6px}
+.pw-k b{font-size:15px;font-weight:700;color:#1F2433;font-variant-numeric:tabular-nums}
+.pw-k span{font-size:13px;color:#69738C}
+.pw-k em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:#475066;font-variant-numeric:tabular-nums}
+.pd-bars{display:block;width:100%;height:56px;margin-top:10px}
+.pd-bars rect{fill:#E1E5EE}
+.pd-bars rect.t{fill:#FF6102}
+.pw-ax{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#858EA6}
+.pw-sig{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #EFF2F9}
+.pw-sig li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EFF2F9}
+.pw-sig li>.fi{flex:none;display:flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:1px;border-radius:50%;font-size:11px;background:#1F2433;color:#fff}
+.pw-sig li.warn>.fi{background:transparent;box-shadow:inset 0 0 0 1.5px #A3ABBF;color:#69738C}
+.pw-sig li>div{flex:1;min-width:0}
+.pw-sig p{display:flex;align-items:baseline;gap:8px;margin:0}
+.pw-sig p b{font-size:14px;font-weight:600;color:#1F2433}
+.pw-sig p span{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:#32394D;font-variant-numeric:tabular-nums}
+.pw-sig li.warn p b{color:#475066}
+.pw-sig small{display:block;margin-top:2px;font-size:12px;line-height:17px;color:#69738C}
+.pw-src{margin:12px 0 0;font-size:11px;line-height:15px;color:#858EA6}
+/* v180 · PDP minimalista: una idea por bloque, sin íconos decorativos ni datos repetidos */
+.pg-th,.pg-dots{display:none!important}
+.pd-facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:14px 16px 18px;background:#fff;border-top:1px solid #EFF2F9}
+.pd-facts li{display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:1px solid #EFF2F9}
+.pd-facts li:first-child{padding-left:0;border-left:0}
+.pd-facts b{font-size:15px;font-weight:700;color:#1F2433;font-variant-numeric:tabular-nums}
+.pd-facts span{font-size:12px;color:#69738C}
+.pd-feat2{margin:0 0 14px;padding:0 0 0 18px;display:grid;gap:6px;font-size:14px;line-height:20px;color:#32394D}
+.pd-feat2 li::marker{color:#A3ABBF}
+.pd-det .pd-desc{margin-top:14px}
+.pd-kit .k.t{background:#F4F5F9!important}
+.pd-kit .k.t .fi{color:#475066!important}
+.pd-prov .pd-pv{margin:0}
+.pd-det .pd-spec tr{background:none!important}
+.pd-det .pd-spec th,.pd-det .pd-spec td{background:none!important;padding:10px 0;border-bottom:1px solid #EFF2F9;font-size:13px;vertical-align:top}
+.pd-det .pd-spec th{width:40%;font-weight:500;color:#69738C;text-align:left}
+.pd-det .pd-spec td{color:#1F2433}
+/* v182 · PDP según cómo decide el dropshipper: ¿cuánto gano? → ¿se vende? → ¿me lo entregan? → detalles */
+.pg-track{aspect-ratio:4/3}
+.pd-sum{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;margin-top:16px;padding:14px 0;border-top:1px solid #EFF2F9;border-bottom:1px solid #EFF2F9;transition:transform 160ms cubic-bezier(.23,1,.32,1);-webkit-tap-highlight-color:transparent}
+.pd-sum:active{transform:scale(.98)}
+.pd-sum:focus-visible{outline:2px solid #FF6102;outline-offset:4px;border-radius:8px}
+.pd-sum>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pd-sum>span+span{padding-left:12px;border-left:1px solid #EFF2F9}
+.pd-sum small{font-size:12px;color:#69738C}
+.pd-sum b{font-size:17px;font-weight:700;letter-spacing:-.01em;color:#1F2433;font-variant-numeric:tabular-nums}
+.pd-sum .g b{font-size:20px;color:#078560}
+.pd-sum .g.loss b{color:#AD4B4C}
+.pd-verd{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:6px;font-size:14px;color:#475066;transition:transform 160ms cubic-bezier(.23,1,.32,1);-webkit-tap-highlight-color:transparent}
+.pd-verd:active{transform:scale(.98)}
+.pd-verd:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:8px}
+.pd-verd>.fi:first-child{display:flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;font-size:11px;background:#1F2433;color:#fff}
+.pd-verd.warn>.fi:first-child{background:transparent;box-shadow:inset 0 0 0 1.5px #A3ABBF;color:#69738C}
+.pd-verd b{font-weight:600;color:#1F2433}
+.pd-verd .ch{margin-left:auto;display:flex;font-size:18px;color:#A3ABBF}
+.pd-top .pd-facts{padding:4px 0 0;border:0}
+.pw-sig li{display:block;padding:0}
+.pw-sig details summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pw-sig details summary::-webkit-details-marker{display:none}
+.pw-sig details summary:focus-visible{outline:2px solid #FF6102;outline-offset:-2px;border-radius:6px}
+.pw-sig summary>.fi:first-child{flex:none;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:11px;background:#1F2433;color:#fff}
+.pw-sig li.warn summary>.fi:first-child{background:transparent;box-shadow:inset 0 0 0 1.5px #A3ABBF;color:#69738C}
+.pw-sig summary b{font-size:14px;font-weight:600;color:#1F2433}
+.pw-sig li.warn summary b{color:#475066}
+.pw-sig summary span{margin-left:auto;font-size:13px;font-weight:600;color:#32394D;font-variant-numeric:tabular-nums}
+.pw-sig summary .ch{display:flex;font-size:16px;color:#A3ABBF;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+.pw-sig details[open] .ch{transform:rotate(180deg)}
+.pw-sig small{display:block;margin:-4px 0 0;padding:0 28px 12px 32px;font-size:12px;line-height:17px;color:#69738C}
+.pd-trend .pw-v{display:none}
+@media (prefers-reduced-motion:reduce){.pw-sig summary .ch,.pd-sum,.pd-verd{transition:none}}
+/* v183 · Sin calificaciones: las ventas son la prueba social que usa el dropshipper */
+.pd-sold{display:flex;align-items:baseline;gap:6px;margin:8px 0 0}
+.pd-sold b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#1F2433;font-variant-numeric:tabular-nums}
+.pd-sold span{font-size:14px;color:#475066}
+/* v188 · Encabezado de la PDP: un bloque, dos niveles. El dinero manda; la logística acompaña */
+.pd-sold{margin-top:4px}
+.pd-sum{margin-top:14px;padding:12px 0 0;border-bottom:0;align-items:end}
+.pd-sum>span+span{padding-left:12px}
+.pd-sum b{font-size:17px;line-height:22px}
+.pd-sum .g b{font-size:17px;line-height:22px;font-weight:800}
+.pd-top .pd-facts{grid-template-columns:repeat(3,1fr);margin:12px 0 0;padding:10px 0 0;border-top:1px solid #EFF2F9;background:none}
+.pd-top .pd-facts li{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 4px;padding-left:12px;border-left:0}
+.pd-top .pd-facts li:first-child{padding-left:0}
+.pd-top .pd-facts b{font-size:13px;font-weight:600;color:#32394D}
+.pd-top .pd-facts span{font-size:12px;color:#858EA6}
+.pd-top .pd-facts{display:flex;justify-content:space-between;gap:8px}
+.pd-top .pd-facts li{padding-left:0;white-space:nowrap}
+/* v189 · Vendidos por debajo del nombre: apoya, no compite */
+.pd-sold{gap:4px;margin-top:4px}
+.pd-sold b{font-size:15px;font-weight:700;letter-spacing:0}
+.pd-sold span{font-size:14px;color:#69738C}
+/* v190 · Aire entre la galería y el nombre */
+.pd-top{padding-top:16px}
+/* v191 · Escala tipográfica única de la PDP (iOS): 24 cifra clave · 20 título · 17 sección y valores · 15 · 14 cuerpo · 13 secundario · 12 leyenda · 11 nota.
+   Tres pesos: 400 texto, 600 énfasis, 700 títulos y cifras. Sin 500 ni 800. */
+#cdBody .sv-g{font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+#cdBody .sv-hero{gap:0}
+#cdBody .sv-u{margin-top:2px}
+#cdBody .pd-top h2{font-weight:700}
+#cdBody .pd-sum .g b{font-weight:700}
+#cdBody .pw-v{align-items:center}
+#cdBody .pw-v b{font-size:15px;font-weight:600}
+#cdBody .pd-rel b{font-size:14px;font-weight:600}
+#cdBody .pd-det .pd-spec th{font-weight:400}
+#cdBody .sv-f b,#cdBody .pw-k b,#cdBody .pd-sold b{font-weight:600}
+#cdBody .sv-sel select{font-size:16px;font-weight:600}
+/* v192 · Galería: cuadrada (las fotos del proveedor son 1:1) y con controles para pasar de foto */
+#cdBody .pg-track{aspect-ratio:1/1}
+#cdBody .pg-dots{display:flex!important;bottom:12px}
+#cdBody .pg-dots i.on{background:#1F2433;transform:none;width:16px;border-radius:3px;transition:width 200ms cubic-bezier(.23,1,.32,1),background-color 200ms ease}
+.pg-ar{all:unset;box-sizing:border-box;position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.92);color:#1F2433;font-size:20px;box-shadow:0 1px 4px rgba(31,36,51,.18);cursor:pointer;transition:opacity 160ms ease,transform 160ms cubic-bezier(.23,1,.32,1);-webkit-tap-highlight-color:transparent}
+.pg-ar .fi{display:flex}
+.pg-ar.pv{left:10px}.pg-ar.nx{right:10px}
+.pg-ar:active{transform:scale(.94)}
+.pg-ar:disabled{opacity:0;pointer-events:none}
+.pg-ar:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pg-ar,#cdBody .pg-dots i.on{transition:none}}
+#cdBody .pg-dots{left:50%;right:auto;transform:translateX(-50%);align-items:center;padding:5px 7px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 1px 3px rgba(31,36,51,.12)}
+#cdBody .pg-dots i{background:rgba(31,36,51,.25)}
+/* v193 · Subtítulo del producto: proveedor fijo y texto que rota */
+.pd-by{display:flex;align-items:center;gap:6px;min-width:0;margin:4px 0 0;font-size:14px;line-height:20px;color:#69738C}
+.pd-by .nm{flex:none;font-weight:600;color:#32394D}
+.pd-by img{flex:none;width:14px;height:14px;object-fit:contain}
+.pd-by .rot{position:relative;flex:1;min-width:0;height:20px;overflow:hidden}
+.pd-by .rot::before{content:'·';position:absolute;left:0;top:0;color:#A3ABBF}
+.pd-by .rot span{position:absolute;left:10px;right:0;top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(8px);filter:blur(2px);transition:opacity 300ms cubic-bezier(.23,1,.32,1),transform 300ms cubic-bezier(.23,1,.32,1),filter 300ms cubic-bezier(.23,1,.32,1)}
+.pd-by .rot span.on{opacity:1;transform:none;filter:none}
+.pd-by .rot span.out{opacity:0;transform:translateY(-8px);filter:blur(2px);transition-duration:200ms}
+#cdBody .pd-sold{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.pd-by .rot span{transition:opacity 200ms ease;transform:none;filter:none}}
+/* v194 · Proveedor arriba, calificación que rota debajo; insignias más grandes */
+.pd-by{flex-wrap:wrap;row-gap:0}
+.pd-by img{width:18px;height:18px}
+.pd-by .rot{flex:0 0 100%}
+.pd-by .rot::before{content:none}
+.pd-by .rot span{left:0}
+.pd-pv b img{width:18px;height:18px}
+/* v195 · "Proveedor:" como etiqueta del subtítulo; sin la línea de vendidos */
+.pd-by .lb{flex:none;margin-right:-2px;color:#69738C}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5018,7 +5221,7 @@ const STEPS = [
   ['Torre Logística', 'Cambia la transportadora antes de que se genere la guía'],
   ['Guía generada por el proveedor', 'Envíala al cliente por WhatsApp'],
   ['Catálogo', 'Productos con costo y ganancia'],
-  ['Ficha del producto', 'Fotos, video, ganancia y reseñas'],
+  ['Ficha del producto', 'Fotos, video y ganancia'],
   ['Calcular ganancia', 'Cuánto ganas según tu precio'],
   ['Saldo en el Inicio', 'Lo primero que ves al entrar'],
   ['Novedades en el Inicio', 'El acceso rápido muestra 2 por resolver'],
@@ -5088,7 +5291,7 @@ const JOBS = {
     biz: ['Subir la North Star: ganancia promedio real del usuario', 'Devoluciones bajo 20 % en lo que se escala', 'Retención: con la 1.ª orden entregada sigue el 60 %, frente al 20 %'],
     kpi: [['up', 'Ganancia promedio real por usuario', 'North Star'], ['dn', 'Tasa de devolución de los productos escalados', 'Meta Dropi: 20 %'], ['up', '% de sellers que revisan Tu operación cada semana', 'Uso recurrente']],
     tp: [['Inicio · Tu operación'], ['Catálogo'], ['Wallet']],
-    steps: [12, 14, 27, 28, 16], ov: { 14: ['Qué se devuelve', 'Productos y ciudades con más devoluciones'], 27: ['Revisar el producto', 'Ficha con ventas y reseñas'], 28: ['Calcular la ganancia', 'Precio menos costo, flete y devolución'], 16: ['Ganancia y por recaudar', 'La Wallet con lo que quedó'] } },
+    steps: [12, 14, 27, 28, 16], ov: { 14: ['Qué se devuelve', 'Productos y ciudades con más devoluciones'], 27: ['Revisar el producto', 'Ficha con ventas y ganancia'], 28: ['Calcular la ganancia', 'Precio menos costo, flete y devolución'], 16: ['Ganancia y por recaudar', 'La Wallet con lo que quedó'] } },
 };
 const JOB_ALIAS = { empezar: 'ingresar', avisos: 'atender', riesgo: 'atender', negocios: 'atender', novedades: 'novedad', despachar: 'pedidos', operacion: 'ganancia', productos: 'ganancia', plata: 'ganancia' };
 const APP = document.documentElement.classList.contains('app');
@@ -6799,7 +7002,7 @@ function azCard(p){
     <span class="az-img"><img src="productos/${p.id}.jpg" alt="" loading="lazy">${badge}
       <button class="az-add" data-add="${p.id}" aria-label="Agregar a mi tienda"><i class="fi fi-rr-plus" aria-hidden="true"></i></button></span>
     <p class="nm">${p.n}</p>
-    <p class="az-rate"><span class="az-st" aria-label="${p.rate} de 5" style="--r:${p.rate / 5 * 100}%"></span><span>${p.sold}</span></p>
+    <p class="az-rate"><b>${p.sold}</b><span>vendidos</span></p>
     <p class="az-pr"><sup>$</sup><b>${pe}</b><sup>.${pm.join('.')}</sup><span>costo</span></p>
     <p class="az-sug">Ganas <em>${cop(ctNet(p, p.sug))}</em> por venta</p>
     <p class="az-ship">${low ? `<span class="az-low">Solo quedan ${p.stock}</span>` : `Llega en <b>${d} ${d === 1 ? 'día' : 'días'}</b> · ${p.city}`}</p>
@@ -6855,7 +7058,6 @@ function dpCard(p){
                    : `<p class="am-more">+${v[1].length} opciones de ${v[0].toLowerCase()}</p>`) : ''}
       <h3 class="am-nm">${p.n}</h3>
       ${pd.f ? `<p class="am-sub">${pd.f[0][1]}</p>` : ''}
-      <p class="am-rt"><b>${p.rate}</b><span class="pd-stars" style="--r:${p.rate / 5 * 100}%"></span><span>(${p.sold})</span></p>
       <p class="am-soc">${month.toLocaleString('es-CO')}+ vendidos el mes pasado</p>
       ${p.hot ? '<span class="am-deal">Tendencia esta semana</span>' : ''}
       <p class="am-pr"><sup>COP</sup><b>${ent}</b><sup>.${dec.join('.')}</sup><span>costo</span></p>
@@ -6923,6 +7125,73 @@ function renderCatalog(){
   window._mlIO = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('play', en.isIntersecting)), { root: $('ctScroll'), threshold: .6 });
   $('ctGrid').querySelectorAll('.ml-img.vid').forEach(el => _mlIO.observe(el));
 }
+
+/* v174 · Calculadora de ventas en la PDP (prototipo de Insighters con las recomendaciones de ROAX).
+   Todo se cuenta por venta entregada: entregan 75 de 100; el envío y los anuncios de los que no llegan los cubren los que sí,
+   más un colchón de devoluciones del 5 % del envío. Recomendado = precio más bajo terminado en 900 que deja ganancia ≥ 15.000,
+   utilidad ≥ 20 % y ganancia ≥ pauta */
+const SV_R = .75, SV_CUSH = .05, SV_MIN = 15000, SV_UT = .2, SV_ENV0 = 14500;
+const SV_CITIES = [['Medellín', 7000], ['Manizales', 10000], ['Pereira', 10500], ['Bogotá', 11000], ['Cali', 11500], ['Bucaramanga', 12500], ['Barranquilla', 14500], ['Cartagena', 15000], ['Santa Marta', 16000], ['Cúcuta', 18500]];
+const sv900 = x => Math.max(900, Math.ceil((x - 900) / 1000) * 1000 + 900), svNear900 = x => Math.round((x - 900) / 1000) * 1000 + 900;
+let SV = null;
+function svM(price, pct = SV.pct, env = SV.env){
+  const ship = env / SV_R * (1 + SV_CUSH), ads = price * pct, gan = Math.round(price - SV.p.cost - ship - ads);
+  return { ship, ads, gan, util: gan / price, bar: [SV.p.cost, env, ads * SV_R, ship - env + ads * (1 - SV_R)] };
+}
+function svRec(pct = SV.pct, env = SV.env){ const C = SV.p.cost + env / SV_R * (1 + SV_CUSH);
+  return sv900(Math.max((SV_MIN + C) / (1 - pct), C / (1 - pct - SV_UT), pct < .5 ? C / (1 - 2 * pct) : Infinity)); }
+function svInit(p){
+  SV = { p, pct: .2, env: SV_ENV0, city: null }; SV.price = svRec();
+  const el = $('cdCalc'); if (!el) return;
+  el.innerHTML = `<h3>¿Cuánto ganas?</h3>
+    <div class="sv-hero"><span class="sv-lb">Ganas por venta entregada</span><b class="sv-g" id="svG"></b><span class="sv-u" id="svU"></span></div>
+    <div class="sv-bar" id="svBar" role="img" aria-label="Reparto del precio">${['pr', 'en', 'ad', 'dv', 'ok'].map(k => `<i class="${k}"></i>`).join('')}</div>
+    <p class="sv-msg" id="svMsg" role="status" aria-live="polite"></p>
+    <details class="sv-dt"><summary>Ver desglose</summary><ul class="sv-leg" id="svLeg"></ul></details>
+    <div class="sv-f"><label for="svPrice">Precio de venta</label><b id="svPv"></b></div>
+    <div class="sv-wrap"><span class="sv-mk" aria-hidden="true"></span><input type="range" class="sv-r sv-z" id="svPrice" step="100"></div>
+    <p class="sv-n" id="svPn"></p>
+    <div class="sv-f"><label for="svPct">Anuncios</label><b id="svAv"></b></div>
+    <input type="range" class="sv-r" id="svPct" min="0" max="30" step="1">
+    <p class="sv-n" id="svAn"></p>
+    <label class="sv-f sv-sel"><span>Envío</span><select id="svEnv" aria-label="Ciudad de envío"><option value="">Aproximado · ${cop(SV_ENV0)}</option>${SV_CITIES.map(([c, v], i) => `<option value="${i}">${c} · ${cop(v)}</option>`).join('')}</select><i class="fi fi-rr-angle-small-down" aria-hidden="true"></i></label>`;
+  $('svPrice').oninput = e => { SV.price = Math.round(+e.target.value / 100) * 100; svDraw(); };
+  $('svPct').oninput = e => { SV.pct = +e.target.value / 100; SV.price = svRec(); svDraw(); };
+  $('svEnv').onchange = e => { const c = SV_CITIES[e.target.value]; SV.city = c ? c[0] : null; SV.env = c ? c[1] : SV_ENV0; SV.price = svRec(); svDraw(); };
+  el.onclick = e => { const b = e.target.closest('[data-sv]'); if (!b) return;
+    if (b.dataset.sv === 'pct') SV.pct = .2; SV.price = svRec(); svDraw(); };
+  svDraw();
+}
+function svDraw(){
+  const el = $('cdCalc'); if (!el || !SV || !$('svG')) return;
+  const { p, pct, env, price } = SV, m = svM(price), rec = svRec(), C = p.cost + m.ship;
+  const st = m.gan < 0 ? 'loss' : m.gan < m.ads ? 'nocover' : (m.gan < SV_MIN || m.util < SV_UT) ? 'low' : 'ok';
+  const coverAt = Math.ceil(C / (1 - 2 * pct) / 100) * 100, evenAt = sv900(C / (1 - pct)), minOrder = Math.round(p.sug * .8);
+  const msg = st === 'loss' ? ['Pierdes en cada venta.', `Empiezas a ganar desde ${cop(evenAt)}.`]
+    : price < minOrder ? ['La orden no acepta este precio.', `El mínimo es ${cop(minOrder)}, el 80 % del sugerido.`]
+    : st === 'nocover' ? ['Tu ganancia no cubre la pauta.', `Desde ${cop(coverAt)} sí la cubre.`]
+    : st === 'low' ? ['Ganas poco.', `Desde ${cop(rec)} ganas al menos ${cop(SV_MIN)} y un 20 %.`]
+    : ['Buena ganancia.', 'Cubres la pauta y ganas más del 20 %.'];
+  const parts = [['Producto', m.bar[0], 'pr'], [SV.city ? 'Envío a ' + SV.city : 'Envío', m.bar[1], 'en'], ['Anuncios', m.bar[2], 'ad'], ['Devoluciones', m.bar[3], 'dv'], [m.gan < 0 ? 'Pierdes' : 'Te queda', Math.abs(m.gan), 'ok']];
+  const lo = Math.floor(p.cost / 100) * 100, hi = Math.round(Math.max(rec * 1.6, p.sug * 1.4) / 100) * 100, pos = x => Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100));
+  el.className = 'pd-sec sv ' + st;
+  el.querySelector('.sv-lb').textContent = m.gan < 0 ? 'Pierdes por venta entregada' : 'Ganas por venta entregada';
+  $('svG').textContent = cop(Math.abs(m.gan));
+  if ($('pdSumG')) { $('pdSumP').textContent = cop(price); $('pdSumG').textContent = cop(Math.abs(m.gan)); $('pdSumL').textContent = m.gan < 0 ? 'Pierdes' : 'Ganas'; $('pdSumG').parentElement.classList.toggle('loss', m.gan < 0); }
+  $('svU').textContent = `${Math.round(m.util * 100)} % de utilidad`;
+  $('svBar').querySelectorAll('i').forEach((b, i) => b.style.flexGrow = Math.max(parts[i][1], 1));
+  $('svMsg').innerHTML = `<b>${msg[0]}</b> ${msg[1]}`;
+  $('svLeg').innerHTML = parts.map(([n, v, k]) => `<li class="${k}"><i></i><span>${n}</span><b>${k === 'ok' && m.gan < 0 ? '−' : ''}${cop(Math.round(v))}</b></li>`).join('');
+  const pr = $('svPrice'); pr.min = lo; pr.max = hi; if (+pr.value !== price) pr.value = price;
+  pr.style.setProperty('--f', `${pos(price)}%`); pr.parentElement.style.setProperty('--m', pos(rec));
+  pr.setAttribute('aria-valuetext', cop(price));
+  $('svPv').textContent = cop(price);
+  $('svPn').innerHTML = price === rec ? `Recomendado por Dropi · sugerido del proveedor ${cop(p.sug)}` : `<button type="button" class="sv-lk" data-sv="rec">Usar el recomendado, ${cop(rec)}</button>`;
+  const ad = $('svPct'); if (+ad.value !== Math.round(pct * 100)) ad.value = Math.round(pct * 100);
+  ad.style.setProperty('--f', `${pct / .3 * 100}%`); ad.setAttribute('aria-valuetext', `${Math.round(pct * 100)} %`);
+  $('svAv').textContent = `${Math.round(pct * 100)} % · ${cop(Math.round(m.ads))}`;
+  $('svAn').innerHTML = pct === .2 ? 'Recomendado: 20 % del precio.' : `<button type="button" class="sv-lk" data-sv="pct">Volver al 20 %</button>`;
+}
 function cdCalc(price){
   const p = ctCur, flete = CT_FLETE, dev = ctDev(p), gan = ctNet(p, price);
   $('cdPrice').textContent = cop(price); $('cdGain').textContent = cop(gan);
@@ -6967,77 +7236,107 @@ function pdGallery(p){
     <div class="pg-track" id="pgTrack">${sl.join('')}</div>
     <span class="pg-n" id="pgN">1/${sl.length}</span><span class="pg-pop" aria-hidden="true">${HEART}</span>
     <div class="pg-tools"><button class="pg-b" id="pgFav" aria-pressed="${dpFav.has(p.id)}" aria-label="Favorito">${HEART}</button><button class="pg-b" id="pgShare" aria-label="Compartir"><i class="fi fi-rr-share"></i></button></div>
+    <button type="button" class="pg-ar pv" id="pgPrev" aria-label="Foto anterior" disabled><i class="fi fi-rr-angle-small-left" aria-hidden="true"></i></button>
+    <button type="button" class="pg-ar nx" id="pgNext" aria-label="Foto siguiente"><i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
     <div class="pg-dots" aria-hidden="true">${sl.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
   </div>
   <div class="pg-th" role="tablist" aria-label="Elegir foto">${sl.map((_, i) => `<button role="tab" aria-selected="${!i}" data-i="${i}" class="${['', 'zoom', 'info', 'life', 'dim', 'vid'][i]}"><img src="${img}" alt="">${i === 5 ? '<i class="fi fi-rr-play"></i>' : ''}</button>`).join('')}</div>`;
 }
 function pdStars(r){ return `<span class="pd-stars" style="--r:${r / 5 * 100}%" aria-label="${r} de 5"></span>`; }
+/* v179 · ¿Es un producto ganador? Criterios tipo Dropkiller para COD:
+   ventas totales sumando todos los proveedores entre 100 y 2.000 (validado y aún fresco), 6 proveedores o menos,
+   pocos anunciantes en el país (y a dónde apunta la pauta) y un proveedor que repone stock. */
+function pdHash(s){ let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+function pdWin(p){
+  const h = pdHash(p.id), r = k => ((h >>> k) % 1000) / 1000, own = pdSold(p);
+  const prov = 1 + (h % 8), total = Math.round(own * (1 + (prov - 1) * .35));
+  const m30 = Math.max(12, Math.round(total * (.1 + r(3) * .2))), trend = Math.round(-12 + r(5) * 70);
+  const ads = 2 + (h >>> 7) % 19, land = Math.round(ads * (.1 + r(9) * .5)), wa = ads - land;
+  const stock = 120 + (h >>> 11) % 900, restock = (h >>> 13) % 4, lastR = 2 + (h >>> 15) % 20, age = 20 + (h >>> 17) % 280;
+  const days = Array.from({ length: 30 }, (_, i) => Math.max(0, m30 / 30 * (1 + trend / 100 * (i / 29 - .5)) * (.65 + ((pdHash(p.id + i) % 70) / 100))));
+  const sig = [
+    total < 100 ? ['warn', 'Aún sin validar', `${total.toLocaleString('es-CO')} ventas`, 'Menos de 100 ventas: nadie ha probado que funcione.']
+      : total <= 2000 ? ['ok', 'Demanda validada', `${total.toLocaleString('es-CO')} ventas`, `Suma de ${prov} ${prov === 1 ? 'proveedor' : 'proveedores'}. Entre 100 y 2.000: probado y aún fresco.`]
+      : ['warn', 'Ya es masivo', `${total.toLocaleString('es-CO')} ventas`, `Suma de ${prov} ${prov === 1 ? 'proveedor' : 'proveedores'}. Más de 2.000: muchos ya lo venden.`],
+    prov <= 6 ? ['ok', 'Pocos proveedores', `${prov}`, 'Con 6 o menos, pocos lo ven en el catálogo.'] : ['warn', 'Muchos proveedores', `${prov}`, 'Aparece a todos en el catálogo: más competencia.'],
+    ads <= 8 ? ['ok', 'Pauta con espacio', `${ads} anunciantes`, `En Colombia: ${wa} a WhatsApp y ${land} a página de venta.`]
+      : land <= 2 ? ['ok', 'Libre en página de venta', `${ads} anunciantes`, `${wa} pautan a WhatsApp y solo ${land} a página de venta.`]
+      : ['warn', 'Pauta llena', `${ads} anunciantes`, `En Colombia: ${wa} a WhatsApp y ${land} a página de venta.`],
+    restock ? ['ok', 'El proveedor repone', `${stock.toLocaleString('es-CO')} u.`, `${restock} ${restock === 1 ? 'reposición' : 'reposiciones'}, la última hace ${lastR} días.`] : ['warn', 'Nunca ha repuesto', `${stock.toLocaleString('es-CO')} u.`, 'Si se agota, tus anuncios se quedan sin producto.'],
+  ];
+  const n = sig.filter(x => x[0] === 'ok').length;
+  return { total, prov, m30, trend, days, age, sig, n, verdict: n === 4 ? 'Producto ganador' : n === 3 ? 'Prometedor' : 'Con riesgo' };
+}
+function pdBars(days){
+  const max = Math.max(...days), w = 300, h = 56, bw = w / days.length;
+  return `<svg class="pd-bars" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${days.map((v, i) => { const bh = Math.max(2, v / max * h); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5"${i === days.length - 1 ? ' class="t"' : ''}/>`; }).join('')}</svg>`;
+}
 function pdSpark(){
   const pts = [8, 9, 8, 11, 10, 13, 12, 15, 14, 17, 19, 18, 22, 24], max = 24, w = 120, h = 34;
   const d = pts.map((v, i) => `${i ? 'L' : 'M'}${(i / (pts.length - 1) * w).toFixed(1)} ${(h - v / max * h).toFixed(1)}`).join(' ');
   return `<svg class="pd-spark" viewBox="0 0 ${w} ${h + 2}" aria-hidden="true"><path d="${d} L${w} ${h + 2} L0 ${h + 2}Z" class="a"/><path d="${d}" class="l"/></svg>`;
 }
+/* v193 · Subtítulo: proveedor fijo + calificación de los últimos 30 días rotando (despachos, cumplimiento, postventa) */
+const PD_ROT = ['Envía rápido y sin demoras', 'Pocos rechazos y cancelaciones', 'Pocos reclamos, atiende rápido'];
+let pdRotT = 0;
+function pdRot(){
+  clearInterval(pdRotT); const box = $('cdBody').querySelector('.pd-by .rot'); if (!box || rm.matches) return;
+  const it = [...box.children]; let i = 0;
+  pdRotT = setInterval(() => { if (!box.isConnected) return clearInterval(pdRotT);
+    const a = it[i]; i = (i + 1) % it.length; a.classList.remove('on'); a.classList.add('out');
+    setTimeout(() => a.classList.remove('out'), 320); it[i].classList.add('on'); }, 3200);
+}
 function openProduct(id){
   const p = ctCur = PRODUCTS.find(x => x.id === id), d = PD[p.id] || { f: [], s: [] };
-  const ins = DP_INS[p.id], days = DAYS[p.city] || 2, revN = pdRevN(p), sellers = 8 + (pdSold(p) % 23 | 0);
+  const ins = DP_INS[p.id], days = DAYS[p.city] || 2, revN = pdRevN(p), sellers = 8 + (pdSold(p) % 23 | 0), w = pdWin(p);
   const rel = PRODUCTS.filter(x => x.id !== p.id && !x.demo && (x.cat === p.cat || x.hot)).slice(0, 6);
   const bars = [[5, 72], [4, 18], [3, 6], [2, 2], [1, 2]];
   $('cdNavT').textContent = p.n;
   $('cdBody').innerHTML = `${pdGallery(p)}
     <section class="pd-top">
-      <div class="pd-bdg">${p.tag && p.tag[0] === 'hot' ? '<span class="hot"><i class="fi fi-rr-fire-flame-curved"></i>Más vendido</span>' : p.tag && p.tag[0] === 'new' ? '<span class="new">Nuevo</span>' : ''}${ins ? `<span class="ins"><img src="insignias/${ins}.png" alt="">${DP_INS_L[ins]}</span>` : ''}</div>
       <h2>${p.n}</h2>
-      <a class="pd-rate" href="#pdRev">${pdStars(p.rate)}<b>${p.rate}</b><span>(${revN.toLocaleString('es-CO')} opiniones) · ${p.sold} vendidos</span></a>
-      <div class="pd-price"><div><span>Costo proveedor</span><b>${cop(p.cost)}</b></div><div class="sug"><span>Precio sugerido</span><b>${cop(p.sug)}</b></div></div>
-      <p class="pd-gain"><i class="fi fi-rr-arrow-trend-up"></i><span>Ganas hasta <b>${cop(ctNet(p, p.sug))}</b> por venta, ya con flete y devoluciones</span></p>
+      <p class="pd-by"><span class="lb">Proveedor:</span><span class="nm">${p.prov}</span>${ins ? `<img src="insignias/${ins}.png" alt="${DP_INS_L[ins]}">` : ''}<span class="rot" aria-label="${PD_ROT.join('. ')}">${PD_ROT.map((t, i) => `<span class="${i ? '' : 'on'}" aria-hidden="true">${t}</span>`).join('')}</span></p>
+      <button type="button" class="pd-sum" data-go="cdCalc" aria-label="Ver el cálculo de tu ganancia">
+        <span><small>Te cuesta</small><b>${cop(p.cost)}</b></span>
+        <span><small>Lo vendes a</small><b id="pdSumP">${cop(p.sug)}</b></span>
+        <span class="g"><small id="pdSumL">Ganas</small><b id="pdSumG">—</b></span>
+      </button>
+      <ul class="pd-facts">
+        <li><span>Llega en</span><b>${days === 1 ? '1 día' : `1 a ${days + 1} días`}</b></li>
+        <li><b>${p.eff} %</b><span>entregadas</span></li>
+        <li><b>${p.stock.toLocaleString('es-CO')}</b><span>${p.stock < 100 ? 'últimas' : 'en stock'}</span></li>
+      </ul>
       ${d.v ? `<div class="pd-var"><p>${d.v[0]}: <b id="pdVarN">${d.v[1][0]}</b></p><div role="radiogroup" aria-label="${d.v[0]}">${d.v[1].map((o, i) => `<button role="radio" aria-checked="${!i}" data-v="${o}">${o}</button>`).join('')}</div></div>` : ''}
     </section>
-    <ul class="pd-log">
-      <li><i class="fi fi-rr-truck-side"></i><div><b class="ok">Llega en ${days === 1 ? '1 día' : `1 a ${days + 1} días`}</b><span>Despacho en 24 h desde ${p.city}</span></div></li>
-      <li><i class="fi fi-rr-shield-check"></i><div><b>${p.eff} % de entregas efectivas</b><span>${p.eff >= 92 ? 'Por encima del promedio' : 'Promedio de la categoría'} · pago contra entrega</span></div></li>
-      <li><i class="fi fi-rr-box-open"></i><div><b class="${p.stock < 100 ? 'warn' : ''}">${p.stock < 100 ? `¡Últimas ${p.stock} unidades!` : `${p.stock.toLocaleString('es-CO')} unidades disponibles`}</b><span>Stock sincronizado con el proveedor</span></div></li>
-    </ul>
-    <section class="pd-sec"${d.f.length ? '' : ' hidden'}><h3>Lo que tienes que saber</h3><ul class="pd-feat">${d.f.map(([ic, t]) => `<li><i class="fi fi-rr-${ic}"></i>${t}</li>`).join('')}</ul>
-      <p class="pd-box"><i class="fi fi-rr-box-open"></i><span><b>En la caja:</b> ${d.box || 'Producto y manual'}</span></p></section>
-    <section class="pd-sec pd-trend"><h3>Por qué se vende</h3>
-      <div class="pd-tr"><div><b>${p.sold}</b><span>ventas en Dropi</span></div><div><b class="up">+38 %</b><span>últimos 30 días</span></div><div><b>${sellers}</b><span>vendedores en tu ciudad</span></div></div>
-      ${pdSpark()}<p class="pd-note">${sellers < 15 ? 'Poca competencia: buen momento para lanzarlo.' : 'Competencia media: diferénciate con tus fotos y precio.'}</p></section>
-    <section class="pd-sec"><h3>Lo que ganas por venta</h3>
-      <div class="cd-gain"><b id="cdGain"></b><span>vendiendo a <span id="cdPrice"></span></span></div>
-      <div class="cd-sl"><label for="cdRange">Tu precio de venta <b>Mínimo ${cop(p.sug)}</b></label><input type="range" id="cdRange" min="${p.sug}" max="${Math.round(p.sug * 1.4 / 1000) * 1000}" step="1000" value="${p.sug}"></div>
-      <ul class="cd-rows" id="cdRows"></ul></section>
-    <section class="pd-sec"><h3>Kit para vender</h3><p class="pd-sub">Listo para tus anuncios y tu tienda</p>
+    <section class="pd-sec pd-trend" id="pdWinS"><h3>¿Se vende?</h3>
+      <p class="pw-v"><b>${w.verdict}</b><span>${w.n} de 4 señales a favor</span></p>
+      <div class="pw-chart"><div class="pw-k"><b>${w.m30.toLocaleString('es-CO')}</b><span>ventas en 30 días</span><em class="${w.trend < 0 ? 'dn' : ''}">${w.trend < 0 ? '−' : '+'}${Math.abs(w.trend)} %</em></div>
+</div>
+      <ul class="pw-sig">${w.sig.map(([k, t, v, d]) => `<li class="${k}"><details><summary><i class="fi fi-rr-${k === 'ok' ? 'check' : 'exclamation'}" aria-label="${k === 'ok' ? 'A favor' : 'En contra'}"></i><b>${t}</b><span>${v}</span><i class="fi fi-rr-angle-small-down ch" aria-hidden="true"></i></summary><small>${d}</small></details></li>`).join('')}</ul>
+      <p class="pw-src">${w.age < 90 ? `Nuevo en Dropi: lleva ${w.age} días. ` : ''}Ventas de Dropi y anuncios de Meta y TikTok, actualizados hoy.</p></section>
+    <section class="pd-sec sv" id="cdCalc" aria-label="Calculadora: cuánto ganas"></section>
+    <section class="pd-sec"><h3>Kit para vender</h3>
       <div class="pd-kit"><button data-t="Descargar 8 fotos"><span class="k"><img src="productos/${p.id}.jpg" alt=""><em>8</em></span><b>Fotos HD</b><span>Sin marca de agua</span></button>
         <button data-t="Descargar 2 videos"><span class="k v"><img src="productos/${p.id}.jpg" alt=""><i class="fi fi-rr-play"></i></span><b>2 videos</b><span>Formato vertical</span></button>
         <button data-t="Descripción copiada"><span class="k t"><i class="fi fi-rr-copy-alt"></i></span><b>Descripción</b><span>Copiar texto</span></button></div></section>
-    <section class="pd-sec"><h3>Características</h3><table class="pd-spec"><tbody>${d.s.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></section>
-    <section class="pd-sec"><h3>Descripción</h3><div class="pd-desc" id="pdDesc"><p>${p.n} de ${p.prov}, uno de los productos ${p.hot ? 'más vendidos' : 'con mejor calificación'} de ${(CATS.find(c => c[0] === p.cat) || [, ''])[1].toLowerCase()} en Dropi. ${d.f.map(x => x[1]).join('. ')}.</p>
+    <section class="pd-sec pd-det"><h3>Detalles</h3>
+      ${d.f.length ? `<ul class="pd-feat2">${d.f.map(([, t]) => `<li>${t}</li>`).join('')}</ul>` : ''}
+      <table class="pd-spec"><tbody>${[...d.s, ['En la caja', d.box || 'Producto y manual']].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
+      <div class="pd-desc" id="pdDesc"><p>${p.n} de ${p.prov}, uno de los productos ${p.hot ? 'más vendidos' : 'con mejor calificación'} de ${(CATS.find(c => c[0] === p.cat) || [, ''])[1].toLowerCase()} en Dropi. ${d.f.map(x => x[1]).join('. ')}.</p>
       <p>Tú lo publicas en tu tienda o redes con tu precio; cuando vendes, el proveedor lo despacha con tu marca en la guía y la transportadora cobra contra entrega. El recaudo llega a tu wallet cuando el cliente recibe.</p>
       <p>Incluye: ${d.box || 'producto y manual'}.</p></div>
       <button class="pd-more" id="pdMore">Ver descripción completa<i class="fi fi-rr-angle-small-down"></i></button></section>
-    <section class="pd-sec pd-prov"><div class="pd-pv"><span class="av">${p.prov[0]}</span><div><b>${p.prov}${ins ? `<img src="insignias/${ins}.png" alt="${DP_INS_L[ins]}">` : ''}</b><span>Proveedor ${ins ? DP_INS_L[ins].toLowerCase() : ''} · ${p.city}</span></div><button data-t="Productos de ${p.prov}">Ver tienda</button></div>
-      <div class="pd-pvk"><div><b>4,8</b><span>calificación</span></div><div><b>98 %</b><span>despacha a tiempo</span></div><div><b>+${(pdSold(p) * 6 / 1000).toFixed(0)} mil</b><span>ventas</span></div></div>
-      <div class="cd-wh"><i class="fi fi-rr-warehouse-alt" aria-hidden="true"></i><span class="tx"><b>Bodega ${p.city}</b><span>Llega en 1–2 días a ciudades principales</span></span><b>${Math.round(p.stock * .7).toLocaleString('es-CO')} u.</b></div>
-      <div class="cd-wh"><i class="fi fi-rr-warehouse-alt" aria-hidden="true"></i><span class="tx"><b>Bodega ${p.city === 'Bogotá' ? 'Medellín' : 'Bogotá'}</b><span>Llega en 1–3 días</span></span><b>${(p.stock - Math.round(p.stock * .7)).toLocaleString('es-CO')} u.</b></div></section>
-    <section class="pd-sec" id="pdRev"><h3>Opiniones de vendedores</h3>
-      <div class="pd-rv"><div class="big"><b>${p.rate}</b>${pdStars(p.rate)}<span>${revN.toLocaleString('es-CO')} opiniones</span></div>
-        <ul>${bars.map(([n, v]) => `<li><span>${n}</span><i style="--w:${v}%"></i></li>`).join('')}</ul></div>
-      ${PD_REV.slice(0, 2).map(([n, c, r, t]) => `<article class="pd-op">${pdStars(r)}<p>${t}</p><span>${n} · ${c} · vendedora Dropi</span></article>`).join('')}
-      <button class="pd-more" data-t="Todas las opiniones">Ver todas las opiniones<i class="fi fi-rr-angle-small-right"></i></button></section>
-    <section class="pd-sec"><h3>Preguntas frecuentes</h3>
-      ${[['¿El paquete sale con mi marca?', 'Sí. La guía lleva el nombre de tu tienda y el proveedor no incluye publicidad suya.'],
-         ['¿Qué pasa si el cliente no lo recibe?', `El producto vuelve a la bodega del proveedor y solo pagas el flete de devolución. Este producto tiene ${100 - p.eff} % de devoluciones.`],
-         ['¿Puedo vender a un precio diferente?', `Puedes vender por encima de ${cop(p.sug)}, nunca por debajo: el precio sugerido es el piso. Si el cliente lleva 2 o más unidades, el mínimo baja hasta 20 %.`]]
-        .map(([q, a]) => `<details class="pd-faq"><summary>${q}<i class="fi fi-rr-angle-small-down"></i></summary><p>${a}</p></details>`).join('')}</section>
+    <section class="pd-sec pd-prov"><div class="pd-pv"><span class="av">${p.prov[0]}</span><div><b>${p.prov}${ins ? `<img src="insignias/${ins}.png" alt="${DP_INS_L[ins]}">` : ''}</b><span>Proveedor ${ins ? DP_INS_L[ins].toLowerCase() : ''} · ${p.city}</span></div><button data-t="Productos de ${p.prov}">Ver tienda</button></div></section>
     <section class="pd-sec pd-relw"><h3>Otros productos que venden bien</h3>
-      <div class="pd-rel">${rel.map(x => `<button data-id="${x.id}"><span class="i"><img src="productos/${x.id}.jpg" alt=""></span><span class="n">${x.n}</span><b>${cop(x.cost)}</b><em>Ganas ${cop(ctNet(x, x.sug))}</em></button>`).join('')}</div></section>`;
-  cdCalc(p.sug);
+      <div class="pd-rel">${rel.map(x => `<button data-id="${x.id}"><span class="i"><img src="productos/${x.id}.jpg" alt=""></span><span class="n">${x.n}</span><b>${cop(x.cost)}</b></button>`).join('')}</div></section>`;
+  svInit(p); pdRot();
   const B = $('cdBody');
-  $('cdRange').oninput = e => cdCalc(+e.target.value);
   // galería: contador, puntos y miniaturas siguen el deslizamiento
   const tr = $('pgTrack'), dots = B.querySelectorAll('.pg-dots i'), ths = B.querySelectorAll('.pg-th button');
   const setI = i => { tr.querySelectorAll('.pg-s').forEach((s, k) => s.classList.toggle('on', k === i)); $('pgN').textContent = `${i + 1}/${dots.length}`; dots.forEach((d, k) => d.classList.toggle('on', k === i)); ths.forEach((t, k) => t.setAttribute('aria-selected', k === i)); };
-  tr.onscroll = () => setI(Math.round(tr.scrollLeft / tr.clientWidth));
+  const go = d => { const i = Math.max(0, Math.min(dots.length - 1, Math.round(tr.scrollLeft / tr.clientWidth) + d)); tr.scrollTo({ left: i * tr.clientWidth, behavior: rm.matches ? 'auto' : 'smooth' }); };
+  $('pgPrev').onclick = () => go(-1); $('pgNext').onclick = () => go(1);
+  tr.onscroll = () => { const i = Math.round(tr.scrollLeft / tr.clientWidth); setI(i); $('pgPrev').disabled = i === 0; $('pgNext').disabled = i === dots.length - 1; };
   ths.forEach(t => t.onclick = () => tr.scrollTo({ left: +t.dataset.i * tr.clientWidth, behavior: rm.matches ? 'auto' : 'smooth' }));
   $('pgFav').onclick = e => likeToggle(p.id, e.currentTarget);
   let lt = 0; tr.onclick = () => { const t = performance.now(); if (t - lt < 300) { likeToggle(p.id, $('pgFav'), true); likePop(B.querySelector('.pg')); lt = 0; } else lt = t; };
@@ -7050,11 +7349,11 @@ function openProduct(id){
     toast('dbToast', `${b.dataset.t}: pantalla por diseñar`);
   });
   B.querySelectorAll('.pd-rel button').forEach(b => b.onclick = () => openProduct(b.dataset.id));
-  B.querySelector('.pd-rate').onclick = e => { e.preventDefault(); B.scrollTo({ top: $('pdRev').offsetTop - 100, behavior: rm.matches ? 'auto' : 'smooth' }); };
+  B.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const t = $(b.dataset.go); if (t) B.scrollTo({ top: t.offsetTop - 8, behavior: rm.matches ? 'auto' : 'smooth' }); });
   B.scrollTop = 0;
   $('catView').classList.add('under'); $('catDet').classList.add('on');
 }
-function closeProduct(){ $('catDet').classList.remove('on'); $('catView').classList.remove('under');
+function closeProduct(){ clearInterval(pdRotT); $('catDet').classList.remove('on'); $('catView').classList.remove('under');
   if ($('catDet').classList.contains('zoom')) later(() => { $('ctGrid').classList.remove('leaving', 'pressing'); $('ctGrid').querySelectorAll('.press').forEach(x => x.classList.remove('press')); }, 120),
     later(() => $('catDet').classList.remove('zoom'), 420);
 }
@@ -7956,7 +8255,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v171';
+const APP_V = 'v195';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
