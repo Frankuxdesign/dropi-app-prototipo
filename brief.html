@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief · DropiAPP</title>
+<link rel="icon" type="image/png" href="app/icon-192.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
+<style>
+/* Brief · v2: íconos outline de Flaticon en naranja, una franja de datos, la hoja de ruta como línea de tiempo y una sola entrada al cargar */
+:root{--ink:#1D1D1F;--ink2:#424245;--mute:#6E6E73;--line:rgba(0,0,0,.08);--bg:#F5F5F7;--card:#fff;--or:#FF6102;--or-t:#CC4F01;--or-bg:#FFF1E8;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.fi{display:inline-flex;line-height:1;color:var(--or)}
+.wrap{max-width:1120px;margin:0 auto;padding:64px 24px 120px;display:grid;grid-template-columns:184px minmax(0,1fr);gap:64px}
+main{min-width:0;max-width:820px}
+
+/* índice: el activo se marca con una barra naranja */
+.toc{position:sticky;top:88px;align-self:start;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.toc a{display:flex;align-items:center;gap:8px;margin-left:-1px;padding:7px 0 7px 14px;font-size:13px;color:var(--mute);text-decoration:none;border-left:2px solid transparent;transition:color 150ms ease,border-color 150ms ease}
+.toc a .fi{font-size:13px;color:inherit;opacity:.7}
+.toc a.on{color:var(--ink);font-weight:600;border-left-color:var(--or)}
+.toc a.on .fi{color:var(--or);opacity:1}
+@media (hover:hover) and (pointer:fine){.toc a:hover{color:var(--ink)}}
+.toc a:focus-visible{outline:2px solid var(--or);outline-offset:2px;border-radius:4px}
+
+/* encabezado */
+.hd .k{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:var(--or-bg);color:#A84101;font-size:12px;font-weight:600}
+.hd .k i{width:6px;height:6px;border-radius:50%;background:var(--or)}
+.hd h1{margin:16px 0 8px;font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-.035em}
+.hd>p{margin:0;max-width:34ch;font-size:20px;line-height:1.4;color:var(--ink2);text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.meta .fi{font-size:15px}
+.meta em{font-style:normal;color:var(--mute)}
+
+/* secciones */
+section.s{margin-top:72px}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+.sh .fi{font-size:22px}
+.sh h2{margin:0;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.025em}
+h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+h3 .fi{font-size:16px}
+p{margin:0 0 12px;color:var(--ink2)}
+.lead{max-width:62ch;font-size:17px;line-height:1.55;color:var(--ink2)}
+.lead b{color:var(--ink);font-weight:600}
+.card{background:var(--card);border-radius:20px;padding:24px 26px;box-shadow:0 0 0 1px var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* listas con punto naranja; ítems con ícono donde el ícono dice algo */
+ul.dot{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ul.dot li{position:relative;padding-left:16px;color:var(--ink2);line-height:1.55;text-wrap:pretty}
+ul.dot li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--or)}
+ul.dot b{color:var(--ink);font-weight:600}
+.il{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column}
+.il li{display:grid;grid-template-columns:28px 1fr;gap:0 10px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink2);line-height:1.55}
+.il li:first-child{border-top:0;padding-top:0}
+.il li:last-child{padding-bottom:0}
+.il .fi{font-size:18px;margin-top:3px}
+.il b{display:block;color:var(--ink);font-weight:600}
+
+/* franja de datos */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--line);margin-bottom:16px}
+.facts div{padding:22px 24px}
+.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.035em;color:var(--or-t);font-variant-numeric:tabular-nums}
+.facts span{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--mute)}
+.issues{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.issues div{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.issues .fi{font-size:16px;margin-top:3px}
+.issues b{display:block;color:var(--ink);font-weight:600}
+.cap{margin:0 0 14px;font-size:13px;font-weight:600;color:var(--mute)}
+.issues .cap{grid-column:1/-1;margin:0}
+
+/* hoja de ruta (secuencia real): ahora → luego → largo plazo */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px}
+.steps div{position:relative;padding-right:20px}
+.steps div::before{content:"";position:absolute;left:42px;right:6px;top:17px;height:1px;background:var(--line)}
+.steps div:first-child::before{background:var(--or)}
+.steps div:last-child::before{display:none}
+.steps .ic{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--or)}
+.steps .ic .fi{font-size:15px}
+.steps small{display:block;margin-top:12px;font-size:12px;font-weight:600;color:var(--or-t)}
+.steps b{display:block;margin-top:2px;font-size:15px;font-weight:600}
+.steps p{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+
+/* target */
+.tg{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.tg .ring{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--or-bg)}
+.tg .fi{font-size:18px}
+.tg p{margin:0;max-width:62ch}
+
+/* ideas a comunicar */
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:4px}
+.ideas div{background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:0 0 0 1px var(--line)}
+.ideas .fi{font-size:20px}
+.ideas b{display:block;margin-top:12px;font-size:15px;color:var(--ink)}
+.ideas span{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:var(--mute)}
+.sub{margin-top:32px}
+
+/* moods */
+.moods{background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.mood{display:grid;grid-template-columns:170px 1fr 1fr;gap:20px;align-items:start;padding:18px 24px;border-top:1px solid var(--line)}
+.mood:first-child{border-top:0}
+.mood.h{padding-top:14px;padding-bottom:12px;background:#FAFAFC;font-size:12px;font-weight:600;color:var(--mute)}
+.mood .who{display:flex;align-items:center;gap:10px;font-weight:600}
+.mood .who .fi{font-size:22px}
+.mood q{color:var(--ink2);quotes:"“" "”"}
+.mood .to{color:var(--ink2)}
+.mood .to b{color:var(--ink);font-weight:600}
+.note{margin:14px 0 0;max-width:72ch;font-size:13px;line-height:1.55;color:var(--mute)}
+.note b{color:var(--ink2)}
+
+/* impactos: línea de tiempo por versión */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:1px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:18px;padding-bottom:16px}
+.tl li:last-child{padding-bottom:0}
+.tl .ic{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;margin-top:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--or)}
+.tl .ic .fi{font-size:15px}
+.tl li.next .ic{box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.16)}
+.tl li.next .ic .fi{color:var(--mute)}
+.tl .card{padding:18px 22px}
+.tl .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.tl .top b{font-size:16px;font-weight:600}
+.tl .top small{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{display:inline-flex;align-items:center;min-height:28px;padding:4px 11px;border-radius:14px;background:var(--bg);font-size:13px;line-height:1.4;color:var(--ink2)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--or);text-decoration:none;border-radius:6px;transition:color 150ms ease,transform 160ms var(--ease)}
+.links a .fi{font-size:12px;color:inherit}
+@media (hover:hover) and (pointer:fine){.links a:hover{color:var(--or-t)}}
+.links a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.links a:active{transform:scale(.97)}
+.links em{font-style:normal;font-size:13px;color:var(--mute)}
+
+/* estado de las páginas */
+.pages{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.pages div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-top:1px solid var(--line);font-size:14px}
+.pages div:nth-child(-n+2){border-top:0}
+.pages div:nth-child(even){border-left:1px solid var(--line)}
+.pages span:first-child{display:flex;align-items:center;gap:10px}
+.pages span:first-child .fi{font-size:16px}
+.st{flex:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:12px;font-size:12px;font-weight:600}
+.st i{width:6px;height:6px;border-radius:50%}
+.st.wip{background:#FEF6E7;color:#8A6216}.st.wip i{background:#F1B44C}
+.st.todo{background:#FCEBEB;color:#AD4B4C}.st.todo i{background:#DE6061}
+.st.done{background:#E7F8F3;color:#078560}.st.done i{background:#0ABB87}
+.st.hold{background:#EEEEF0;color:#1D1D1F}.st.hold i{background:#1D1D1F}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* una sola entrada al cargar; el resto no se mueve */
+@media (prefers-reduced-motion:no-preference){
+  .hd>*{animation:up 600ms var(--ease) both}
+  .hd>*:nth-child(2){animation-delay:50ms}.hd>*:nth-child(3){animation-delay:100ms}.hd>*:nth-child(4){animation-delay:150ms}
+  .toc{animation:fade 500ms ease 200ms both}
+}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+
+@media (max-width:960px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:36px 16px 80px}.toc{display:none}main{max-width:none}
+  .hd h1{font-size:36px}.hd>p{font-size:18px}
+  .two,.issues,.pages{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}.facts div+div{border-left:0;border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr;gap:18px}.steps div::before{display:none}
+  .mood{grid-template-columns:1fr;gap:6px}.mood.h{display:none}
+  .pages div:nth-child(2){border-top:1px solid var(--line)}.pages div:nth-child(even){border-left:0}
+  .card{padding:20px}
+  section.s{margin-top:56px}
+}
+
+/* solo los títulos de sección llevan ícono */
+.il li{grid-template-columns:1fr}
+.issues div{grid-template-columns:1fr}
+.steps .ic,.tl .ic{width:14px;height:14px;box-shadow:none;background:var(--or)}
+.steps div::before{left:22px;top:6px}
+.steps small{margin-top:10px}
+.tl::before{left:6px;top:24px;bottom:24px}
+.tl li{grid-template-columns:14px minmax(0,1fr)}
+.tl .ic{margin-top:22px;box-shadow:0 0 0 4px var(--bg)}
+.tl li.next .ic{background:rgba(0,0,0,.18);box-shadow:0 0 0 4px var(--bg)}
+.tg{display:block}
+.ideas b{margin-top:0}
+.toc a{padding-left:14px}
+.meta span{gap:0}
+.meta em{margin-left:4px}
+.tl::before{background:rgba(0,0,0,.12)}
+/* voz y tono para UX writing */
+.vz{margin-top:32px}
+.vz .cap{font-weight:400;margin-top:-6px}
+.vz-g{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.vz-g div{padding:20px 24px;font-size:14px;line-height:1.55;color:var(--ink2)}
+.vz-g div:nth-child(even){border-left:1px solid var(--line)}
+.vz-g div:nth-child(n+3){border-top:1px solid var(--line)}
+.vz-g b{display:block;margin-bottom:4px;font-size:15px;color:var(--ink);font-weight:600}
+.vt{background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.vt-r{display:grid;grid-template-columns:190px 1fr 1fr;gap:20px;align-items:start;padding:16px 24px;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.vt-r:first-child{border-top:0}
+.vt-r.h{padding-top:14px;padding-bottom:12px;background:#FAFAFC;font-size:12px;font-weight:600;color:var(--mute)}
+.vt .m b{display:block;color:var(--ink);font-weight:600}
+.vt .m small{font-size:13px;color:var(--or-t);font-weight:500}
+.vt .ok{color:var(--ink)}
+.vt .no{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.vz.card ul.dot li+li{margin-top:8px}
+@media (max-width:720px){.vz-g{grid-template-columns:1fr}.vz-g div:nth-child(even){border-left:0}.vz-g div+div{border-top:1px solid var(--line)}
+.vt-r{grid-template-columns:1fr;gap:6px}.vt-r.h{display:none}}
+</style>
+</head>
+<body>
+<script src="tabs.js"></script>
+<div class="wrap">
+  <nav class="toc" aria-label="Secciones del brief">
+    <a href="#contexto">Contexto</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#que">Qué vamos a hacer</a>
+    <a href="#target">Target</a>
+    <a href="#contar">Qué queremos contar</a>
+    <a href="#pains">Pain points</a>
+    <a href="#moods">Moods, voz y tono</a>
+    <a href="#impactos">Impactos</a>
+    <a href="#estado">Estado</a>
+  </nav>
+
+  <main>
+    <header class="hd">
+      <span class="k"><i aria-hidden="true"></i>En progreso</span>
+      <h1>Brief Dropi APP</h1>
+      <p>De catálogo a asistente de la operación del dropshipper.</p>
+      <div class="meta">
+        <span>Todos los países de Dropi</span>
+        <span>iOS y Android</span>
+        <span>Investigación y desarrollo: Frank Velandia</span>
+      </div>
+    </header>
+
+    <section class="s" id="contexto">
+      <div class="sh"><i class="fi fi-rr-search-alt" aria-hidden="true"></i><h2>Contexto / Problema</h2></div>
+      <div class="facts">
+        <div><b>48 %</b><span>de lo instalado en Android está fuera de Colombia (34.993 de 73.042)</span></div>
+        <div><b>3 %</b><span>de los instalados abre la app a diario</span></div>
+        <div><b>59 %</b><span>pidió gestionar pedidos, novedades o devoluciones (4.877 de 8.281)</span></div>
+      </div>
+      <div class="card">
+        <p class="lead">Los datos de las tiendas, la encuesta de Userpilot (n = 8.823), las reseñas y tres llamadas muestran que la app no acompaña el trabajo diario del dropshipper.</p>
+        <ul class="il">
+          <li><span><b>Acceso</b>El 40 % de los activos diarios está fuera de Colombia y quien tiene cuenta en otro país no puede entrar; las reseñas lo reportan.</span></li>
+          <li><span><b>Uso</b>Fuera de Colombia un usuario activo usa la app 1,2 min, frente a 3,6 min en Colombia.</span></li>
+          <li><span><b>Propuesta de valor</b>La app es un catálogo limitado: el 56 % no la conoce o no la usa, y quien la probó vuelve al navegador del celular.</span></li>
+        </ul>
+        <div class="issues">
+          <p class="cap">Problemas de diseño de la versión actual</p>
+          <div><span><b>Seguimiento de pedidos</b>No está al día y no permite actuar sobre un pedido.</span></div>
+          <div><span><b>Novedades</b>No se resuelven desde el celular antes del 3.er intento.</span></div>
+          <div><span><b>Inicio</b>No dice qué requiere atención hoy; todo pesa igual.</span></div>
+          <div><span><b>Ganancia</b>No aparece en el recorrido; solo se ven ventas.</span></div>
+          <div><span><b>Multinegocio</b>No hay cómo cambiar entre negocios o países.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s" id="objetivos">
+      <div class="sh"><i class="fi fi-rr-bullseye-arrow" aria-hidden="true"></i><h2>Objetivos</h2></div>
+      <div class="two">
+        <div class="card"><h3>Negocio</h3>
+          <ul class="dot">
+            <li>Multiplicar por 10 los usuarios activos de la app (hoy 2.203 al día en Android).</li>
+            <li>Triplicar el tiempo de uso fuera de Colombia, de 1,2 a 3,6 min por usuario activo.</li>
+            <li>Aumentar los pedidos entregados de quienes operan desde la app al mes de uso.</li>
+            <li>Activar la base instalada fuera de Colombia, que hoy llega con costo de adquisición cero.</li>
+            <li>Convertir la app en el canal diario de operación y reducir la dependencia de la web en el celular.</li>
+          </ul></div>
+        <div class="card"><h3>Experiencia</h3>
+          <ul class="dot">
+            <li>Que los dropshippers ingresen con su cuenta local desde cualquier país y lleguen directo a su negocio.</li>
+            <li>Que los dropshippers sepan qué atender hoy y resuelvan sus novedades antes del 3.er intento.</li>
+            <li>Que los dropshippers sigan sus pedidos en tránsito sin salir de la app.</li>
+            <li>Que los dropshippers conozcan la ganancia real de cada pedido para decidir qué escalar o pausar.</li>
+          </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="que">
+      <div class="sh"><i class="fi fi-rr-rocket-lunch" aria-hidden="true"></i><h2>¿Qué vamos a hacer?</h2></div>
+      <p class="lead">Rediseñaremos la app para que pase de catálogo a <b>asistente de la operación del dropshipper</b>: que opere su día desde el celular, vea qué pasa con cada pedido, lo resuelva en pocos toques y sepa cuánto gana de verdad.</p>
+      <div class="steps">
+        <div><span class="ic" aria-hidden="true"></span><small>Ahora</small><b>Ingreso por país</b><p>Entrar con la cuenta de cada país.</p></div>
+        <div><span class="ic" aria-hidden="true"></span><small>Luego</small><b>Lo que piden los usuarios</b><p>Inicio con lo pendiente, estados reales, novedades y ganancia por pedido.</p></div>
+        <div><span class="ic" aria-hidden="true"></span><small>Largo plazo</small><b>Copiloto de IA</b><p>Propone qué atender y ayuda a ejecutarlo.</p></div>
+      </div>
+    </section>
+
+    <section class="s" id="target">
+      <div class="sh"><i class="fi fi-rr-users-alt" aria-hidden="true"></i><h2>Target</h2></div>
+      <div class="card tg">
+        <p>Dropshippers activos de Dropi en todos los países, con prioridad en quienes tienen cuenta fuera de Colombia y quienes manejan más de un negocio o país con un solo correo.</p></div>
+    </section>
+
+    <section class="s" id="contar">
+      <div class="sh"><i class="fi fi-rr-megaphone" aria-hidden="true"></i><h2>¿Qué queremos contar?</h2></div>
+      <div class="two">
+        <div class="card"><h3>¿Qué hay de bueno para ellos?</h3>
+          <ul class="dot">
+            <li>Operar su negocio desde el celular sin volver a la web: seguir pedidos, resolver novedades y confirmar pedidos en riesgo.</li>
+            <li>Saber qué atender primero cada día, sin revisar pedido por pedido.</li>
+            <li>Ver cuánto ganan en cada pedido, no solo cuánto venden.</li>
+          </ul></div>
+        <div class="card"><h3>¿Por qué lo harían?</h3>
+          <ul class="dot">
+            <li>Una novedad resuelta a tiempo es una venta que no se devuelve, y no pierden el flete.</li>
+            <li>La app les ahorra tiempo frente a la web en el celular.</li>
+            <li>Entrar con la misma cuenta, desde su país, no les pide nada nuevo.</li>
+            <li>Ver su ganancia real les da control para decidir qué producto escalar.</li>
+          </ul></div>
+      </div>
+      <h3 class="sub">Ideas a comunicar</h3>
+      <div class="ideas">
+        <div><b>Tu operación en el bolsillo</b><span>Todo lo que haces en la web, resuelto desde el celular.</span></div>
+        <div><b>Lo importante primero</b><span>La app te dice qué atender hoy.</span></div>
+        <div><b>Rescata tus entregas</b><span>Resuelve las novedades antes de que el pedido se devuelva.</span></div>
+        <div><b>Tu ganancia real</b><span>Cada pedido muestra cuánto te queda después de costos y flete.</span></div>
+        <div><b>Desde cualquier país</b><span>Tu cuenta y tus negocios, en una sola app.</span></div>
+      </div>
+    </section>
+
+    <section class="s" id="pains">
+      <div class="sh"><i class="fi fi-rr-triangle-warning" aria-hidden="true"></i><h2>Pain points</h2></div>
+      <div class="two">
+        <div class="card"><h3>Detectados en research</h3>
+          <ul class="dot">
+            <li><b>No pueden entrar desde otros países.</b> 48 % de lo instalado está fuera de Colombia; hay reseñas que lo reportan.</li>
+            <li><b>Pierden el control al crecer.</b> Con unos 10 pedidos al día ya no es sencillo saber qué está pendiente (1 de 3 llamadas).</li>
+            <li><b>Las novedades se vuelven devoluciones.</b> 31,6 % pidió gestionarlas; aparecieron en 2 de 3 llamadas.</li>
+            <li><b>No saben cuánto ganan.</b> No ven su margen después de pauta, flete y devoluciones (2 de 3 llamadas).</li>
+            <li><b>El seguimiento no está al día,</b> así que vuelven a la web.</li>
+            <li><b>No hay un lugar para varios negocios</b> ni para cambiar de país.</li>
+          </ul></div>
+        <div class="card"><h3>Que podríamos generar</h3>
+          <ul class="dot">
+            <li><b>Notificaciones invasivas.</b> Las opiniones están divididas; deben ser opcionales.</li>
+            <li><b>Sobrecarga en el Inicio.</b> Si todo compite por atención, nada se prioriza.</li>
+            <li><b>Desconfianza en la ganancia</b> si el cálculo no incluye la pauta o no explica de dónde sale.</li>
+            <li><b>Estados desactualizados</b> si las API de transportadoras reportan con retraso.</li>
+            <li><b>Sugerencias erradas del copiloto de IA,</b> que romperían la confianza.</li>
+          </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="moods">
+      <div class="sh"><i class="fi fi-rr-face-thinking" aria-hidden="true"></i><h2>Moods, voz y tono</h2></div>
+      <div class="moods" role="table" aria-label="Moods de los usuarios">
+        <div class="mood h" role="row"><span role="columnheader">Mood</span><span role="columnheader">¿Cuál es el pensamiento?</span><span role="columnheader">Idea a comunicar</span></div>
+        <div class="mood" role="row"><span class="who" role="cell">Abrumados</span><q role="cell">Tengo muchos pedidos y no sé por dónde empezar</q><span class="to" role="cell"><b>Control.</b> Te mostramos qué atender hoy, en orden.</span></div>
+        <div class="mood" role="row"><span class="who" role="cell">Ansiosos</span><q role="cell">Si no resuelvo esta novedad, pierdo la venta y el flete</q><span class="to" role="cell"><b>Tranquilidad.</b> Resuélvela en un toque, antes del próximo intento.</span></div>
+        <div class="mood" role="row"><span class="who" role="cell">Desconfiados</span><q role="cell">Vendo, pero no sé si de verdad gano</q><span class="to" role="cell"><b>Claridad.</b> Tu ganancia real en cada pedido, sin cuentas a mano.</span></div>
+        <div class="mood" role="row"><span class="who" role="cell">Frustrados</span><q role="cell">La app no me deja entrar desde mi país</q><span class="to" role="cell"><b>Bienvenida.</b> Entra con tu misma cuenta, estés donde estés.</span></div>
+        <div class="mood" role="row"><span class="who" role="cell">Escépticos</span><q role="cell">Para eso uso la web en el celular</q><span class="to" role="cell"><b>Utilidad.</b> Todo lo que haces en la web, más rápido aquí.</span></div>
+      </div>
+      <div class="vz">
+        <h3>Voz: lo que no cambia</h3>
+        <p class="cap">Así suena Dropi en cada pantalla, notificación y correo. Guía para quien escribe el UX writing.</p>
+        <div class="vz-g">
+          <div><b>Cercana</b><span>Le hablamos de tú, como un colega que conoce la operación. Español neutro que se entienda en todos los países de Dropi.</span></div>
+          <div><b>Directa</b><span>El verbo primero y una idea por frase. Lo urgente va arriba; el detalle, a un toque.</span></div>
+          <div><b>Experta sin jerga</b><span>Usamos las palabras del dropshipper (novedad, guía, flete, transportadora), nunca las del sistema (estado 14, ID de tracking).</span></div>
+          <div><b>Honesta con la plata</b><span>Montos exactos y ganancia real, con flete y comisión descontados. No prometemos lo que depende de la transportadora.</span></div>
+        </div>
+      </div>
+
+      <div class="vz">
+        <h3>Tono: cambia según el momento</h3>
+        <div class="vt" role="table" aria-label="Tono según el momento">
+          <div class="vt-r h" role="row"><span role="columnheader">Momento</span><span role="columnheader">Así sí</span><span role="columnheader">Así no</span></div>
+          <div class="vt-r" role="row"><span class="m" role="cell"><b>Novedad por resolver</b><small>Urgente, sin alarma</small></span><span class="ok" role="cell">Ana no estaba en casa. Coordina otra entrega antes de mañana a las 10 a. m.</span><span class="no" role="cell">¡ATENCIÓN! Tienes una novedad crítica.</span></div>
+          <div class="vt-r" role="row"><span class="m" role="cell"><b>Error al ingresar</b><small>Empático y resolutivo</small></span><span class="ok" role="cell">No encontramos esa cuenta en México. Prueba con el país donde la creaste.</span><span class="no" role="cell">Credenciales inválidas.</span></div>
+          <div class="vt-r" role="row"><span class="m" role="cell"><b>Ganancia</b><small>Preciso y neutro</small></span><span class="ok" role="cell">Ganas $38.400 en este pedido, ya sin flete ni comisión.</span><span class="no" role="cell">¡Increíbles ganancias te esperan!</span></div>
+          <div class="vt-r" role="row"><span class="m" role="cell"><b>Trabajo completado</b><small>Celebra y suelta</small></span><span class="ok" role="cell">¡Rescataste tus entregas! 3 pedidos vuelven a ruta.</span><span class="no" role="cell">¡¡Eres el mejor dropshipper del mundo!! 🎉🎉🎉</span></div>
+          <div class="vt-r" role="row"><span class="m" role="cell"><b>Sin pendientes</b><small>Tranquilo, con siguiente paso</small></span><span class="ok" role="cell">Todo al día. Revisa qué productos escalar esta semana.</span><span class="no" role="cell">No hay datos.</span></div>
+        </div>
+      </div>
+
+      <div class="vz card">
+        <h3>Reglas de microcopy</h3>
+        <ul class="dot">
+          <li><b>Botones con verbo y objeto:</b> "Resolver novedad", "Confirmar pedido". Nunca "Aceptar" o "Enviar" solos.</li>
+          <li><b>Una acción, un nombre:</b> el botón "Confirmar pedido" termina en el aviso "Pedido confirmado".</li>
+          <li><b>Errores en dos partes:</b> qué pasó y qué hacer. Sin culpar: "No pudimos…", no "Ingresaste mal…".</li>
+          <li><b>Plata con su país:</b> moneda y formato local ($546.700 COP, $1.250 MXN).</li>
+          <li><b>Tiempo que ayuda a actuar:</b> "hoy", "antes de mañana a las 10 a. m.", no fechas sueltas.</li>
+          <li><b>Exclamación solo para celebrar</b> un logro, una por mensaje. Sin mayúsculas sostenidas ni emojis en errores.</li>
+        </ul>
+      </div>    </section>
+
+    <section class="s" id="impactos">
+      <div class="sh"><i class="fi fi-rr-layers" aria-hidden="true"></i><h2>Impactos</h2></div>
+      <p class="cap">Entrega escalonada por versiones</p>
+      <ol class="tl">
+        <li><span class="ic" aria-hidden="true"></span><div class="card">
+          <div class="top"><b>V0 · Quick win</b><small>Acceso</small></div>
+          <div class="chips"><span>Login con «País de tu cuenta»</span><span>Selector de negocios multipaís</span><span>Registro de intentos de ingreso por país</span></div>
+          <div class="links"><a href="appstore.html?job=ingresar">Ver Ingresar</a></div></div></li>
+        <li><span class="ic" aria-hidden="true"></span><div class="card">
+          <div class="top"><b>V1 · Operar</b><small>Sobre V0</small></div>
+          <div class="chips"><span>Inicio con lo pendiente y accesos rápidos</span><span>Pedidos con los estados reales de Dropi</span><span>Resolver novedades</span><span>Confirmar pedidos en riesgo</span></div>
+          <div class="links"><a href="appstore.html?job=novedad">Resolver novedades</a><a href="appstore.html?job=atender">Qué atender hoy</a><a href="appstore.html?job=pedidos">Seguir pedidos</a></div></div></li>
+        <li><span class="ic" aria-hidden="true"></span><div class="card">
+          <div class="top"><b>V2 · Ganar</b><small>Sobre V1</small></div>
+          <div class="chips"><span>Ganancia por pedido</span><span>Ganancia por cobrar en la wallet</span><span>Catálogo con la ProductCard de Dropi</span><span>Notificaciones opcionales</span></div>
+          <div class="links"><a href="appstore.html?job=ganancia">Escalar o pausar</a></div></div></li>
+        <li class="next"><span class="ic" aria-hidden="true"></span><div class="card">
+          <div class="top"><b>Endgame</b><small>Sobre V2</small></div>
+          <div class="chips"><span>Copiloto de IA: qué atender hoy y ayuda para actuar</span><span>Recomendaciones de qué escalar o pausar</span></div>
+          <div class="links"><em>Prototipo por definir</em></div></div></li>
+      </ol>
+      <p class="note"><b>Dependencias:</b> validar la premisa «solo Colombia», confirmar qué API de transportadoras existen y con qué retraso reportan, datos de órdenes y costo de pauta, y acceso a la analítica de App Store Connect.</p>
+    </section>
+
+    <section class="s" id="estado">
+      <div class="sh"><i class="fi fi-rr-list-check" aria-hidden="true"></i><h2>Estado de las páginas</h2></div>
+      <div class="pages">
+        <div><span>Ingreso y selector de negocios</span><span class="st wip"><i></i>WIP</span></div>
+        <div><span>Inicio</span><span class="st wip"><i></i>WIP</span></div>
+        <div><span>Pedidos y detalle de pedido</span><span class="st wip"><i></i>WIP</span></div>
+        <div><span>Novedades</span><span class="st wip"><i></i>WIP</span></div>
+        <div><span>Ganancia por cobrar y wallet</span><span class="st wip"><i></i>WIP</span></div>
+        <div><span>Catálogo y detalle de producto</span><span class="st wip"><i></i>WIP</span></div>
+        <div><span>Centro de notificaciones</span><span class="st wip"><i></i>WIP</span></div>
+        <div><span>Copiloto de IA</span><span class="st todo"><i></i>TO DO</span></div>
+      </div>
+      <div class="legend"><span class="st done"><i></i>DONE</span><span class="st wip"><i></i>WIP</span><span class="st todo"><i></i>TO DO</span><span class="st hold"><i></i>ON HOLD</span></div>
+    </section>
+  </main>
+</div>
+<script>
+// índice: marca la sección que se está leyendo
+(() => { const links = [...document.querySelectorAll('.toc a')], map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); } }), { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('section.s').forEach(s => io.observe(s)); })();
+</script>
+</body>
+</html>

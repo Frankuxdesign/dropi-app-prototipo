@@ -18,6 +18,7 @@
     here += '?job=' + (ALIAS[j] || j);
   }
   // push, widget y agrupadas son puntos de contacto del JTBD 2
+  if (here === 'brief.html') here = 'appstore.html?job=portada';   // el brief se abre desde la portada
   if (here === 'push.html' || here === 'widget.html' || here === 'agrupadas.html') here = 'appstore.html?job=atender';
 
   var css = document.createElement('style');

@@ -3967,6 +3967,404 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .od-mini span{font-size:20px;line-height:26px}
 /* confeti al completar un acceso rápido */
 .qk-conf{position:absolute;inset:0;z-index:44;pointer-events:none}
+/* v123 · tarjeta de pedido tipo producto en carrito */
+.oc.oc2{padding:12px 12px 0;border-radius:16px}
+.cx{display:flex;gap:12px;align-items:flex-start}
+.cx-img{position:relative;flex:none;width:84px;height:84px;border-radius:12px;overflow:hidden;background:#F4F5F9}
+.cx-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cx-img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(31,36,51,.1)}
+.cx-img em{position:absolute;right:4px;bottom:4px;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:rgba(31,36,51,.72);border-radius:6px;padding:1px 5px}
+.cx-b{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.cx-n{margin:0;font-size:15px;line-height:20px;font-weight:600;color:#1F2433;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cx-m{margin:2px 0 0;font-size:13px;line-height:18px;color:#69738C}
+.oc2 .cx-st{margin-top:8px;max-width:100%;overflow:hidden}
+.oc2 .cx-st i{flex:none}
+.cx-d{margin:4px 0 0;font-size:12px;line-height:16px;color:#69738C}
+.cx-d.hot{color:#AD4B4C;font-weight:600}
+.cx-p{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.cx-p b{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.01em;color:#1F2433;font-variant-numeric:tabular-nums}
+.cx-p small{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.cx-p small.gain{color:#078560}.cx-p small.neg{color:#AD4B4C}
+.cx-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:0;min-height:44px;box-shadow:inset 0 .5px 0 rgba(60,60,67,.14)}
+.cx-c{display:flex;align-items:center;gap:6px;font-size:12px;color:#69738C;font-variant-numeric:tabular-nums}
+.cx-c img{width:18px;height:18px;border-radius:5px;object-fit:contain;background:#fff;box-shadow:0 0 0 .5px rgba(31,36,51,.12)}
+.cx-a{display:flex;align-items:center}
+.cx-a button{all:unset;cursor:pointer;position:relative;padding:12px 10px;font-size:13px;font-weight:600;color:#475066;border-radius:8px;transition:background-color 150ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.cx-a button.pri{color:#CC4F01}
+.cx-a button + button::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:1px;background:#E1E5EE}
+.cx-a button:last-child{margin-right:-6px}
+.cx-a button:active{background:#F4F5F9;transform:scale(.97)}
+.cx-a button:focus-visible{outline:2px solid #FF6102;outline-offset:-2px}
+/* v124 · Ganancia por cobrar en clave fintech: saldo sin tarjeta, reparto en una barra fina y transacciones agrupadas por estado */
+.tx-hero{padding:8px 4px 4px}
+.tx-hero .lb{display:block;font-size:13px;font-weight:600;color:#69738C}
+.tx-hero .cb-amt{margin-top:2px;font-size:36px;line-height:40px;color:#1F2433}
+.tx-hero p{margin:4px 0 0;font-size:13px;line-height:18px;color:#69738C}
+.tx-hero .cb-bar{height:6px;gap:2px;margin-top:16px}
+.tx-hero .cb-bar i{border-radius:3px}
+.tx-leg{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:10px 0 0;padding:0}
+.tx-leg li{display:flex;align-items:center;gap:6px;font-size:12px;color:#69738C}
+.tx-leg li i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tx-leg b{font-weight:700;color:#32394D;font-variant-numeric:tabular-nums}
+.tx-g{margin-top:20px}
+.tx-g h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 8px;font-size:13px;font-weight:600;color:#69738C}
+.tx-g h3 span{font-variant-numeric:tabular-nums}
+.tx-l{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 .5px rgba(31,36,51,.06)}
+.tx-r{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 16px;transition:background-color 150ms ease}
+.tx-r + .tx-r::before{content:"";position:absolute;left:68px;right:0;top:0;height:.5px;background:rgba(60,60,67,.16)}
+.tx-r:active{background:#F4F5F9}
+.tx-r:focus-visible{outline:2px solid #FF6102;outline-offset:-2px}
+.tx-i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.tx-i .fi{display:flex;font-size:18px}
+.tx-r.nov .tx-i{color:#AD4B4C}.tx-r.nsol .tx-i,.tx-r.trans .tx-i{color:#3975AB}
+.tx-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tx-t b{font-size:15px;line-height:20px;font-weight:600;color:#1F2433}
+.tx-t small{font-size:12px;line-height:16px;color:#69738C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-v{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-variant-numeric:tabular-nums}
+.tx-v b{font-size:15px;line-height:20px;font-weight:700;color:#078560}
+.tx-r.nov .tx-v b{color:#AB8036}
+.tx-v small{font-size:12px;line-height:16px;color:#69738C}
+/* v125 · catálogo con la ProductCard de Dropi: grilla de 2 columnas sobre blanco, 8px entre cards */
+#catView .az-list.dp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;margin:0 -16px;background:#fff;box-shadow:none;align-items:stretch}
+#catView .az-list.dp-grid .dp-card{display:flex;flex-direction:column;min-width:0;padding:0;border-radius:12px;overflow:hidden;background:#F4F6FB;box-shadow:inset 0 0 0 1px #E6EBF5;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+#catView .az-list.dp-grid .dp-card:active:not(:has(button:active)){transform:scale(.98)}
+/* v126 · portada como caso de inversión: por qué ahora (datos medidos) → objetivos generales emparejados → North Star */
+.cv-why h3{margin:0 0 10px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#1D1D1F}
+.cv-why-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px;padding-bottom:clamp(12px,2vh,18px);border-bottom:1px solid rgba(0,0,0,.08)}
+.cv-why-g p{margin:0;display:flex;flex-direction:column;gap:4px}
+.cv-why-g b{font-size:clamp(24px,3.6vh,30px);line-height:1;font-weight:700;letter-spacing:-.03em;color:#CC4F01;font-variant-numeric:tabular-nums}
+.cv-why-g span{font-size:13px;line-height:1.35;color:#6E6E73}
+.is-cover .cover{gap:clamp(14px,2.4vh,22px)}
+html:not(.app) .cv-why{animation:heroUp 560ms var(--ease-out) 200ms both}
+@media (prefers-reduced-motion:reduce){html:not(.app) .cv-why{animation:heroFade 200ms ease both}}
+/* v128 · catálogo: capa activa al frente, inactivas atenuadas; apertura con elemento compartido */
+#ctGrid.dp-grid .dp-card{transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 220ms ease,filter 220ms ease}
+#ctGrid.dp-grid .dp-card.press{transform:scale(.97)}
+#ctGrid.dp-grid.pressing .dp-card:not(.press){opacity:.45;transform:scale(.98);filter:saturate(.6)}
+#ctGrid.dp-grid.leaving .dp-card:not(.press){opacity:0;transform:scale(.94);transition-duration:260ms}
+#ctGrid.dp-grid.leaving .dp-card.press{opacity:0;transition:opacity 160ms ease 120ms,transform 220ms cubic-bezier(.23,1,.32,1)}
+.ct-fly{position:absolute;z-index:60;object-fit:cover;transform-origin:0 0;pointer-events:none;will-change:transform}
+#catDet.zoom{transform:none;opacity:0;transition:opacity 240ms ease,visibility 0s 240ms}
+#catDet.zoom.on{opacity:1;transition:opacity 200ms ease,visibility 0s}
+#catDet.zoom.flying .pg-s:first-child img{visibility:hidden}
+#catDet.zoom.on #cdBody>:not(:first-child){animation:ctRise 420ms cubic-bezier(.23,1,.32,1) 140ms both}
+#dash #catView.on.under:has(~ #catDet.zoom),#catView.under:has(~ #catDet.zoom){transform:none}
+@keyframes ctRise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){#ctGrid.dp-grid .dp-card{transition:opacity 150ms ease}#ctGrid.dp-grid.pressing .dp-card:not(.press){transform:none}}
+/* v129 · portada: dos objetivos, cada uno en una frase para dirección */
+.ob4{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.ob4 h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#1D1D1F}
+.ob4 h3 .fi{display:flex;font-size:15px;color:#FF6102}
+.ob4 section:last-child h3 .fi{color:#078560}
+.ob4 p{margin:0;font-size:14px;line-height:1.5;color:#424245;text-wrap:pretty}
+.ob4 b{font-weight:600;color:#CC4F01}
+html:not(.app) .ob4 section{animation:heroUp 560ms var(--ease-out) both}
+html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .ob4 section:nth-child(2){animation-delay:340ms}
+@media (prefers-reduced-motion:reduce){html:not(.app) .ob4 section{animation:heroFade 200ms ease both}}
+/* v130 · «Llamar» se lee como acción activa */
+.cx-a button[data-act="call"]{display:inline-flex;align-items:center;gap:6px;color:#1F2433}
+.cx-a button[data-act="call"] .fi{display:flex;font-size:14px;color:#078560}
+/* v131 · congrats del JTBD: hoja inferior, check que entra con un pop y confeti desde el check */
+.jb-ok{position:absolute;inset:0;z-index:90;border-radius:inherit;overflow:hidden;visibility:hidden;transition:visibility 0s 320ms}
+.jb-ok.on{visibility:visible;transition:none}
+.jb-dim{position:absolute;inset:0;background:rgba(31,36,51,.32);opacity:0;transition:opacity 280ms ease}
+.jb-ok.on .jb-dim{opacity:1}
+.jb-sh{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 24px 20px;border-radius:32px;background:#fff;box-shadow:0 -10px 40px -12px rgba(31,36,51,.3);
+  transform:translateY(110%);transition:transform 420ms cubic-bezier(.32,.72,0,1)}
+.jb-ok.on .jb-sh{transform:none}
+.jb-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#0ABB87;box-shadow:0 10px 24px -8px rgba(10,187,135,.65)}
+.jb-ic svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.jb-ok.on .jb-ic{animation:jbPop 520ms cubic-bezier(.23,1,.32,1) 160ms both}
+.jb-ok.on .jb-ic path{stroke-dasharray:20;animation:jbTick 360ms cubic-bezier(.23,1,.32,1) 380ms both}
+.jb-ok-k{margin:16px 0 0;font-size:13px;font-weight:600;color:#078560}
+.jb-sh h2{margin:4px 0 0;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.02em;color:#1F2433;text-wrap:balance}
+.jb-p{margin:8px 0 0;font-size:15px;line-height:21px;color:#69738C;text-wrap:pretty}
+.jb-sh .gs-go{margin-top:20px;width:100%}
+@keyframes jbPop{from{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}to{transform:none}}
+@keyframes jbTick{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.jb-sh{transition:opacity 200ms ease;transform:none;opacity:0}.jb-ok.on .jb-sh{opacity:1}.jb-ok.on .jb-ic,.jb-ok.on .jb-ic path{animation:none}}
+/* v132 · pie de la card en una línea: transportadora + # a la izquierda, una sola acción a la derecha */
+.cx-f{flex-wrap:nowrap}
+.cx-c{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-a{flex:none}
+.cx-a button{white-space:nowrap}
+/* v133 · CTAs de solo texto en el naranja oficial de Dropi (primary-500) */
+.au-link,.db-sec button,.bs-link,.bs-add,.bs-pop .bs-add,.ds-nov .case,.az-bar button,.nc-bar button,.pd-more,.cd-link,.rd-left button,.wl-back,
+.cx-a button,.cx-a button.pri,#catView .az-list .dp-foot button,#catView .az-list.dp-grid .dp-foot button{color:#FF6102}
+.cx-a button + button::before{background:#FFD9C2}
+/* v135 · objetivos con el formato del brief: negocio en infinitivo con métrica; experiencia «Que los dropshippers…» */
+.ob4 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ob4 li{position:relative;padding-left:14px;font-size:14px;line-height:1.45;color:#424245;text-wrap:pretty}
+.ob4 li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:#078560}
+.ob4 section:last-child li::before{background:#FF6102}
+.ob4 section:first-child h3 .fi{color:#078560}
+.ob4 section:last-child h3 .fi{color:#FF6102}
+/* v136 · portada sin bajada */
+.is-cover .panel .jb-lead:empty{display:none}
+.is-cover .jb{margin-bottom:clamp(20px,3.4vh,32px)}
+/* v137 · CTA al brief desde la portada (sale de la barra de pestañas) */
+.cv-brief{display:inline-flex;align-items:center;gap:4px;margin-top:12px;padding:6px 0;font-size:14px;font-weight:600;color:#FF6102;text-decoration:none;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.cv-brief .fi{display:flex;font-size:18px;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+.cv-brief:active{transform:scale(.97)}
+.cv-brief:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:6px}
+@media (hover:hover) and (pointer:fine){.cv-brief:hover .fi{transform:translateX(3px)}}
+/* v141 · botón Tertiary del DS (borde gray-200, texto gray-500) con flecha · v140 · antes Secondary (borde y texto naranja) · v139 · la acción principal de la tarjeta es un botón (antes Primary del DS, en píldora como el resto de la app), no un enlace */
+.oc2 .cx-f{min-height:56px}
+.oc2 .cx-a button.pri{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;margin:0;border-radius:18px;background:transparent;color:#FF6102;font-size:14px;font-weight:700;line-height:1.1;
+  box-shadow:none}
+.oc2 .cx-a button.pri{gap:2px;padding:0 10px 0 14px}.oc2 .cx-a button.pri .fi{display:flex;font-size:18px;color:currentColor;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+.oc2 .cx-a button.pri::before{display:none}
+.oc2 .cx-a button.pri:active{background:#FFF7F2;transform:scale(.97)}
+.oc2 .cx-a button.pri:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.oc2 .cx-a button.pri:hover{color:#E55802;background:#FFF7F2}.oc2 .cx-a button.pri:hover .fi{transform:translateX(2px)}}
+.oc2 .cx-a button:not(.pri) + button.pri{margin-left:8px}
+.oc.nov .cx-d.hot{display:flex;align-items:center;gap:4px}
+/* v143 · pills de estado = Tag Secondary del DS: 24px, Inter Medium 12, fondo -50 y texto -700, seis familias.
+   Sin animación: se ven decenas de veces al día. Por confirmar = Default (naranja: requiere tu acción) */
+.st{height:24px;padding:0 9px 0 8px;border-radius:12px;font-weight:500;line-height:1.5;letter-spacing:0;max-width:100%}
+.st i{flex:none}
+.st.conf{background:#FFF7F2;color:#CC4F01}
+.st.desp,.st.guia,.st.prep,.st.bod,.st.pau,.st.canc{background:#E9EEF5;color:#475066}
+.st.canc i{background:#A3ABBF}
+.st.trans,.st.nsol{background:#EEF6FE;color:#3975AB}
+.st.nov,.st.anul,.st.exc{background:#FEF0F0;color:#AD4B4C}
+.st.ent,.st.fact,.st.pag,.st.indz{background:#E7F8F3;color:#078560}
+.st.dev,.st.dtr,.st.ind{background:#FEF8ED;color:#85632A}
+.st.dev i,.st.dtr i,.st.ind i{background:#F1B44C}
+.dt-hero .st{height:26px;padding:0 10px;font-size:13px;border-radius:13px}
+/* v144 · tarjeta con más aire a la izquierda; logo de transportadora sin contenedor */
+.oc.oc2{padding-left:16px}
+.cx-c img{box-shadow:none;border-radius:0;background:transparent}
+/* v145 · Ganancia por cobrar en clave banca: saldo + moneda, próximos pagos, alerta de riesgo y movimientos por fecha */
+.fx-hero{padding:8px 4px 0}
+.fx-hero .lb{display:block;font-size:13px;font-weight:500;color:#69738C}
+.fx-bal{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.fx-bal .cb-amt{font-size:38px;line-height:44px;font-weight:700;letter-spacing:-.02em;color:#1F2433;font-variant-numeric:tabular-nums}
+.fx-bal span{font-size:14px;font-weight:600;color:#69738C}
+.fx-hero p{margin:4px 0 0;font-size:13px;line-height:18px;color:#69738C}
+.fx-sp{display:grid;grid-template-columns:repeat(3,1fr);margin:18px -4px 0;background:#fff;border-radius:16px;box-shadow:0 0 0 .5px rgba(31,36,51,.06)}
+.fx-sp div{display:flex;flex-direction:column;gap:2px;padding:12px 12px 12px 14px;min-width:0}
+.fx-sp div+div{box-shadow:inset .5px 0 0 rgba(60,60,67,.16)}
+.fx-sp small{font-size:12px;line-height:16px;color:#69738C}
+.fx-sp b{font-size:16px;line-height:22px;font-weight:700;color:#078560;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-sp em{font-style:normal;font-size:11px;line-height:14px;color:#858EA6}
+.fx-alert{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 12px 12px 14px;border-radius:16px;background:#FEF0F0;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.fx-alert:active{transform:scale(.98)}
+.fx-alert:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+.fx-alert .ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#AD4B4C}
+.fx-alert .ic .fi{display:flex;font-size:17px;color:#AD4B4C}
+.fx-alert .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.fx-alert .t b{font-size:14px;line-height:19px;font-weight:700;color:#863A3B;font-variant-numeric:tabular-nums}
+.fx-alert .t small{font-size:12px;line-height:16px;color:#AD4B4C}
+.fx-alert .go{flex:none;display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:#FF6102}
+.fx-alert .go .fi{display:flex;font-size:18px;color:#FF6102}
+.fx-g h3 span:first-child{color:#32394D}
+.fx-g.risk h3 span:first-child{color:#AD4B4C}
+.fx-av{position:relative;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#E9EEF5;color:#32394D;font-size:14px;font-weight:600}
+.fx-av>i{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#50A5F1;box-shadow:0 0 0 2px #fff}
+.fx-av>i .fi{display:flex;font-size:10px;color:#fff}
+.fx-r.nsol .fx-av>i{background:#0ABB87}
+.fx-r.nov .fx-av>i{background:#DE6061}
+.fx-r.nov .tx-v b{color:#69738C}
+.fx-r.nov .tx-t small{color:#AD4B4C}
+.fx-r + .fx-r::before{left:68px}
+/* v146 · íconos de "Lo que tienes que saber" sin fondo, solo el trazo naranja · alerta de riesgo en 2 líneas */
+.pd-feat .fi{width:20px;height:20px;border-radius:0;background:none;font-size:18px}
+/* v149 · ProductCard igual a la oficial de nr-frontend (localhost:3000/catalog): mismas medidas, tipos y colores */
+#catView .az-list.dp-grid .dp-card{background:rgba(238,242,251,.67);box-shadow:inset 0 0 0 1px rgba(221,227,241,.39);border-radius:12px}
+.dp-body{gap:2px;padding:6px 10px}
+.dp-r1{font-size:12px;line-height:16px;gap:8px}
+.dp-cat,.dp-stk{color:#5E6B98}
+.dp-stk b.s{color:#13AA63}
+.dp-stk b .fi{font-size:16px}
+#catView .dp-nm{font-size:14px;line-height:20px;font-weight:700}
+.dp-prov{padding:2px 0}
+#catView .dp-prov p{font-size:12px;line-height:16px;color:#5E6B98}
+.dp-prov .fi{font-size:14px}
+.dp-pr{gap:4px 8px;padding-top:6px}
+.dp-pr span{font-size:12px;line-height:16px;color:#5E6B98}
+.dp-pr .sug span{color:#0C0F1E}
+.dp-pr em{font-size:14px;line-height:20px;color:#5E6B98}
+.dp-pr b{font-size:14px;line-height:20px;color:#0C0F1E}
+.dp-foot{border-top:1px solid #EFF2F9;background:rgba(253,253,253,.54)}
+#catView .az-list .dp-foot button{height:40px;padding:0 12px;gap:4px;font-size:12px;line-height:16px;font-weight:700}
+.dp-foot button .fi{font-size:16px}
+.dp-fav{background:#F3F6FC;box-shadow:inset 0 0 0 1px #EAEEF8;border-radius:4px}
+/* v150 · barra de estados de Pedidos estilo Airbnb: fondo blanco, ícono de línea sobre el nombre, activa en tinta con subrayado de 2px */
+#ordView .od-chips{gap:0;height:auto;padding:0 8px;background:#fff;box-shadow:inset 0 -1px 0 #E9EEF5;align-items:stretch}
+#ordView .od-chips.stuck{box-shadow:inset 0 -1px 0 #E9EEF5,0 8px 12px -10px rgba(31,36,51,.25)}
+#ordView .od-chips button{flex-direction:column;justify-content:center;gap:4px;min-width:64px;padding:10px 10px 12px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0;color:#69738C;transition:color 150ms ease}
+#ordView .od-chips button .fi{display:flex;width:auto;height:24px;border-radius:0;align-items:center;font-size:22px;color:inherit;opacity:.75;transition:opacity 150ms ease}
+#ordView .od-chips button span{display:flex;align-items:baseline;gap:3px;white-space:nowrap}
+#ordView .od-chips button em{font-size:11px;font-weight:500;color:#858EA6;opacity:1}
+#ordView .od-chips button::after{left:10px;right:10px;height:2px;border-radius:2px;background:#1F2433}
+#ordView .od-chips button[aria-selected="true"]{color:#1F2433}
+#ordView .od-chips button[aria-selected="true"] .fi{opacity:1}
+#ordView .od-chips button[aria-selected="true"] em{color:#69738C}
+#ordView .od-chips button:active{opacity:1;transform:scale(.96)}
+#ordView .od-chips button:focus-visible{outline:2px solid #FF6102;outline-offset:-4px}
+@media (hover:hover) and (pointer:fine){#ordView .od-chips button:hover{color:#1F2433}#ordView .od-chips button:hover .fi{opacity:1}}
+/* v151 · barra de estados: la activa en naranja Dropi con subrayado de 3px; las demás en gris legible */
+#ordView .od-chips button{color:#475066}
+#ordView .od-chips button .fi{opacity:1;color:#858EA6}
+#ordView .od-chips button em{color:#858EA6}
+#ordView .od-chips button::after{height:3px;border-radius:3px 3px 0 0;background:#FF6102}
+#ordView .od-chips button[aria-selected="true"]{color:#CC4F01}
+#ordView .od-chips button[aria-selected="true"] .fi{color:#FF6102}
+#ordView .od-chips button[aria-selected="true"] em{color:#CC4F01}
+/* buscador: foco visible, botón para borrar y sugerencias / lo que entendió la búsqueda */
+#ordView .od-search{transition:box-shadow 150ms ease}
+#ordView .od-search:focus-within{box-shadow:0 0 0 2px #FFB380,0 2px 6px -2px rgba(31,36,51,.25)}
+#ordView .od-search input{font-size:15px}
+.od-x{all:unset;cursor:pointer;flex:none;display:grid;place-items:center;width:28px;height:28px;margin-right:-6px;border-radius:50%;color:#858EA6}
+.od-x .fi{display:flex;font-size:18px}
+.od-x:active{transform:scale(.9)}
+.od-sem{display:flex;align-items:center;gap:6px;margin:10px -16px 0;padding:0 16px 2px;overflow-x:auto;scrollbar-width:none;min-height:28px}
+.od-sem::-webkit-scrollbar{display:none}
+.od-sem .lb{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:rgba(255,255,255,.9)}
+.od-sem .lb .fi{display:flex;font-size:13px;color:#fff}
+.od-sem button,.od-sem b{all:unset;flex:none;cursor:pointer;height:28px;padding:0 10px;border-radius:14px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;white-space:nowrap;color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.od-sem b{cursor:default;background:#fff;color:#CC4F01;box-shadow:none}
+.od-sem button:active{transform:scale(.96)}
+#ordView.nov-mode .od-sem{display:none}
+/* teclado de iOS en pantalla (solo presentación en escritorio) */
+.ios-kb{position:absolute;left:0;right:0;bottom:0;z-index:80;padding:8px 3px 0;background:rgba(209,212,219,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transform:translateY(100%);transition:transform 260ms cubic-bezier(.32,.72,0,1);user-select:none;-webkit-user-select:none}
+.ios-kb.on{transform:none}
+.ios-kb .r{display:flex;justify-content:center;gap:6px;margin-bottom:11px;padding:0 3px}
+.ios-kb .r:nth-child(2){padding:0 3px}
+.ios-kb button{all:unset;flex:1;max-width:34px;height:42px;display:grid;place-items:center;border-radius:5px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3);font:400 22px/1 -apple-system,"SF Pro Text",Inter,sans-serif;color:#000;cursor:pointer}
+.ios-kb button.fn{flex:1.4;max-width:46px;background:#ABB0BA;font-size:15px}
+.ios-kb button.k-sp{flex:5;max-width:none;font-size:15px}
+.ios-kb button.k-go{flex:2;max-width:none;background:#FF6102;color:#fff;font-size:15px;font-weight:600}
+.ios-kb button[data-k="123"],.ios-kb button[data-k="ABC"]{flex:1.6;max-width:none}
+.ios-kb button.dn{background:#D1D4DB}
+.ios-kb button.k-go.dn{background:#E55802}
+.ios-kb .hb{display:block;height:34px}
+#dash.kb-open .db-tabs{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ios-kb{transition:none}}
+/* v153 · sugerencias solo con el buscador en uso; ícono de búsqueda minimizado sin fondo */
+.od-sem:empty{display:none}
+.od-mini .hd-ic{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.od-mini .hd-ic .fi{font-size:20px;color:#fff}
+/* v154 · foto de la tarjeta de pedido más grande y barra de estados sin conteos */
+.cx-img{width:104px;height:104px;border-radius:14px}
+#ordView .od-chips button em{display:none}
+/* v155 · en Novedades todas son novedades: la tarjeta no repite la pill de estado */
+#ordView.nov-mode .oc2 .cx-st{display:none}
+#ordView.nov-mode .oc2 .cx-d{margin-top:8px}
+/* v156 · en Pedidos la pill de estado solo aparece en Todos: en cada pestaña el estado ya está en la barra */
+#odList:not(.f-all) .oc2 .cx-st{display:none}
+#odList:not(.f-all) .oc2 .cx-d{margin-top:8px}
+/* v157 · tarjeta de pedido sin acción: sin pie, transportadora y número dentro del cuerpo, chevrón que dice "toca para ver",
+   presión con escala .98 y curva ease-out; el chevrón se desliza 2px al presionar */
+.oc.oc2.pas{padding-bottom:12px}
+.oc2 .cx{position:relative}
+.oc2.pas .cx-b{padding-right:20px}
+.cx-k{margin:8px 0 0}
+.cx-k .cx-c{font-size:12px;line-height:16px}
+.cx-cv{position:absolute;right:-4px;top:50%;margin-top:-10px;display:flex;font-size:20px;color:#A3ABBF;transition:transform 160ms cubic-bezier(.23,1,.32,1),color 150ms ease}
+.oc.oc2{transition:transform 160ms cubic-bezier(.23,1,.32,1),box-shadow 160ms ease}
+.oc.oc2.pas:active{transform:scale(.98)}
+.oc.oc2.pas:active .cx-cv{transform:translateX(2px);color:#69738C}
+@media (hover:hover) and (pointer:fine){.oc.oc2.pas:hover .cx-cv{color:#69738C}}
+@media (prefers-reduced-motion:reduce){.oc.oc2.pas:active{transform:none}.oc.oc2.pas:active .cx-cv{transform:none}}
+/* v158 · escala de texto de la tarjeta de pedido más contenida (iOS: 15 / 13 / 12 / 11) y una sola cosa con peso:
+   producto (qué) → estado y detalle (qué pasa) → plata (cuánto) → transportadora y número (referencia) */
+.cx-img{width:96px;height:96px;border-radius:12px}
+.oc2 .cx-n{font-size:14px;line-height:19px;font-weight:600;letter-spacing:-.005em}
+.oc2 .cx-m{margin-top:1px;font-size:12px;line-height:16px}
+.oc2 .cx-st{margin-top:6px;height:20px;padding:0 7px;border-radius:10px;font-size:11px}
+.oc2 .cx-st i{width:5px;height:5px}
+.oc2 .cx-d{margin-top:4px;font-size:12px;line-height:16px}
+#ordView.nov-mode .oc2 .cx-d,#odList:not(.f-all) .oc2 .cx-d{margin-top:6px}
+.oc2 .cx-p{gap:6px;margin-top:6px}
+.oc2 .cx-p b{font-size:15px;line-height:20px;letter-spacing:-.01em}
+.oc2 .cx-p small{font-size:12px;font-weight:600}
+.cx-k{margin-top:6px}
+.cx-k .cx-c,.oc2 .cx-f .cx-c{font-size:11px;line-height:14px}
+.cx-k .cx-c img,.oc2 .cx-c img{width:16px;height:16px}
+.oc2 .cx-f{min-height:48px;margin-top:10px}
+.oc2 .cx-a button.pri{height:32px;font-size:13px}
+.oc2 .cx-a button.pri .fi{font-size:16px}
+.cx-cv{font-size:18px}
+/* v159 · hoja de confirmación de pedido */
+.cf-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cf-h h2{margin:0;font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.01em;color:#1F2433}
+.cf-h .gs-x{flex:none}
+.cf-p{margin:6px 0 20px;font-size:14px;line-height:20px;color:#5E6B98}
+.cf-p b{color:#1F2433;font-weight:600}
+.cf-o{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px;border-radius:12px;background:#F4F5F9}
+.cf-o img{flex:none;width:44px;height:44px;border-radius:8px;object-fit:cover;background:#fff}
+.cf-o span{min-width:0;display:flex;flex-direction:column;gap:2px}
+.cf-o b{font-size:14px;line-height:18px;font-weight:600;color:#1F2433;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-o small{font-size:12px;line-height:16px;color:#69738C}
+.cf-no{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:100%;height:52px;margin-top:10px;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 1.5px #C3C9D9;font-size:16px;font-weight:700;color:#1F2433;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}
+.cf-no:active{transform:scale(.97);background:#F4F5F9}
+.cf-no:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+/* v160 · tarjetas sin acción: la foto llega a los bordes superior, inferior e izquierdo (sangrado), el texto conserva su aire */
+.oc.oc2.pas{padding:0;overflow:hidden}
+.oc2.pas .cx{align-items:stretch;gap:0;min-height:112px}
+.oc2.pas .cx-img{width:108px;height:auto;align-self:stretch;border-radius:0;flex:none}
+.oc2.pas .cx-img::after{border-radius:0;box-shadow:inset -.5px 0 0 rgba(31,36,51,.08)}
+.oc2.pas .cx-b{padding:12px 32px 12px 14px;justify-content:center}
+.oc2.pas .cx-cv{right:10px}
+/* v163 · tarjetas de pedido con altura fija (112px): el nombre va en 1 línea con puntos suspensivos para que todas midan igual;
+   radio 12px (antes 16) y sin chevrón — la presión con escala .98 ya dice que se puede tocar */
+.oc.oc2{border-radius:12px}
+.oc2.pas .cx{height:112px;min-height:0}
+.oc2.pas .cx-b{padding:12px 14px;justify-content:center;overflow:hidden}
+.oc2.pas .cx-n{-webkit-line-clamp:1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.oc2.pas .cx-d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.oc2.pas .cx-st{flex:none}
+/* v164 · con la pill de estado visible (Todos y búsqueda) la tarjeta necesita 132px; sigue siendo fija para que todas midan igual */
+#odList.f-all .oc2.pas .cx{height:132px}
+/* v167 · sugerencias del buscador: panel blanco bajo el campo, filas de 44px con lupa, completado en negrita.
+   Entra una vez (opacidad + 4px, 150ms ease-out desde arriba); al escribir solo cambia el contenido, sin animar */
+#ordView .od-search{position:relative;z-index:20}
+.od-ac{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;padding:4px 0;border-radius:12px;background:#fff;box-shadow:0 12px 32px -8px rgba(31,36,51,.28),0 0 0 .5px rgba(31,36,51,.08);
+  opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top center;visibility:hidden;pointer-events:none;transition:opacity 150ms cubic-bezier(.23,1,.32,1),transform 150ms cubic-bezier(.23,1,.32,1),visibility 0s 150ms}
+.od-ac.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity 150ms cubic-bezier(.23,1,.32,1),transform 150ms cubic-bezier(.23,1,.32,1),visibility 0s}
+.od-ac-r{display:flex;align-items:center;gap:12px;height:44px;padding:0 8px 0 14px;font-size:15px;color:#32394D;cursor:pointer;transition:background-color 100ms ease}
+.od-ac-r>.fi{display:flex;flex:none;font-size:15px;color:#A3ABBF}
+.od-ac-r span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.od-ac-r b{font-weight:700;color:#1F2433}
+.od-ac-r .ac-fill{width:32px;height:32px;justify-content:center;align-items:center;border-radius:8px;font-size:14px}
+.od-ac-r.on,.od-ac-r:active{background:#F4F5F9}
+@media (hover:hover) and (pointer:fine){.od-ac-r:hover{background:#F4F5F9}.od-ac-r .ac-fill:hover{color:#475066;background:#E9EEF5}}
+#ordView.ac-open .od-sem{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.od-ac,.od-ac.on{transform:none}}
+/* v169 · logo de la transportadora en la esquina superior derecha de las tarjetas sin acción */
+.oc2.pas .cx-lg{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:20px;height:20px}
+.oc2.pas .cx-lg img{width:20px;height:20px;object-fit:contain;border-radius:4px}
+.oc2.pas .cx-lg .fi{display:flex;font-size:16px;color:#858EA6}
+.oc2.pas .cx-b{padding-right:40px}
+/* v171 · tarjeta de pedido única: una anatomía para todos los estados */
+.oc.oc2{position:relative;padding:0;overflow:hidden;border-radius:12px}
+.oc.oc2:active{transform:none}
+.oc.oc2:has(.cx-open:active){transform:scale(.98)}
+.oc.oc2:has(.cx-open:focus-visible){outline:2px solid #FF6102;outline-offset:2px}
+.cx-open{all:unset;position:absolute;inset:0;z-index:1;cursor:pointer;border-radius:inherit}
+.oc2 .cx{position:relative;align-items:stretch;gap:0;height:112px;min-height:0;pointer-events:none}
+#odList.f-all .oc2 .cx{height:132px}
+.oc2 .cx-img{width:108px;height:auto;align-self:stretch;border-radius:0;flex:none}
+.oc2 .cx-img::after{border-radius:0;box-shadow:inset -.5px 0 0 rgba(31,36,51,.08)}
+.oc2 .cx-lg{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:20px;height:20px}
+.oc2 .cx-lg img{width:20px;height:20px;object-fit:contain;border-radius:4px}
+.oc2 .cx-lg .fi{display:flex;font-size:16px;color:#858EA6}
+.oc2 .cx-b{padding:12px 40px 12px 14px;justify-content:center;overflow:hidden}
+.oc2 .cx-n,.oc2 .cx-m,.oc2 .cx-d{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;-webkit-line-clamp:unset}
+.oc2 .cx-m{font-variant-numeric:tabular-nums}
+.oc2 .cx-st{flex:none}
+.oc2 .cx-p small.risk{color:#85632A}
+.oc2 .cx-p small.neg{color:#AD4B4C}
+.oc2.lost .cx-p b{color:#858EA6;text-decoration:line-through;text-decoration-color:rgba(133,142,166,.6);font-weight:600}
+.oc2 .cx-f{position:relative;z-index:2;display:flex;justify-content:flex-end;align-items:center;margin:0;padding:0 8px 0 14px;min-height:44px;border-top:1px solid #EFF2F9;box-shadow:none;background:#fff}
+.oc2 .cx-a button.sec{color:#475066;font-weight:600;font-size:13px;padding:0 10px;height:32px;display:inline-flex;align-items:center;border-radius:16px}
+.oc2 .cx-a button.sec:active{background:#F4F5F9;transform:scale(.97)}
+/* encabezado de grupo: color de la misma familia que la pill; en pestañas de un solo estado no se repite */
+.ol-s.conf .ol-h i{background:#FF6102}
+#odList:not(.f-all) .ol-s:not(.res) .ol-h{display:none}
+#odList:not(.f-all) .ol-s:not(.res) .oc-stack{padding-top:4px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -3981,14 +4379,30 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
     </div>
     <p class="jb-lead" id="flowText"></p>
     <div class="cover" id="cover" hidden>
-        <div class="ob3" role="table" aria-label="Objetivos de experiencia y su objetivo de negocio">
-          <div class="ob3-h" role="row"><span role="columnheader"><i class="fi fi-rr-user" aria-hidden="true"></i>Experiencia<small>lo que gana el dropshipper</small></span><span role="columnheader"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Negocio<small>lo que gana Dropi</small></span></div>
-          <div class="ob3-r" role="row"><div role="cell"><b>Entra con su cuenta local</b><span>48 % de lo instalado está fuera de Colombia</span></div><div role="cell"><b>Activar la base fuera de Colombia</b><span>3x tiempo de uso · hoy 1,2 vs 3,6 min</span></div></div>
-          <div class="ob3-r" role="row"><div role="cell"><b>Rescata novedades antes del 3.er intento</b><span>Pierde hasta $18 M al mes en fletes fallidos</span></div><div role="cell"><b>Devoluciones bajo 20 %</b><span>% resueltas antes del 3.er intento · industria 25 %</span></div></div>
-          <div class="ob3-r" role="row"><div role="cell"><b>Sabe qué atender hoy</b><span>Pendientes, estancados y en riesgo en el Inicio</span></div><div role="cell"><b>Menos órdenes estancadas</b><span>% con más de 48 h sin cambio · 10x activos</span></div></div>
-          <div class="ob3-r" role="row"><div role="cell"><b>Ve su ganancia real en cada pedido</b><span>Hoy no aparece en ningún punto del recorrido</span></div><div role="cell"><b>Subir la ganancia real promedio</b><span>Activación neta · con la 1.ª entregada sigue el 60 %</span></div></div>
+        <section class="cv-why" aria-labelledby="cvWhyT">
+          <h3 id="cvWhyT">Por qué invertir ahora</h3>
+          <div class="cv-why-g">
+            <p><b>48 %</b><span>de lo instalado está fuera de Colombia y no puede entrar</span></p>
+            <p><b>59 %</b><span>pide gestionar pedidos, novedades o devoluciones</span></p>
+            <p><b>3 %</b><span>de los instalados abre la app a diario</span></p>
+          </div>
+        </section>
+        <div class="ob4">
+          <section><h3><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>Objetivos de negocio</h3>
+            <ul>
+              <li>Multiplicar por 10 los usuarios activos de la app (hoy 2.203 al día).</li>
+              <li>Triplicar el tiempo de uso fuera de Colombia, de 1,2 a 3,6 min por usuario.</li>
+              <li>Aumentar los pedidos entregados de quienes operan desde la app.</li>
+            </ul></section>
+          <section><h3><i class="fi fi-rr-user" aria-hidden="true"></i>Objetivos de experiencia</h3>
+            <ul>
+              <li>Que los dropshippers ingresen con su cuenta local desde cualquier país.</li>
+              <li>Que los dropshippers sepan qué atender hoy y resuelvan sus novedades a tiempo.</li>
+              <li>Que los dropshippers conozcan la ganancia real de cada pedido para decidir qué escalar.</li>
+            </ul></section>
         </div>
-        <p class="ob2-ns"><b>North Star · ganancia real del dropshipper.</b> Cada pantalla responde: ¿esto hace que gane más dinero?</p>
+        <p class="ob2-ns"><b>North Star · ganancia real del dropshipper.</b> De catálogo a copiloto de su operación: cada pantalla responde si lo ayuda a ganar más.</p>
+        <a class="cv-brief" href="brief.html">Ver el brief completo<i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></a>
       </div>
     <div class="ficha in-panel" aria-label="Objetivos y KPIs">
       <details class="acc" name="ficha" open><summary><i class="fi fi-rr-smile" aria-hidden="true"></i><span>Objetivos de experiencia</span><em id="nUx"></em></summary><ul class="faq-l" id="fcUx"></ul></details>
@@ -4490,7 +4904,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
             <div class="od-mini" id="odMini" aria-hidden="true"><span id="odMiniT">Pedidos</span><button class="hd-ic sm" id="odMiniQ" tabindex="-1" aria-label="Buscar pedidos"><i class="fi fi-rr-search" aria-hidden="true"></i></button></div>
             <div class="od-scroll" id="odScroll">
               <header class="od-head"><div class="od-tt"><button class="wl-back" id="novBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Pedidos</h1></div><p>80 pedidos · últimos 7 días · <span class="live"><i></i>al día</span></p>
-                <label class="od-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="odQ" type="search" placeholder="Cliente, ciudad, guía o # de pedido" aria-label="Buscar pedidos"></label>
+                <label class="od-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="odQ" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="odAc" aria-expanded="false" placeholder="Busca como hablas: novedades en Cali" aria-label="Buscar pedidos"><button type="button" class="od-x" id="odX" aria-label="Borrar búsqueda" hidden><i class="fi fi-rr-cross-circle" aria-hidden="true"></i></button><div class="od-ac" id="odAc" role="listbox" aria-label="Sugerencias"></div></label><div class="od-sem" id="odSem" aria-live="polite"></div>
               </header>
               <div class="od-chips" id="odChips" role="tablist" aria-label="Filtrar por estado"></div>
               <p class="od-cap" id="odCap"></p>
@@ -4618,7 +5032,7 @@ const P = { qr: 1, ficha: 2, confirmar: 3, descarga: 4, abrir: 5, bienvenida: 6,
 /* ---------- un flujo por JTBD: ?job=empezar|operacion|riesgo|novedades|despachar|productos|plata|avisos ---------- */
 const JOBS = {
   portada: { n: 0, cover: true, t: 'Cuando el dropshipper gana, Dropi gana', c: '', q: '', p: '',
-    lead: 'La apuesta: si el vendedor puede operar su día desde el celular, entrega más pedidos y vuelve a la app cada día.',
+    lead: '',
     ux: [], biz: [], kpi: [], steps: [9], ov: { 9: ['Inicio', 'La pantalla de inicio de la app'] } },
   ingresar: { n: 1, tab: 'Ingresar', t: 'Ingresar con mi cuenta local',
     pb: ['48 %', 'd', 'Dato · Play Console', 'de lo instalado en Android está fuera de Colombia, y quien tiene cuenta en otro país no puede entrar.', 'Fuera de Colombia se usa 3x menos: 1,2 min frente a 3,6 min por usuario activo.'],
@@ -4706,12 +5120,14 @@ FL.forEach((n, i) => {
   btn.onclick = () => go(n);
   stepsEl.appendChild(btn);
 });
-let step = LO, jumping = false;
+let step = LO, jumping = false, lastFL = -1;   // lastFL: último paso del recorrido alcanzado (goTo pasa por pasos intermedios)
 function mark(n){
   // si el recorrido dentro del teléfono pasa a otro trabajo, sigue en su pestaña
   if (!jumping && !APP && !FL.includes(n)) { const j = jobOf(n); if (j) { location.replace(jobUrl(j, n) + (auth.dataset.mode === 'signup' ? '&modo=signup' : '')); return; } }
   step = n;
   const at = FL.indexOf(n);
+  if (!APP && !JOB.cover && jbReady && at === FL.length - 1 && lastFL > -1 && lastFL < at) jbDone(1300);
+  if (at > -1) lastFL = at;
   stepsEl.querySelectorAll('button').forEach(b => {
     const k = FL.indexOf(+b.dataset.n);
     b.setAttribute('aria-current', k === at ? 'step' : 'false');
@@ -5316,6 +5732,9 @@ const CLOSED = ['ent', 'fact', 'pag', 'dev', 'indz', 'canc'];
 const stName = st => OST[st].s || OST[st].n;
 // paso real del pedido: queda en Pendiente hasta que se genera la guía
 const stepOf = o => o.st === 'desp' && o.guide ? 2 : OST[o.st].step;
+/* productos reales de app.dropi.co (ver catálogo, v148) */
+const REAL = [{"id": "d2034131", "n": "Bolso para trabajo y estudio", "cat": "moda", "prov": "Gravifly", "city": "Cali", "cost": 38000, "sug": 99900, "stock": 494, "sold": "2,8 mil", "rate": 4.4, "eff": 90, "hot": 1, "real": 1}, {"id": "d2134501", "n": "Depiladora 2 en 1", "cat": "belleza", "prov": "G.W.T.", "city": "Medellín", "cost": 26900, "sug": 42000, "stock": 2479, "sold": "2,9 mil", "rate": 4.7, "eff": 93, "hot": 1, "real": 1}, {"id": "d1120994", "n": "Juego de taladro inalámbrico 36 V", "cat": "herr", "prov": "Digital Variedades LF", "city": "Medellín", "cost": 120000, "sug": 160000, "stock": 90, "sold": "579", "rate": 4.3, "eff": 95, "hot": 0, "real": 1}, {"id": "d1940825", "n": "Cepillo de dientes para niño", "cat": "hogar", "prov": "Tus Machetes Online", "city": "Cali", "cost": 12000, "sug": 22000, "stock": 100, "sold": "656", "rate": 4.6, "eff": 92, "hot": 0, "real": 1}, {"id": "d2126926", "n": "Cámara bombillo doble lente V380", "cat": "tec", "prov": "A Un Solo Click", "city": "Cali", "cost": 62000, "sug": 80000, "stock": 343, "sold": "2,4 mil", "rate": 4.4, "eff": 94, "hot": 1, "real": 1}, {"id": "d2251704", "n": "Nivel láser de línea cruzada", "cat": "herr", "prov": "Variedades L&G", "city": "Medellín", "cost": 22000, "sug": 27000, "stock": 53, "sold": "1,5 mil", "rate": 4.6, "eff": 87, "hot": 1, "real": 1}, {"id": "d2083830", "n": "Monitor de bebé con cámara wifi", "cat": "tec", "prov": "Trelia", "city": "Cali", "cost": 128000, "sug": 168000, "stock": 102, "sold": "728", "rate": 4.7, "eff": 94, "hot": 0, "real": 1}, {"id": "d2219112", "n": "Masajeador eléctrico 5 puntas", "cat": "bien", "prov": "etherflowstore43", "city": "Bogotá", "cost": 48000, "sug": 58000, "stock": 200, "sold": "1,4 mil", "rate": 4.6, "eff": 94, "hot": 0, "real": 1}, {"id": "d216053", "n": "Dilatador nasal antironquido", "cat": "bien", "prov": "Diversidades mf", "city": "Medellín", "cost": 12000, "sug": 20000, "stock": 449, "sold": "903", "rate": 4.4, "eff": 89, "hot": 0, "real": 1}, {"id": "d792774", "n": "Máquina peluquera 6018", "cat": "belleza", "prov": "castillo", "city": "Barranquilla", "cost": 60000, "sug": 78000, "stock": 400, "sold": "1,9 mil", "rate": 4.7, "eff": 95, "hot": 1, "real": 1}, {"id": "d1732122", "n": "Micrófono cardioide SV100", "cat": "tec", "prov": "Novedades Online Cali", "city": "Medellín", "cost": 65000, "sug": 100000, "stock": 149, "sold": "795", "rate": 4.6, "eff": 91, "hot": 0, "real": 1}, {"id": "d606655", "n": "Lámpara solar LED de pared para exterior", "cat": "hogar", "prov": "Emdel Colombia Mayorista", "city": "Bogotá", "cost": 19000, "sug": 39000, "stock": 61, "sold": "2,0 mil", "rate": 4.6, "eff": 90, "hot": 1, "real": 1}, {"id": "d2136732", "n": "Bandas elásticas x5 para entrenar", "cat": "bien", "prov": "Kioh Oficial", "city": "Barranquilla", "cost": 10000, "sug": 25000, "stock": 198, "sold": "2,2 mil", "rate": 4.4, "eff": 95, "hot": 1, "real": 1}, {"id": "d919550", "n": "Protector de puerta", "cat": "hogar", "prov": "ImperioMedellin", "city": "Barranquilla", "cost": 14000, "sug": 30000, "stock": 114, "sold": "1,5 mil", "rate": 4.5, "eff": 93, "hot": 0, "real": 1}, {"id": "d1689376", "n": "Carro de mercado plegable", "cat": "hogar", "prov": "Bully Tech", "city": "Cali", "cost": 15000, "sug": 35000, "stock": 1999, "sold": "2,8 mil", "rate": 4.3, "eff": 92, "hot": 1, "real": 1}, {"id": "d1451610", "n": "Cinturón masajeador con calor para cólicos", "cat": "bien", "prov": "Jusbunny", "city": "Barranquilla", "cost": 38000, "sug": 50000, "stock": 100, "sold": "485", "rate": 4.3, "eff": 91, "hot": 0, "real": 1}, {"id": "d2042022", "n": "Mesa auxiliar", "cat": "hogar", "prov": "Multinicho Store", "city": "Medellín", "cost": 55200, "sug": 85200, "stock": 199, "sold": "2,7 mil", "rate": 4.4, "eff": 87, "hot": 1, "real": 1}, {"id": "d2231529", "n": "Flores eternas armables", "cat": "hogar", "prov": "Sawabona Shop", "city": "Bogotá", "cost": 25000, "sug": 45000, "stock": 98, "sold": "950", "rate": 4.7, "eff": 86, "hot": 0, "real": 1}, {"id": "d2324261", "n": "Reloj Casio LF-30W", "cat": "moda", "prov": "Pro Time Inversiones", "city": "Cali", "cost": 97435, "sug": 180000, "stock": 172, "sold": "2,4 mil", "rate": 4.7, "eff": 90, "hot": 1, "real": 1}, {"id": "d963626", "n": "Lámpara de uñas", "cat": "belleza", "prov": "Galaxxia", "city": "Bogotá", "cost": 35000, "sug": 55000, "stock": 200, "sold": "1,9 mil", "rate": 4.3, "eff": 88, "hot": 1, "real": 1}, {"id": "d2037517", "n": "Set de utensilios de cocina x12", "cat": "hogar", "prov": "A Tu Mano Bodega", "city": "Medellín", "cost": 55200, "sug": 85200, "stock": 200, "sold": "1,1 mil", "rate": 4.8, "eff": 91, "hot": 0, "real": 1}, {"id": "d688329", "n": "Falda dama lila", "cat": "moda", "prov": "Mayro´S", "city": "Cali", "cost": 12000, "sug": 30000, "stock": 990, "sold": "1,5 mil", "rate": 4.7, "eff": 88, "hot": 0, "real": 1}, {"id": "d839801", "n": "Sandalia Salma", "cat": "moda", "prov": "Hamsa Moda", "city": "Barranquilla", "cost": 79900, "sug": 105000, "stock": 1197, "sold": "2,6 mil", "rate": 4.5, "eff": 93, "hot": 1, "real": 1}, {"id": "d422866", "n": "Colección carros línea amarilla x6", "cat": "hogar", "prov": "Alanashop", "city": "Medellín", "cost": 47920, "sug": 59900, "stock": 100, "sold": "1,4 mil", "rate": 4.5, "eff": 87, "hot": 0, "real": 1}];
+const REAL_INS = {"d2134501": "verified", "d1940825": "verified", "d2126926": "verified", "d2251704": "verified", "d216053": "verified", "d1732122": "verified", "d606655": "exclusive", "d919550": "verified", "d2042022": "verified", "d688329": "verified"};
 const ORDERS = [
   { id: 48318, cli: 'Andrés T.', city: 'Cali', amt: 52900, car: 'Coordinadora', st: 'trans', eta: 'Llega hoy', last: 'Salió a reparto · llega hoy', when: 'hace 40 min', prod: 'Termo de acero inoxidable 1 L', tel: '315 555 0199', dir: 'Cl 5 # 38-20' },
   { id: 48322, cli: 'Luisa M.', city: 'Neiva', amt: 74900, car: 'Envía', st: 'ent', last: 'Entregado · recaudo $74.900', when: 'hace 15 min', prod: 'Audífonos inalámbricos', tel: '318 555 0110', dir: 'Cl 9 # 4-15' },
@@ -5327,7 +5746,7 @@ const ORDERS = [
   { id: 48316, cli: 'Diego R.', city: 'Ibagué', amt: 72300, car: 'Inter Rapidísimo', st: 'trans', eta: 'Llega sáb 28', last: 'En centro de distribución Ibagué', when: 'hace 2 h', prod: 'Lámpara LED de escritorio', tel: '316 555 0186', dir: 'Cl 60 # 5-22' },
   { id: 48321, cli: 'Paula V.', city: 'Bucaramanga', amt: 58900, car: 'Envía', st: 'desp', last: 'Esperando guía del proveedor', when: 'hace 30 h', prod: 'Termo de acero inoxidable 1 L', tel: '311 555 0193', dir: 'Cra 27 # 48-15' },
   { id: 48288, cli: 'Jhon F.', city: 'Medellín', amt: 27900, car: 'Envía', st: 'ent', last: 'Entregado · recaudo $27.900', when: 'hace 40 min', prod: 'Smartwatch deportivo', tel: '305 555 0131', dir: 'Cl 10 # 43-60' },
-  { id: 48325, cli: 'Camila R.', city: 'Manizales', amt: 49900, car: 'Envía', st: 'conf', last: 'Por confirmar con el cliente', when: 'hace 10 min', prod: 'Organizador de maquillaje', tel: '310 555 0140', dir: 'Cra 23 # 62-10' },
+  { id: 48325, cli: 'Camila R.', city: 'Manizales', amt: 49900, car: 'Envía', st: 'conf', last: 'Por confirmar · lista para enviar al proveedor', when: 'hace 10 min', prod: 'Organizador de maquillaje', tel: '310 555 0140', dir: 'Cra 23 # 62-10' },
   { id: 48319, cli: 'Felipe O.', city: 'Villavicencio', amt: 69900, car: 'Inter Rapidísimo', st: 'prep', last: 'Preparada para transportadora', when: 'hace 3 h', prod: 'Smartwatch deportivo', tel: '314 555 0155', dir: 'Cl 37 # 29-15' },
   { id: 48284, cli: 'Natalia C.', city: 'Pasto', amt: 39900, car: 'Envía', st: 'canc', last: 'Cancelada por el cliente', when: 'ayer', prod: 'Sérum facial vitamina C', tel: '319 555 0162', dir: 'Cl 18 # 25-40' },
   { id: 48279, cli: 'Óscar B.', city: 'Montería', amt: 59900, car: 'Coordinadora', st: 'dtr', last: 'Devolución en tránsito a bodega', when: 'ayer', prod: 'Lámpara LED de escritorio', tel: '320 555 0177', dir: 'Cl 41 # 8-12' },
@@ -5343,23 +5762,60 @@ const ORDERS = [
   { id: 48262, cli: 'Mauricio K.', city: 'Neiva', amt: 58900, car: 'Envía', st: 'indz', last: 'Indemnizada por Dropi · abonada en tu wallet', when: 'lun', prod: 'Termo de acero inoxidable 1 L', tel: '319 555 0170', dir: 'Cl 8 # 5-12' },
   { id: 48276, cli: 'Sergio L.', city: 'Cartagena', amt: 64900, car: 'Coordinadora', st: 'dev', last: 'Devuelto a bodega · cliente rechazó', when: 'ayer', prod: 'Lámpara LED de escritorio', tel: '313 555 0172', dir: 'Bocagrande, Cra 3 # 6-50' },
 ];
+/* v127 · cada estado tiene tantos pedidos como dice su contador: se completan con pedidos de muestra (deterministas) */
+(() => {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
+  const CLI = ['Ana', 'Carlos', 'Gloria', 'Iván', 'Kelly', 'Esteban', 'Marcela', 'Jorge', 'Lina', 'Tatiana', 'Brayan', 'Yuliana', 'Fernando', 'Paola', 'Cristian', 'Liliana', 'Edwin', 'Vanessa', 'Wilson', 'Adriana', 'Nicolás', 'Sandra', 'Julián', 'Daniela', 'Héctor', 'Catalina'];
+  const INI = 'ABCDGHLMOPRSTV';
+  const CITY = ['Bogotá', 'Medellín', 'Cali', 'Barranquilla', 'Cartagena', 'Bucaramanga', 'Pereira', 'Manizales', 'Ibagué', 'Villavicencio', 'Santa Marta', 'Cúcuta', 'Pasto', 'Montería', 'Neiva', 'Armenia', 'Tunja', 'Popayán'];
+  const PROD = [['Termo de acero inoxidable 1 L', 45900, 59900], ['Lámpara LED de escritorio', 62900, 79900], ['Audífonos inalámbricos', 69900, 89900], ['Sérum facial vitamina C', 39900, 54900], ['Organizador de maquillaje', 44900, 59900], ['Cama para mascota', 89900, 129900], ['Smartwatch deportivo', 79900, 119900], ['Set de brochas', 34900, 49900]];
+  const CAR = ['Inter Rapidísimo', 'Envía', 'Coordinadora'];
+  const ETA = ['Llega hoy', 'Llega mañana', 'Llega mañana', 'Llega vie 27', 'Llega sáb 28'];
+  const OPEN_WHEN = ['hace 2 h', 'hace 3 h', 'hace 5 h', 'hace 6 h', 'hace 8 h', 'hace 11 h', 'hace 14 h'], OLD_WHEN = ['ayer', 'ayer', 'lun', 'dom', 'sáb', 'vie'];
+  const LAST = { conf: () => 'Por confirmar · lista para enviar al proveedor', desp: () => 'Esperando guía del proveedor', guia: () => 'Guía generada · recogida hoy',
+    prep: () => 'Preparada para transportadora', bod: () => 'En bodega Dropi · ' + pick(['Bogotá', 'Medellín', 'Cali']), pau: () => 'Recibido en PAU ' + pick(['Cali', 'Medellín']),
+    trans: c => pick(['En centro de distribución ' + c, 'Salió de bodega ' + pick(['Bogotá', 'Medellín', 'Cali']), 'En ruta hacia ' + c]),
+    ent: (c, a) => 'Entregado · recaudo $' + a.toLocaleString('es-CO'), fact: () => 'Facturado', pag: () => 'Ganancia pagada en tu wallet',
+    canc: () => pick(['Cancelada por el cliente', 'Cancelada · no confirmó']), dtr: () => 'Devolución en tránsito a bodega', dev: () => 'Devuelto a bodega · cliente rechazó' };
+  let id = 48250;
+  Object.keys(OST).forEach(st => {
+    for (let k = ORDERS.filter(o => o.st === st).length; k < OST[st].total; k++) {
+      const [prod, lo, hi] = pick(PROD), amt = Math.round((lo + rnd() * (hi - lo)) / 1000) * 1000 - 100, city = pick(CITY), closed = CLOSED.includes(st) || st === 'dtr';
+      const o = { id: id--, gen: 1, cli: pick(CLI) + ' ' + INI[Math.floor(rnd() * INI.length)] + '.', city, amt, car: pick(CAR), st, prod,
+        last: (LAST[st] || (() => OST[st].n))(city, amt), when: closed ? pick(OLD_WHEN) : pick(OPEN_WHEN), tel: '3' + (10 + Math.floor(rnd() * 10)) + ' 555 0' + (100 + Math.floor(rnd() * 99)), dir: 'Cl ' + (2 + Math.floor(rnd() * 90)) + ' # ' + (2 + Math.floor(rnd() * 60)) + '-' + (10 + Math.floor(rnd() * 80)) };
+      if (st === 'trans') o.eta = pick(ETA);
+      if (st === 'guia') o.guide = 1;
+      if (st === 'desp') o.carMine = 1;   // no entran a la cola «Generar guías», que tiene sus propios pedidos
+      ORDERS.push(o);
+    }
+  });
+})();
+// v154 · sin casos de guía anulada ni excepción
+for (let i = ORDERS.length; i--;) if (['anul', 'exc'].includes(ORDERS[i].st)) ORDERS.splice(i, 1);
+// v153 · pedidos con productos reales: a cada pedido le toca uno de los 3 productos reales con precio sugerido más cercano a su valor
+ORDERS.forEach(o => { const near = REAL.slice().sort((a, b) => Math.abs(a.sug - o.amt) - Math.abs(b.sug - o.amt)).slice(0, 3), p = near[o.id % near.length];
+  o.prod = p.n + (o.prod.includes('+') ? ' + 1 más' : ''); o.img = p.id; });
 const ORD0 = JSON.stringify(ORDERS);   // estado inicial: cada salto de paso arranca con las mismas novedades y pedidos
 const money = n => '$' + n.toLocaleString('es-CO');
 let odFilter = 'all', hoFilter = 'all';
 const orderRow = o => { const s = OST[o.st]; return `<button class="or" data-id="${o.id}" style="--c:${s.c}" aria-label="Pedido ${o.id}, ${s.n}, ${o.cli}, ${o.city}">
     <div class="r1"><b>${o.cli} <small>#${o.id}</small></b><span>${money(o.amt)}</span></div>
-    <div class="r2"><span class="st ${o.st}"><i></i>${s.n}</span><span class="where">${o.city} · ${o.car}</span></div>
+    <div class="r2"><span class="st ${o.st}"><i></i>${s.s || s.n}</span><span class="where">${o.city} · ${o.car}</span></div>
     <div class="trk" aria-hidden="true">${STEPS5.map((_, i) => `<i class="${i <= stepOf(o) ? 'on' : ''}"></i>`).join('')}</div>
     <div class="r3"><span>${o.last}</span><span>${o.when}</span></div></button>`; };
 const TASKS = [['res', 'Por resolver', ['nov', 'anul', 'exc']], ['conf', 'Por confirmar', ['conf']], ['desp', 'Pendientes', ['desp', 'guia', 'prep', 'bod', 'pau']], ['cam', 'En camino', ['trans', 'nsol']], ['ent', 'Entregados', ['ent', 'fact', 'pag']], ['dev', 'Devoluciones', ['dtr', 'dev', 'ind', 'indz']], ['canc', 'Canceladas', ['canc']]];
-const inTask = (o, f) => f === 'all' || (TASKS.find(t => t[0] === f) || [, , [f]])[2].includes(o.st);
-const chipsHtml = (sel) => { const total = Object.values(OST).reduce((a, s) => a + s.total, 0);
-  return [['all', 'Todos', total, '']].concat(TASKS.map(([k, n, sts]) => [k, n, sts.reduce((a, x) => a + OST[x].total, 0), OST[sts[0]].c]))
-    .map(([k, n, t, c]) => `<button role="tab" data-f="${k}" aria-selected="${k === sel}">${n}<em>${t}</em></button>`).join(''); };
+const COB_ST = ['nov', 'nsol', 'trans'];   // pedidos cuya ganancia está por cobrar
+const inTask = (o, f) => f === 'all' || (f === 'cob' ? COB_ST : (TASKS.find(t => t[0] === f) || [, , [f]])[2]).includes(o.st);
+const nOf = sts => ORDERS.filter(o => sts.includes(o.st)).length;
+const chipsHtml = (sel) => { const total = ORDERS.length;
+  return [['all', 'Todos', total, '']].concat(TASKS.map(([k, n, sts]) => [k, n, nOf(sts), OST[sts[0]].c]))
+    .map(([k, n, t, c]) => `<button role="tab" data-f="${k}" aria-selected="${k === sel}"><i class="fi fi-rr-${CHIP_IC[k] || 'list'}" aria-hidden="true"></i><span>${n}<em>${t}</em></span></button>`).join(''); };
+/* v150 · barra de estados tipo Airbnb: ícono arriba, nombre abajo, la activa en tinta con subrayado */
+const CHIP_IC = { all: 'apps', res: 'triangle-warning', conf: 'phone-call', desp: 'box-open', cam: 'truck-side', ent: 'check-circle', dev: 'undo', canc: 'cross-circle', cob: 'truck-side' };
 
 /* tarjeta de pedido (patrón marketplace: estado → producto → acción) */
 const PIMG = [['Lámpara','p1'],['Termo','p2'],['Audífonos','p3'],['Sérum','p4'],['Organizador','p5'],['Cama','p6'],['Smartwatch','p7'],['brochas','p8']];
-const prodImg = o => (PIMG.find(([k]) => o.prod.includes(k)) || [,'p1'])[1];
+const prodImg = o => o.img || (PIMG.find(([k]) => o.prod.includes(k)) || [,'p1'])[1];
 const CAR_LG = { 'Inter Rapidísimo': 'inter', 'Envía': 'envia', 'Coordinadora': 'coordinadora' };
 /* sitio de rastreo de cada transportadora (Coordinadora acepta la guía en la URL; en las otras se pega) */
 const CAR_WEB = {
@@ -5373,19 +5829,40 @@ function copyGuide(g){
 function legacyCopy(g){ const t = document.createElement('textarea'); t.value = g; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch(e) {} t.remove(); }
 const OHEAD = { desp: 'Pendiente', trans: 'Con la transportadora', nov: 'Novedad en la entrega', ent: 'Entregada', dev: 'Devolución' };
 const ODETAIL = o => o.last.replace(/^Novedad:\s*/,'').replace(/^Entregado · /,'').replace(/^Salió a reparto · llega hoy$/,'Salió a reparto con el mensajero').replace(/^./, c => c.toUpperCase());
-const OACT = { nov: 'Resolver novedad', desp: 'Revisar antes de la guía', conf: 'Confirmar con el cliente', anul: 'Generar otra guía', exc: 'Revisar excepción' };
+const OACT = { nov: 'Resolver novedad', desp: 'Revisar antes de la guía', conf: 'Confirmar orden', anul: 'Generar otra guía', exc: 'Revisar excepción' };
 const OPILL = new Proxy({}, { get: (_, st) => OST[st] ? stName(st) : '' });
+/* v123 · tarjeta de pedido con el patrón de producto en carrito: foto grande, nombre en 2 líneas, a quién va,
+   estado, precio con la ganancia y acciones de texto abajo */
+const OC_ACT = { nov: [['fix', 'Resolver novedad', 1]], conf: [['confirm', 'Confirmar orden', 1]],
+  anul: [['open', 'Generar otra guía', 1]], exc: [['open', 'Revisar excepción', 1]] };
+/* v171 · Tarjeta de pedido única (auditoría de consistencia): foto a sangre, cuerpo de alto fijo, transportadora arriba a la derecha,
+   #pedido en la línea del cliente, dinero en 4 estados (Ganas · En riesgo · Ganaste · Perdiste) y pie solo cuando hay acción.
+   La tarjeta se abre con un botón que la cubre (cx-open); el CTA va por encima, sin anidar elementos interactivos */
+const WHEN_SHORT = o => { const w = o.when || ''; return /^ahora$|min$|^hace ([1-9]|1\d|2[0-3]) h$/.test(w) ? 'hoy' : /^hace \d+ h$|^ayer$/.test(w) ? 'ayer' : w ? 'el ' + w : ''; };
 const orderCard = o => { const s = OST[o.st], lg = CAR_LG[o.car], extra = o.prod.includes('+');
-  const head = o.st === 'desp' && o.guide ? 'Guía lista para enviar al cliente' : o.eta || ODETAIL(o);
-  const pill = o.st === 'desp' && o.guide ? 'Guía generada' : OPILL[o.st];
-  const right = o.att ? `<span class="oc-att${o.att >= 2 ? ' hot' : ''}">Intento ${o.att} de 3</span>`
-    : `<span class="st ${o.st} oc-st"><i></i>${o.st === 'desp' && o.guide ? 'Guía generada' : OST[o.st].n}</span>`;
-  return `<article class="oc ${o.st}" data-id="${o.id}" tabindex="0" role="button" style="--c:${s.c}" aria-label="Pedido ${o.id}, ${pill}: ${head}, ${o.cli}">
-    ${CLOSED.includes(o.st) || ['dtr', 'ind'].includes(o.st) ? '' : `<header class="oc-h"><p class="oc-hl">${head}</p><time>${o.when}</time><i class="oc-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></header>`}
-    <div class="oc-p"><span class="oc-img"><img src="productos/${prodImg(o)}.jpg" alt="" loading="lazy">${extra ? '<em>+1</em>' : ''}</span>
-      <div class="oc-t"><p class="n">${o.prod}</p><p class="m">${o.cli} · ${o.city}</p></div>
-      <b class="oc-amt">${money(o.amt)}<small class="${['dev', 'dtr', 'canc'].includes(o.st) ? 'neg' : 'gain'}">${['dev', 'dtr', 'canc'].includes(o.st) ? (o.st === 'canc' ? 'Sin ganancia' : 'Ganancia perdida') : (['ent', 'fact', 'pag', 'indz'].includes(o.st) ? 'Ganaste ' : 'Ganas ') + money(o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100)}</small></b></div>
-    <footer class="oc-f"><span class="c" title="${o.car}">${lg ? `<img src="transportadoras/${lg}.png" alt="${o.car}">` : '<i class="fi fi-rr-truck-side"></i>'}#${o.id}</span>${right}</footer>
+  const name = o.st === 'desp' && o.guide ? 'Guía generada' : s.s || s.n;
+  const strip = t => { const r = t.replace(new RegExp('^' + name + '\\s*·?\\s*', 'i'), ''); return r ? r.replace(/^./, c => c.toUpperCase()) : ''; };   // sin repetir el estado
+  const closed = ['ent', 'fact', 'pag', 'dev', 'dtr', 'ind', 'indz', 'canc'].includes(o.st);
+  let det = o.att ? `${ODETAIL(o)} · intento ${o.att} de 3` : o.st === 'desp' && o.guide ? 'Guía lista para enviar al cliente' : o.eta || strip(ODETAIL(o));
+  if (closed && WHEN_SHORT(o)) { const w = WHEN_SHORT(o); det = det ? `${w.replace(/^./, c => c.toUpperCase())} · ${det.replace(/^./, c => c.toLowerCase())}` : w.replace(/^./, c => c.toUpperCase()); }
+  const lost = ['dev', 'dtr', 'canc'].includes(o.st), won = ['ent', 'fact', 'pag', 'indz'].includes(o.st), risk = o.st === 'nov';
+  const gan = o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100;
+  const mny = lost ? ['neg', 'Perdiste ' + money(gan)] : risk ? ['risk', 'En riesgo ' + money(gan)] : won ? ['gain', 'Ganaste ' + money(gan)] : ['gain', 'Ganas ' + money(gan)];
+  const acts = OC_ACT[o.st] || (o.st === 'desp' ? [['open', o.guide ? 'Enviar guía al cliente' : 'Revisar guía', o.guide ? 1 : 0]] : null);
+  return `<article class="oc oc2 ${o.st}${acts ? '' : ' pas'}${lost ? ' lost' : ''}" data-id="${o.id}" style="--c:${s.c}">
+    <button type="button" class="cx-open" aria-label="Pedido ${o.id}, ${name}: ${det}. ${o.prod}, ${o.cli}, ${money(o.amt)}. ${mny[1]}"></button>
+    <div class="cx" aria-hidden="true">
+      <span class="cx-img"><img src="productos/${prodImg(o)}.jpg" alt="" loading="lazy">${extra ? '<em>+1</em>' : ''}</span>
+      <span class="cx-lg" title="${o.car}">${lg ? `<img src="transportadoras/${lg}.png" alt="">` : '<i class="fi fi-rr-truck-side"></i>'}</span>
+      <div class="cx-b">
+        <p class="cx-n">${o.prod}</p>
+        <p class="cx-m">${o.cli} · ${o.city} · #${o.id}</p>
+        <span class="st ${o.st} cx-st"><i></i>${name}</span>
+        ${det ? `<p class="cx-d${risk ? ' hot' : ''}">${det}</p>` : ''}
+        <p class="cx-p"><b>${money(o.amt)}</b><small class="${mny[0]}">${mny[1]}</small></p>
+      </div>
+    </div>
+    ${acts ? `<footer class="cx-f"><span class="cx-a">${acts.map(([k, l, pri]) => `<button type="button" data-act="${k}" class="${pri ? 'pri' : 'sec'}">${l}${pri ? '<i class="fi fi-rr-angle-small-right" aria-hidden="true"></i>' : ''}</button>`).join('')}</span></footer>` : ''}
   </article>`; };
 const ocGroup = (t, list, n, sub) => list.length ? `<h3 class="oc-g">${t}${n ? `<em>${list.length}</em>` : ''}${sub ? `<span>${sub}</span>` : ''}</h3>${list.map(orderCard).join('')}` : '';
 const byUrgency = (x, y) => (x.st !== 'nov') - (y.st !== 'nov') || (x.due || 99) - (y.due || 99);
@@ -5397,10 +5874,10 @@ function renderHomeOrders(){
   const list = ORDERS.filter(o => inTask(o, hoFilter)).slice(0, 4);
   $('hoList').innerHTML = list.map(orderRow).join('');
   $('hoList').querySelectorAll('.or').forEach(b => b.onclick = () => openOrder(+b.dataset.id));
-  $('hoMore').textContent = hoFilter === 'all' ? `Ver los ${Object.values(OST).reduce((a, x) => a + x.total, 0)} pedidos` : 'Ver pedidos';
+  $('hoMore').textContent = hoFilter === 'all' ? `Ver los ${ORDERS.length} pedidos` : 'Ver pedidos';
 }
 function orderEvents(o){
-  const base = [['Por confirmar', 'Ayer · 9:02 a. m. · confirmado con el cliente'], ['Pendiente', 'El proveedor ya lo ve'], ['Guía generada', `Con ${o.car}`], ['Preparada para transportadora', 'Empacado y listo'], ['Entregado a transportadora', 'Salió de bodega'], ['Entregada', 'Recibido por el cliente']];
+  const base = [['Por confirmar', 'Ayer · 9:02 a. m. · orden confirmada y enviada al proveedor'], ['Pendiente', 'El proveedor ya lo ve'], ['Guía generada', `Con ${o.car}`], ['Preparada para transportadora', 'Empacado y listo'], ['Entregado a transportadora', 'Salió de bodega'], ['Entregada', 'Recibido por el cliente']];
   const n = stepOf(o) + 1;
   const ev = base.slice(0, n).map(e => e.slice());
   ev[ev.length - 1] = [o.last, o.when];
@@ -5415,30 +5892,40 @@ const olRow = o => { const lg = CAR_LG[o.car];
     <span class="ol-img"><img src="productos/${prodImg(o)}.jpg" alt="" loading="lazy"></span>
     <span class="ol-t"><b>${olHead(o)}</b><span>${lg ? `<img src="transportadoras/${lg}.png" alt="">` : ''}${o.cli} · ${o.city}</span></span>
     <span class="ol-m"><b>${money(o.amt)}</b>${meta}</span></button>`; };
-const olGroup = (t, list, k) => list.length ? `<section class="ol-s ${k}"><h3 class="ol-h"><i aria-hidden="true"></i>${t}<em>${TASKS.find(x => x[0] === k)[2].reduce((a, st) => a + OST[st].total, 0)}</em>${k === 'res' ? `<span>${riskLine(list)}</span>` : ''}</h3><div class="oc-stack">${list.map(orderCard).join('')}</div></section>` : '';
+const olGroup = (t, list, k) => list.length ? `<section class="ol-s ${k}"><h3 class="ol-h"><i aria-hidden="true"></i>${t}<em>${list.length}</em>${k === 'res' ? `<span>${riskLine(list)}</span>` : ''}</h3><div class="oc-stack">${list.map(orderCard).join('')}</div></section>` : '';
 function renderOrders(){
   const q = $('odQ').value.trim().toLowerCase();
-  const all = ORDERS.filter(o => !q || `${o.id} ${o.cli} ${o.city} ${o.car} ${o.prod}`.toLowerCase().includes(q));
-  const list = all.filter(o => inTask(o, odFilter));
+  const sem = semParse($('odQ').value); semShow(sem);
+  const all = ORDERS.filter(o => semMatch(o, sem));
+  const list = sem ? all : all.filter(o => inTask(o, odFilter));   // al buscar se busca en todos los pedidos
   $('odChips').innerHTML = chipsHtml(odFilter);
   $('odChips').querySelectorAll('button').forEach(b => b.onclick = () => { odFilter = b.dataset.f; renderOrders(); });
   { const on = $('odChips').querySelector('[aria-selected="true"]'), c = $('odChips'); if (on) c.scrollTo({ left: Math.max(0, c.scrollLeft + on.getBoundingClientRect().left - c.getBoundingClientRect().left - 10), behavior: rm.matches ? 'auto' : 'smooth' }); }
-  $('odCap').hidden = true;
+  $('odCap').hidden = odFilter !== 'cob';
+  if (odFilter === 'cob') $('odCap').textContent = `Ganancia por cobrar · ${list.length} pedidos`;
   const act = list.filter(o => OACT[o.st]).sort(byUrgency), rest = list.filter(o => !OACT[o.st]);
   const today = rest.filter(o => o.when !== 'ayer'), yday = rest.filter(o => o.when === 'ayer');
   const novMode = $('ordView').classList.contains('nov-mode');
   $('odList').classList.toggle('ol-mode', !novMode);
+  $('odList').classList.toggle('f-all', odFilter === 'all' || !!sem);   // v156 · la pill de estado solo en Todos (y al buscar, donde se mezclan estados)
   $('odList').innerHTML = novMode ? list.slice().sort(byUrgency).map(orderCard).join('')
     : TASKS.map(([k, t, sts]) => olGroup(t, list.filter(o => sts.includes(o.st)).sort(byUrgency), k)).join('');
   $('odList').hidden = !list.length; $('odEmpty').hidden = !!list.length;
   if (!list.length) nvEmpty(novMode && !q);
   $('odList').querySelectorAll('.ol-r').forEach(c => c.onclick = () => openOrder(+c.dataset.id));
+  $('odList').querySelectorAll('.cx-a [data-act]').forEach(b => b.onclick = e => {   // acciones de la tarjeta
+    e.stopPropagation(); const o = ORDERS.find(x => x.id === +b.closest('.oc').dataset.id), a = b.dataset.act;
+    if (a === 'call') return callCli(o);
+    if (a === 'confirm') return openConfirm(o);
+    if (a === 'fix') { sheetFromList = 1; return novType(o) === 'away' ? openCoord(o) : openAddr(o); }   // v130 · el acceso rápido despliega la hoja sobre la lista
+    openOrder(o.id);
+  });
   $('odList').querySelectorAll('.oc').forEach(c => {
     c.onclick = () => openOrder(+c.dataset.id);
-    c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOrder(+c.dataset.id); } };
   });
 }
 function openOrder(id){
+  sheetFromList = 0;
   const o = ORDERS.find(x => x.id === id), s = OST[o.st];
   const flete = Math.round(o.amt * 0.22 / 100) * 100, costo = Math.round(o.amt * 0.45 / 100) * 100, gan = o.amt - flete - costo;
   const act = o.st === 'nov' ? (novType(o) === 'away'
@@ -5446,12 +5933,13 @@ function openOrder(id){
       : `<div class="dt-act"><button class="pa" data-addr="1">${nic('pin')}Corregir dirección</button><button class="pb" data-call="1">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button></div>`)
     : o.st === 'desp' ? (o.guide ? `<div class="dt-act"><button class="pa" data-gs="view">${nic('check')}Ver guía</button><button class="pb" data-wa="1">${WA_IC}${o.waSent ? 'Reenviar' : 'Enviar al cliente'}</button></div>`
                                  : `<div class="dt-act"><button class="pa" data-gs="new">${nic('check')}Torre Logística</button><button class="pb" data-cas="1">${nic('phone')}${/\d+ h$/.test(o.when) && parseInt(o.when.replace(/\D/g, '')) >= 24 ? 'Escribir al proveedor' : 'Llamar'}</button></div>`)
+    : o.st === 'conf' ? `<div class="dt-act"><button class="pa" data-confirm="1">${nic('check')}Confirmar orden</button></div>`
     : `<div class="dt-act"><button class="pb" data-call="1">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb">Compartir rastreo</button></div>`;
   $('oddNavT').textContent = '#' + o.id;
   $('oddBody').style.setProperty('--c', s.c);
   $('oddBody').innerHTML = `
     <section class="db-card dt-hero"><div class="k"><span class="st ${o.st}"><i></i>${o.st === 'desp' && o.guide ? 'Guía generada' : s.n}</span><em>Actualizado ${o.when}</em></div>
-      <h2>${o.last}</h2><p>${o.car}${o.st === 'desp' && !o.guide ? (o.carMine ? ' · elegida por ti, sin guía' : ' · asignada por Dropi, sin guía') : ' · guía 2400' + o.id}</p>
+      <h2>${o.st === 'conf' ? 'Confirma la orden para enviarla al proveedor' : o.last}</h2><p>${o.car}${o.st === 'conf' ? ' · el proveedor genera la guía al confirmar' : o.st === 'desp' && !o.guide ? (o.carMine ? ' · elegida por ti, sin guía' : ' · asignada por Dropi, sin guía') : ' · guía 2400' + o.id}</p>
       ${stepper(o)}
       ${act}</section>
     ${nextStep(o)}
@@ -5462,7 +5950,7 @@ function openOrder(id){
     <div class="db-card dt-rows"><div><span>Nombre</span><b>${o.cli}</b></div><div><span>Teléfono</span><b>${o.tel}</b></div><div><span>Dirección</span><b>${o.dir}, ${o.city}</b></div></div>
     <p class="dt-sec">Pedido</p>
     <div class="db-card dt-rows"><div><span>Producto</span><b>${o.prod}</b></div><div><span>Venta contra entrega</span><b>${money(o.amt)}</b></div><div><span>Costo del producto</span><b class="neg">−${money(costo)}</b></div><div><span>Flete</span><b class="neg">−${money(flete)}</b></div><div><span>Ganancia</span><b class="pos">${money(gan)}</b></div></div>`;
-  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.call ? callCli(o) : b.dataset.addr ? openAddr(o) : b.dataset.coord ? openCoord(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : b.dataset.cas && b.textContent.includes('proveedor') ? toast('dbToast', 'Mensaje enviado al proveedor · si pasan 48 h se abre caso en CAS') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
+  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.confirm ? openConfirm(o) : b.dataset.call ? callCli(o) : b.dataset.addr ? openAddr(o) : b.dataset.coord ? openCoord(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : b.dataset.cas && b.textContent.includes('proveedor') ? toast('dbToast', 'Mensaje enviado al proveedor · si pasan 48 h se abre caso en CAS') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
   $('oddBody').querySelectorAll('.dt-guia').forEach(b => b.onclick = () => {
     copyGuide(b.dataset.g); b.classList.add('ok'); toast('dbToast', `Guía ${b.dataset.g} copiada`);
     clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 1600);
@@ -5479,7 +5967,7 @@ function nextStep(o){
     desp: o.guide ? ['check', 'info', 'El proveedor generó la guía', 'Recogida hoy a las 3:00 p. m. Envíale la guía a tu cliente para que esté pendiente del paquete.']
       : ['hourglass-end', 'info', 'Esperando al proveedor', 'El proveedor suele generar la guía en unas 24 h. Mientras tanto aún puedes editar, cancelar o cambiar la transportadora. Si pasan 48 h sin guía, abre un caso en CAS.'],
     trans: ['truck-side', 'info', o.eta || 'En camino', `Si se retrasa más de un día te avisamos y hablamos con ${o.car} por ti.`],
-    conf: ['comment', 'info', 'Confirma con el cliente', `Llama o escríbele a ${o.cli.split(' ')[0]} para confirmar el pedido. Confirmado, pasa a Pendiente y el proveedor lo prepara.`],
+    conf: ['clipboard-check', 'info', 'Confirma la orden para despacharla', 'Al confirmarla pasa a Pendiente y llega al proveedor, que genera la guía y prepara el despacho. Mientras no la confirmes aún puedes editarla o cancelarla.'],
     guia: ['barcode-read', 'info', 'Guía generada', `Con ${o.car}. Envíale la guía a tu cliente para que esté pendiente del paquete.`],
     prep: ['box-open', 'info', 'Preparada para transportadora', `Empacado y listo. ${o.car} lo recoge hoy.`],
     nsol: ['truck-side', 'info', 'Novedad solucionada', `${o.car} ya tiene la información y hace el nuevo intento.`],
@@ -5492,7 +5980,7 @@ function nextStep(o){
   return m ? `<section class="dt-next ${m[1]}"><i class="fi fi-rr-${m[0]}"></i><div><b>${m[2]}</b><p>${m[3]}</p></div></section>` : '';
 }
 /* stepper animado: la línea se llena hasta el paso actual, los nodos aparecen a su paso y el actual late */
-const SP_IC = ['comment', 'receipt', 'barcode-read', 'box-open', 'truck-side', 'home'];
+const SP_IC = ['clipboard-check', 'receipt', 'barcode-read', 'box-open', 'truck-side', 'home'];
 function stepper(o){
   const cur = stepOf(o), p = cur / (STEPS5.length - 1), moving = ['desp', 'guia', 'prep', 'bod', 'pau', 'trans', 'nsol'].includes(o.st);
   const label = i => i !== cur ? STEPS5[i] : o.st === 'nov' ? 'Intento fallido' : OST[o.st].lab || STEPS5[i];
@@ -5552,8 +6040,8 @@ function qkDone(id){
   const el = $(id); if (!el || el.classList.contains('ok')) return;
   const b = el.querySelector('.qb');
   el.classList.add('ok'); if (b) { b.hidden = false; b.textContent = '✓'; b.classList.add('ok'); }
-  if (!rm.matches) { el.querySelector('.qc').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)', offset: .4 }, { transform: 'scale(1)' }], { duration: 420, easing: EASE_OUT }); confetti(el.querySelector('.qc')); }
-  cheer(...QK_MSG[id]);
+  if (!rm.matches) { el.querySelector('.qc').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)', offset: .4 }, { transform: 'scale(1)' }], { duration: 420, easing: EASE_OUT }); if (!jbBusy) confetti(el.querySelector('.qc')); }
+  if (!jbBusy) cheer(...QK_MSG[id]);
 }
 /* v122 · confeti de celebración: sale del acceso rápido completado, con los colores de Dropi; una sola ráfaga, ~1,6 s */
 function confetti(from){
@@ -5573,6 +6061,36 @@ function confetti(from){
     if (t < 1) requestAnimationFrame(tick); else cv.remove(); };
   requestAnimationFrame(tick);
 }
+/* v131 · Congrats al completar el JTBD: hoja con lo que logró, en sus palabras, y una ráfaga de confeti. Una vez por recorrido */
+const JB_OK = {
+  ingresar: ['¡Ya estás dentro!', 'Entraste con la misma cuenta de la web y llegaste directo a tu negocio, en menos de un minuto.'],
+  novedad:  ['¡Rescataste tus entregas!', 'Resolviste las novedades antes del 3.er intento. Esas ventas siguen en camino y tu ganancia también.'],
+  atender:  ['¡Tu día está bajo control!', 'Atendiste lo que importaba hoy: los pedidos en riesgo ya tienen su link de pago.'],
+  pedidos:  ['¡Tus pedidos ya salen!', 'Elegiste la mejor transportadora y la guía está lista. Te avisamos si algo cambia en el camino.'],
+  ganancia: ['¡Decidiste con datos!', 'Ya sabes qué producto escalar y cuánto ganas de verdad en cada venta.'],
+};
+let jbBusy = false, jbReady = false, jbShown = false, jbT = 0; setTimeout(() => { jbReady = true; }, 2500);
+function jbDone(delay){
+  const m = JB_OK[JOB_ID]; if (!m || jbShown) return; jbShown = jbBusy = true;
+  clearTimeout(jbT); jbT = setTimeout(() => {   // temporizador propio: no lo borra el reinicio de pasos
+    let o = $('jbOk');
+    if (!o) { o = document.createElement('div'); o.id = 'jbOk'; o.className = 'jb-ok'; $('screen').appendChild(o); }
+    o.innerHTML = `<div class="jb-dim"></div><section class="jb-sh" role="dialog" aria-modal="true" aria-labelledby="jbOkT">
+        <span class="jb-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+        <p class="jb-ok-k">Trabajo completado</p><h2 id="jbOkT">${m[0]}</h2><p class="jb-p">${m[1]}</p>
+        <button class="gs-go" id="jbOkGo">Listo</button></section>`;
+    try { closeGuide(); } catch (e) {}   // una sola hoja a la vez: el congrats reemplaza la que estuviera abierta
+    o.classList.remove('on'); void o.offsetWidth; o.classList.add('on');
+    $('jbOkGo').onclick = () => jbClose(); o.querySelector('.jb-dim').onclick = () => jbClose();
+    try { $('jbOkGo').focus({ preventScroll: true }); } catch (e) {}
+    if (!rm.matches) setTimeout(() => { confetti(o.querySelector('.jb-ic')); const cv = dash.querySelector('.qk-conf:last-of-type'); if (cv) { cv.style.zIndex = 91; $('screen').appendChild(cv); } }, 220);
+    setTimeout(() => { jbBusy = false; }, 2400);
+  }, delay || 0);
+}
+function jbClose(reset){
+  const o = $('jbOk'); if (reset) { clearTimeout(jbT); jbShown = jbBusy = false; }
+  if (o) { o.classList.remove('on'); if (reset) o.remove(); }
+}
 function cheer(t, sub){
   let c = $('qkCheer');
   if (!c) { c = document.createElement('div'); c.id = 'qkCheer'; c.className = 'qk-cheer'; c.setAttribute('role', 'status'); c.setAttribute('aria-live', 'polite'); dash.appendChild(c); }
@@ -5581,9 +6099,12 @@ function cheer(t, sub){
   c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
   clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove('on'), 3400);
 }
+let qkPend = 0;
 function qkSync(){
+  try { cobSync(); } catch (e) {}
   const nv = ORDERS.filter(o => o.st === 'nov').length, gd = ORDERS.filter(o => o.st === 'desp' && !o.carMine && !o.guide).length;
-  if ($('qkNovN') && !$('qkNov').classList.contains('ok')) { $('qkNovN').textContent = nv; if (!nv) qkDone('qkNov'); }
+  // v168 · con 0 novedades el aviso de logro espera a que el usuario vuelva por su cuenta al Inicio
+  if ($('qkNovN') && !$('qkNov').classList.contains('ok')) { $('qkNovN').textContent = nv; if (!nv) { if (curTab === 'home') qkDone('qkNov'); else qkPend = 1; } }
   if ($('qkGuidesN') && !$('qkGuides').classList.contains('ok')) { $('qkGuidesN').textContent = gd; if (!gd) qkDone('qkGuides'); }
 }
 function qkReset(){
@@ -5592,6 +6113,22 @@ function qkReset(){
   if ($('qkGuidesN')) $('qkGuidesN').textContent = ORDERS.filter(o => o.st === 'desp' && !o.carMine && !o.guide).length;
 }
 /* Aviso de Tarea completada al resolver una novedad (JTBD 2) */
+/* v159 · Confirmar pedido desde la tarjeta: hoja de confirmación (título, qué pasa después, Confirmar / Cancelar) */
+/* v166 · confirma uno o varios pedidos (selección masiva en Por confirmar) */
+function openConfirm(arg){
+  const L = Array.isArray(arg) ? arg : [arg], n = L.length, one = n === 1;
+  const sh = $('gsSheet'); sh.classList.remove('done');
+  $('gsBody').innerHTML = `<header class="cf-h"><h2 id="cfT">${one ? '¿Deseas confirmar esta orden?' : `¿Deseas confirmar estas ${n} órdenes?`}</h2><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
+    <p class="cf-p">${one ? 'Esta orden pasará a <b>Pendiente</b> y llegará al proveedor para que genere la guía.' : `Las ${n} órdenes pasarán a <b>Pendiente</b> y llegarán a sus proveedores para que generen las guías.`}</p>
+    <button class="gs-go" id="cfGo"><span>${one ? 'Confirmar' : `Confirmar ${n} órdenes`}</span></button>
+    <button class="cf-no" id="cfNo">Cancelar</button>`;
+  sh.setAttribute('aria-labelledby', 'cfT');
+  $('gsDim').classList.add('on'); sh.classList.add('on');
+  $('gsBody').querySelector('.gs-x').onclick = closeGuide; $('cfNo').onclick = closeGuide;
+  $('cfGo').onclick = () => { L.forEach(o => { o.st = 'desp'; o.last = 'Pendiente · el proveedor ya lo ve'; o.when = 'ahora'; }); closeGuide();
+    later(() => { renderOrders(); if (one && $('ordDet').classList.contains('on')) openOrder(L[0].id); try { qkSync(); } catch (e) {} toast('dbToast', one ? `Pedido confirmado · #${L[0].id} pasó a Pendiente` : `${n} pedidos confirmados · pasaron a Pendiente`); }, 220); };
+  try { $('cfGo').focus({ preventScroll: true }); } catch (e) {}
+}
 function closeGuide(){ $('gsDim').classList.remove('on'); $('gsSheet').classList.remove('on'); }
 /* ---------- compartir la guía con el cliente por WhatsApp, con mensaje prescrito y editable ---------- */
 const WA_IC = '<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>';
@@ -5821,6 +6358,7 @@ function addrDoneHtml(o, old){
   </div>
   <button class="gs-go" id="adOk"><span>Listo</span></button>`;
 }
+let sheetFromList = 0;
 function openAddr(o){
   adO = o; const sh = $('gsSheet'); sh.classList.remove('done');
   $('gsBody').innerHTML = addrHtml(o); bindAddr();
@@ -5833,7 +6371,8 @@ function bindAddr(){
   B.querySelectorAll('.gs-x').forEach(b => b.onclick = closeGuide);
   if ($('adOk')) {
     const fin = () => { closeGuide(); renderOrders();   // v118 · el aviso sale al tocar Listo; si era la última novedad, vuelve al Inicio
-      if (ORDERS.some(x => x.st === 'nov')) { openOrder(o.id); qkSync(); } else { closeOrder(); dbTab('home'); later(qkSync, 420); } };
+      const fl = sheetFromList; sheetFromList = 0;
+      if (ORDERS.some(x => x.st === 'nov')) { if (!fl) openOrder(o.id); qkSync(); } else { closeOrder(); renderOrders(); qkSync(); } };   // v168 · se queda en la lista; el aviso sale al volver al Inicio
     $('adOk').onclick = fin; B.querySelectorAll('.gs-x').forEach(b => b.onclick = fin);
     if (!rm.matches) { countUp($('gsBody').querySelector('.ad-ok-amt'), 260); const ic = $('gsBody').querySelector('.ad-ok-ic'); ic.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'scale(1)' }], { duration: 520, delay: 120, easing: EASE_OUT, fill: 'backwards' }); }
     return;
@@ -5935,7 +6474,8 @@ function bindCoord(){
   B.querySelectorAll('.gs-x').forEach(b => b.onclick = closeGuide);
   if ($('cdOk')) {
     const fin = () => { closeGuide(); renderOrders();   // v118 · el aviso sale al tocar Listo; si era la última novedad, vuelve al Inicio
-      if (ORDERS.some(x => x.st === 'nov')) { openOrder(o.id); qkSync(); } else { closeOrder(); dbTab('home'); later(qkSync, 420); } };
+      const fl = sheetFromList; sheetFromList = 0;
+      if (ORDERS.some(x => x.st === 'nov')) { if (!fl) openOrder(o.id); qkSync(); } else { closeOrder(); renderOrders(); qkSync(); } };   // v168 · se queda en la lista; el aviso sale al volver al Inicio
     $('cdOk').onclick = fin; B.querySelectorAll('.gs-x').forEach(b => b.onclick = fin);
     if (!rm.matches) { countUp(B.querySelector('.ad-ok-amt'), 260); B.querySelector('.ad-ok-ic').animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'scale(1)' }], { duration: 520, delay: 120, easing: EASE_OUT, fill: 'backwards' }); }
     return;
@@ -6023,7 +6563,136 @@ $('oddBack').onclick = closeOrder;
 $('hoMore').onclick = () => dbTab('ord', hoFilter === 'all' ? null : hoFilter);
 renderHomeOrders();
 $('odQ').addEventListener('input', renderOrders);
+/* v151 · Búsqueda semántica de pedidos: entiende frases como "novedades de hoy en Cali", "entregados con Envía",
+   "pedidos de Laura" o "más de 80 mil". Separa intención (estado, tiempo, monto, ciudad, transportadora, cliente)
+   y busca el resto en el texto del pedido, sin tildes ni mayúsculas. */
+const nrm = t => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const SEM_ST = [
+  [/\b(novedad(es)?|problema(s)?|no estaba|ausente|direccion|incompleta)\b/, ['nov'], 'Novedades'],
+  [/\b(urgente(s)?|riesgo|atender|por resolver)\b/, ['nov', 'anul', 'exc'], 'Por resolver'],
+  [/\b(por confirmar|confirmar|sin confirmar)\b/, ['conf'], 'Por confirmar'],
+  [/\b(pendiente(s)?|sin guia|preparad[oa]s?|bodega)\b/, ['desp', 'guia', 'prep', 'bod', 'pau'], 'Pendientes'],
+  [/\b(en camino|camino|transito|en ruta|enviad[oa]s?|despachad[oa]s?)\b/, ['trans', 'nsol'], 'En camino'],
+  [/\b(pagad[oa]s?|cobrad[oa]s?|ganancia pagada)\b/, ['pag'], 'Ganancia pagada'],
+  [/\b(entregad[oa]s?|entregas?|recibid[oa]s?)\b/, ['ent', 'fact', 'pag'], 'Entregados'],
+  [/\b(devolucion(es)?|devuelt[oa]s?|regres[oa]s?)\b/, ['dtr', 'dev', 'ind', 'indz'], 'Devoluciones'],
+  [/\b(cancelad[oa]s?|anulad[oa]s?)\b/, ['canc', 'anul'], 'Canceladas'],
+];
+const SEM_SYN = { audifono: 'audifonos', auricular: 'audifonos', auriculares: 'audifonos', botella: 'termo', luz: 'lampara', reloj: 'smartwatch', serum: 'serum', cama: 'cama', perro: 'cama' };
+const SEM_STOP = new Set('de del la las el los en con y a al para por que mis mi me muestrame mostrar ver busca buscar quiero pedidos pedido ordenes orden todos todas los esta este semana hoy ayer mas menos mayor menor mil k pesos'.split(' '));
+function semParse(raw){
+  const t = nrm(raw).trim(); if (!t) return null;
+  const S = { raw, chips: [], sts: null, when: null, min: null, max: null, city: null, car: null, cli: null, words: [] };
+  let rest = ' ' + t + ' ';
+  for (const [re, sts, lb] of SEM_ST) if (re.test(rest)) { S.sts = (S.sts || []).concat(sts); S.chips.push(lb); rest = rest.replace(re, ' '); }
+  if (/\bhoy\b/.test(rest)) { S.when = 'hoy'; S.chips.push('Hoy'); rest = rest.replace(/\bhoy\b/, ' '); }
+  else if (/\bayer\b/.test(rest)) { S.when = 'ayer'; S.chips.push('Ayer'); rest = rest.replace(/\bayer\b/, ' '); }
+  const num = (n, u) => Math.round(parseFloat(n.replace(/\./g, '').replace(',', '.')) * (/mil|k/.test(u || '') ? 1000 : 1));
+  rest = rest.replace(/\b(mas de|mayor(es)? a|sobre|>)\s*\$?\s*([\d.,]+)\s*(mil|k)?/, (m, a, b, n, u) => { S.min = num(n, u); S.chips.push('Más de ' + money(S.min)); return ' '; });
+  rest = rest.replace(/\b(menos de|menor(es)? a|bajo|<)\s*\$?\s*([\d.,]+)\s*(mil|k)?/, (m, a, b, n, u) => { S.max = num(n, u); S.chips.push('Menos de ' + money(S.max)); return ' '; });
+  const cities = [...new Set(ORDERS.map(o => o.city))], cars = [...new Set(ORDERS.map(o => o.car))];
+  for (const c of cities) { const k = nrm(c); if (rest.includes(' ' + k + ' ') || rest.includes(' ' + k)) { S.city = c; S.chips.push(c); rest = rest.replace(k, ' '); break; } }
+  for (const c of cars) { const k = nrm(c).split(' ')[0]; if (new RegExp('\\b' + k + '\\b').test(rest)) { S.car = c; S.chips.push(c); rest = rest.replace(new RegExp('\\b' + k + '[a-z]*'), ' '); break; } }
+  const clis = [...new Set(ORDERS.map(o => nrm(o.cli.split(' ')[0])))];
+  for (const w of rest.split(/\s+/)) if (w.length > 2 && clis.includes(w)) { S.cli = w; S.chips.push('Cliente: ' + w[0].toUpperCase() + w.slice(1)); rest = rest.replace(new RegExp('\\b' + w + '\\b'), ' '); break; }
+  S.words = rest.split(/\s+/).filter(w => w && !SEM_STOP.has(w)).map(w => SEM_SYN[w] || w);
+  if (S.words.length) S.chips.push('“' + S.words.join(' ') + '”');
+  return S;
+}
+function semMatch(o, S){
+  if (!S) return true;
+  if (S.sts && !S.sts.includes(o.st)) return false;
+  if (S.when === 'hoy' && o.when === 'ayer') return false;
+  if (S.when === 'ayer' && o.when !== 'ayer') return false;
+  if (S.min != null && o.amt < S.min) return false;
+  if (S.max != null && o.amt > S.max) return false;
+  if (S.city && o.city !== S.city) return false;
+  if (S.car && o.car !== S.car) return false;
+  if (S.cli && nrm(o.cli.split(' ')[0]) !== S.cli) return false;
+  const hay = nrm(`${o.id} 2400${o.id} ${o.cli} ${o.city} ${o.car} ${o.prod} ${OST[o.st].n} ${o.last || ''} ${o.eta || ''}`);
+  return S.words.every(w => hay.includes(w));
+}
+const SEM_SUG = ['Novedades de hoy', 'Entregados en Cali', 'Más de 80 mil', 'Devoluciones con Envía'];
+function semShow(S){
+  const el = $('odSem'); if (!el) return;
+  $('odX').hidden = !$('odQ').value;
+  if (!S && document.activeElement !== $('odQ')) { el.innerHTML = ''; el.classList.remove('on'); }
+  else if (!S) { el.innerHTML = `<span class="lb"><i class="fi fi-rr-sparkles" aria-hidden="true"></i>Prueba</span>${SEM_SUG.map(t => `<button type="button" data-q="${t}">${t}</button>`).join('')}`; el.classList.remove('on'); }
+  else { el.innerHTML = `<span class="lb"><i class="fi fi-rr-sparkles" aria-hidden="true"></i>Entendí</span>${S.chips.map(c => `<b>${esc(c)}</b>`).join('')}`; el.classList.add('on'); }
+  el.querySelectorAll('[data-q]').forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { $('odQ').value = b.dataset.q; renderOrders(); }; });
+}
+
+/* v167 · Autocompletar del buscador de pedidos (como un e-commerce): mientras escribes, hasta 6 búsquedas sugeridas;
+   lo que ya escribiste va normal y lo que completa va en negrita. Se navega con ↑ ↓ y Enter, o tocando */
+const AC_ST = ['novedades', 'por confirmar', 'pendientes', 'en camino', 'entregados', 'devoluciones', 'canceladas', 'novedades de hoy', 'entregados hoy', 'entregados ayer'];
+let acI = -1, acList = [];
+function acPool(){
+  const cnt = k => ORDERS.reduce((m, o) => (m[o[k]] = (m[o[k]] || 0) + 1, m), {});
+  const top = (k, n) => Object.entries(cnt(k)).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]);
+  const cities = top('city', 8), cars = top('car', 4), prods = top('prod', 12), clis = [...new Set(ORDERS.map(o => o.cli.split(' ')[0]))];
+  const st = ['novedades', 'entregados', 'en camino', 'devoluciones', 'por confirmar'];
+  return [...AC_ST, ...cities, ...st.flatMap(x => cities.slice(0, 4).map(c => `${x} en ${c}`)), ...cars.map(c => `con ${c}`), ...st.slice(0, 3).flatMap(x => cars.map(c => `${x} con ${c}`)),
+    ...prods.map(x => x.toLowerCase()), ...clis.map(c => `pedidos de ${c}`), 'más de 50 mil', 'más de 100 mil', 'menos de 50 mil'];
+}
+function acRender(){
+  const el = $('odAc'), q = $('odQ').value, k = nrm(q).trim();
+  if (!k || document.activeElement !== $('odQ')) return acClose();
+  const pool = [...new Set(acPool())], a = pool.filter(x => nrm(x).startsWith(k)), b = pool.filter(x => !nrm(x).startsWith(k) && nrm(x).includes(' ' + k));
+  acList = [...a.sort((x, y) => x.length - y.length), ...b].filter(x => nrm(x) !== k).slice(0, 6).map(x => x[0].toUpperCase() + x.slice(1));
+  if (!acList.length) return acClose();
+  if (acI >= acList.length) acI = -1;
+  el.innerHTML = acList.map((x, i) => { const n = nrm(x), at = n.indexOf(k), pre = at === 0;
+    const html = pre ? `${esc(x.slice(0, k.length))}<b>${esc(x.slice(k.length))}</b>` : `<b>${esc(x.slice(0, at))}</b>${esc(x.slice(at, at + k.length))}<b>${esc(x.slice(at + k.length))}</b>`;
+    return `<div class="od-ac-r${i === acI ? ' on' : ''}" role="option" id="odAc${i}" aria-selected="${i === acI}" data-i="${i}"><i class="fi fi-rr-search" aria-hidden="true"></i><span>${html}</span><i class="fi fi-rr-arrow-up-left ac-fill" data-fill="${i}" aria-hidden="true"></i></div>`; }).join('');
+  if (!el.classList.contains('on')) { el.classList.add('on'); $('odQ').setAttribute('aria-expanded', 'true'); $('ordView').classList.add('ac-open'); }
+  $('odQ').setAttribute('aria-activedescendant', acI > -1 ? 'odAc' + acI : '');
+}
+function acClose(){ const el = $('odAc'); el.classList.remove('on'); el.innerHTML = ''; acI = -1; $('odQ').setAttribute('aria-expanded', 'false'); $('ordView').classList.remove('ac-open'); }
+function acPick(i, keep){ const v = acList[i]; if (v == null) return; $('odQ').value = v.replace(/^./, c => c.toUpperCase()); acI = -1; renderOrders(); if (keep) acRender(); else $('odQ').blur(); }
+$('odAc').addEventListener('pointerdown', e => { e.preventDefault(); const f = e.target.closest('[data-fill]'); const r = e.target.closest('[data-i]'); if (f) return acPick(+f.dataset.fill, true); if (r) acPick(+r.dataset.i); });
+$('odQ').addEventListener('input', () => { acI = -1; acRender(); });
+$('odQ').addEventListener('focus', acRender);
+$('odQ').addEventListener('blur', () => setTimeout(acClose, 60));
+$('odQ').addEventListener('keydown', e => {
+  if (!$('odAc').classList.contains('on')) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const L = acList.length; acI = e.key === 'ArrowDown' ? (acI + 1 >= L ? -1 : acI + 1) : (acI - 1 < -1 ? L - 1 : acI - 1); acRender(); }
+  else if (e.key === 'Enter' && acI > -1) { e.preventDefault(); e.stopImmediatePropagation(); acPick(acI); }
+  else if (e.key === 'Escape') { e.stopImmediatePropagation(); acClose(); }
+}, true);
+$('odX').addEventListener('pointerdown', e => e.preventDefault());
+$('odQ').addEventListener('focus', () => semShow(semParse($('odQ').value)));
+$('odQ').addEventListener('blur', () => setTimeout(() => semShow(semParse($('odQ').value)), 80));
+$('odX').addEventListener('click', () => { $('odQ').value = ''; renderOrders(); $('odQ').focus({ preventScroll: true }); });
+
+/* v151 · Teclado de iOS en pantalla para la presentación. El teclado del computador sigue funcionando:
+   el campo conserva el foco y las teclas en pantalla solo insertan texto y disparan "input". En el celular no aparece */
+(function(){
+  if (APP || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const kb = document.createElement('div'); kb.className = 'ios-kb'; kb.id = 'iosKb'; kb.setAttribute('aria-hidden', 'true');
+  const R = [['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l','ñ'], ['⇧','z','x','c','v','b','n','m','⌫'], ['123','space','buscar']];
+  const R2 = [['1','2','3','4','5','6','7','8','9','0'], ['-','/',':',';','(',')','$','&','@','"'], ['#+=','.',',','?','!','\'','⌫'], ['ABC','space','buscar']];
+  let shift = false, nums = false, tgt = null;
+  const lab = k => k === 'space' ? 'espacio' : k === 'buscar' ? 'Buscar' : shift && k.length === 1 ? k.toUpperCase() : k;
+  const draw = () => { kb.innerHTML = (nums ? R2 : R).map(r => `<div class="r">${r.map(k => `<button type="button" tabindex="-1" data-k="${k}" class="${k.length > 1 && k !== 'space' ? 'fn' : ''} k-${k === 'space' ? 'sp' : k === 'buscar' ? 'go' : ''}">${lab(k)}</button>`).join('')}</div>`).join('') + '<i class="hb"></i>'; };
+  draw(); $('screen').appendChild(kb);
+  const put = txt => { if (!tgt) return; const a = tgt.selectionStart ?? tgt.value.length, b = tgt.selectionEnd ?? a;
+    tgt.value = tgt.value.slice(0, a) + txt + tgt.value.slice(b); const c = a + txt.length; try { tgt.setSelectionRange(c, c); } catch (e) {}
+    tgt.dispatchEvent(new Event('input', { bubbles: true })); };
+  kb.addEventListener('pointerdown', e => { e.preventDefault(); const b = e.target.closest('[data-k]'); if (!b || !tgt) return; const k = b.dataset.k;
+    b.classList.add('dn'); setTimeout(() => b.classList.remove('dn'), 110);
+    if (k === '⌫') { const a = tgt.selectionStart ?? tgt.value.length, z = tgt.selectionEnd ?? a; if (a !== z) { tgt.value = tgt.value.slice(0, a) + tgt.value.slice(z); tgt.setSelectionRange(a, a); } else if (a > 0) { tgt.value = tgt.value.slice(0, a - 1) + tgt.value.slice(a); tgt.setSelectionRange(a - 1, a - 1); } tgt.dispatchEvent(new Event('input', { bubbles: true })); return; }
+    if (k === '⇧') { shift = !shift; return draw(); }
+    if (k === '123' || k === 'ABC' || k === '#+=') { nums = k === '123'; return draw(); }
+    if (k === 'buscar') return tgt.blur();
+    put(k === 'space' ? ' ' : shift ? k.toUpperCase() : k); if (shift) { shift = false; draw(); } });
+  const show = el => { tgt = el; dash.classList.add('kb-open'); kb.classList.add('on'); };
+  const hide = () => { kb.classList.remove('on'); dash.classList.remove('kb-open'); tgt = null; };
+  ['odQ', 'ctQ'].forEach(id => { const el = $(id); if (!el) return; el.addEventListener('focus', () => show(el)); el.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== el) hide(); }, 60));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') el.blur(); }); });
+})();
+
 function dbTab(t, filter){
+  if (t === 'home' && qkPend) { qkPend = 0; setTimeout(qkSync, 420); }
   closeNC(); $('odScroll').scrollTop = 0; window.__odMiniReset && __odMiniReset();
   if (t === 'nov') { filter = 'nov'; }
   if ((t === 'ord' || t === 'nov') && biz().type !== 'dropshipper') return toast('dbToast', 'Pedidos: por ahora solo para dropshipper');
@@ -6097,7 +6766,7 @@ dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => b.addEventListener('cl
 dash.querySelectorAll('[data-nav="ord"]').forEach(b => b.addEventListener('click', () => dbTab('ord')));
 
 /* ---------- Catálogo ---------- */
-const CATS = [['all','Todos'],['hot','Tendencia'],['hogar','Hogar'],['belleza','Belleza'],['tec','Tecnología'],['fit','Fitness'],['mascotas','Mascotas']];
+const CATS = [['all','Todos'],['hot','Tendencia'],['hogar','Hogar'],['belleza','Belleza'],['tec','Tecnología'],['moda','Moda'],['bien','Bienestar'],['herr','Herramientas']];
 const PRODUCTS = [
   { id:'p1', n:'Lámpara LED de escritorio', e:'💡', bg:'#FFF1E8,#FFE0CC', cat:'hogar', hot:1, prov:'Iluminar SAS', city:'Bogotá', cost:22900, sug:41800, stock:1240, sold:'2,3 mil', rate:4.8, eff:93, tag:['hot','Tendencia'] },
   { id:'p2', n:'Termo de acero inoxidable 1 L', e:'🧴', bg:'#EEF6FE,#D6E9FC', cat:'hogar', hot:1, prov:'Hidrata Co', city:'Medellín', cost:31500, sug:56000, stock:86, sold:'1,8 mil', rate:4.6, eff:88, tag:['low','Pocas unidades'] },
@@ -6114,6 +6783,9 @@ const PRODUCTS = [
   { id:'p14', n:'Difusor de aromas ultrasónico con luz', e:'', bg:'#F4F5F9,#E6E9F0', cat:'hogar', prov:'Casa Práctica', city:'Bogotá', cost:24500, sug:54900, stock:58, sold:'870', rate:4.5, eff:92 },
   { id:'p8', n:'Kit de brochas de maquillaje', e:'🖌️', bg:'#FEF0F0,#FBDADA', cat:'belleza', prov:'Glam Store', city:'Barranquilla', cost:12900, sug:29900, stock:880, sold:'1,1 mil', rate:4.6, eff:92 },
 ];
+/* v148 · catálogo con productos reales de app.dropi.co (nombre, proveedor, costo, precio sugerido, stock, insignia y foto).
+   Ventas, calificación, ciudad y % de entrega son estimados para el prototipo. Los productos demo quedan solo para los recorridos guiados */
+PRODUCTS.forEach(p => { p.demo = 1; }); PRODUCTS.unshift(...REAL);
 const cop = n => '$' + n.toLocaleString('es-CO');
 let ctFilter = 'all', ctCur = null;
 const CT_FLETE = 11900;
@@ -6137,6 +6809,7 @@ function azCard(p){
    imagen (tag Variable arriba-inicio · insignia del proveedor abajo-inicio · favorito abajo-fin)
    → categoría + stock por rangos → nombre → país + proveedor → precio proveedor / sugerido → «Enviar a cliente» */
 const DP_INS = { p1: 'verified', p2: 'premium', p3: 'verified', p4: 'exclusive', p5: 'verified', p6: 'premium', p7: 'verified', p8: 'verified', p9: 'premium', p10: 'verified', p11: 'verified', p12: 'premium', p13: 'exclusive', p14: 'verified' };
+Object.assign(DP_INS, REAL_INS);
 const DP_INS_L = { verified: 'Verificado', premium: 'Premium', exclusive: 'Exclusivo' };
 const DP_VAR = { p3: 1, p11: 1, p13: 1 };
 const dpSent = new Set(), dpFav = new Set();
@@ -6193,6 +6866,23 @@ function dpCard(p){
     </div>
   </article>`;
 }
+/* v125 · ProductCard de Dropi (nr-frontend · product-card.tsx, densidad compact), recuperada de v1 */
+function dpCardDs(p){
+  const ins = DP_INS[p.id], cat = (CATS.find(c => c[0] === p.cat) || [, ''])[1], sent = dpSent.has(p.id), fav = dpFav.has(p.id);
+  return `<article class="dp-card" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}">
+    <div class="dp-img"><img src="productos/${p.id}.jpg" alt="" loading="lazy">
+      ${DP_VAR[p.id] ? '<span class="dp-tags"><span class="dp-tag">Variable</span></span>' : ''}
+      ${ins ? `<span class="dp-ins"><img src="insignias/${ins}.png" alt=""><span class="${ins}">${DP_INS_L[ins]}</span></span>` : ''}
+      <button class="dp-fav" data-fav aria-pressed="${fav}" aria-label="${fav ? 'Quitar de favoritos' : 'Agregar a favoritos'}"><i class="fi fi-rr-heart" aria-hidden="true"></i></button></div>
+    <div class="dp-body">
+      <div class="dp-r1"><span class="dp-cat">${cat}</span>${dpStock(p.stock)}</div>
+      <h3 class="dp-nm">${p.n}</h3>
+      <div class="dp-prov"><p><i class="dp-flag" aria-hidden="true"></i>Colombia</p><p><i class="fi fi-rr-warehouse-alt" aria-hidden="true"></i><span>${p.prov.toLowerCase()}</span></p></div>
+      <div class="dp-pr"><div><span>Proveedor:</span><em>${cop(p.cost)}</em></div><div class="sug"><span>${DP_VAR[p.id] ? 'Variable' : 'Sugerido'}</span><b>${cop(p.sug)}</b></div></div>
+    </div>
+    <div class="dp-foot"><button data-send ${sent ? 'disabled' : ''} aria-label="${sent ? p.n + ' enviado a cliente' : 'Enviar ' + p.n + ' a cliente'}"><i class="fi fi-rr-${sent ? 'shopping-cart-check' : 'shopping-cart-add'}" aria-hidden="true"></i>${sent ? 'Enviado a cliente' : 'Enviar a cliente'}</button></div>
+  </article>`;
+}
 function ctCard(p){
   const low = p.stock < 100;
   return `<button class="ct-card" data-id="${p.id}"><span class="ct-img" style="background:linear-gradient(150deg,${p.bg})"><img src="productos/${p.id}.jpg" alt="" loading="lazy">${p.tag ? `<span class="ct-tag ${p.tag[0]}">${p.tag[1]}</span>` : ''}</span>
@@ -6203,12 +6893,13 @@ function ctCard(p){
 function renderCatalog(){
   const q = $('ctQ').value.trim().toLowerCase();
   $('ctChips').innerHTML = CATS.map(([k, n]) => `<button role="tab" data-f="${k}" aria-selected="${k === ctFilter}">${n}</button>`).join('');
-  $('ctChips').querySelectorAll('button').forEach(b => b.onclick = () => { ctFilter = b.dataset.f; renderCatalog(); });
-  const list = PRODUCTS.filter(p => (ctFilter === 'all' || (ctFilter === 'hot' ? p.hot : p.cat === ctFilter)) && (!q || (p.n + ' ' + p.prov + ' ' + p.cat).toLowerCase().includes(q)));
+  $('ctChips').querySelectorAll('button').forEach(b => b.onclick = () => { ctFilter = b.dataset.f; renderCatalog(); ctStagger(); });
+  const list = PRODUCTS.filter(p => !p.demo && (ctFilter === 'all' || (ctFilter === 'hot' ? p.hot : p.cat === ctFilter)) && (!q || (p.n + ' ' + p.prov + ' ' + p.cat).toLowerCase().includes(q)));
   $('ctCount').textContent = `${list.length} resultados`;
-  $('ctGrid').innerHTML = list.slice().sort((a, b) => parseFloat(b.sold.replace(',', '.')) * (b.sold.includes('mil') ? 1000 : 1) - parseFloat(a.sold.replace(',', '.')) * (a.sold.includes('mil') ? 1000 : 1)).map(dpCard).join('');
+  $('ctGrid').innerHTML = list.slice().sort((a, b) => parseFloat(b.sold.replace(',', '.')) * (b.sold.includes('mil') ? 1000 : 1) - parseFloat(a.sold.replace(',', '.')) * (a.sold.includes('mil') ? 1000 : 1)).map(dpCardDs).join('');
+  $('ctGrid').classList.add('dp-grid');
   $('ctEmpty').hidden = list.length > 0;
-  $('ctGrid').querySelectorAll('.ml').forEach(c => {
+  $('ctGrid').querySelectorAll('.ml, .dp-card').forEach(c => {
     c.onclick = e => {
       const fv = e.target.closest('[data-fav]'), sd = e.target.closest('[data-send]');
       if (fv) { likeToggle(c.dataset.id, fv); return; }
@@ -6218,12 +6909,12 @@ function renderCatalog(){
         if (c._tap) { clearTimeout(c._tap); c._tap = 0; likeToggle(c.dataset.id, c.querySelector('.ml-fav'), true); likePop(c.querySelector('.ml-img')); return; }
         c._tap = setTimeout(() => { c._tap = 0; openProduct(c.dataset.id); }, 260); return;
       }
-      if (sd) { dpSent.add(c.dataset.id); sd.disabled = true; sd.innerHTML = '<i class="fi fi-rr-shopping-cart-check" aria-hidden="true"></i>Enviado a cliente'; toast('dbToast', 'Enviado a cliente'); return; }
+      if (sd) { dpSent.add(c.dataset.id); sd.disabled = true; sd.innerHTML = '<i class="fi fi-rr-shopping-cart-check" aria-hidden="true"></i>Enviado a cliente'; if (!rm.matches) sd.querySelector('i').animate([{ transform: 'scale(.6) rotate(-12deg)' }, { transform: 'scale(1.2)' }, { transform: 'none' }], { duration: 380, easing: EASE_OUT }); toast('dbToast', 'Enviado a cliente'); return; }
       const a = e.target.closest('.az-add');
       if (a) { a.classList.add('ok'); a.innerHTML = '<i class="fi fi-rr-check" aria-hidden="true"></i>'; toast('dbToast', 'Agregado a tu tienda'); return; }
-      openProduct(c.dataset.id); };
+      c.classList.contains('dp-card') ? ctOpen(c) : openProduct(c.dataset.id); };
     c.onkeydown = e => { if (e.key === 'Enter') openProduct(c.dataset.id); };
-    const trk = c.querySelector('.ml-trk'), dots = c.querySelectorAll('.ml-dots i');
+    const trk = c.querySelector('.ml-trk'), dots = c.querySelectorAll('.ml-dots i'); if (!trk) return;
     trk.onscroll = () => { const i = Math.round(trk.scrollLeft / trk.clientWidth); dots.forEach((d, k) => d.classList.toggle('on', k === i)); c.querySelector('.ml-img').classList.toggle('s0', i === 0); };
     c.querySelector('.ml-img').classList.add('s0');
   });
@@ -6289,7 +6980,7 @@ function pdSpark(){
 function openProduct(id){
   const p = ctCur = PRODUCTS.find(x => x.id === id), d = PD[p.id] || { f: [], s: [] };
   const ins = DP_INS[p.id], days = DAYS[p.city] || 2, revN = pdRevN(p), sellers = 8 + (pdSold(p) % 23 | 0);
-  const rel = PRODUCTS.filter(x => x.id !== p.id && (x.cat === p.cat || x.hot)).slice(0, 6);
+  const rel = PRODUCTS.filter(x => x.id !== p.id && !x.demo && (x.cat === p.cat || x.hot)).slice(0, 6);
   const bars = [[5, 72], [4, 18], [3, 6], [2, 2], [1, 2]];
   $('cdNavT').textContent = p.n;
   $('cdBody').innerHTML = `${pdGallery(p)}
@@ -6306,7 +6997,7 @@ function openProduct(id){
       <li><i class="fi fi-rr-shield-check"></i><div><b>${p.eff} % de entregas efectivas</b><span>${p.eff >= 92 ? 'Por encima del promedio' : 'Promedio de la categoría'} · pago contra entrega</span></div></li>
       <li><i class="fi fi-rr-box-open"></i><div><b class="${p.stock < 100 ? 'warn' : ''}">${p.stock < 100 ? `¡Últimas ${p.stock} unidades!` : `${p.stock.toLocaleString('es-CO')} unidades disponibles`}</b><span>Stock sincronizado con el proveedor</span></div></li>
     </ul>
-    <section class="pd-sec"><h3>Lo que tienes que saber</h3><ul class="pd-feat">${d.f.map(([ic, t]) => `<li><i class="fi fi-rr-${ic}"></i>${t}</li>`).join('')}</ul>
+    <section class="pd-sec"${d.f.length ? '' : ' hidden'}><h3>Lo que tienes que saber</h3><ul class="pd-feat">${d.f.map(([ic, t]) => `<li><i class="fi fi-rr-${ic}"></i>${t}</li>`).join('')}</ul>
       <p class="pd-box"><i class="fi fi-rr-box-open"></i><span><b>En la caja:</b> ${d.box || 'Producto y manual'}</span></p></section>
     <section class="pd-sec pd-trend"><h3>Por qué se vende</h3>
       <div class="pd-tr"><div><b>${p.sold}</b><span>ventas en Dropi</span></div><div><b class="up">+38 %</b><span>últimos 30 días</span></div><div><b>${sellers}</b><span>vendedores en tu ciudad</span></div></div>
@@ -6363,7 +7054,43 @@ function openProduct(id){
   B.scrollTop = 0;
   $('catView').classList.add('under'); $('catDet').classList.add('on');
 }
-function closeProduct(){ $('catDet').classList.remove('on'); $('catView').classList.remove('under'); }
+function closeProduct(){ $('catDet').classList.remove('on'); $('catView').classList.remove('under');
+  if ($('catDet').classList.contains('zoom')) later(() => { $('ctGrid').classList.remove('leaving', 'pressing'); $('ctGrid').querySelectorAll('.press').forEach(x => x.classList.remove('press')); }, 120),
+    later(() => $('catDet').classList.remove('zoom'), 420);
+}
+/* v128 · interacción de la card de catálogo (escala y desvanecimiento para enfocar la capa activa):
+   presionar hunde la card y atenúa las demás; abrir desvanece las inactivas y la foto viaja hasta la galería del detalle */
+function ctStagger(){
+  if (rm.matches) return;
+  [...$('ctGrid').querySelectorAll('.dp-card')].slice(0, 8).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: i * 30, easing: EASE_OUT, fill: 'backwards' }));
+}
+function ctOpen(c){
+  const id = c.dataset.id, img = c.querySelector('.dp-img img');
+  if (rm.matches || !img) return openProduct(id);
+  const scr = $('screen'), sr = scr.getBoundingClientRect(), k = sr.width / scr.offsetWidth, r = img.getBoundingClientRect();
+  const box = q => ({ left: (q.left - sr.left) / k, top: (q.top - sr.top) / k, width: q.width / k, height: q.height / k });
+  const from = box(r), grid = $('ctGrid'), det = $('catDet');
+  c.classList.add('press'); grid.classList.add('pressing', 'leaving');
+  const fly = document.createElement('img'); fly.src = img.src; fly.alt = ''; fly.className = 'ct-fly';
+  Object.assign(fly.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' });
+  det.classList.add('zoom', 'flying'); openProduct(id);
+  const tg = det.querySelector('.pg-s img'), to = tg ? box(tg.getBoundingClientRect()) : from;
+  scr.appendChild(fly);
+  const dx = to.left - from.left, dy = to.top - from.top, sx = to.width / from.width, sy = to.height / from.height;
+  fly.animate([{ transform: 'none', borderRadius: '12px 12px 0 0' }, { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})`, borderRadius: '0px' }],
+    { duration: 440, easing: EASE_IOS, fill: 'forwards' }).onfinish = () => { det.classList.remove('flying'); later(() => fly.remove(), 30); };
+}
+(() => {   // presionar: la card activa se hunde y las demás se atenúan (sin parpadear al hacer scroll)
+  const grid = $('ctGrid');
+  grid.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.dp-card'); if (!c || e.target.closest('button') || grid.classList.contains('leaving')) return;
+    const x = e.clientX, y = e.clientY, t = setTimeout(() => { c.classList.add('press'); grid.classList.add('pressing'); }, 70);
+    const end = () => { clearTimeout(t); if (!grid.classList.contains('leaving')) { c.classList.remove('press'); grid.classList.remove('pressing'); }
+      removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('pointermove', mv); };
+    const mv = ev => { if (Math.hypot(ev.clientX - x, ev.clientY - y) > 8) end(); };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('pointermove', mv);
+  });
+})();
 $('cdBack').onclick = closeProduct;
 $('ctQ').addEventListener('input', renderCatalog);
 dash.querySelectorAll('[data-nav="cat"]').forEach(b => b.addEventListener('click', () => dbTab('cat')));
@@ -6423,26 +7150,53 @@ $('opKpis').querySelectorAll('[data-op]').forEach(c => c.addEventListener('click
 let opFrom = 'home';
 $('opBack').addEventListener('click', () => { const f = opFrom; opFrom = 'home'; dbTab(f); });
 /* v120 · Ganancia por cobrar (sección de la wallet): cuánto llega, en qué estado está y cada pedido con su ganancia */
-const COB = [['trans', 'Con la transportadora', 19, 1096000, '#50A5F1'], ['nsol', 'Novedad solucionada', 1, 93000, '#3975AB'], ['nov', 'Con novedad', 2, 51000, '#DE6061']];
+const ganOf = o => o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100;
+const COB = [['trans', 'Con la transportadora', 0, 0, '#50A5F1'], ['nsol', 'Novedad solucionada', 0, 0, '#3975AB'], ['nov', 'Con novedad', 0, 0, '#DE6061']];
+const cobSync = () => { COB.forEach(c => { const l = ORDERS.filter(o => o.st === c[0]); c[2] = l.length; c[3] = l.reduce((a, o) => a + ganOf(o), 0); });
+  const tot = COB.reduce((a, c) => a + c[3], 0), n = COB.reduce((a, c) => a + c[2], 0);
+  const hm = $('hmCash') && $('hmCash').querySelector('[data-v]'); if (hm) hm.textContent = tot >= 1e6 ? '$' + (tot / 1e6).toLocaleString('es-CO', { maximumFractionDigits: 2 }) + ' M' : money(tot);
+  const wl = $('wlCob'); if (wl) { wl.querySelector('b').textContent = money(tot); wl.querySelector('em').textContent = `${n} pedidos · se paga al entregar`; }
+  return tot; };
+cobSync();
 function openCob(from){
   opFrom = from || 'home';
-  const tot = COB.reduce((a, c) => a + c[3], 0), gan = o => o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100;
+  const tot = cobSync(), gan = o => o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100;
   const ORD = ['nov', 'nsol', 'trans'], list = ORDERS.filter(o => ORD.includes(o.st)).sort((a, b) => ORD.indexOf(a.st) - ORD.indexOf(b.st));
-  const sub = o => o.st === 'nov' ? 'Novedad · por resolver' : o.st === 'nsol' ? 'Novedad solucionada' : 'Con la transportadora · ' + (o.eta || 'en camino');
+  // v145 · banca/fintech: saldo con moneda, cuándo llega la plata (hoy, mañana, esta semana), alerta de lo que está en riesgo
+  //        y cada pedido como un movimiento con avatar del cliente, agrupado por fecha de pago
+  const when = o => o.st === 'nov' ? 'risk' : /hoy/i.test(o.eta || '') ? 'hoy' : /mañana/i.test(o.eta || '') ? 'man' : 'sem';
+  const GR = [['hoy', 'Hoy'], ['man', 'Mañana'], ['sem', 'Esta semana'], ['risk', 'Con novedad · resuélvela para cobrarla']];
+  const sumOf = k => list.filter(o => when(o) === k).reduce((a, o) => a + gan(o), 0), nOf2 = k => list.filter(o => when(o) === k).length;
+  const IC = { nov: 'exclamation', nsol: 'check', trans: 'truck-side' };
+  const ini = n => n.split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase();
+  const sub = o => [o.city, o.st === 'nov' ? ODETAIL(o) : o.st === 'nsol' ? 'Novedad solucionada' : o.car].join(' · ');
+  const tx = o => `<button class="tx-r fx-r ${o.st}" data-id="${o.id}">
+      <span class="fx-av" aria-hidden="true">${ini(o.cli)}<i><i class="fi fi-rr-${IC[o.st]}"></i></i></span>
+      <span class="tx-t"><b>${o.cli}</b><small>${sub(o)}</small></span>
+      <span class="tx-v"><b>+${money(gan(o))}</b><small>de ${money(o.amt)}</small></span></button>`;
+  const grp = ([k, t]) => { const l = list.filter(o => when(o) === k); return l.length ? `<section class="tx-g fx-g ${k}"><h3><span>${t}</span><span>${money(sumOf(k))}</span></h3><div class="tx-l">${l.map(tx).join('')}</div></section>` : ''; };
+  const nRisk = nOf2('risk');
   $('opT').textContent = 'Ganancia por cobrar';
-  $('opBody').innerHTML = `<section class="db-card cb-hero">
-      <b class="cb-amt">${money(tot)}</b>
-      <p>Te pagamos la ganancia de cada pedido el día que se entrega.</p>
-      <div class="cb-bar" aria-hidden="true">${COB.map(c => `<i style="--w:${c[3]};--c:${c[4]}"></i>`).join('')}</div>
-      <ul class="cb-leg">${COB.map(c => `<li style="--c:${c[4]}"><i aria-hidden="true"></i><span>${c[1]}<small>${c[2]} ${c[2] === 1 ? 'pedido' : 'pedidos'}</small></span><b>${money(c[3])}</b></li>`).join('')}</ul>
+  $('opBody').innerHTML = `<section class="fx-hero">
+      <span class="lb">Por cobrar</span>
+      <div class="fx-bal"><b class="cb-amt">${money(tot)}</b><span>COP</span></div>
+      <p>${list.length} pedidos en camino · se suma a tu wallet el día que se entrega cada uno</p>
+      <div class="fx-sp">
+        <div><small>Llega hoy</small><b>${money(sumOf('hoy'))}</b><em>${nOf2('hoy')} pedidos</em></div>
+        <div><small>Mañana</small><b>${money(sumOf('man'))}</b><em>${nOf2('man')} pedidos</em></div>
+        <div><small>Esta semana</small><b>${money(sumOf('sem'))}</b><em>${nOf2('sem')} pedidos</em></div>
+      </div>
     </section>
-    <p class="od-cap">Pedidos</p>
-    <div class="db-card cb-list">${list.map(o => `<button class="cb-row" data-id="${o.id}"><img src="productos/${prodImg(o)}.jpg" alt=""><span class="tx"><b>${o.cli} · ${o.city}</b><span class="st" style="--c:${OST[o.st].c}"><i aria-hidden="true"></i>${sub(o)}</span></span><b class="g${o.st === 'nov' ? ' risk' : ''}">${money(gan(o))}</b></button>`).join('')}</div>
-    <button class="op-cta" id="cbAll">Ver los ${COB.reduce((a, c) => a + c[2], 0)} pedidos<i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></button>`;
-  $('opBody').querySelectorAll('.cb-row').forEach(r => r.onclick = () => { opFrom = 'home'; dbTab('ord', 'cam'); later(() => openOrder(+r.dataset.id), 60); });
-  $('cbAll').onclick = () => { opFrom = 'home'; dbTab('ord', 'cam'); };
+    ${nRisk ? `<button class="fx-alert" id="fxRisk"><span class="ic" aria-hidden="true"><i class="fi fi-rr-triangle-warning"></i></span>
+      <span class="t"><b>${money(sumOf('risk'))} en riesgo</b><small>${nRisk} ${nRisk === 1 ? 'pedido con novedad' : 'pedidos con novedad'}</small></span>
+      <span class="go">Resolver<i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></span></button>` : ''}
+    ${GR.map(grp).join('')}
+    <button class="op-cta" id="cbAll">Ver los ${list.length} pedidos<i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></button>`;
+  if ($('fxRisk')) $('fxRisk').onclick = () => { opFrom = 'home'; dbTab('nov'); };
+  $('opBody').querySelectorAll('.tx-r').forEach(r => r.onclick = () => { opFrom = 'home'; dbTab('ord', 'cob'); later(() => openOrder(+r.dataset.id), 60); });
+  $('cbAll').onclick = () => { opFrom = 'home'; dbTab('ord', 'cob'); };
   dbTab('op'); $('opView').querySelector('.od-scroll').scrollTop = 0;
-  if (!rm.matches) { countUp($('opBody').querySelector('.cb-amt'), 120); $('opBody').querySelectorAll('.cb-bar i').forEach((el, i) => el.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 600, delay: 160 + i * 60, easing: EASE_OUT, fill: 'backwards' })); }
+  if (!rm.matches) countUp($('opBody').querySelector('.cb-amt'), 120);
 }
 $('qkNov').addEventListener('click', () => dbTab('nov'));
 
@@ -7078,6 +7832,7 @@ function openDetailInstant(){
   cam.classList.add('found');
 }
 function go(n){
+  jbClose(true);
   if (!APP && !FL.includes(n)) { const j = jobOf(n); if (j) { location.replace(jobUrl(j, n)); return; } n = LO; }
   jumping = true;
   try { goTo(n); } finally { jumping = false; }
@@ -7147,6 +7902,8 @@ $('prev').onclick = () => { if (fIdx() > 0) go(FL[fIdx() - 1]); };
 $('reset').onclick = () => { AUTH0 = 'login'; go(LO); };
 addEventListener('keydown', e => {
   if (e.target === q) return;
+  // v165 · los atajos (←, →, R) no aplican mientras se escribe en un campo: antes la R del buscador reiniciaba el prototipo
+  const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); $('next').click(); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); if (fIdx() > 0) go(FL[fIdx() - 1]); }
   else if (e.key === 'r' || e.key === 'R') go(LO);
@@ -7199,7 +7956,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v122';
+const APP_V = 'v171';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
