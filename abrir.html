@@ -25,9 +25,9 @@
     font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
 
   /* fondo naranja a todo el ancho con la mascota centrada */
-  .top { position:relative; flex:none; height:calc(env(safe-area-inset-top) + 372px); overflow:hidden; background:var(--grad); }
+  .top { position:relative; flex:none; height:calc(env(safe-area-inset-top) + 322px); overflow:hidden; background:var(--grad); }
   .logo { position:absolute; left:20px; top:calc(env(safe-area-inset-top) + 20px); height:28px; z-index:2; animation:up 480ms var(--ease) 60ms both; }
-  .bot { position:absolute; left:0; right:0; margin:0 auto; bottom:-6px; height:330px; pointer-events:none; transform-origin:50% 100%; z-index:1;
+  .bot { position:absolute; left:0; right:0; margin:0 auto; bottom:-6px; height:280px; pointer-events:none; transform-origin:50% 100%; z-index:1;
     filter:drop-shadow(0 18px 30px rgba(122,38,0,.3)); animation:bot 700ms var(--ease) 140ms both; }
   .intro { padding:0 4px 20px; }
   .hi, .intro h1 { position:relative; }
@@ -105,7 +105,7 @@
   <section class="paso" id="p1">
     <p class="sl"><span class="n">1</span>Ábrela en Safari</p>
     <div class="list">
-      <a class="row" style="--i:0" href="x-safari-https://frankuxdesign.github.io/dropi-app-prototipo/">
+      <a class="row" style="--i:0" href="x-safari-https://frankuxdesign.github.io/dropi-app-prototipo/appstore.html?app=1#paso=7">
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path class="needle" d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
         <span class="tx"><b>Abrir en Safari</b><span class="sub"><span class="idle">Se abre directo, sin copiar nada</span></span></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
@@ -130,7 +130,7 @@
     <p class="note">Luego ábrela desde el ícono de Dropi: se ve a pantalla completa, como una app de verdad.</p>
   </section>
 
-  <a class="skip" href="appstore.html?app=1">Probar sin instalar</a>
+  <a class="skip" href="appstore.html?app=1#paso=7">Probar sin instalar</a>
 </main>
 
 <div class="vt" id="vt" role="dialog" aria-modal="true" aria-label="Video tutorial" aria-hidden="true">
@@ -139,7 +139,10 @@
 </div>
 
 <script>
-  const URL_APP = 'https://frankuxdesign.github.io/dropi-app-prototipo/';
+  const URL_APP = 'https://frankuxdesign.github.io/dropi-app-prototipo/appstore.html?app=1#paso=7';
+  // x-safari-https solo existe en iPhone fuera de Safari; en Safari o computador va directo a la app
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  if (!ios || document.documentElement.classList.contains('en-safari')) document.querySelector('a.row').href = URL_APP;
   const btn = document.getElementById('copy');
   let t;
   btn.addEventListener('click', async () => {
