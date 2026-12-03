@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FF5402">
+<link rel="apple-touch-icon" href="app/icon-180.png?v=2">
+<title>Abre Dropi en Safari</title>
+<style>
+  :root { --ink:#1F2433; --body:#475066; --line:#E1E5EE; --sheet:#F2F2F7; --brand:#FF6102; --tint:#FFF7F2; --ok:#078560;
+    --grad:linear-gradient(222deg,#FF6102,#FF3D01); --ease:cubic-bezier(.23,1,.32,1); --drawer:cubic-bezier(.32,.72,0,1); }
+  * { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent; }
+  html, body { min-height:100%; background:var(--sheet); }
+  body { min-height:100dvh; display:flex; flex-direction:column; color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+
+  /* encabezado naranja con la mascota, igual que Elige un negocio */
+  .hero { position:relative; overflow:hidden; flex:1 0 auto; min-height:300px; display:flex; flex-direction:column; justify-content:flex-end;
+    padding:calc(env(safe-area-inset-top) + 72px) 24px 48px; background:#2A1A12; color:#fff; isolation:isolate; }
+  /* foto de fondo: la cara y el celular quedan a la derecha, el texto sobre la sombra */
+  .bg { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:62% 42%;
+    animation:bg 900ms var(--ease) both; }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:linear-gradient(180deg, rgba(20,12,8,.55) 0%, rgba(20,12,8,0) 30%, rgba(20,12,8,0) 45%, rgba(20,12,8,.78) 100%),
+               linear-gradient(90deg, rgba(20,12,8,.45) 0%, rgba(20,12,8,0) 60%); }
+  .logo { position:absolute; left:24px; top:calc(env(safe-area-inset-top) + 24px); height:28px; z-index:1; animation:up 480ms var(--ease) both; }
+  .hi, .hero h1 { position:relative; z-index:1; }
+  .hero h1 { white-space:nowrap; }
+  .hi { animation:up 420ms var(--ease) 80ms both; font-size:17px; line-height:22px; color:rgba(255,255,255,.9); text-shadow:0 1px 12px rgba(0,0,0,.35); }
+  .hero h1 { animation:up 420ms var(--ease) 140ms both; margin-top:6px; font-size:28px; line-height:32px; font-weight:800; letter-spacing:-.02em; text-shadow:0 2px 16px rgba(0,0,0,.35); }
+
+  /* hoja con los pasos */
+  .sheet { position:relative; flex:none; margin-top:-24px; padding:20px 16px calc(env(safe-area-inset-bottom) + 16px); border-radius:28px 28px 0 0; background:var(--sheet);
+    animation:sheet 480ms var(--drawer) 40ms both; }
+  .sl { margin:0 4px 10px; font-size:17px; line-height:22px; font-weight:700; letter-spacing:-.01em; }
+  .list { list-style:none; padding:0; border-radius:16px; background:#fff; overflow:hidden; }
+  .list { padding:6px 0; }
+  .row { position:relative; display:flex; align-items:center; gap:14px; min-height:64px; padding:10px 14px 10px 16px; animation:up 420ms var(--ease) calc(260ms + var(--i) * 60ms) both; }
+  /* stepper: número a la izquierda y una línea que une los pasos */
+  .n { position:relative; z-index:1; flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#fff; box-shadow:inset 0 0 0 1.5px #C3C9D9;
+    font-size:14px; line-height:1; font-weight:700; color:var(--body); font-variant-numeric:tabular-nums; }
+  .row:first-child .n { background:#CC4F01; box-shadow:none; color:#fff; }
+  .row:first-child .n::before { content:""; position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 2px #FF6102; opacity:0; animation:ring 1200ms var(--ease) 1000ms 2; }
+  .row:not(:last-child)::after { content:""; position:absolute; left:29px; width:2px; top:calc(50% + 18px); bottom:calc(18px - 50%); border-radius:1px; background:var(--line);
+    transform-origin:50% 0; animation:draw 320ms var(--ease) calc(520ms + var(--i) * 90ms) both; }
+  .ic { animation:pop 360ms var(--ease) calc(340ms + var(--i) * 60ms) both; flex:none; width:36px; height:36px; border-radius:10px; background:var(--sheet); display:grid; place-items:center; color:var(--body); }
+  .row:first-child .ic { background:#FFE0CC; color:#CC4F01; }
+  .ic svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .ic.app { background:none; }
+  .ic img { width:36px; height:36px; border-radius:9px; box-shadow:0 0 0 .5px rgba(31,36,51,.12); }
+  .tx { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .tx b { font-size:16px; line-height:21px; font-weight:700; letter-spacing:-.01em; }
+  .tx span { font-size:14px; line-height:19px; color:var(--body); }
+
+  .actions { margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+  .btn { position:relative; display:flex; align-items:center; justify-content:center; gap:8px; height:52px; border-radius:14px; border:0; font-family:inherit; font-size:17px; font-weight:600; text-decoration:none; cursor:pointer;
+    transition:transform 160ms var(--ease); }
+  .btn:active { transform:scale(.97); }
+  .btn svg { transition:opacity 200ms var(--ease); width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .primary { background:var(--grad); color:#fff; }
+  .primary .needle { transform-box:view-box; transform-origin:12px 12px; animation:needle 900ms cubic-bezier(.34,1.4,.64,1) 1100ms both; }
+  .btn:focus-visible, .skip:focus-visible { outline:3px solid rgba(255,97,2,.45); outline-offset:2px; }
+  .secondary { background:#fff; color:var(--ink); }
+  .lbl { display:inline-grid; }
+  .lbl .idle { grid-area:1/1; }
+  .lbl span { grid-area:1/1; transition:opacity 200ms var(--ease), transform 200ms var(--ease), filter 200ms var(--ease); }
+  .done { display:flex; align-items:center; gap:6px; position:absolute; left:50%; top:50%; white-space:nowrap; opacity:0; transform:translate(-50%,-30%); filter:blur(2px); color:var(--ok); }
+  .copied .idle { opacity:0; transform:translateY(-6px); filter:blur(2px); }
+  .copied .done { opacity:1; transform:translate(-50%,-50%); filter:none; }
+  .copied > svg { opacity:0; }
+  .done svg { width:18px; height:18px; stroke-width:2.4; }
+  .skip { transition:opacity 160ms ease; display:block; margin-top:4px; padding:10px; font-size:15px; color:var(--body); text-align:center; text-decoration:none; }
+
+  @keyframes up { from { opacity:0; transform:translateY(10px); } }
+  @keyframes bg { from { opacity:0; transform:scale(1.06); } }
+  @keyframes sheet { from { transform:translateY(40px); } }
+  @keyframes draw { from { transform:scaleY(0); } }
+  @keyframes pop { from { opacity:0; transform:scale(.9); } }
+  @keyframes ring { 0% { opacity:.9; transform:scale(1); } 100% { opacity:0; transform:scale(1.7); } }
+  @keyframes needle { from { transform:rotate(-200deg); } }
+  @keyframes fade { from { opacity:0; } }
+  .skip:active { opacity:.6; }
+  @media (prefers-reduced-motion:reduce) {
+    .logo, .hi, .hero h1, .bg, .row, .ic { animation:fade 240ms ease both !important; }
+    .sheet, .row::after, .n::before, .needle { animation:none !important; }
+    .btn, .lbl span { transition:opacity 200ms ease !important; transform:none !important; }
+    .btn:active { transform:none; opacity:.85; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="logo/dropi-blanco.svg" alt="Dropi">
+  <img class="bg" src="mascota/fondo-celular.webp" alt="" aria-hidden="true">
+  <p class="hi">Antes de entrar</p>
+  <h1>Abre Dropi en Safari</h1>
+</header>
+
+<main class="sheet">
+  <p class="sl">Así la tienes como app</p>
+  <ol class="list">
+    <li class="row" style="--i:0">
+      <span class="n" aria-hidden="true">1</span>
+      <span class="tx"><b>Abre en Safari</b><span>Con el botón naranja de abajo</span></span>
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+    </li>
+    <li class="row" style="--i:1">
+      <span class="n" aria-hidden="true">2</span>
+      <span class="tx"><b>Toca Compartir y Ver más</b><span>Compartir está en la barra de Safari</span></span>
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></span>
+    </li>
+    <li class="row" style="--i:2">
+      <span class="n" aria-hidden="true">3</span>
+      <span class="tx"><b>Agregar a inicio</b><span>Baja en el menú y tócalo</span></span>
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
+    </li>
+    <li class="row" style="--i:3">
+      <span class="n" aria-hidden="true">4</span>
+      <span class="tx"><b>Abre Dropi</b><span>Desde el ícono, a pantalla completa</span></span>
+      <span class="ic app" aria-hidden="true"><img src="app/icon-180.png?v=2" alt=""></span>
+    </li>
+  </ol>
+
+  <div class="actions">
+    <a class="btn primary" href="x-safari-https://frankuxdesign.github.io/dropi-app-prototipo/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="needle" d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+      Abrir en Safari
+    </a>
+    <button class="btn secondary" id="copy" type="button" aria-live="polite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+      <span class="lbl"><span class="idle">Copiar enlace</span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Copiado, pégalo en Safari</span></span>
+    </button>
+  </div>
+  <a class="skip" href="appstore.html?app=1">Seguir en este navegador</a>
+</main>
+
+<script>
+  const URL_APP = 'https://frankuxdesign.github.io/dropi-app-prototipo/';
+  const btn = document.getElementById('copy');
+  let t;
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(URL_APP); }
+    catch {
+      const ta = document.createElement('textarea'); ta.value = URL_APP; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    btn.classList.add('copied'); clearTimeout(t);
+    t = setTimeout(() => btn.classList.remove('copied'), 2400);
+  });
+</script>
+</body>
+</html>

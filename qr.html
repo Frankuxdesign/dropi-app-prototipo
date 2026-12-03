@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba la app de Dropi en tu celular</title>
+<style>
+  :root { --ink:#1F2433; --muted:#69738C; --line:#E1E5EE; --bg:#F4F5F9; --brand:#FF6102; }
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100vh; display:grid; place-items:center; padding:40px 24px; background:var(--bg);
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; color:var(--ink); }
+  main { width:100%; max-width:880px; text-align:center; }
+  .brand { display:inline-grid; place-items:center; width:56px; height:56px; border-radius:16px; background:var(--brand); margin-bottom:20px; }
+  .brand img { width:46px; }
+  h1 { font-size:32px; line-height:1.2; font-weight:700; letter-spacing:-.02em; }
+  .sub { margin-top:8px; font-size:17px; color:var(--muted); }
+  .grid { margin-top:36px; display:grid; grid-template-columns:1.25fr 1fr; gap:20px; text-align:left; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; display:flex; flex-direction:column; align-items:center; }
+  .card img.qr { width:100%; max-width:300px; aspect-ratio:1; }
+  .card.alt img.qr { max-width:220px; }
+  .card h2 { margin-top:16px; font-size:17px; font-weight:600; align-self:stretch; }
+  .card p { margin-top:4px; font-size:14px; line-height:1.45; color:var(--muted); align-self:stretch; }
+  .url { margin-top:12px; align-self:stretch; display:flex; gap:8px; }
+  .url code { flex:1; font:600 13px/1 ui-monospace, "SF Mono", Menlo, monospace; background:var(--bg); border-radius:10px; padding:12px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .url button { border:0; border-radius:10px; padding:0 14px; background:var(--ink); color:#fff; font:600 13px/1 inherit; font-family:inherit; cursor:pointer; transition:transform 160ms cubic-bezier(.23,1,.32,1); }
+  .url button:active { transform:scale(.97); }
+  .steps { margin-top:28px; font-size:14px; color:var(--muted); }
+  .steps b { color:var(--ink); font-weight:600; }
+  @media (max-width:720px) { .grid { grid-template-columns:1fr; } h1 { font-size:26px; } }
+  @media (prefers-reduced-motion:reduce) { .url button { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="brand"><img src="logo/dropi-blanco.svg" alt="Dropi"></span>
+  <h1>Prueba la app de Dropi en tu celular</h1>
+  <p class="sub">Escanea con la cámara del iPhone</p>
+
+  <div class="grid">
+    <section class="card">
+      <img class="qr" src="qr-dropi-app-safari.svg" alt="Código QR que abre el prototipo en Safari">
+      <h2>Abrir en Safari</h2>
+      <p>Toca el aviso que aparece en la cámara. Luego, en Safari: Compartir → Agregar a pantalla de inicio, para usarla como app.</p>
+    </section>
+    <section class="card alt">
+      <img class="qr" src="qr-dropi-app-texto.svg" alt="Código QR con la dirección del prototipo">
+      <h2>¿No abrió? Copia la dirección</h2>
+      <p>Escanea, copia el texto y pégalo en Safari.</p>
+      <div class="url"><code id="u">frankuxdesign.github.io/dropi-app-prototipo</code><button id="cp" type="button">Copiar</button></div>
+    </section>
+  </div>
+  <p class="steps">Funciona mejor en <b>iPhone con iOS 17 o superior</b>.</p>
+</main>
+<script>
+  document.getElementById('cp').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText('https://' + document.getElementById('u').textContent); e.target.textContent = 'Copiada'; }
+    catch { e.target.textContent = 'Selecciónala'; }
+    setTimeout(() => e.target.textContent = 'Copiar', 1600);
+  });
+</script>
+</body>
+</html>
