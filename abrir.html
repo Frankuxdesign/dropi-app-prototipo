@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FF5402">
 <link rel="apple-touch-icon" href="app/icon-180.png?v=2">
-<title>Ábrelo en Safari</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dropi">
+<title>Prueba la app de Dropi</title>
+<script>
+  // ya instalada: abre la app. En Safari: solo falta el paso 2.
+  if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('appstore.html?app=1');
+  (function(){ var u = navigator.userAgent;
+    if (!/[?&]vista=completa/.test(location.search) && /iPhone|iPad|iPod/.test(u) && /Safari\//.test(u) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|WhatsApp|Line\/|LinkedInApp|Twitter/.test(u)) document.documentElement.classList.add('en-safari'); })();
+</script>
 <style>
   :root { --ink:#1F2433; --body:#475066; --line:#E1E5EE; --sheet:#F2F2F7; --brand:#FF6102; --ok:#078560;
     --grad:linear-gradient(222deg,#FF6102,#FF3D01); --ease:cubic-bezier(.23,1,.32,1); --drawer:cubic-bezier(.32,.72,0,1); }
@@ -14,22 +24,31 @@
   body { min-height:100dvh; display:flex; flex-direction:column; color:var(--ink);
     font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
 
-  /* encabezado naranja con la mascota saludando */
-  .hero { position:relative; overflow:hidden; flex:none; min-height:300px; display:flex; flex-direction:column; justify-content:flex-end;
-    padding:calc(env(safe-area-inset-top) + 72px) 24px 52px; background:var(--grad); color:#fff; }
-  .logo { position:absolute; left:24px; top:calc(env(safe-area-inset-top) + 88px); height:30px; z-index:1; animation:up 480ms var(--ease) both; }
-  .bot { position:absolute; right:-24px; bottom:-6px; height:280px; pointer-events:none; transform-origin:50% 100%;
-    filter:drop-shadow(0 18px 30px rgba(122,38,0,.3)); animation:bot 700ms var(--ease) 120ms both; }
-  .hi, .hero h1 { position:relative; z-index:1; }
-  .hi { animation:up 420ms var(--ease) 80ms both; font-size:17px; line-height:22px; color:rgba(255,255,255,.88); }
-  .hero h1 { animation:up 420ms var(--ease) 140ms both; margin-top:6px; font-size:30px; line-height:34px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; }
+  /* fondo naranja a todo el ancho con la mascota centrada */
+  .top { position:relative; flex:none; height:calc(env(safe-area-inset-top) + 372px); overflow:hidden; background:var(--grad); }
+  .logo { position:absolute; left:20px; top:calc(env(safe-area-inset-top) + 20px); height:28px; z-index:2; animation:up 480ms var(--ease) 60ms both; }
+  .bot { position:absolute; left:0; right:0; margin:0 auto; bottom:-6px; height:330px; pointer-events:none; transform-origin:50% 100%; z-index:1;
+    filter:drop-shadow(0 18px 30px rgba(122,38,0,.3)); animation:bot 700ms var(--ease) 140ms both; }
+  .intro { padding:0 4px 20px; }
+  .hi, .intro h1 { position:relative; }
+  .hi { animation:up 420ms var(--ease) 120ms both; font-size:17px; line-height:22px; color:var(--body); }
+  .intro h1 { animation:up 420ms var(--ease) 180ms both; margin-top:6px; font-size:30px; line-height:34px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; }
 
-  /* hoja con las dos opciones */
-  .sheet { position:relative; flex:1 0 auto; margin-top:-24px; padding:22px 16px calc(env(safe-area-inset-bottom) + 24px); border-radius:28px 28px 0 0; background:var(--sheet);
+  /* opciones */
+  .sheet { position:relative; z-index:2; flex:1 0 auto; margin-top:-28px; padding:24px 16px calc(env(safe-area-inset-bottom) + 24px); border-radius:28px 28px 0 0; background:var(--sheet);
     animation:sheet 480ms var(--drawer) 40ms both; }
-  .sl { margin:0 4px 14px; font-size:18px; line-height:24px; font-weight:700; letter-spacing:-.01em; animation:up 420ms var(--ease) 220ms both; }
+  .paso + .paso { margin-top:22px; }
+  .sl { display:flex; align-items:center; gap:10px; margin:0 4px 12px; font-size:18px; line-height:24px; font-weight:700; letter-spacing:-.01em; animation:up 420ms var(--ease) 220ms both; }
+  .sl .n { flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:#fff; font-size:13px; font-weight:700; }
+  .note { margin:14px 4px 0; font-size:15px; line-height:20px; color:var(--body); animation:up 420ms var(--ease) 520ms both; }
+  .skip { display:none; margin:18px auto 0; padding:10px 14px; font-size:15px; font-weight:600; color:#B24402; text-decoration:none; text-align:center; }
+  /* ya está en Safari: el paso 1 sobra */
+  .en-safari #p1 { display:none; }
+  .en-safari #p2 { margin-top:0; }
+  .en-safari #p2 .sl { display:none; }
+  .en-safari .skip { display:block; }
   .list { border-radius:20px; background:#fff; overflow:hidden; box-shadow:0 1px 2px rgba(31,36,51,.04), 0 8px 24px rgba(31,36,51,.06); }
-  .row { position:relative; width:100%; display:flex; align-items:center; gap:14px; min-height:88px; padding:14px 12px 14px 18px; border:0; background:none;
+  .row { position:relative; width:100%; display:flex; align-items:center; gap:14px; min-height:76px; padding:12px 12px 12px 18px; border:0; background:none;
     font:inherit; color:inherit; text-align:left; text-decoration:none; cursor:pointer;
     animation:up 420ms var(--ease) calc(280ms + var(--i) * 70ms) both; transition:background-color 160ms ease; }
   .row:active { background:#F7F8FB; }
@@ -49,41 +68,75 @@
   .copied .sub .done { opacity:1; transform:none; filter:none; }
   .chev { flex:none; width:20px; height:20px; fill:none; stroke:#8A93A8; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
+  /* video tutorial a pantalla completa */
+  .vt { position:fixed; inset:0; z-index:10; background:#000; opacity:0; visibility:hidden; transition:opacity 240ms var(--ease), visibility 0s 240ms; }
+  .vt.on { opacity:1; visibility:visible; transition:opacity 240ms var(--ease); }
+  .vt video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; transform:scale(1.04); transition:transform 360ms var(--drawer); }
+  .vt.on video { transform:none; }
+  .vt .x { position:absolute; top:calc(env(safe-area-inset-top) + 12px); right:16px; z-index:1; width:44px; height:44px; border:0; border-radius:50%; display:grid; place-items:center;
+    background:rgba(0,0,0,.45); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:#fff; cursor:pointer; transition:transform 160ms var(--ease); }
+  .vt .x:active { transform:scale(.92); }
+  .vt .x svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; }
+
   @keyframes up { from { opacity:0; transform:translateY(10px); } }
   @keyframes bot { from { opacity:0; transform:translateY(28px) scale(.96); } }
   @keyframes sheet { from { transform:translateY(40px); } }
   @keyframes needle { from { transform:rotate(-200deg); } }
   @keyframes fade { from { opacity:0; } }
   @media (prefers-reduced-motion:reduce) {
-    .logo, .hi, .hero h1, .bot, .sl, .row { animation:fade 240ms ease both !important; }
+    .logo, .hi, .intro h1, .bot, .sl, .row, .note { animation:fade 240ms ease both !important; }
     .sheet, .needle { animation:none !important; }
-    .sub > span, .ic { transition:opacity 200ms ease !important; transform:none !important; }
+    .sub > span, .ic, .vt video { transition:opacity 200ms ease !important; transform:none !important; }
   }
 </style>
 </head>
 <body>
-<header class="hero">
+<header class="top">
   <img class="logo" src="logo/dropi-blanco.svg" alt="Dropi">
   <img class="bot" src="mascota/robot-saluda.webp" alt="" aria-hidden="true">
-  <p class="hi">Para instalarla como app</p>
-  <h1>Ábrelo en Safari</h1>
 </header>
 
 <main class="sheet">
-  <p class="sl">Elige cómo abrirlo</p>
-  <div class="list">
-    <a class="row" style="--i:0" href="x-safari-https://frankuxdesign.github.io/dropi-app-prototipo/">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path class="needle" d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
-      <span class="tx"><b>Abrir en Safari</b><span class="sub"><span class="idle">Recomendado para instalarla como app</span></span></span>
-      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-    </a>
-    <button class="row" style="--i:1" id="copy" type="button">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span>
-      <span class="tx"><b>Copiar enlace</b><span class="sub" aria-live="polite"><span class="idle">Pégalo en la barra de direcciones de Safari</span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Copiado, pégalo en Safari</span></span></span>
-      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-    </button>
+  <div class="intro">
+    <p class="hi">Prueba la nueva app de Dropi</p>
+    <h1>Llévala a tu inicio</h1>
   </div>
+
+  <section class="paso" id="p1">
+    <p class="sl"><span class="n">1</span>Ábrela en Safari</p>
+    <div class="list">
+      <a class="row" style="--i:0" href="x-safari-https://frankuxdesign.github.io/dropi-app-prototipo/">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path class="needle" d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+        <span class="tx"><b>Abrir en Safari</b><span class="sub"><span class="idle">Se abre directo, sin copiar nada</span></span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <button class="row" style="--i:1" id="copy" type="button">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span>
+        <span class="tx"><b>Copiar enlace</b><span class="sub" aria-live="polite"><span class="idle">Si no se abre, pégalo en Safari</span><span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Copiado, pégalo en Safari</span></span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="paso" id="p2">
+    <p class="sl"><span class="n">2</span>Agrégala a tu inicio</p>
+    <div class="list">
+      <button class="row" style="--i:3" id="ver" type="button">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.6v6.8l5.4-3.4z" fill="currentColor"/></svg></span>
+        <span class="tx"><b>Ver cómo se hace</b><span class="sub"><span class="idle">Video de 17 segundos</span></span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <p class="note">Luego ábrela desde el ícono de Dropi: se ve a pantalla completa, como una app de verdad.</p>
+  </section>
+
+  <a class="skip" href="appstore.html?app=1">Probar sin instalar</a>
 </main>
+
+<div class="vt" id="vt" role="dialog" aria-modal="true" aria-label="Video tutorial" aria-hidden="true">
+  <button class="x" id="vtx" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <video id="vid" src="video/tutorial-safari.mp4" poster="video/tutorial-poster.jpg" playsinline controls preload="metadata"></video>
+</div>
 
 <script>
   const URL_APP = 'https://frankuxdesign.github.io/dropi-app-prototipo/';
@@ -98,6 +151,14 @@
     btn.classList.add('copied'); clearTimeout(t);
     t = setTimeout(() => btn.classList.remove('copied'), 2400);
   });
+
+  const vt = document.getElementById('vt'), vid = document.getElementById('vid'), ver = document.getElementById('ver');
+  const abrirVideo = () => { vt.classList.add('on'); vt.setAttribute('aria-hidden', 'false'); vid.currentTime = 0; vid.play().catch(() => {}); document.getElementById('vtx').focus(); };
+  const cerrarVideo = () => { vt.classList.remove('on'); vt.setAttribute('aria-hidden', 'true'); vid.pause(); ver.focus(); };
+  ver.addEventListener('click', abrirVideo);
+  document.getElementById('vtx').addEventListener('click', cerrarVideo);
+  vt.addEventListener('click', e => { if (e.target === vt) cerrarVideo(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && vt.classList.contains('on')) cerrarVideo(); });
 </script>
 </body>
 </html>

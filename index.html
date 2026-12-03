@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<!-- en el celular, la raíz abre directo la app a pantalla completa -->
-<script>(function(){var u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)&&/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|WhatsApp|Line\/|LinkedInApp|Twitter/.test(u)&&!navigator.standalone)location.replace('abrir.html');})();</script>
+<!-- en el iPhone, si aún no está instalada, la raíz muestra cómo llevarla al inicio -->
+<script>(function(){var u=navigator.userAgent;if(/iPhone|iPod/.test(u)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('abrir.html');})();</script>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(max-width:600px) and (pointer:coarse)').matches||/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))location.replace('appstore.html?app=1');</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/icon-180.png?v=2">

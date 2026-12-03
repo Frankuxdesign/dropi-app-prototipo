@@ -304,6 +304,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 
 /* ---------- camera: scanning the QR poster ---------- */
 #cam{z-index:2;background:#000;transition:transform 380ms var(--ease),filter 380ms var(--ease)}
+#cam{display:none!important}  /* pantalla del QR eliminada: el recorrido empieza en la ficha de App Store */
 #cam.behind{transform:scale(.92);filter:brightness(.6)}
 .cam-view{position:absolute;left:0;right:0;top:96px;height:560px;overflow:hidden;
   background:radial-gradient(120% 80% at 50% 45%,#d9d4cc 0%,#b9b2a7 55%,#8f887d 100%)}
@@ -8138,7 +8139,7 @@ function go(n){
   mark(n);
 }
 function goTo(n){
-  n = Math.max(1, Math.min(STEPS.length, n));
+  n = Math.max(P.ficha, Math.min(STEPS.length, n));   // sin pantalla del QR
   resetAll();
   cam.classList.remove('found', 'behind');
   if (n === P.qr) { mark(P.qr); startScan(); return; }
@@ -8255,7 +8256,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v195';
+const APP_V = 'v196';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
