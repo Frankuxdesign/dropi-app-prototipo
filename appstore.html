@@ -536,6 +536,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 #auth .au-back:active{transform:scale(.94)}
 #auth .ob-logo{color:#fff}
 #auth .ob-logo .robot-slot{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+#auth .au-logo{display:block;height:30px;width:auto}
 #auth .au-body{padding:12px 16px 120px}
 #auth .au-body h2{padding:0 8px;font-size:30px;font-weight:800;color:#fff}
 #auth .au-body .lead{padding:0 8px;color:rgba(255,255,255,.88)}
@@ -546,6 +547,17 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 #auth .ds-btn.primary:hover{filter:brightness(.96)}
 #auth .au-foot{background:#F4F5F9}
 [data-mode="signup"] .only-login,[data-mode="login"] .only-signup{display:none!important}
+/* v197 · registro con Google: hoja para confirmar el nombre completo */
+#gnBg{position:absolute;inset:0;z-index:43;background:rgba(31,36,51,.4);opacity:0;pointer-events:none;transition:opacity 240ms ease}
+#gnBg.on{opacity:1;pointer-events:auto}
+#gnSheet{position:absolute;left:0;right:0;bottom:0;z-index:44;padding:10px 20px calc(28px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#fff;
+  transform:translateY(100%);transition:transform 420ms cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column}
+#gnSheet.on{transform:none}
+#gnSheet .gn-grab{align-self:center;width:36px;height:5px;border-radius:3px;background:#E1E5EE;margin-bottom:18px}
+#gnSheet h3{margin:0;font-size:22px;font-weight:800;line-height:1.2;color:#1F2433}
+#gnSheet p{margin:6px 0 20px;font-size:15px;line-height:1.4;color:#475066}
+#gnSheet .ds-btn.primary{width:100%;margin-top:4px;background:linear-gradient(222deg,#FF6102,#FF3D01);box-shadow:0 8px 18px -8px rgba(255,61,1,.65)}
+@media (prefers-reduced-motion:reduce){#gnSheet,#gnBg{transition:none}}
 
 /* Google: iOS system alert + account chooser */
 #gAlertBg{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.28);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity 200ms}
@@ -4834,7 +4846,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
         <!-- auth: crear cuenta / iniciar sesión -->
         <div class="view" id="auth" data-mode="signup" aria-label="Cuenta Dropi">
           <div class="au-band" aria-hidden="true"></div>
-          <div class="au-top"><button class="au-back" id="auBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span class="ob-logo"><span class="robot-slot"></span>dropi</span></div>
+          <div class="au-top"><button class="au-back" id="auBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><img class="au-logo" src="logo/dropi-blanco.svg" alt="Dropi"></div>
           <div class="au-body" id="auBody"><div class="au-swap" id="auSwap">
             <h2><span class="only-signup">Crea tu cuenta</span><span class="only-login">Hola de nuevo</span></h2>
             <p class="lead"><span class="only-signup">Empieza a vender en minutos. Sin costo de entrada.</span><span class="only-login">Entra para ver tus pedidos y tu siguiente jugada.</span></p>
@@ -4842,6 +4854,9 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
             <button class="ds-btn google" id="auGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="only-signup">Registrarme con Google</span><span class="only-login">Continuar con Google</span></button>
             <div class="au-or">o con tu correo</div>
             <form id="auForm" novalidate>
+              <div class="fld only-signup" id="fName"><label for="auName">Nombre completo</label>
+                <div class="box"><input id="auName" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Nombre y apellido" aria-describedby="auNameMsg"></div>
+                <span class="msg" id="auNameMsg" role="alert"></span></div>
               <div class="fld" id="fEmail"><label for="auEmail">Correo electrónico</label>
                 <div class="box"><input id="auEmail" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" aria-describedby="auEmailMsg"></div>
                 <span class="msg" id="auEmailMsg" role="alert"></span></div>
@@ -4884,6 +4899,18 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
             <p class="gs-note">Para continuar, Google compartirá tu nombre, tu dirección de correo electrónico y tu foto de perfil con Dropi. Antes de usar esta app, puedes revisar su <b>política de privacidad</b> y sus <b>condiciones del servicio</b>.</p>
           </div>
         </div>
+
+        <!-- registro con Google: confirmar nombre completo -->
+        <div id="gnBg"></div>
+        <form id="gnSheet" role="dialog" aria-modal="true" aria-labelledby="gnT" novalidate>
+          <span class="gn-grab" aria-hidden="true"></span>
+          <h3 id="gnT">Confirma tu nombre completo</h3>
+          <p>Así te verán tus proveedores y aparecerá en tus guías.</p>
+          <div class="fld" id="fGName"><label for="gnName">Nombre completo</label>
+            <div class="box"><input id="gnName" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" aria-describedby="gnNameMsg"></div>
+            <span class="msg" id="gnNameMsg" role="alert"></span></div>
+          <button type="submit" class="ds-btn primary" id="gnGo"><span class="txt">Crear cuenta</span><span class="spin" aria-hidden="true"></span></button>
+        </form>
 
         <!-- cuenta lista -->
         <div class="view" id="done" aria-label="Cuenta lista">
@@ -5571,8 +5598,8 @@ function openApp(fromEl){
   splash.classList.remove('on', 'out'); bot.classList.remove('zr-play'); void splash.offsetWidth;
   splash.classList.add('on');
   later(() => bot.classList.add('zr-play'), 1050);
-  // en la app del celular el splash lleva directo a Iniciar sesión; en el prototipo de escritorio, a la bienvenida
-  later(() => { showOnboarding(true); obGo(2); openAuth('login', false); }, 2900);   // sin onboarding: del splash directo a iniciar sesión
+  // v197 · en la app del celular el splash lleva directo al registro (Crea tu cuenta); «Inicia sesión» queda abajo
+  later(() => { showOnboarding(true); obGo(2); openAuth('signup', false); }, 2900);
 }
 function showOnboarding(instant){
   obGo(0);
@@ -5608,7 +5635,11 @@ screen.addEventListener('scroll', () => { screen.scrollTop = 0; screen.scrollLef
 document.querySelectorAll('#auth .robot-slot').forEach(el => el.innerHTML = $('splashBot').querySelector('svg').outerHTML);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function toast(id, text){ const t = $(id); if (text) t.textContent = text; t.classList.add('on'); later(() => t.classList.remove('on'), 1900); }
-function clearErrors(){ ['fEmail', 'fPass'].forEach(id => $(id).classList.remove('err')); $('auEmailMsg').textContent = ''; $('auPassMsg').textContent = ''; }
+function clearErrors(){ ['fName', 'fEmail', 'fPass'].forEach(id => $(id).classList.remove('err')); $('auNameMsg').textContent = ''; $('auEmailMsg').textContent = ''; $('auPassMsg').textContent = ''; }
+/* v197 · el registro pide nombre completo: nombre y al menos un apellido */
+let userName = 'Laura Gómez';
+const firstName = () => userName.trim().split(/\s+/)[0];
+function nameError(v){ v = v.trim(); if (!v) return 'Escribe tu nombre completo.'; if (v.split(/\s+/).length < 2) return 'Escribe también tu apellido.'; return ''; }
 function setMode(mode, animate){
   const apply = () => {
     auth.dataset.mode = mode; clearErrors();
@@ -5646,15 +5677,18 @@ function checkRules(){
 }
 auPass.addEventListener('input', () => { checkRules(); if ($('fPass').classList.contains('err')) validate(true); });
 auEmail.addEventListener('input', () => { if ($('fEmail').classList.contains('err')) validate(true); });
+$('auName').addEventListener('input', () => { if ($('fName').classList.contains('err')) validate(true); });
 ['keydown', 'keyup', 'keypress'].forEach(t => auth.addEventListener(t, e => e.stopPropagation()));
 function validate(quiet){
   let ok = true; clearErrors();
   const mode = auth.dataset.mode, em = auEmail.value.trim(), pw = auPass.value;
+  if (mode === 'signup') { const ne = nameError($('auName').value); if (ne) { ok = false; $('fName').classList.add('err'); $('auNameMsg').textContent = ne; } }
   if (!em) { ok = false; $('fEmail').classList.add('err'); $('auEmailMsg').textContent = 'Escribe tu correo.'; }
   else if (!EMAIL_RE.test(em)) { ok = false; $('fEmail').classList.add('err'); $('auEmailMsg').textContent = 'Revisa el correo, parece incompleto. Ej: tu@correo.com'; }
   if (!pw) { ok = false; $('fPass').classList.add('err'); $('auPassMsg').textContent = mode === 'signup' ? 'Crea una contraseña.' : 'Escribe tu contraseña.'; }
   else if (mode === 'signup') { const r = rules(pw); if (!r.len || !r.mix) { ok = false; $('fPass').classList.add('err'); $('auPassMsg').textContent = 'La contraseña aún no cumple los requisitos.'; } }
   if (!ok && !quiet) (document.querySelector('#auth .fld.err input') || auEmail).focus({ preventScroll: true });
+  if (ok && mode === 'signup') userName = $('auName').value.trim().replace(/\s+/g, ' ');
   return ok;
 }
 $('auForm').addEventListener('submit', e => {
@@ -5678,8 +5712,26 @@ $('gClose').onclick = closeGoogle;
 $('gSheetBg').onclick = closeGoogle;
 const pickAccount = () => {
   $('gSheet').classList.add('busy');
-  later(() => { closeGoogle(); later(() => showDone(auth.dataset.mode, 'google'), 250); }, 1100);
+  later(() => { closeGoogle(); later(() => auth.dataset.mode === 'signup' ? openGName() : showDone('login', 'google'), 250); }, 1100);
 };
+/* v197 · Google trae el nombre de la cuenta; en el registro se confirma o se completa antes de crear la cuenta */
+function openGName(){
+  $('gnName').value = 'Laura Gómez'; $('fGName').classList.remove('err'); $('gnNameMsg').textContent = '';
+  $('gnBg').classList.add('on'); $('gnSheet').classList.add('on');
+}
+function closeGName(){ $('gnBg').classList.remove('on'); $('gnSheet').classList.remove('on'); $('gnGo').classList.remove('loading'); }
+$('gnBg').onclick = closeGName;
+['keydown', 'keyup', 'keypress'].forEach(t => $('gnSheet').addEventListener(t, e => e.stopPropagation()));
+$('gnName').addEventListener('input', () => { if ($('fGName').classList.contains('err')) { const ne = nameError($('gnName').value); $('fGName').classList.toggle('err', !!ne); $('gnNameMsg').textContent = ne; } });
+$('gnSheet').addEventListener('submit', e => {
+  e.preventDefault();
+  const ne = nameError($('gnName').value);
+  $('fGName').classList.toggle('err', !!ne); $('gnNameMsg').textContent = ne;
+  if (ne) return $('gnName').focus({ preventScroll: true });
+  userName = $('gnName').value.trim().replace(/\s+/g, ' ');
+  $('gnGo').classList.add('loading');
+  later(() => { closeGName(); later(() => showDone('signup', 'google'), 200); }, 900);
+});
 document.querySelectorAll('#gSheet .gs-acc li').forEach(li => { li.onclick = pickAccount; li.onkeydown = e => { if (e.key === 'Enter') pickAccount(); }; });
 
 /* qué está pendiente en cada negocio: es lo que hace elegir uno (el saldo en monedas distintas no se compara) */
@@ -5693,7 +5745,7 @@ function bizDue(b){
 function showDone(mode, via, instant){
   const email = via === 'google' ? 'laura@mitienda.co' : (auEmail.value.trim() || 'laura@mitienda.co');
   // v104 · el saludo reconoce a la persona (pequeño) y el titular dice lo que importa hoy: qué negocios la necesitan
-  $('dnHi').innerHTML = `<span>Hola, <b>Laura</b></span>`;
+  $('dnHi').innerHTML = `<span>Hola, <b>${firstName()}</b></span>`;
   const need = BUSINESSES.filter(b => bizDue(b).n).length;
   $('dnTitle').textContent = need ? `${need === 1 ? 'Uno' : need} de tus ${BUSINESSES.length} negocios ${need === 1 ? 'te necesita' : 'te necesitan'} hoy` : `Tus ${BUSINESSES.length} negocios están al día`;
   const cs = [...new Set(BUSINESSES.map(b => b.country))];
@@ -5891,7 +5943,7 @@ function chime(){
   } catch (e) {}
 }
 function congratsPush(){
-  $('bnTitle').textContent = '¡Listo, Laura! 🎉';
+  $('bnTitle').textContent = `¡Listo, ${firstName()}! 🎉`;
   $('bnBody').textContent = `Si algo se complica en ${WHAT[biz().type]}, te aviso al momento. Tú vendes, yo vigilo.`;
   const b = $('iosBanner'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); chime();
   later(() => b.classList.remove('on'), 5000);
@@ -5901,7 +5953,7 @@ function congratsPush(){
 const dash = $('dash');
 function openDash(instant){
   const h = new Date().getHours();
-  if ($('dbHello')) $('dbHello').textContent = hello() + ', Laura';
+  if ($('dbHello')) $('dbHello').textContent = hello() + ', ' + firstName();
   dash.classList.toggle('instant', !!instant);
   dash.classList.add('on'); $('dbBody').scrollTop = 0;
   mark(P.inicio);
@@ -8068,7 +8120,7 @@ function resetAll(){
   dash.classList.remove('on', 'instant'); resetDash(); pmOpen(false); resetBiz();
   notif.classList.remove('on', 'instant', 'denied'); $('iosBanner').classList.remove('on'); permitted = null; testIdx = 0; notifOn = false; $('permBg').classList.remove('on'); renderHero();
   document.querySelectorAll('#notif .ios-sw').forEach(sw => sw.setAttribute('aria-checked', String(sw.closest('.st-row').dataset.t !== 'informativa')));
-  $('stBody').scrollTop = 0; $('stNav').classList.remove('scrolled'); syncCards(); closeGoogle(); $('gAlertBg').classList.remove('on');
+  $('stBody').scrollTop = 0; $('stNav').classList.remove('scrolled'); syncCards(); closeGoogle(); $('gAlertBg').classList.remove('on'); closeGName();
   $('auForm').reset(); auPass.type = 'password'; $('auSubmit').classList.remove('loading'); setMode('signup', false);
   store.classList.add('closed'); home.classList.remove('behind');
   screen.dataset.dark = '';
@@ -8256,7 +8308,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v196';
+const APP_V = 'v197';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
