@@ -395,6 +395,8 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
   font-family:Inter,-apple-system,system-ui,sans-serif;color:#32394D;-webkit-font-smoothing:antialiased}
 #onb.on{visibility:visible;animation:obReveal 680ms cubic-bezier(.7,0,.2,1) forwards}
 #onb.on.instant{animation:none;clip-path:none}
+#auth.reveal{clip-path:circle(0px at 50% 46%);animation:obReveal 680ms cubic-bezier(.7,0,.2,1) forwards}
+
 @keyframes obReveal{to{clip-path:circle(1100px at 50% 46%)}}
 .ob-top{position:absolute;left:24px;right:24px;top:62px;height:40px;display:flex;align-items:center;justify-content:space-between}
 .ob-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:-.03em;color:#32394D}
@@ -546,6 +548,69 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 #auth .ds-btn.primary{background:var(--grad);box-shadow:0 8px 18px -8px rgba(255,61,1,.65)}
 #auth .ds-btn.primary:hover{filter:brightness(.96)}
 #auth .au-foot{background:#F4F5F9}
+/* v200 · registro / inicio de sesión compactos: el CTA se ve sin hacer scroll; fondo naranja recto */
+#auth .au-band{height:236px;border-radius:0}
+#auth .au-top{top:54px;height:36px}
+#auth .au-logo{height:26px}
+#auth .au-body{top:98px;padding:8px 16px 96px}
+#auth .au-body h2{font-size:28px}
+#auth .au-body .lead{margin-top:6px;font-size:15px;line-height:1.4}
+#auth .au-card{margin-top:18px;padding:4px 20px 20px}
+#auth .ds-btn.google{margin-top:18px}
+#auth .au-or{margin:14px 0}
+#auth .fld{gap:6px;margin-bottom:12px}
+#auth .fld .msg:empty{display:none}
+#auth .rules{flex-direction:row;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
+#auth .au-forgot{margin:-2px 0 12px}
+#auth .au-terms{margin-top:12px}
+#auth .au-foot{bottom:calc(16px + env(safe-area-inset-bottom));padding-top:6px}
+@media (max-height:740px){
+  #auth .au-top{top:46px}
+  #auth .au-body{top:86px}
+  #auth .au-band{height:212px}
+  #auth .au-body h2{font-size:26px}
+  #auth .fld input{height:44px}
+  #auth .ds-btn{height:46px}
+  #auth .au-eye{top:2px}
+  #auth .au-or{margin:12px 0}
+}
+/* v199 · sin flecha de volver: el logo se alinea con el título */
+#auth .au-top{left:24px}
+/* v199 · micro-interacciones del registro / inicio de sesión */
+#auth{--out:cubic-bezier(.23,1,.32,1)}
+#auth .au-swap{transition:opacity 200ms ease,transform 260ms var(--out),filter 200ms ease}
+#auth .au-swap.fade{opacity:0;transform:translateY(6px);filter:blur(2px)}
+#auth.enter .au-logo,#auth.enter .au-swap h2,#auth.enter .au-swap .lead,#auth.enter .au-card,#auth.enter .au-foot{animation:auIn 520ms var(--out) both}
+#auth.enter .au-swap h2{animation-delay:60ms}
+#auth.enter .au-swap .lead{animation-delay:110ms}
+#auth.enter .au-card{animation-delay:170ms}
+#auth.enter .au-foot{animation-delay:260ms}
+@keyframes auIn{from{opacity:0;transform:translateY(14px)}}
+#auth .fld label{transition:color 160ms ease}
+#auth .fld:focus-within label{color:#B24402}
+#auth .fld input{transition:border-color 160ms ease,box-shadow 200ms var(--out)}
+#auth .fld input:focus{box-shadow:0 0 0 4px rgba(255,97,2,.14)}
+#auth .fld.err input:focus{box-shadow:0 0 0 4px rgba(244,106,107,.16)}
+#auth .fld .msg:not(:empty){animation:auMsg 220ms var(--out)}
+@keyframes auMsg{from{opacity:0;transform:translateY(-4px)}}
+.fld.au-shk .box{animation:auShake 320ms cubic-bezier(.36,.07,.19,.97)}
+@keyframes auShake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+#auth .rules li i{transition:background 160ms ease,border-color 160ms ease,transform 260ms cubic-bezier(.34,1.56,.64,1)}
+#auth .rules li i svg{transition:opacity 160ms ease;stroke-dasharray:12;stroke-dashoffset:12}
+#auth .rules li.ok i{transform:scale(1.12)}
+#auth .rules li.ok i svg{stroke-dashoffset:0;transition:opacity 120ms ease,stroke-dashoffset 260ms var(--out) 60ms}
+#auth .au-eye{transition:transform 120ms ease-out,color 160ms ease}
+#auth .au-eye:active{transform:scale(.9)}
+#auth .au-eye svg{animation:auEye 200ms var(--out)}
+@keyframes auEye{from{opacity:0;transform:scale(.8)}}
+#auth .ds-btn:active,#gnSheet .ds-btn:active{transform:scale(.97)}
+#auth .ds-btn.google{transition:border-color 160ms ease,background 160ms ease,transform 120ms ease-out}
+#auth .ds-btn.google:active{background:#F4F5F9}
+#auth .au-link{transition:opacity 120ms ease}
+#auth .au-link:active{opacity:.6}
+@media (prefers-reduced-motion:reduce){
+  #auth.enter *,#auth .au-swap,#auth .fld .msg,.fld.au-shk .box,#auth .au-eye svg{animation:none!important;transition:none!important;transform:none!important;filter:none!important}
+}
 [data-mode="signup"] .only-login,[data-mode="login"] .only-signup{display:none!important}
 /* v197 · registro con Google: hoja para confirmar el nombre completo */
 #gnBg{position:absolute;inset:0;z-index:43;background:rgba(31,36,51,.4);opacity:0;pointer-events:none;transition:opacity 240ms ease}
@@ -3906,7 +3971,7 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 @media (prefers-reduced-motion:reduce){#done.on .dn-sheet{animation:none}}
 /* v110 · mascota en el header: entra a la derecha, su mano presenta el saludo; la hoja tapa el corte inferior */
 #screen #done .dn-in{position:relative;top:auto;bottom:auto;overflow:hidden}
-.dn-bot{position:absolute;right:-34px;bottom:-6px;height:300px;width:auto;pointer-events:none;filter:drop-shadow(0 18px 30px rgba(122,38,0,.35))}
+.dn-bot{position:absolute;right:-26px;bottom:-6px;height:250px;width:auto;pointer-events:none;filter:drop-shadow(0 18px 30px rgba(122,38,0,.35))}
 #screen #done .dn-hi,#screen #done .dn-in h2{position:relative;z-index:1;max-width:210px}
 #screen #done .dn-in h2{font-size:26px;line-height:30px}
 #done.on .dn-bot{animation:dnBot 700ms cubic-bezier(.23,1,.32,1) 120ms both}
@@ -4846,10 +4911,10 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
         <!-- auth: crear cuenta / iniciar sesión -->
         <div class="view" id="auth" data-mode="signup" aria-label="Cuenta Dropi">
           <div class="au-band" aria-hidden="true"></div>
-          <div class="au-top"><button class="au-back" id="auBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><img class="au-logo" src="logo/dropi-blanco.svg" alt="Dropi"></div>
+          <div class="au-top"><img class="au-logo" src="logo/dropi-blanco.svg" alt="Dropi"></div>
           <div class="au-body" id="auBody"><div class="au-swap" id="auSwap">
             <h2><span class="only-signup">Crea tu cuenta</span><span class="only-login">Hola de nuevo</span></h2>
-            <p class="lead"><span class="only-signup">Empieza a vender en minutos. Sin costo de entrada.</span><span class="only-login">Entra para ver tus pedidos y tu siguiente jugada.</span></p>
+            <p class="lead"><span class="only-signup">Vende en minutos, sin costo de entrada.</span><span class="only-login">Entra y mira cómo van tus pedidos.</span></p>
             <div class="au-card">
             <button class="ds-btn google" id="auGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="only-signup">Registrarme con Google</span><span class="only-login">Continuar con Google</span></button>
             <div class="au-or">o con tu correo</div>
@@ -4865,8 +4930,8 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
                   <button type="button" class="au-eye" id="auEye" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
                 <span class="msg" id="auPassMsg" role="alert"></span>
                 <ul class="rules only-signup" id="auRules" aria-label="Requisitos de la contraseña">
-                  <li data-r="len"><i><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></i>Mínimo 8 caracteres</li>
-                  <li data-r="mix"><i><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></i>Al menos una letra y un número</li>
+                  <li data-r="len"><i><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></i>8 caracteres o más</li>
+                  <li data-r="mix"><i><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></i>Letras y números</li>
                 </ul></div>
               <div class="au-forgot only-login"><button type="button" class="au-link" id="auForgot">¿Olvidaste tu contraseña?</button></div>
               <button type="submit" class="ds-btn primary" id="auSubmit"><span class="txt"><span class="only-signup">Crear cuenta</span><span class="only-login">Iniciar sesión</span></span><span class="spin" aria-hidden="true"></span></button>
@@ -5599,7 +5664,15 @@ function openApp(fromEl){
   splash.classList.add('on');
   later(() => bot.classList.add('zr-play'), 1050);
   // v197 · en la app del celular el splash lleva directo al registro (Crea tu cuenta); «Inicia sesión» queda abajo
-  later(() => { showOnboarding(true); obGo(2); openAuth('signup', false); }, 2900);
+  // v202 · en la app no hay bienvenida: Iniciar sesión se revela en círculo sobre el splash; «Créala gratis» lleva al registro
+  later(() => APP ? splashToAuth() : (showOnboarding(true), obGo(2), openAuth('login', false)), 2900);
+}
+function splashToAuth(){
+  onb.classList.remove('on');
+  openAuth('login', true); auth.classList.add('reveal');
+  splash.classList.add('out');
+  later(() => delete screen.dataset.dark, 200);
+  later(() => { splash.classList.remove('on', 'out'); auth.classList.remove('reveal'); }, 700);
 }
 function showOnboarding(instant){
   obGo(0);
@@ -5647,6 +5720,9 @@ function setMode(mode, animate){
     auPass.placeholder = mode === 'signup' ? 'Crea una contraseña' : 'Escribe tu contraseña';
     // demo: «Ya tengo cuenta» llega con la sesión de ejemplo precargada para seguir el flujo
     if (mode === 'login') { auEmail.value = 'laura@mitienda.co'; auPass.value = 'Dropi2026'; }
+    // v199 · Crea tu cuenta siempre empieza con los campos vacíos
+    else { $('auName').value = ''; auEmail.value = ''; auPass.value = ''; }
+    if (auPass.type !== 'password') $('auEye').click();
     checkRules();
   };
   if (!animate) return apply();
@@ -5656,10 +5732,10 @@ function setMode(mode, animate){
 function openAuth(mode, instant){
   setMode(mode, false);
   auth.classList.toggle('instant', !!instant);
-  auth.classList.add('on');
+  auth.classList.remove('enter'); void auth.offsetWidth; auth.classList.add('on', 'enter');
+  later(() => auth.classList.remove('enter'), 1000);
   mark(P.cuenta);
 }
-$('auBack').onclick = () => { auth.classList.remove('instant', 'on'); mark(P.bienvenida); };
 document.querySelectorAll('#auth [data-go]').forEach(b => b.onclick = () => setMode(b.dataset.go, true));
 $('auEye').onclick = () => {
   const show = auPass.type === 'password';
@@ -5687,7 +5763,10 @@ function validate(quiet){
   else if (!EMAIL_RE.test(em)) { ok = false; $('fEmail').classList.add('err'); $('auEmailMsg').textContent = 'Revisa el correo, parece incompleto. Ej: tu@correo.com'; }
   if (!pw) { ok = false; $('fPass').classList.add('err'); $('auPassMsg').textContent = mode === 'signup' ? 'Crea una contraseña.' : 'Escribe tu contraseña.'; }
   else if (mode === 'signup') { const r = rules(pw); if (!r.len || !r.mix) { ok = false; $('fPass').classList.add('err'); $('auPassMsg').textContent = 'La contraseña aún no cumple los requisitos.'; } }
-  if (!ok && !quiet) (document.querySelector('#auth .fld.err input') || auEmail).focus({ preventScroll: true });
+  if (!ok && !quiet) {
+    (document.querySelector('#auth .fld.err input') || auEmail).focus({ preventScroll: true });
+    document.querySelectorAll('#auth .fld.err').forEach(f => { f.classList.remove('au-shk'); void f.offsetWidth; f.classList.add('au-shk'); });
+  }
   if (ok && mode === 'signup') userName = $('auName').value.trim().replace(/\s+/g, ' ');
   return ok;
 }
@@ -5727,7 +5806,7 @@ $('gnSheet').addEventListener('submit', e => {
   e.preventDefault();
   const ne = nameError($('gnName').value);
   $('fGName').classList.toggle('err', !!ne); $('gnNameMsg').textContent = ne;
-  if (ne) return $('gnName').focus({ preventScroll: true });
+  if (ne) { const f = $('fGName'); f.classList.remove('au-shk'); void f.offsetWidth; f.classList.add('au-shk'); return $('gnName').focus({ preventScroll: true }); }
   userName = $('gnName').value.trim().replace(/\s+/g, ' ');
   $('gnGo').classList.add('loading');
   later(() => { closeGName(); later(() => showDone('signup', 'google'), 200); }, 900);
@@ -8308,7 +8387,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v197';
+const APP_V = 'v202';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
