@@ -4662,12 +4662,22 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 #spHome .sp-top{display:flex;align-items:baseline;gap:8px}
 #spHome .sp-top b{font-size:30px;font-weight:700;letter-spacing:-.035em;color:#1F2433;font-variant-numeric:tabular-nums}
 #spHome .sp-top span{font-size:14px;color:#69738C}
-#spHome .sp-bar{display:flex;gap:3px;height:10px;margin-top:12px}
-#spHome .sp-bar i{flex:0 0 calc(var(--w) - 2px);border-radius:5px;background:var(--c)}
-#dash.dz-in #spHome .sp-bar i{transform-origin:left;animation:dzBarFill 700ms cubic-bezier(.23,1,.32,1) 520ms both}
+#spHome .sp-top em{margin-left:auto;align-self:center;padding:4px 8px;border-radius:999px;background:#E7F8F3;color:#078560;font:700 12px/1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
+/* v218 · una sola pista = los 126 pedidos; verde oscuro → verde claro → rayado (lo que falta). La textura distingue "sin guía" sin depender del rojo */
+#spHome .sp-bar{display:flex;height:12px;margin-top:14px;border-radius:6px;overflow:hidden;background:#EEF0F4}
+#spHome .sp-bar i{flex:0 0 var(--w);height:100%}
+#spHome .sp-bar i+i{box-shadow:inset 2px 0 0 #fff}
+#spHome .s1{background:#078560}
+#spHome .s2{background:color-mix(in oklab,#0ABB87 50%,#fff)}
+#spHome .s3{background:repeating-linear-gradient(-45deg,#DE6061 0 2.5px,#FBE0E0 2.5px 5.5px)}
+#dash.dz-in #spHome .sp-bar{animation:spSweep 800ms cubic-bezier(.23,1,.32,1) 420ms both}
+@keyframes spSweep{from{clip-path:inset(0 100% 0 0 round 6px)}to{clip-path:inset(0 0 0 0 round 6px)}}
 #spHome .sp-leg{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 #spHome .sp-leg li{display:flex;align-items:center;gap:8px;font-size:13px;color:#475066}
-#spHome .sp-leg li>i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+#spHome .sp-leg li>i{flex:none;width:10px;height:10px;border-radius:3px}
+#spHome .sp-leg li.due{color:#AD4B4C;font-weight:600}
+#spHome .sp-leg .tag{padding:3px 7px;border-radius:999px;background:#FEF0F0;color:#AD4B4C;font-size:11px;font-weight:600;line-height:1.2}
+#spHome .sp-leg li.due b{color:#AD4B4C}
 #spHome .sp-leg b{margin-left:auto;font-weight:700;color:#1F2433;font-variant-numeric:tabular-nums}
 #spHome .sp-cta{display:flex;align-items:center;justify-content:center;padding:0;width:100%;height:44px;margin-top:16px;border:0;border-radius:12px;background:linear-gradient(222deg,#FF6102,#FF3D01);color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 #spHome .sp-cta:active{transform:scale(.97)}
@@ -4680,7 +4690,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 #spHome .sp-top3 .pc b{color:#1F2433}
 #spHome .sp-top3 .pc b::after{content:" u.";font-size:12px;font-weight:600;color:#69738C}
 #spHome .hm-kpis .op-k{position:relative;text-align:left;border:0;font:inherit;cursor:pointer}
-@media (prefers-reduced-motion:reduce){#spHome .sp-cta{transition:none}#dash.dz-in #spHome .sp-bar i{animation:none}}
+@media (prefers-reduced-motion:reduce){#spHome .sp-cta{transition:none}#dash.dz-in #spHome .sp-bar{animation:none}}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5165,12 +5175,12 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
               <!-- 2 · Despacho de hoy: cuántos salen en la recogida y qué falta -->
               <div class="db-sec"><h2>Despacho de hoy</h2><span class="hm-per">Recogida 3:00 p. m.</span></div>
               <section class="db-card sp-day" aria-label="Despacho de hoy: 108 de 126 pedidos listos">
-                <div class="sp-top"><b>108</b><span>de 126 pedidos listos</span></div>
-                <div class="sp-bar" aria-hidden="true"><i style="--w:34.9%;--c:#0ABB87"></i><i style="--w:50.8%;--c:#50A5F1"></i><i style="--w:14.3%;--c:#DE6061"></i></div>
+                <div class="sp-top"><b>108</b><span>de 126 pedidos listos</span><em>86 %</em></div>
+                <div class="sp-bar" aria-hidden="true"><i class="s1" style="--w:34.9%"></i><i class="s2" style="--w:50.8%"></i><i class="s3" style="--w:14.3%"></i></div>
                 <ul class="sp-leg">
-                  <li><i style="--c:#0ABB87"></i>Entregados a la transportadora<b>44</b></li>
-                  <li><i style="--c:#50A5F1"></i>Con guía, por empacar<b>64</b></li>
-                  <li><i style="--c:#DE6061"></i>Sin guía · vencen a las 6:00 p. m.<b>18</b></li>
+                  <li><i class="s1"></i>Entregados a la transportadora<b>44</b></li>
+                  <li><i class="s2"></i>Con guía, por empacar<b>64</b></li>
+                  <li class="due"><i class="s3"></i>Sin guía<span class="tag">Vencen 6:00 p. m.</span><b>18</b></li>
                 </ul>
                 <button class="sp-cta" data-t="Generar 18 guías">Generar 18 guías</button>
               </section>
@@ -5329,7 +5339,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
             <span class="tb-ind" id="tbInd" aria-hidden="true"></span>
             <button role="tab" aria-selected="true" data-tab="home"><i class="tb-ic fi fi-rr-home" aria-hidden="true"></i><span>Inicio</span></button>
             <button role="tab" aria-selected="false" data-tab="ord"><i class="tb-ic fi fi-rr-clipboard-list" aria-hidden="true"></i><span>Pedidos</span></button>
-            <button role="tab" aria-selected="false" data-tab="nov" ><i class="tb-ic fi fi-rr-bell" aria-hidden="true"></i><span>Novedades</span></button>
+            <button role="tab" aria-selected="false" data-tab="scan" aria-label="Ecom Scanner"><i class="tb-ic fi fi-rr-radar" aria-hidden="true"></i><span>Scanner</span></button>
             <button role="tab" aria-selected="false" data-tab="cat" id="tabCat"><i class="tb-ic fi fi-rr-shopping-cart" aria-hidden="true"></i><span>Catálogo</span></button>
             <button role="tab" aria-selected="false" id="tabMe" aria-label="Ajustes de notificaciones"><i class="tb-ic fi fi-rr-settings" aria-hidden="true"></i><span>Ajustes</span></button>
           </nav>
@@ -6023,7 +6033,7 @@ function zoomOpenDash(src){
   dash.classList.remove('dz-in'); void dash.offsetWidth; dash.classList.add('dz-in');
   const items = dash.querySelectorAll('.db-head, :is(#dsHome,#spHome) > .db-card:not([hidden]), :is(#dsHome,#spHome) > .db-sec, .hm-kpis > .db-card, .hm-car .cr, .hm-car .cr-foot, nav.db-tabs');
   items.forEach((el, i) => el.style.setProperty('--dz', `${200 + Math.min(i, 14) * 45}ms`));
-  dash.querySelectorAll('.fin-amt b, .hm-kpis b, .hm-car .pc b').forEach((el, i) => countUp(el, 320 + i * 60));
+  dash.querySelectorAll('.fin-amt b, .sp-top b, .hm-kpis b, .hm-car .pc b').forEach((el, i) => countUp(el, 320 + i * 60));
   clearTimeout(zoomOpenDash.t); zoomOpenDash.t = setTimeout(() => dash.classList.remove('dz-in'), 1600);
 }
 /* v111 · entrada al Inicio con escala + fundido: el Inicio llega desde .94 y se funde encima; el selector, debajo, se agranda apenas */
@@ -6034,7 +6044,7 @@ function glassOpenDash(src){
   const dn = $('done'); dn.classList.add('lg-out');
   const out = dn.animate([{ transform: 'none' }, { transform: 'scale(1.04)' }], { duration: D, easing: EASE_OUT, fill: 'forwards' });
   clearTimeout(glassOpenDash.t); glassOpenDash.t = setTimeout(() => { dn.classList.remove('lg-out'); out.cancel(); }, D + 60);   // el Inicio ya cubre todo
-  dash.querySelectorAll('.fin-amt b, .hm-kpis b, .hm-car .pc b').forEach((el, i) => countUp(el, 200 + i * 50));
+  dash.querySelectorAll('.fin-amt b, .sp-top b, .hm-kpis b, .hm-car .pc b').forEach((el, i) => countUp(el, 200 + i * 50));
 }
 /* cuenta progresiva del número (formato es-CO), solo el primer texto del elemento */
 function countUp(el, delay){
@@ -7124,6 +7134,7 @@ $('odX').addEventListener('click', () => { $('odQ').value = ''; renderOrders(); 
 function dbTab(t, filter){
   if (t === 'home' && qkPend) { qkPend = 0; setTimeout(qkSync, 420); }
   closeNC(); $('odScroll').scrollTop = 0; window.__odMiniReset && __odMiniReset();
+  if (t === 'scan') return toast('dbToast', 'Ecom Scanner: pantalla por diseñar');
   if (t === 'nov') { filter = 'nov'; }
   if ((t === 'ord' || t === 'nov') && biz().type !== 'dropshipper') return toast('dbToast', 'Pedidos: por ahora solo para dropshipper');
   if (t === 'cat' && biz().type !== 'dropshipper') return toast('dbToast', `${$('tabCat').querySelector('span').textContent}: pantalla por diseñar`);
@@ -8485,7 +8496,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v216';
+const APP_V = 'v218';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
