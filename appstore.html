@@ -1215,7 +1215,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 #dash .db-prop .ac .pa:hover{background:var(--grad);filter:brightness(.96)}
 
 /* ================= Inicio dropshipper (research-driven) ================= */
-#dash[data-type="dropshipper"] #lgHome,#dash:not([data-type="dropshipper"]) #dsHome{display:none}
+#dash:is([data-type="dropshipper"],[data-type="supplier"]) #lgHome,#dash:not([data-type="dropshipper"]) #dsHome,#dash:not([data-type="supplier"]) #spHome{display:none}
 #dash .db-band{height:236px}
 #dash .db-head{position:relative}
 .ds{position:relative;margin-top:16px}
@@ -1817,7 +1817,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 #dash:has(#catDet.on) nav.db-tabs{transform:translateY(140%);transition:transform 300ms cubic-bezier(.32,.72,0,1)}
 #dash nav.db-tabs.db-tabs{transition:transform 300ms cubic-bezier(.32,.72,0,1)}
 
-#dash[data-type="dropshipper"] .db-foot{display:none}
+#dash:is([data-type="dropshipper"],[data-type="supplier"]) .db-foot{display:none}
 
 /* accesos rápidos tipo fintech: círculo + etiqueta, 4 por fila */
 .hm-quick{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;padding:16px 6px 14px}
@@ -1909,7 +1909,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 
 /* ===== Apertura del dashboard desde el CTA (zoom iOS) ===== */
 .dz-veil{position:absolute;inset:0;z-index:60;background:linear-gradient(222deg,#FF6102,#FF3D01);pointer-events:none}
-#dash.dz-in :is(.db-head,#dsHome>.db-card,#dsHome>.db-sec,.hm-kpis>.db-card,.hm-car .cr,.hm-car .cr-foot){animation:dzUp 520ms cubic-bezier(.23,1,.32,1) var(--dz,0ms) both}
+#dash.dz-in :is(.db-head,:is(#dsHome,#spHome)>.db-card,:is(#dsHome,#spHome)>.db-sec,.hm-kpis>.db-card,.hm-car .cr,.hm-car .cr-foot){animation:dzUp 520ms cubic-bezier(.23,1,.32,1) var(--dz,0ms) both}
 #dash.dz-in nav.db-tabs.db-tabs{animation:dzBar 520ms cubic-bezier(.23,1,.32,1) var(--dz,0ms) both}
 #dash.dz-in .mb i{transform-origin:left;animation:dzBarFill 700ms cubic-bezier(.23,1,.32,1) 520ms both}
 @keyframes dzUp{from{opacity:0;transform:translateY(10px)}}
@@ -2182,7 +2182,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 
 /* header del Inicio con el mismo fondo plano que las demás secciones */
 #dash .db-band.db-band{background:linear-gradient(222deg,#FF6102,#FF3D01);border-radius:0;height:228px}
-#dash #dsHome>.hm-quick{margin-top:24px}
+#dash :is(#dsHome,#spHome)>.hm-quick{margin-top:24px}
 #dash .db-band i{display:none}
 
 /* ===== Sistema de header único (todas las secciones) =====
@@ -2261,7 +2261,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 .dt-web:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
 
 /* Accesos rápidos v2 · patrón Rappi / Mercado Libre: fila deslizable de squircles con color por familia */
-#dash #dsHome>.hm-quick.qa{display:block;margin:24px -16px 0;padding:0;background:none;box-shadow:none;border-radius:0}
+#dash :is(#dsHome,#spHome)>.hm-quick.qa{display:block;margin:24px -16px 0;padding:0;background:none;box-shadow:none;border-radius:0}
 .qa-row{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:14px 16px 4px;scrollbar-width:none;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .qa-row::-webkit-scrollbar{display:none}
@@ -2351,7 +2351,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 .hm-quick .qa-t .qc:has(.qa-img) .qb{top:-2px;right:-2px}
 
 /* Accesos rápidos v3 · patrón fintech (Coinbase): fila fija de acciones iguales, sin scroll, un solo estilo de contador */
-#dash #dsHome>.hm-quick.qa{margin:44px 0 0}
+#dash :is(#dsHome,#spHome)>.hm-quick.qa{margin:44px 0 0}
 .qa-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;overflow:visible;padding:10px 0 2px;-webkit-mask-image:none;mask-image:none}
 .hm-quick #qkTopup,.hm-quick #qkCat{display:none}
 .hm-quick .qa-t{width:auto;gap:8px;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
@@ -2517,8 +2517,8 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 #screen #done .dn-row .ty{font-size:16px;line-height:21px;font-weight:700;letter-spacing:-.01em;color:#1F2433}
 #screen #done .dn-row .nm{font-size:14px;line-height:19px;font-weight:500;color:#475066}
 /* saldo del Inicio un poco más grande: es lo primero que se lee al entrar */
-#dash #dsHome .ds-fin .fin-amt b{font-size:30px;letter-spacing:-.035em}
-#dash #dsHome .ds-fin .fin-amt small{font-size:14px}
+#dash :is(#dsHome,#spHome) .ds-fin .fin-amt b{font-size:30px;letter-spacing:-.035em}
+#dash :is(#dsHome,#spHome) .ds-fin .fin-amt small{font-size:14px}
 #dash .db-head.hd .r{order:1}
 #dash .db-head.hd .bs-wrap{order:2}
 #dash .db-head.hd .bs-trigger{padding:2px}
@@ -4656,6 +4656,31 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 .pd-pv b img{width:18px;height:18px}
 /* v195 · "Proveedor:" como etiqueta del subtítulo; sin la línea de vendidos */
 .pd-by .lb{flex:none;margin-right:-2px;color:#69738C}
+
+/* v216 · Inicio del proveedor: despacho de hoy, stock que se agota y lo más vendido */
+#spHome .sp-day{padding:16px}
+#spHome .sp-top{display:flex;align-items:baseline;gap:8px}
+#spHome .sp-top b{font-size:30px;font-weight:700;letter-spacing:-.035em;color:#1F2433;font-variant-numeric:tabular-nums}
+#spHome .sp-top span{font-size:14px;color:#69738C}
+#spHome .sp-bar{display:flex;gap:3px;height:10px;margin-top:12px}
+#spHome .sp-bar i{flex:0 0 calc(var(--w) - 2px);border-radius:5px;background:var(--c)}
+#dash.dz-in #spHome .sp-bar i{transform-origin:left;animation:dzBarFill 700ms cubic-bezier(.23,1,.32,1) 520ms both}
+#spHome .sp-leg{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+#spHome .sp-leg li{display:flex;align-items:center;gap:8px;font-size:13px;color:#475066}
+#spHome .sp-leg li>i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+#spHome .sp-leg b{margin-left:auto;font-weight:700;color:#1F2433;font-variant-numeric:tabular-nums}
+#spHome .sp-cta{display:flex;align-items:center;justify-content:center;padding:0;width:100%;height:44px;margin-top:16px;border:0;border-radius:12px;background:linear-gradient(222deg,#FF6102,#FF3D01);color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+#spHome .sp-cta:active{transform:scale(.97)}
+#spHome .sp-cta.sec{margin:4px 0 16px;background:#FFF1E8;color:#CC4F01}
+#spHome .hm-car .tx{min-width:0}
+#spHome .hm-car .tx span{white-space:nowrap}
+#spHome .hm-car .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#spHome .hm-car .cr .lg{width:44px;height:44px;border-radius:12px}
+#spHome .hm-car .pc.low b{color:#AB8036}
+#spHome .sp-top3 .pc b{color:#1F2433}
+#spHome .sp-top3 .pc b::after{content:" u.";font-size:12px;font-weight:600;color:#69738C}
+#spHome .hm-kpis .op-k{position:relative;text-align:left;border:0;font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#spHome .sp-cta{transition:none}#dash.dz-in #spHome .sp-bar i{animation:none}}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5115,6 +5140,66 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
               <div class="db-sec" id="dsNovSec"><h2>Novedades por resolver</h2><span class="db-count" id="dsNovCount">3</span></div>
               <div class="db-card ds-novs" id="dsNovs"></div>
 
+              </div>
+            </div>
+
+            <!-- Inicio proveedor (v216) · lo que pide su día: despachar antes del corte, no quedarse sin stock y saber cuánto le pagan -->
+            <div class="ds" id="spHome">
+              <section class="db-card ds-today ds-fin">
+                <span class="fin-ic fin-fi" aria-hidden="true"><i class="fi fi-rr-wallet"></i></span>
+                <div class="fin-top"><span class="lb">Saldo en wallet</span></div>
+                <div class="fin-amt"><b>$1.284.600</b><small>COP</small></div>
+                <i class="fin-cv fi fi-rr-angle-small-right" aria-hidden="true"></i>
+              </section>
+
+              <!-- 1 · Accesos por urgencia: sin guía (antes del corte) → stock bajo → devoluciones que llegan a bodega → notificaciones -->
+              <nav class="db-card hm-quick qa" aria-label="Accesos rápidos">
+                <div class="qa-row">
+                <button class="qa-t" style="--c:#AD4B4C;--b:#FEF0F0" data-t="Pedidos por despachar" aria-label="Por despachar: 18 pedidos sin guía"><span class="qc"><i class="qa-fi fi fi-rr-box-open" aria-hidden="true"></i><em class="qb">18</em></span><span class="ql">Por despachar</span></button>
+                <button class="qa-t" style="--c:#AB8036;--b:#FEF8ED" data-t="Productos con stock bajo" aria-label="Stock bajo: 3 productos"><span class="qc"><i class="qa-fi fi fi-rr-boxes" aria-hidden="true"></i><em class="qb">3</em></span><span class="ql">Stock bajo</span></button>
+                <button class="qa-t" style="--c:#3975AB;--b:#EEF6FE" data-t="Devoluciones en camino a tu bodega" aria-label="Devoluciones: 4 en camino a tu bodega"><span class="qc"><i class="qa-fi fi fi-rr-undo" aria-hidden="true"></i><em class="qb">4</em></span><span class="ql">Devoluciones</span></button>
+                <button id="spBell" class="qa-t" style="--c:#CC4F01;--b:#FFF7F2" aria-label="Notificaciones"><span class="qc"><i class="qa-fi fi fi-rr-bell" aria-hidden="true"></i><em class="qb">3</em></span><span class="ql">Notificaciones</span></button>
+                </div>
+              </nav>
+
+              <!-- 2 · Despacho de hoy: cuántos salen en la recogida y qué falta -->
+              <div class="db-sec"><h2>Despacho de hoy</h2><span class="hm-per">Recogida 3:00 p. m.</span></div>
+              <section class="db-card sp-day" aria-label="Despacho de hoy: 108 de 126 pedidos listos">
+                <div class="sp-top"><b>108</b><span>de 126 pedidos listos</span></div>
+                <div class="sp-bar" aria-hidden="true"><i style="--w:34.9%;--c:#0ABB87"></i><i style="--w:50.8%;--c:#50A5F1"></i><i style="--w:14.3%;--c:#DE6061"></i></div>
+                <ul class="sp-leg">
+                  <li><i style="--c:#0ABB87"></i>Entregados a la transportadora<b>44</b></li>
+                  <li><i style="--c:#50A5F1"></i>Con guía, por empacar<b>64</b></li>
+                  <li><i style="--c:#DE6061"></i>Sin guía · vencen a las 6:00 p. m.<b>18</b></li>
+                </ul>
+                <button class="sp-cta" data-t="Generar 18 guías">Generar 18 guías</button>
+              </section>
+
+              <!-- 3 · Salud de la operación: lo que miran los dropshippers al elegir proveedor -->
+              <div class="db-sec"><h2>Tu operación</h2><span class="hm-per">Últimos 7 días</span></div>
+              <div class="hm-kpis">
+                <button class="db-card op-k" data-t="Despacho a tiempo"><span class="l">Despacho a tiempo</span><b>97%</b><em class="up">▲ 1 pt</em><div class="mb"><i style="width:97%"></i></div><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="db-card op-k" data-t="Tasa de entrega"><span class="l">Tasa de entrega</span><b>88%</b><em class="up">▲ 2 pts</em><div class="mb"><i style="width:88%"></i></div><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="db-card op-k" data-t="Vendedores activos"><span class="l">Vendedores activos</span><b>86</b><em class="up">▲ 9 nuevos</em><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+                <button class="db-card op-k hm-cash" data-t="Por cobrar"><span class="l">Por cobrar</span><b>$4,8 M</b><em>Te pagamos cuando el cliente recibe</em><i class="op-cv fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+              </div>
+
+              <!-- 4 · Stock que se agota: a este ritmo, y cuántos vendedores lo tienen publicado -->
+              <div class="db-sec"><h2>Se agotan pronto</h2><button data-t="Inventario">Ver inventario</button></div>
+              <div class="db-card hm-car sp-stock">
+                <div class="cr"><img class="lg" src="productos/d606655.jpg" alt=""><div class="tx"><b>Lámpara solar LED</b><span>Se agota en 2 días · 52 vendedores</span></div><div class="pc low"><b>12 u.</b><div class="mb warn"><i style="width:8%"></i></div></div></div>
+                <div class="cr"><img class="lg" src="productos/d2251704.jpg" alt=""><div class="tx"><b>Nivel láser</b><span>Se agota en 3 días · 31 vendedores</span></div><div class="pc low"><b>18 u.</b><div class="mb warn"><i style="width:14%"></i></div></div></div>
+                <div class="cr"><img class="lg" src="productos/d2083830.jpg" alt=""><div class="tx"><b>Monitor de bebé</b><span>Se agota en 4 días · 19 vendedores</span></div><div class="pc low"><b>25 u.</b><div class="mb warn"><i style="width:20%"></i></div></div></div>
+                <button class="sp-cta sec" data-t="Reponer stock">Reponer stock</button>
+              </div>
+
+              <!-- 5 · Lo más vendido: qué empujar y qué cuidar -->
+              <div class="db-sec"><h2>Lo más vendido</h2><span class="hm-per">Últimos 7 días</span></div>
+              <div class="db-card hm-car sp-top3">
+                <div class="cr"><img class="lg" src="productos/d2134501.jpg" alt=""><div class="tx"><b>Depiladora 2 en 1</b><span>64 vendedores · 2.479 u. en stock</span></div><div class="pc"><b>412</b><div class="mb"><i style="width:100%"></i></div></div></div>
+                <div class="cr"><img class="lg" src="productos/d1689376.jpg" alt=""><div class="tx"><b>Carro de mercado plegable</b><span>41 vendedores · 1.999 u. en stock</span></div><div class="pc"><b>298</b><div class="mb"><i style="width:72%"></i></div></div></div>
+                <div class="cr"><img class="lg" src="productos/d2136732.jpg" alt=""><div class="tx"><b>Bandas elásticas x5</b><span>37 vendedores · 198 u. en stock</span></div><div class="pc"><b>236</b><div class="mb"><i style="width:57%"></i></div></div></div>
+                <p class="cr-foot">Unidades vendidas por todos los vendedores que publican tus productos.</p>
               </div>
             </div>
 
@@ -5936,7 +6021,7 @@ function zoomOpenDash(src){
   $('done').animate([{ transform: 'none', filter: 'brightness(1)' }, { transform: 'scale(.97)', filter: 'brightness(.94)' }], { duration: D, easing: EASE_IOS });
   /* entrada orgánica del contenido */
   dash.classList.remove('dz-in'); void dash.offsetWidth; dash.classList.add('dz-in');
-  const items = dash.querySelectorAll('.db-head, #dsHome > .db-card:not([hidden]), #dsHome > .db-sec, .hm-kpis > .db-card, .hm-car .cr, .hm-car .cr-foot, nav.db-tabs');
+  const items = dash.querySelectorAll('.db-head, :is(#dsHome,#spHome) > .db-card:not([hidden]), :is(#dsHome,#spHome) > .db-sec, .hm-kpis > .db-card, .hm-car .cr, .hm-car .cr-foot, nav.db-tabs');
   items.forEach((el, i) => el.style.setProperty('--dz', `${200 + Math.min(i, 14) * 45}ms`));
   dash.querySelectorAll('.fin-amt b, .hm-kpis b, .hm-car .pc b').forEach((el, i) => countUp(el, 320 + i * 60));
   clearTimeout(zoomOpenDash.t); zoomOpenDash.t = setTimeout(() => dash.classList.remove('dz-in'), 1600);
@@ -8039,11 +8124,13 @@ $('ncList').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key =
 ncBadges();
 
 $('qkBell').onclick = e => { e.stopPropagation(); openNC(); };
+$('spBell').onclick = e => { e.stopPropagation(); openNC(); };
 /* scroll del Inicio: la wallet se encoge y se desvanece; al salir de vista, el saldo pasa a una barra compacta */
 (function(){
-  const body = $('dbBody'), mini = $('hdMini'), fin = dash.querySelector('.ds-fin'), head = dash.querySelector('.db-head');
+  const body = $('dbBody'), mini = $('hdMini'), head = dash.querySelector('.db-head');
+  let fin = dash.querySelector('.ds-fin');
   let raf = 0;
-  const upd = () => { raf = 0;
+  const upd = () => { raf = 0; fin = dash.querySelector(dash.dataset.type === 'supplier' ? '#spHome .ds-fin' : '#dsHome .ds-fin');
     const y = body.scrollTop, k = Math.min(1, Math.max(0, y / 70));
     fin.style.transform = k ? `scale(${1 - k * .05})` : '';
     head.style.opacity = k ? String(1 - Math.min(1, y / 70)) : '';
@@ -8174,6 +8261,7 @@ function renderProfile(){
   const pr = PROFILE[biz().type];
   dash.dataset.type = biz().type;
   if (biz().type === 'dropshipper') renderDs();
+  if (biz().type === 'supplier') { const [cur, amt] = biz().balance.split(' '); $('spHome').querySelector('.fin-amt').innerHTML = `<b>$${amt}</b><small>${cur}</small>`; }
   $('dbProps').innerHTML = pr.props.map((x, i) => { const t = TONE[x.tone]; return `<article class="db-card db-prop" data-p="${x.p}" data-v="${x.v}">
     <div class="pt"><span class="ic" style="background:${t.bg}">${lic(t.icon, t.c, t.bold, 26, 1600 + i * 400)}</span><span class="ds-tag ${x.tone}">${t.tag}</span><span class="when">hace 2 h</span></div>
     <b>${esc(x.t)}</b><p>${esc(x.d)}</p><div class="imp">${x.imp}</div>
@@ -8397,7 +8485,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v215';
+const APP_V = 'v216';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
@@ -8414,6 +8502,7 @@ function appDiag(){   // diagnóstico: versión y medidas que reporta el teléfo
   d.textContent = `${APP_V} · inner ${innerWidth}×${innerHeight} · screen ${window.screen.width}×${window.screen.height} · lvh ${p ? p.offsetHeight : '-'} · standalone ${!!(navigator.standalone || matchMedia('(display-mode: standalone)').matches)} · doc ${document.documentElement.offsetHeight}`;
   d.hidden = false; clearTimeout(d._t); d._t = setTimeout(() => d.hidden = true, 3000);
 }
+window.__proto = { go, P, selectBiz };   // atajo para pruebas automáticas
 if (APP) {
   // la app abre en el splash, sin pasar por el App Store; triple toque arriba = reiniciar
   const startApp = () => { splash.classList.add('cold'); go(P.abrir); };
