@@ -5658,13 +5658,21 @@ const JOBS = {
 };
 const JOB_ALIAS = { empezar: 'ingresar', avisos: 'atender', riesgo: 'atender', negocios: 'atender', novedades: 'novedad', despachar: 'pedidos', operacion: 'ganancia', productos: 'ganancia', plata: 'ganancia' };
 const APP = document.documentElement.classList.contains('app');
-let JOB_ID = (location.search.match(/job=(\w+)/) || [])[1] || (/flujo=1/.test(location.search) ? 'ingresar' : 'portada');
+// URL corta: appstore.html#ingresar/2 (sección/paso); siguen funcionando ?job=…#paso=N
+const HR = location.hash.replace(/^#/, '').match(/^([a-z]+)(?:\/(\d+))?(?![=\w])/i);
+const hrJob = HR && (JOBS[HR[1]] || JOB_ALIAS[HR[1]]) ? HR[1] : null;
+let JOB_ID = (location.search.match(/job=(\w+)/) || [])[1] || hrJob || (/flujo=1/.test(location.search) ? 'ingresar' : 'portada');
 JOB_ID = JOB_ALIAS[JOB_ID] || JOB_ID;
 const JOB = JOBS[JOB_ID] || JOBS.portada;
 const FL = APP ? [5, 7, 8, 9, 10, 11] : JOB.steps;
 const LO = FL[0], HI = FL[FL.length - 1];
 const jobOf = n => Object.keys(JOBS).find(k => !JOBS[k].cover && JOBS[k].steps.includes(n));
-const jobUrl = (id, n) => 'appstore.html?job=' + id + '#paso=' + n;
+const jobHash = (id, n) => { if (JOBS[id] && JOBS[id].cover) return ''; const i = JOBS[id] ? JOBS[id].steps.indexOf(n) : -1; return '#' + id + (i > 0 ? '/' + (i + 1) : ''); };
+const jobUrl = (id, n) => 'appstore.html' + jobHash(id, n);
+if (!APP) addEventListener('hashchange', () => {   // otra sección en la misma página: recargar con su recorrido
+  const h = location.hash.replace(/^#/, '').match(/^([a-z]+)/i), k = h ? (JOB_ALIAS[h[1]] || h[1]) : 'portada';
+  if (JOBS[k] && k !== JOB_ID) location.reload();
+});
 let AUTH0 = /modo=signup/.test(location.hash) ? 'signup' : 'login';   // en Acceso se entra por Iniciar sesión
 $('jbK').textContent = JOB.cover ? 'Rediseño de la app Dropi' : 'JTBD ' + JOB.n + ' de 5';
 $('flowTitle').textContent = JOB.t;
@@ -5702,7 +5710,11 @@ function mark(n){
   $('next').textContent = at < FL.length - 1 ? 'Siguiente paso →' : '↻ Ver de nuevo';
   if (at > -1) { $('pnN').textContent = `Paso ${at + 1} de ${FL.length}`; $('pnT').textContent = stepInfo(n)[0]; }
   $('prev').disabled = at <= 0;
-  try { history.replaceState(null, '', '#paso=' + n); } catch(e) {}
+  try {
+    if (APP) history.replaceState(null, '', '#paso=' + n);
+    else { const q = location.search.replace(/[?&](job|flujo|modo)=[^&]*/g, '').replace(/^&/, '?');
+      history.replaceState(null, '', location.pathname + q + (JOB.cover ? '' : '#' + JOB_ID + (at > 0 ? '/' + (at + 1) : ''))); }
+  } catch(e) {}
 }
 
 /* ---------- timers (cleared on every jump) ---------- */
@@ -8771,7 +8783,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v239';
+const APP_V = 'v240';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
@@ -8799,7 +8811,7 @@ if (APP) {
     const t = performance.now(); taps = taps.filter(x => t - x < 600); taps.push(t);
     if (taps.length >= 3) { taps = []; startApp(); appDiag(); }
   });
-} else go(m && FL.includes(+m[1]) ? +m[1] : LO);   // cada JTBD arranca en su primer paso
+} else { const hp = HR && hrJob && HR[2] ? FL[+HR[2] - 1] : null; go(hp || (m && FL.includes(+m[1]) ? +m[1] : LO)); }   // cada JTBD arranca en su primer paso
 })();
 </script>
 </body>
