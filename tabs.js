@@ -3,25 +3,27 @@
   if (document.documentElement.classList.contains('app')) return;   // modo app en el celular: sin barra de prototipos
   // una pestaña por JTBD (trabajo del vendedor); push, widget y agrupadas son puntos de contacto dentro de su trabajo
   var TABS = [
-    ['appstore.html', 'Portada'],
-    ['appstore.html#ingresar', 'Ingresar'],
-    ['appstore.html#novedad', 'Resolver novedades'],
-    ['appstore.html#atender', 'Qué atender hoy'],
-    ['appstore.html#pedidos', 'Seguir pedidos'],
-    ['appstore.html#ganancia', 'Escalar o pausar'],
+    ['portada/', 'Portada'],
+    ['acceso/', 'Ingresar'],
+    ['novedades/', 'Resolver novedades'],
+    ['accesos-rapidos/', 'Qué atender hoy'],
+    ['tracking/', 'Seguir pedidos'],
+    ['rentabilidad/', 'Escalar o pausar'],
   ];
   var ALIAS = { empezar: 'ingresar', avisos: 'atender', riesgo: 'atender', negocios: 'atender', novedades: 'novedad', despachar: 'pedidos', operacion: 'ganancia', productos: 'ganancia', plata: 'ganancia' };
+  var SLUG = { portada: 'portada', ingresar: 'acceso', novedad: 'novedades', atender: 'accesos-rapidos', pedidos: 'tracking', ganancia: 'rentabilidad' };
   var H = 52;
-  var here = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+  var parts = location.pathname.split('/'), here = decodeURIComponent(parts.pop()) || 'index.html';
+  if (here === 'index.html' && parts.length && TABS.some(function (t) { return t[0] === parts[parts.length - 1] + '/'; })) here = parts[parts.length - 1] + '/';
   if (here === 'appstore.html') {
     var hj = (location.hash.match(/^#([a-z]+)(?![=\w])/i) || [])[1];
     var j = (location.search.match(/job=(\w+)/) || [])[1] || hj || (/flujo=1/.test(location.search) ? 'ingresar' : 'portada');
     j = ALIAS[j] || j;
-    here = j === 'portada' ? 'appstore.html' : 'appstore.html#' + j;
+    here = (SLUG[j] || 'portada') + '/';
   }
   // push, widget y agrupadas son puntos de contacto del JTBD 2
-  if (here === 'brief.html') here = 'appstore.html';   // el brief se abre desde la portada
-  if (here === 'push.html' || here === 'widget.html' || here === 'agrupadas.html') here = 'appstore.html#atender';
+  if (here === 'brief.html') here = 'portada/';   // el brief se abre desde la portada
+  if (here === 'push.html' || here === 'widget.html' || here === 'agrupadas.html') here = 'accesos-rapidos/';
 
   var css = document.createElement('style');
   css.textContent =

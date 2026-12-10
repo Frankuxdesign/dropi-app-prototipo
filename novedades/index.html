@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>App de Dropi</title></head>
+<body><script>
+// carga la presentación (appstore.html) dejando la URL corta de la sección
+fetch('../appstore.html', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (h) {
+  h = h.replace(/<head([^>]*)>/i, '<head$1><base href="' + new URL('../', location.href).href + '">');
+  document.open(); document.write(h); document.close();
+});
+</script></body></html>

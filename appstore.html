@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>if(!document.querySelector('base')){var b=document.createElement('base');b.href=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');document.head.appendChild(b);}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>App Store · iPhone 17</title>
 <!-- modo app: pantalla completa en el celular (?app=1, instalada en inicio, o celular táctil) -->
@@ -5658,8 +5659,13 @@ const JOBS = {
 };
 const JOB_ALIAS = { empezar: 'ingresar', avisos: 'atender', riesgo: 'atender', negocios: 'atender', novedades: 'novedad', despachar: 'pedidos', operacion: 'ganancia', productos: 'ganancia', plata: 'ganancia' };
 const APP = document.documentElement.classList.contains('app');
-// URL corta: appstore.html#ingresar/2 (sección/paso); siguen funcionando ?job=…#paso=N
-const HR = location.hash.replace(/^#/, '').match(/^([a-z]+)(?:\/(\d+))?(?![=\w])/i);
+// URL por sección: /tracking/#2 (carpeta = sección, # = paso); siguen funcionando appstore.html#pedidos/2 y ?job=…#paso=N
+const SLUG = { portada: 'portada', ingresar: 'acceso', novedad: 'novedades', atender: 'accesos-rapidos', pedidos: 'tracking', ganancia: 'rentabilidad' };
+const SLUG_JOB = Object.fromEntries(Object.entries(SLUG).map(([j, s]) => [s, j]));
+const ROOT = document.baseURI.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+const PS = (location.pathname.match(/\/([a-z-]+)\/(?:index\.html)?$/) || [])[1];
+const psJob = SLUG_JOB[PS] || null;
+const HR = psJob ? [null, psJob, (location.hash.match(/^#(\d+)/) || [])[1]] : location.hash.replace(/^#/, '').match(/^([a-z]+)(?:\/(\d+))?(?![=\w])/i);
 const hrJob = HR && (JOBS[HR[1]] || JOB_ALIAS[HR[1]]) ? HR[1] : null;
 let JOB_ID = (location.search.match(/job=(\w+)/) || [])[1] || hrJob || (/flujo=1/.test(location.search) ? 'ingresar' : 'portada');
 JOB_ID = JOB_ALIAS[JOB_ID] || JOB_ID;
@@ -5667,11 +5673,12 @@ const JOB = JOBS[JOB_ID] || JOBS.portada;
 const FL = APP ? [5, 7, 8, 9, 10, 11] : JOB.steps;
 const LO = FL[0], HI = FL[FL.length - 1];
 const jobOf = n => Object.keys(JOBS).find(k => !JOBS[k].cover && JOBS[k].steps.includes(n));
-const jobHash = (id, n) => { if (JOBS[id] && JOBS[id].cover) return ''; const i = JOBS[id] ? JOBS[id].steps.indexOf(n) : -1; return '#' + id + (i > 0 ? '/' + (i + 1) : ''); };
-const jobUrl = (id, n) => 'appstore.html' + jobHash(id, n);
+const jobHash = (id, n) => { if (JOBS[id] && JOBS[id].cover) return ''; const i = JOBS[id] ? JOBS[id].steps.indexOf(n) : -1; return i > 0 ? '#' + (i + 1) : ''; };
+const jobUrl = (id, n) => ROOT + (SLUG[id] || 'portada') + '/' + jobHash(id, n);
 if (!APP) addEventListener('hashchange', () => {   // otra sección en la misma página: recargar con su recorrido
-  const h = location.hash.replace(/^#/, '').match(/^([a-z]+)/i), k = h ? (JOB_ALIAS[h[1]] || h[1]) : 'portada';
-  if (JOBS[k] && k !== JOB_ID) location.reload();
+  const h = location.hash.replace(/^#/, '').match(/^([a-z]+)/i); if (!h) return;
+  const k = JOB_ALIAS[h[1]] || h[1];
+  if (JOBS[k] && k !== JOB_ID) location.replace(jobUrl(k));
 });
 let AUTH0 = /modo=signup/.test(location.hash) ? 'signup' : 'login';   // en Acceso se entra por Iniciar sesión
 $('jbK').textContent = JOB.cover ? 'Rediseño de la app Dropi' : 'JTBD ' + JOB.n + ' de 5';
@@ -5711,9 +5718,9 @@ function mark(n){
   if (at > -1) { $('pnN').textContent = `Paso ${at + 1} de ${FL.length}`; $('pnT').textContent = stepInfo(n)[0]; }
   $('prev').disabled = at <= 0;
   try {
-    if (APP) history.replaceState(null, '', '#paso=' + n);
+    if (APP) history.replaceState(null, '', location.pathname + location.search + '#paso=' + n);
     else { const q = location.search.replace(/[?&](job|flujo|modo)=[^&]*/g, '').replace(/^&/, '?');
-      history.replaceState(null, '', location.pathname + q + (JOB.cover ? '' : '#' + JOB_ID + (at > 0 ? '/' + (at + 1) : ''))); }
+      history.replaceState(null, '', ROOT + SLUG[JOB_ID] + '/' + q + (!JOB.cover && at > 0 ? '#' + (at + 1) : '')); }
   } catch(e) {}
 }
 
@@ -8783,7 +8790,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v240';
+const APP_V = 'v241';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
