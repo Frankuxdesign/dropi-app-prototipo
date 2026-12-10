@@ -1376,10 +1376,10 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 #dash .db-tabs .tb-av{width:26px;height:26px;border-radius:50%;display:grid!important;place-items:center;background:linear-gradient(222deg,#FF6102,#FF3D01);color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 0 2px #fff}
 #dash .db-tabs #tabMe[aria-expanded="true"] .tb-av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #FF6102}
 #dash .pm.from-tab{top:auto;bottom:100px;right:16px;transform-origin:bottom right}
-:is(#walView,#opView,#rkView) .od-head{margin-bottom:14px}
+:is(#walView,#opView,#rkView,#setView) .od-head{margin-bottom:14px}
 #dash .ds-fin .fin-amt + .fin-list{margin-top:14px}
 #ordView.nov-mode .od-chips{display:none}
-:is(#walView,#opView,#rkView) .od-scroll{padding-top:50px}
+:is(#walView,#opView,#rkView,#setView) .od-scroll{padding-top:50px}
 .wl-back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:2px;height:36px;margin-left:-6px;font-size:17px;color:#CC4F01;transition:opacity 120ms ease}
 .wl-back:active{opacity:.5}
 .wl-back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1484,7 +1484,7 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 /* ================= Pedidos (interna) ================= */
 .od,.odd{position:absolute;inset:0;z-index:3;background:#F4F5F9;visibility:hidden}
 .od.on{visibility:visible}
-.screen:has(#ordView.on) .sbar,.screen:has(:is(#walView,#opView,#rkView).on) .sbar{color:#000}
+.screen:has(#ordView.on) .sbar,.screen:has(:is(#walView,#opView,#rkView,#setView).on) .sbar{color:#000}
 .od-scroll,.odd-scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:54px 16px 124px}
 .od-scroll::-webkit-scrollbar,.odd-scroll::-webkit-scrollbar{display:none}
 .od-head{padding:10px 4px 0}
@@ -1837,16 +1837,16 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
   transition:opacity 180ms ease-out,transform 240ms cubic-bezier(.23,1,.32,1),visibility 0s 240ms}
 #dash .od.on{opacity:1;transform:none;transition:opacity 200ms ease-out,transform 240ms cubic-bezier(.23,1,.32,1),visibility 0s}
 #dash .od.on.under{transform:translateX(-22%);transition:transform 380ms cubic-bezier(.32,.72,0,1)}
-#dash :is(#walView,#opView,#rkView){opacity:1;--dx:100%;box-shadow:-12px 0 32px -16px rgba(31,36,51,.25);
+#dash :is(#walView,#opView,#rkView,#setView){opacity:1;--dx:100%;box-shadow:-12px 0 32px -16px rgba(31,36,51,.25);
   transition:transform 400ms cubic-bezier(.32,.72,0,1),visibility 0s 400ms}
-#dash :is(#walView,#opView,#rkView).on{transition:transform 400ms cubic-bezier(.32,.72,0,1),visibility 0s}
+#dash :is(#walView,#opView,#rkView,#setView).on{transition:transform 400ms cubic-bezier(.32,.72,0,1),visibility 0s}
 #dash #dbBody{transition:transform 400ms cubic-bezier(.32,.72,0,1),filter 400ms cubic-bezier(.32,.72,0,1)}
-#dash:has(:is(#walView,#opView,#rkView).on) #dbBody{transform:translateX(-22%);filter:brightness(.94)}
+#dash:has(:is(#walView,#opView,#rkView,#setView).on) #dbBody{transform:translateX(-22%);filter:brightness(.94)}
 @media (prefers-reduced-motion:reduce){
-  #dash .od,#dash :is(#walView,#opView,#rkView){transform:none!important;transition:opacity 160ms ease,visibility 0s 160ms}
-  #dash .od.on,#dash :is(#walView,#opView,#rkView).on{transition:opacity 160ms ease,visibility 0s}
-  #dash :is(#walView,#opView,#rkView){opacity:0}#dash :is(#walView,#opView,#rkView).on{opacity:1}
-  #dash:has(:is(#walView,#opView,#rkView).on) #dbBody{transform:none;filter:none}
+  #dash .od,#dash :is(#walView,#opView,#rkView,#setView){transform:none!important;transition:opacity 160ms ease,visibility 0s 160ms}
+  #dash .od.on,#dash :is(#walView,#opView,#rkView,#setView).on{transition:opacity 160ms ease,visibility 0s}
+  #dash :is(#walView,#opView,#rkView,#setView){opacity:0}#dash :is(#walView,#opView,#rkView,#setView).on{opacity:1}
+  #dash:has(:is(#walView,#opView,#rkView,#setView).on) #dbBody{transform:none;filter:none}
 }
 
 /* fotos reales de producto */
@@ -2148,17 +2148,17 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 
 /* ===== Header naranja unificado en todas las secciones ===== */
 .screen:has(#dash.on) .sbar{color:#fff!important}
-#ordView .od-scroll,:is(#walView,#opView,#rkView) .od-scroll{padding-top:0}
-#ordView .od-head,:is(#walView,#opView,#rkView) .hd-or{position:sticky;top:0;z-index:5;margin:0 -16px;padding:54px 20px 14px;background:linear-gradient(222deg,#FF6102,#FF3D01)}
-:is(#walView,#opView,#rkView) .hd-or{padding-top:50px;margin-bottom:14px}
-:is(#walView,#opView,#rkView) .hd-or .od-head{padding:0 0 0;margin:0}
-#ordView .od-head h1,:is(#walView,#opView,#rkView) .od-head h1{color:#fff;font-size:30px}
-#ordView .od-head p,:is(#walView,#opView,#rkView) .od-head p{color:rgba(255,255,255,.86)}
-#ordView .od-head .live,:is(#walView,#opView,#rkView) .od-head .live{color:#fff}
-#ordView .od-head .live i,:is(#walView,#opView,#rkView) .od-head .live i{background:#fff}
+#ordView .od-scroll,:is(#walView,#opView,#rkView,#setView) .od-scroll{padding-top:0}
+#ordView .od-head,:is(#walView,#opView,#rkView,#setView) .hd-or{position:sticky;top:0;z-index:5;margin:0 -16px;padding:54px 20px 14px;background:linear-gradient(222deg,#FF6102,#FF3D01)}
+:is(#walView,#opView,#rkView,#setView) .hd-or{padding-top:50px;margin-bottom:14px}
+:is(#walView,#opView,#rkView,#setView) .hd-or .od-head{padding:0 0 0;margin:0}
+#ordView .od-head h1,:is(#walView,#opView,#rkView,#setView) .od-head h1{color:#fff;font-size:30px}
+#ordView .od-head p,:is(#walView,#opView,#rkView,#setView) .od-head p{color:rgba(255,255,255,.86)}
+#ordView .od-head .live,:is(#walView,#opView,#rkView,#setView) .od-head .live{color:#fff}
+#ordView .od-head .live i,:is(#walView,#opView,#rkView,#setView) .od-head .live i{background:#fff}
 #ordView .od-head p .risk{color:#fff;font-weight:700}
 #ordView .od-search{background:#fff;box-shadow:0 2px 6px -2px rgba(31,36,51,.25)}
-:is(#walView,#opView,#rkView) .wl-back{color:#fff}
+:is(#walView,#opView,#rkView,#setView) .wl-back{color:#fff}
 .odd-nav{background:linear-gradient(222deg,#FF6102,#FF3D01);box-shadow:none}
 .odd-nav button{color:#fff}
 .odd-nav span{color:#fff}
@@ -2187,10 +2187,10 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 
 /* ===== Sistema de header único (todas las secciones) =====
    fondo: degradado de marca · padding 20px laterales · título 28/800 · subtítulo 13px · buscador 44px */
-#ordView .od-head,#catView .az-top,:is(#walView,#opView,#rkView) .hd-or{padding:58px 20px 14px}
-:is(#walView,#opView,#rkView) .hd-or{padding-top:50px}
-#ordView .od-head h1,:is(#walView,#opView,#rkView) .od-head h1,#catView .az-top h1,#dash .db-head h1{margin:0;font-size:28px;font-weight:800;line-height:34px;letter-spacing:-.03em;color:#fff}
-#ordView .od-head p,:is(#walView,#opView,#rkView) .od-head p,#catView .az-top p,#dash .db-head small{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:13px;line-height:18px;color:rgba(255,255,255,.86)}
+#ordView .od-head,#catView .az-top,:is(#walView,#opView,#rkView,#setView) .hd-or{padding:58px 20px 14px}
+:is(#walView,#opView,#rkView,#setView) .hd-or{padding-top:50px}
+#ordView .od-head h1,:is(#walView,#opView,#rkView,#setView) .od-head h1,#catView .az-top h1,#dash .db-head h1{margin:0;font-size:28px;font-weight:800;line-height:34px;letter-spacing:-.03em;color:#fff}
+#ordView .od-head p,:is(#walView,#opView,#rkView,#setView) .od-head p,#catView .az-top p,#dash .db-head small{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:13px;line-height:18px;color:rgba(255,255,255,.86)}
 #ordView .od-search,#catView .az-search{box-sizing:border-box;height:44px;margin-top:12px;border-radius:12px;background:#fff;box-shadow:0 2px 6px -2px rgba(31,36,51,.25)}
 #ordView .od-search{padding:0 14px}
 /* Inicio: mismo orden que el resto (título arriba, subtítulo abajo) */
@@ -3581,10 +3581,10 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 #iosBanner.tap{pointer-events:auto;cursor:pointer}
 
 /* v67 · internas: solo la flecha, antes del título */
-:is(#walView,#opView,#rkView) .hd-or{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:2px}
-:is(#walView,#opView,#rkView) .hd-or .wl-back{grid-row:1;width:36px;height:41px;margin-left:-10px;justify-content:center}
-:is(#walView,#opView,#rkView) .hd-or .wl-back svg{width:28px;height:28px;stroke-width:2.6}
-:is(#walView,#opView,#rkView) .hd-or .od-head{grid-column:2;grid-row:1}
+:is(#walView,#opView,#rkView,#setView) .hd-or{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:2px}
+:is(#walView,#opView,#rkView,#setView) .hd-or .wl-back{grid-row:1;width:36px;height:41px;margin-left:-10px;justify-content:center}
+:is(#walView,#opView,#rkView,#setView) .hd-or .wl-back svg{width:28px;height:28px;stroke-width:2.6}
+:is(#walView,#opView,#rkView,#setView) .hd-or .od-head{grid-column:2;grid-row:1}
 .odd-nav{justify-content:flex-start;gap:0}
 .odd-nav>button:first-child{padding:0 2px 0 4px}
 .odd-nav>button:first-child svg{width:28px;height:28px;stroke-width:2.6}
@@ -3609,17 +3609,17 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 #dash .wl-back:active,#dash .odd-nav>button:first-child:active{transform:scale(.9);opacity:.7}
 #dash .wl-back:focus-visible,#dash .odd-nav>button:first-child:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:10px}
 /* Título grande: misma línea de base con o sin flecha */
-#ordView .od-head,#catView .az-top,:is(#walView,#opView,#rkView) .hd-or{padding:var(--hd-top) 20px 14px}
-:is(#walView,#opView,#rkView) .hd-or{display:flex;align-items:center;gap:0;margin-bottom:14px}
-:is(#walView,#opView,#rkView) .hd-or .od-head{padding:0;margin:0}
+#ordView .od-head,#catView .az-top,:is(#walView,#opView,#rkView,#setView) .hd-or{padding:var(--hd-top) 20px 14px}
+:is(#walView,#opView,#rkView,#setView) .hd-or{display:flex;align-items:center;gap:0;margin-bottom:14px}
+:is(#walView,#opView,#rkView,#setView) .hd-or .od-head{padding:0;margin:0}
 .od-tt{display:flex;align-items:center;gap:0;min-height:34px}
 #ordView .od-tt .wl-back{width:34px;height:34px;margin:0 2px 0 -8px}
-#ordView .od-head h1,#catView .az-top h1,:is(#walView,#opView,#rkView) .od-head h1{font-size:28px;line-height:34px;font-weight:800;letter-spacing:-.02em}
+#ordView .od-head h1,#catView .az-top h1,:is(#walView,#opView,#rkView,#setView) .od-head h1{font-size:28px;line-height:34px;font-weight:800;letter-spacing:-.02em}
 /* Detalle (pedido, producto, notificaciones): barra compacta con la misma flecha y el título en la misma x */
 .odd-nav{height:calc(var(--hd-top) + 46px);padding:var(--hd-top) 20px 0;align-items:center}
 .odd-nav span{font-size:20px;line-height:26px;margin-left:0}
-#dash :is(#walView,#opView,#rkView,#ordView) .wl-back{width:34px;height:34px;margin:0 2px 0 -8px}
-#dash :is(#walView,#opView,#rkView,#ordView) .wl-back svg{width:26px;height:26px;stroke-width:2.6}
+#dash :is(#walView,#opView,#rkView,#setView,#ordView) .wl-back{width:34px;height:34px;margin:0 2px 0 -8px}
+#dash :is(#walView,#opView,#rkView,#setView,#ordView) .wl-back svg{width:26px;height:26px;stroke-width:2.6}
 
 /* v71 · Banner Chatea Pro en En riesgo */
 .ch-bn{display:flex;gap:12px;margin-top:12px;padding:14px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1F2433,#3A2A5C);box-shadow:0 10px 24px -14px rgba(31,36,51,.6);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
@@ -4047,8 +4047,8 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .oc-st{max-width:58%;overflow:hidden;text-overflow:ellipsis}
 .oc-f{gap:8px}
 /* v122 · secciones internas (wallet, detalle de métricas, ganancia por cobrar, en riesgo): título del tamaño del detalle de pedido */
-#screen :is(#walView,#opView,#rkView) .od-head h1{font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.01em}
-#screen :is(#walView,#opView,#rkView) .od-head{margin-bottom:0}
+#screen :is(#walView,#opView,#rkView,#setView) .od-head h1{font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.01em}
+#screen :is(#walView,#opView,#rkView,#setView) .od-head{margin-bottom:0}
 .oc-st i{flex:none}
 /* v122 · Pedidos, Novedades y Catálogo con el mismo título que las secciones internas y el detalle de pedido (20px) */
 #screen #ordView .od-head h1,#screen #catView .az-top h1{font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.01em}
@@ -4691,6 +4691,135 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 #spHome .sp-top3 .pc b::after{content:" u.";font-size:12px;font-weight:600;color:#69738C}
 #spHome .hm-kpis .op-k{position:relative;text-align:left;border:0;font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#spHome .sp-cta{transition:none}#dash.dz-in #spHome .sp-bar{animation:none}}
+/* v219 · Novedades en la barra del dropshipper; Ecom Scanner en la del proveedor */
+#dash[data-type="supplier"] .db-tabs [data-tab="wal"],#dash:not([data-type="supplier"]) .db-tabs [data-tab="scan"]{display:none}
+/* v220 · barra de estados como action bar de iOS: cápsulas con relleno del sistema e íconos tipo SF Symbols */
+#ordView .od-chips{gap:8px;padding:10px 16px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 -.5px 0 rgba(60,60,67,.18);align-items:center}
+#ordView .od-chips.stuck{box-shadow:inset 0 -.5px 0 rgba(60,60,67,.18),0 8px 12px -10px rgba(31,36,51,.2)}
+#ordView .od-chips button{height:34px;padding:0 14px 0 11px;gap:6px;border-radius:17px;background:rgba(118,118,128,.12);color:#1F2433;font-size:14px;font-weight:600;letter-spacing:-.01em;transition:background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1),transform 160ms cubic-bezier(.23,1,.32,1)}
+#ordView .od-chips button::after{display:none}
+#ordView .od-chips button .sf{width:17px;height:17px;flex:none;color:#69738C;transition:color 200ms cubic-bezier(.23,1,.32,1)}
+#ordView .od-chips button[aria-selected="true"]{background:#1F2433;color:#fff}
+#ordView .od-chips button[aria-selected="true"] .sf{color:#fff}
+#ordView .od-chips button[data-f="res"]:not([aria-selected="true"]) .sf{color:#DE6061}
+#ordView .od-chips button:active{transform:scale(.96);opacity:1}
+#ordView .od-chips button:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){#ordView .od-chips button:not([aria-selected="true"]):hover{background:rgba(118,118,128,.18);color:#1F2433}}
+@media (prefers-reduced-motion:reduce){#ordView .od-chips button{transition:none}}
+/* v221 · action bar más minimalista y con más contraste: contorno fino, tinta plena, sin grises de relleno */
+#ordView .od-chips{gap:6px;padding:10px 16px 12px;background:rgba(255,255,255,.94);box-shadow:inset 0 -.5px 0 rgba(31,36,51,.14)}
+#ordView .od-chips.stuck{box-shadow:inset 0 -.5px 0 rgba(31,36,51,.14),0 6px 16px -12px rgba(31,36,51,.28)}
+#ordView .od-chips button{height:36px;padding:0 14px 0 12px;gap:7px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #D5DAE3;color:#1F2433;font-size:14px;font-weight:500;letter-spacing:-.015em}
+#ordView .od-chips button .sf{width:18px;height:18px;color:#1F2433}
+#ordView .od-chips button[data-f="res"]:not([aria-selected="true"]) .sf{color:#1F2433}
+#ordView .od-chips button[aria-selected="true"]{background:#1F2433;box-shadow:inset 0 0 0 1px #1F2433;color:#fff;font-weight:600}
+#ordView .od-chips button[aria-selected="true"] .sf{color:#fff}
+@media (hover:hover) and (pointer:fine){#ordView .od-chips button:not([aria-selected="true"]):hover{background:#F4F5F9;box-shadow:inset 0 0 0 1px #B9C0CE}}
+/* v222 · búsqueda por voz: micrófono cuando el campo está vacío; al escuchar, ondas y texto en vivo */
+.od-mic{all:unset;cursor:pointer;flex:none;position:relative;display:grid;place-items:center;width:32px;height:32px;margin-right:-8px;border-radius:50%;color:#475066;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 200ms ease,color 200ms ease}
+.od-search .od-mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.od-mic:active{transform:scale(.9)}
+.od-mic:focus-visible{outline:2px solid #FF6102;outline-offset:1px}
+.od-mic[hidden]{display:none}
+.od-mic.on{background:#FF6102;color:#fff}
+.od-mic.on::before,.od-mic.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:#FF6102;opacity:.35;animation:micPulse 1.4s cubic-bezier(.23,1,.32,1) infinite;z-index:-1}
+.od-mic.on::after{animation-delay:.7s}
+@keyframes micPulse{from{transform:scale(1);opacity:.35}to{transform:scale(1.9);opacity:0}}
+#ordView .od-search.listening{box-shadow:0 0 0 2px #FFB380,0 2px 6px -2px rgba(31,36,51,.25)}
+#ordView .od-search.listening input::placeholder{color:#CC4F01}
+@media (prefers-reduced-motion:reduce){.od-mic.on::before,.od-mic.on::after{animation:none;opacity:0}.od-mic{transition:none}}
+#odQ::-webkit-search-cancel-button,#odQ::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+/* v222 · Ganancia por cobrar: sin avatar de iniciales ni ícono de transportadora; la fila arranca con el nombre */
+.fx-r .fx-av{display:none}
+.fx-r + .fx-r::before{left:16px}
+/* v223 · dropshipper: Catálogo al centro del navbar (Inicio · Pedidos · Catálogo · Novedades · Ajustes) */
+#dash:not([data-type="supplier"]) .db-tabs #tabCat{order:1}
+#dash:not([data-type="supplier"]) .db-tabs [data-tab="wal"]{order:2}
+#dash:not([data-type="supplier"]) .db-tabs #tabMe{order:3}
+/* v224 · empty state guiado del buscador de pedidos */
+#odEmpty.od-guide{display:flex;flex-direction:column;align-items:center;margin:28px 0 120px;text-align:center}
+#odEmpty.od-guide[hidden]{display:none}
+.og-ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px #E1E5EE}
+.og-ic svg{width:26px;height:26px;fill:none;stroke:#1F2433;stroke-width:1.7;stroke-linecap:round}
+#odEmpty.od-guide h2{margin:16px 0 0;max-width:300px;font-size:19px;line-height:24px;font-weight:700;letter-spacing:-.02em;color:#1F2433;text-wrap:balance;overflow-wrap:anywhere}
+#odEmpty.od-guide>p{margin:6px 0 0;max-width:300px;font-size:14px;line-height:20px;color:#69738C;text-wrap:pretty}
+.og-list{list-style:none;margin:18px 0 0;padding:0;width:100%;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px #E1E5EE;overflow:hidden;text-align:left}
+.og-list li+li{box-shadow:inset 0 .5px 0 rgba(60,60,67,.16);margin-left:52px}
+.og-list li+li button{margin-left:-52px;width:calc(100% + 52px)}
+.og-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px 8px 16px;transition:background-color 150ms ease}
+.og-list button:active{background:#F4F5F9}
+.og-list button:focus-visible{outline:2px solid #FF6102;outline-offset:-2px}
+.og-list svg{flex:none;width:22px;height:22px;fill:none;stroke:#1F2433;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.og-list span{flex:1;min-width:0;display:flex;flex-direction:column;font-size:15px;line-height:20px;font-weight:500;color:#1F2433}
+.og-list small{font-size:12px;line-height:16px;font-weight:500;color:#69738C}
+.og-list i{font-style:normal;font-size:20px;color:#B9C0CE}
+@media (hover:hover) and (pointer:fine){.og-list button:hover{background:#F9FAFB}}
+.og-foot{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:18px}
+.og-reset{all:unset;cursor:pointer;height:40px;padding:0 18px;border-radius:20px;background:#1F2433;color:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.og-reset:active{transform:scale(.97)}
+.og-mic{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:#69738C}
+.og-mic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+/* v225 · búsqueda por voz con efecto tipo Siri */
+@property --sa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes siriSpin{to{--sa:360deg}}
+@keyframes siriBreath{0%,100%{opacity:.75}50%{opacity:1}}
+.siri-edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:9999;opacity:0;transition:opacity 320ms cubic-bezier(.23,1,.32,1)}
+.siri-edge.on{opacity:1}
+.siri-edge i{position:absolute;inset:0;border-radius:inherit;padding:3px;background:conic-gradient(from var(--sa),#FF6102,#FF9A4D,#FFD0A6,#FF8226,#CC4F01,#FF6102);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:siriSpin 3.2s linear infinite}
+.siri-edge .se-glow{position:absolute;inset:0;border-radius:inherit;filter:blur(9px);animation:siriBreath 2.4s ease-in-out infinite}
+.siri-edge .se-glow i{padding:7px}
+@keyframes siriBreath{0%,100%{opacity:.55}50%{opacity:.85}}
+#ordView .od-search.listening{border:2px solid transparent;padding:0 12px;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--sa),#FF6102,#FF9A4D,#FFD0A6,#FF8226,#CC4F01,#FF6102) border-box;box-shadow:0 0 18px -2px rgba(255,97,2,.5),0 0 8px -2px rgba(255,208,166,.6);animation:siriSpin 3.2s linear infinite}
+#ordView .od-search.listening input::placeholder{color:#CC4F01}
+.od-mic.on{background:conic-gradient(from var(--sa),#FF6102,#FF9A4D,#FFD0A6,#FF8226,#CC4F01,#FF6102);animation:siriSpin 2s linear infinite}
+.od-mic.on::before,.od-mic.on::after{display:none}
+@media (prefers-reduced-motion:reduce){.siri-edge i,.siri-edge .se-glow,#ordView .od-search.listening,.od-mic.on{animation:none}.siri-edge{transition:none}}
+/* v227 · texto guía animado en el buscador */
+#ordView .od-search:not(.listening) #odQ::placeholder{color:transparent}
+.od-ph{position:absolute;top:0;bottom:0;display:flex;align-items:center;overflow:hidden;pointer-events:none;font-size:15px;color:#69738C;white-space:nowrap}
+.od-ph.off{visibility:hidden}
+.od-ph > span{display:block;overflow:hidden;text-overflow:ellipsis;transition:transform 380ms cubic-bezier(.23,1,.32,1),opacity 380ms cubic-bezier(.23,1,.32,1),filter 380ms cubic-bezier(.23,1,.32,1)}
+.od-ph b{font-weight:600;color:#CC4F01}
+.od-ph > span.out{transform:translateY(-70%);opacity:0;filter:blur(2px);transition-duration:240ms;transition-timing-function:ease-in}
+.od-ph > span.pre{transform:translateY(70%);opacity:0;filter:blur(2px);transition:none}
+@media (prefers-reduced-motion:reduce){.od-ph > span,.od-ph > span.out{transition:opacity 200ms ease;transform:none;filter:none}}
+/* v235 · Liquid Glass en la pestaña activa: gota de vidrio que se levanta, se estira y rebota */
+#dash .db-tabs .tb-ind{transition:transform 520ms cubic-bezier(.34,1.32,.5,1),width 520ms cubic-bezier(.34,1.32,.5,1),background-color 260ms ease,box-shadow 260ms ease,backdrop-filter 260ms ease;z-index:1}
+#dash .db-tabs .tb-ind.lift{background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(1.5px) saturate(190%) brightness(1.08) contrast(1.05);backdrop-filter:blur(1.5px) saturate(190%) brightness(1.08) contrast(1.05);
+  box-shadow:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,1),inset -1.5px -1.5px 0 -.5px rgba(255,255,255,.75),inset 0 0 10px rgba(255,255,255,.55),inset 0 -6px 12px -8px rgba(255,97,2,.18),
+    0 8px 22px -6px rgba(31,36,51,.28),0 0 0 .5px rgba(31,36,51,.08)}
+#dash nav.db-tabs.db-tabs button{z-index:2}
+@media (prefers-reduced-motion:reduce){#dash .db-tabs .tb-ind{transition:none}}
+/* v237 · Billetera como pestaña del navbar: sin flecha de volver ni empuje lateral */
+#dash:has(.db-tabs :is([data-tab="wal"],[data-tab="set"])[aria-selected="true"]) #dbBody{transform:none;filter:none}
+/* v239 · Ajustes como sección (patrón Ajustes de iOS con tokens Dropi) */
+#setView .sv-me{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.sv-av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#FFE9DB;color:#CC4F01;font-weight:700;font-size:17px}
+.sv-id{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sv-id b{font-size:17px;color:#1F2433}.sv-id small{font-size:13px;color:#69738C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv-edit{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:#CC4F01;padding:8px 4px}
+#setView .sv-biz{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 16px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(31,36,51,.06);transition:transform 160ms ease-out}
+.sv-bz-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#1F2433;color:#fff;font-weight:700;font-size:14px}
+.sv-sw{font-size:14px;font-weight:600;color:#CC4F01}
+.sv-h{margin:22px 4px 8px;font-size:13px;font-weight:600;color:#69738C}
+#setView .sv-g{padding:0 0 0 16px;overflow:hidden}
+.sv-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 14px 9px 0;position:relative;transition:background-color 160ms ease}
+.sv-row+.sv-row::before{content:"";position:absolute;top:0;left:44px;right:0;height:.5px;background:#E1E5EC}
+.sv-ic{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#F4F5F9;color:#1F2433;font-size:16px}
+.sv-ic i{line-height:0}
+.sv-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sv-t b{font-size:15px;font-weight:500;color:#1F2433}.sv-t small{font-size:13px;color:#69738C}
+#setView .sv-biz .sv-t b{font-size:16px;font-weight:600}
+.sv-v{font-size:14px;color:#69738C}
+.sv-chev{flex:none;width:16px;height:16px;fill:none;stroke:#A3ABBE;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#setView .sv-out{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:22px;padding:16px;text-align:center;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(31,36,51,.06);font-size:15px;font-weight:600;color:#AD4B4C;transition:transform 160ms ease-out}
+.sv-ver{margin:14px 0 130px;text-align:center;font-size:12px;color:#A3ABBE}
+@media (hover:hover){.sv-row:hover{background:#FAFBFC}}
+.sv-row:active{background:#F4F5F9}
+#setView .sv-biz:active,#setView .sv-out:active{transform:scale(.98)}
+#setView .sv-t b,#setView .sv-t small,#setView .sv-id b,#setView .sv-id small{display:block;margin:0;line-height:1.3}
+#setView .sv-t small,#setView .sv-id small{font-weight:400}
+#setView .sv-row{min-height:56px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -4752,7 +4881,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
       <span class="hw l action"></span><span class="hw l volup"></span><span class="hw l voldn"></span>
       <span class="hw r side" id="sideBtn" title="Botón lateral"></span><span class="hw r cam"></span>
       <div class="bezel"></div>
-      <div class="screen" id="screen" data-dark>
+      <div class="screen" id="screen" data-dark><div class="siri-edge" id="siriEdge" aria-hidden="true"><span class="se-glow"><i></i></span><i></i></div>
         <div class="sbar" aria-hidden="true"><span>9:41</span><span class="ic">
           <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
           <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2C13.3 1.6 10.8.6 8 .6S2.7 1.6.8 3.5L2 4.7c1.6-1.5 3.7-2.4 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2C11.5 4.7 9.8 4 8 4s-3.5.7-4.8 1.9l1.2 1.2c1-.9 2.2-1.4 3.6-1.4Zm0 3.4c.5 0 1 .2 1.3.5L8 11 6.7 9.6c.3-.3.8-.5 1.3-.5Z"/></svg>
@@ -5119,7 +5248,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
                 <button id="qkBell" class="qa-t" style="--c:#CC4F01;--b:#FFF7F2" aria-label="Notificaciones, 3 sin leer"><span class="qc"><i class="qa-fi fi fi-rr-bell" aria-hidden="true"></i><em class="qb" id="qkBellN">3</em></span><span class="ql">Notificaciones</span></button>
                 <button id="qkTopup" class="qa-t" style="--c:#FF6102;--b:#FFF1E8" aria-label="Recargar wallet: saldo bajo"><span class="qc"><i class="qa-fi fi fi-rr-wallet" aria-hidden="true"></i><em class="qb">!</em></span><span class="ql">Recargar</span></button>
                 <button id="qkCat" class="qa-t" style="--c:#078560;--b:#E7F8F3" aria-label="Buscar productos para vender"><span class="qc"><i class="qa-fi fi fi-rr-box-open" aria-hidden="true"></i></span><span class="ql">Productos</span></button>
-                <button id="qkHelp" class="qa-t" style="--c:#475066;--b:#F4F5F9" data-t="Ayuda · casos con proveedor y transportadora (CAS)" aria-label="Ayuda: casos con proveedor y transportadora"><span class="qc"><i class="qa-fi fi fi-rr-headset" aria-hidden="true"></i></span><span class="ql">Ayuda</span></button>
+                <button id="qkHelp" class="qa-t" style="--c:#475066;--b:#F4F5F9" data-t="Mis casos con proveedor y transportadora" aria-label="Mis casos con proveedor y transportadora"><span class="qc"><i class="qa-fi fi fi-rr-folder-open" aria-hidden="true"></i></span><span class="ql">Mis casos</span></button>
                 </div>
               </nav>
 
@@ -5232,10 +5361,45 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
             <p class="db-foot">DropiAPP solo actúa solo en lo que tú autorizaste. Lo demás te lo propone.</p>
           </div>
           <!-- Pedidos: lista con estado de cada pedido + detalle con línea de tiempo -->
-          <section class="od" id="walView" aria-label="Wallet">
+          <section class="od" id="setView" aria-label="Ajustes">
+            <div class="od-scroll">
+              <div class="hd-or"><button class="wl-back" id="setBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <header class="od-head"><h1>Ajustes</h1></header></div>
+              <section class="db-card sv-me">
+                <span class="sv-av">LG</span>
+                <div class="sv-id"><b>Laura Gómez</b><small>laura.gomez@correo.com</small></div>
+                <button class="sv-edit" data-sv="Editar perfil">Editar</button>
+              </section>
+              <button class="db-card sv-biz" id="svBiz"><span class="sv-bz-ic" id="svBizIc">CL</span><span class="sv-t"><small>Negocio activo</small><b id="svBizN">Casa Laura Store</b><small id="svBizM">Dropshipper · Colombia</small></span><span class="sv-sw">Cambiar</span></button>
+              <p class="sv-h">Cuenta</p>
+              <div class="db-card sv-g">
+                <button class="sv-row" data-sv="Datos personales"><span class="sv-ic"><i class="fi fi-rr-user" aria-hidden="true"></i></span><span class="sv-t"><b>Datos personales</b><small>Nombre, documento y teléfono</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <button class="sv-row" data-sv="Seguridad"><span class="sv-ic"><i class="fi fi-rr-lock" aria-hidden="true"></i></span><span class="sv-t"><b>Seguridad</b><small>Contraseña y Face ID</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <button class="sv-row" data-sv="Cuentas bancarias"><span class="sv-ic"><i class="fi fi-rr-bank" aria-hidden="true"></i></span><span class="sv-t"><b>Cuentas bancarias</b><small>Para retirar tu saldo</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+              <p class="sv-h">Tu negocio</p>
+              <div class="db-card sv-g">
+                <button class="sv-row" data-sv="Tiendas conectadas"><span class="sv-ic"><i class="fi fi-rr-shop" aria-hidden="true"></i></span><span class="sv-t"><b>Tiendas conectadas</b><small>Shopify · 1 conectada</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <button class="sv-row" data-sv="Transportadoras"><span class="sv-ic"><i class="fi fi-rr-truck-side" aria-hidden="true"></i></span><span class="sv-t"><b>Transportadoras</b><small>Las que usas para enviar</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+              <p class="sv-h">App</p>
+              <div class="db-card sv-g">
+                <button class="sv-row" id="svNotif"><span class="sv-ic"><i class="fi fi-rr-bell" aria-hidden="true"></i></span><span class="sv-t"><b>Notificaciones</b><small>Qué avisos te llegan</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <button class="sv-row" data-sv="Idioma y país"><span class="sv-ic"><i class="fi fi-rr-globe" aria-hidden="true"></i></span><span class="sv-t"><b>Idioma y país</b></span><span class="sv-v">Español (CO)</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+              <p class="sv-h">Ayuda</p>
+              <div class="db-card sv-g">
+                <button class="sv-row" id="svCases"><span class="sv-ic"><i class="fi fi-rr-folder-open" aria-hidden="true"></i></span><span class="sv-t"><b>Mis casos</b><small>Con proveedor y transportadora</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <button class="sv-row" data-sv="Centro de ayuda"><span class="sv-ic"><i class="fi fi-rr-interrogation" aria-hidden="true"></i></span><span class="sv-t"><b>Centro de ayuda</b><small>Guías y preguntas frecuentes</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+              <button class="db-card sv-out" id="svLogout">Cerrar sesión</button>
+              <p class="sv-ver">Dropi App · <span id="svVer"></span></p>
+            </div>
+          </section>
+          <section class="od" id="walView" aria-label="Billetera">
             <div class="od-scroll">
               <div class="hd-or"><button class="wl-back" id="walBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-              <header class="od-head"><h1>Wallet</h1></header></div>
+              <header class="od-head"><h1>Billetera</h1></header></div>
               <section class="db-card wl-bal">
                 <span class="lb">Saldo disponible</span>
                 <div class="fin-amt"><b>$18.450</b><small>COP</small></div>
@@ -5305,7 +5469,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
             <div class="od-mini" id="odMini" aria-hidden="true"><span id="odMiniT">Pedidos</span><button class="hd-ic sm" id="odMiniQ" tabindex="-1" aria-label="Buscar pedidos"><i class="fi fi-rr-search" aria-hidden="true"></i></button></div>
             <div class="od-scroll" id="odScroll">
               <header class="od-head"><div class="od-tt"><button class="wl-back" id="novBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Pedidos</h1></div><p>80 pedidos · últimos 7 días · <span class="live"><i></i>al día</span></p>
-                <label class="od-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="odQ" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="odAc" aria-expanded="false" placeholder="Busca como hablas: novedades en Cali" aria-label="Buscar pedidos"><button type="button" class="od-x" id="odX" aria-label="Borrar búsqueda" hidden><i class="fi fi-rr-cross-circle" aria-hidden="true"></i></button><div class="od-ac" id="odAc" role="listbox" aria-label="Sugerencias"></div></label><div class="od-sem" id="odSem" aria-live="polite"></div>
+                <label class="od-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="odQ" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="odAc" aria-expanded="false" placeholder="Busca como hablas: novedades en Cali" aria-label="Buscar pedidos"><button type="button" class="od-x" id="odX" aria-label="Borrar búsqueda" hidden><i class="fi fi-rr-cross-circle" aria-hidden="true"></i></button><button type="button" class="od-mic" id="odMic" aria-label="Buscar por voz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg></button><div class="od-ac" id="odAc" role="listbox" aria-label="Sugerencias"></div></label><div class="od-sem" id="odSem" aria-live="polite"></div>
               </header>
               <div class="od-chips" id="odChips" role="tablist" aria-label="Filtrar por estado"></div>
               <p class="od-cap" id="odCap"></p>
@@ -5339,9 +5503,10 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
             <span class="tb-ind" id="tbInd" aria-hidden="true"></span>
             <button role="tab" aria-selected="true" data-tab="home"><i class="tb-ic fi fi-rr-home" aria-hidden="true"></i><span>Inicio</span></button>
             <button role="tab" aria-selected="false" data-tab="ord"><i class="tb-ic fi fi-rr-clipboard-list" aria-hidden="true"></i><span>Pedidos</span></button>
+            <button role="tab" aria-selected="false" data-tab="wal"><i class="tb-ic fi fi-rr-wallet" aria-hidden="true"></i><span>Billetera</span></button>
             <button role="tab" aria-selected="false" data-tab="scan" aria-label="Ecom Scanner"><i class="tb-ic fi fi-rr-radar" aria-hidden="true"></i><span>Scanner</span></button>
-            <button role="tab" aria-selected="false" data-tab="cat" id="tabCat"><i class="tb-ic fi fi-rr-shopping-cart" aria-hidden="true"></i><span>Catálogo</span></button>
-            <button role="tab" aria-selected="false" id="tabMe" aria-label="Ajustes de notificaciones"><i class="tb-ic fi fi-rr-settings" aria-hidden="true"></i><span>Ajustes</span></button>
+            <button role="tab" aria-selected="false" data-tab="cat" id="tabCat"><i class="tb-ic fi fi-rr-shopping-bag" aria-hidden="true"></i><span>Catálogo</span></button>
+            <button role="tab" aria-selected="false" data-tab="set" id="tabMe"><i class="tb-ic fi fi-rr-settings" aria-hidden="true"></i><span>Ajustes</span></button>
           </nav>
           <div class="bsw" id="bsw" role="status" hidden>
             <span class="bsw-c"><span class="bsw-glow" id="bswGlow"></span>
@@ -6243,14 +6408,26 @@ const orderRow = o => { const s = OST[o.st]; return `<button class="or" data-id=
     <div class="r2"><span class="st ${o.st}"><i></i>${s.s || s.n}</span><span class="where">${o.city} · ${o.car}</span></div>
     <div class="trk" aria-hidden="true">${STEPS5.map((_, i) => `<i class="${i <= stepOf(o) ? 'on' : ''}"></i>`).join('')}</div>
     <div class="r3"><span>${o.last}</span><span>${o.when}</span></div></button>`; };
-const TASKS = [['res', 'Por resolver', ['nov', 'anul', 'exc']], ['conf', 'Por confirmar', ['conf']], ['desp', 'Pendientes', ['desp', 'guia', 'prep', 'bod', 'pau']], ['cam', 'En camino', ['trans', 'nsol']], ['ent', 'Entregados', ['ent', 'fact', 'pag']], ['dev', 'Devoluciones', ['dtr', 'dev', 'ind', 'indz']], ['canc', 'Canceladas', ['canc']]];
+const TASKS = [['res', 'Novedades', ['nov', 'anul', 'exc']], ['conf', 'Por confirmar', ['conf']], ['desp', 'Pendientes', ['desp', 'guia', 'prep', 'bod', 'pau']], ['cam', 'En camino', ['trans', 'nsol']], ['ent', 'Entregados', ['ent', 'fact', 'pag']], ['dev', 'Devoluciones', ['dtr', 'dev', 'ind', 'indz']], ['canc', 'Canceladas', ['canc']]];
 const COB_ST = ['nov', 'nsol', 'trans'];   // pedidos cuya ganancia está por cobrar
 const inTask = (o, f) => f === 'all' || (f === 'cob' ? COB_ST : (TASKS.find(t => t[0] === f) || [, , [f]])[2]).includes(o.st);
 const nOf = sts => ORDERS.filter(o => sts.includes(o.st)).length;
 const chipsHtml = (sel) => { const total = ORDERS.length;
   return [['all', 'Todos', total, '']].concat(TASKS.map(([k, n, sts]) => [k, n, nOf(sts), OST[sts[0]].c]))
-    .map(([k, n, t, c]) => `<button role="tab" data-f="${k}" aria-selected="${k === sel}"><i class="fi fi-rr-${CHIP_IC[k] || 'list'}" aria-hidden="true"></i><span>${n}<em>${t}</em></span></button>`).join(''); };
+    .map(([k, n, t, c]) => `<button role="tab" data-f="${k}" aria-selected="${k === sel}">${sfIc(k)}<span>${n}<em>${t}</em></span></button>`).join(''); };
 /* v150 · barra de estados tipo Airbnb: ícono arriba, nombre abajo, la activa en tinta con subrayado */
+/* v220 · íconos de la barra de estados al estilo SF Symbols (trazo redondeado y uniforme, 24×24) */
+const SF = {
+  all: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+  res: '<path d="M10.3 4.6a2 2 0 0 1 3.4 0l7 12.2a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.6" r=".4" fill="currentColor"/>',
+  conf: '<path d="M6.6 3.8h2.2l1.4 3.8-1.9 1.3a11 11 0 0 0 4.8 4.8l1.3-1.9 3.8 1.4v2.2a2.4 2.4 0 0 1-2.6 2.4A14.6 14.6 0 0 1 4.2 6.4a2.4 2.4 0 0 1 2.4-2.6z"/>',
+  desp: '<path d="M12 3.5l7.5 4v9l-7.5 4-7.5-4v-9z"/><path d="M4.5 7.5L12 11.5l7.5-4M12 11.5v9M8.2 5.5l7.5 4"/>',
+  cam: '<path d="M3.5 15V7.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V15M13.5 9.5h3.6l3.4 3.6V15M3.5 15h1.6M9 15h6M19 15h1.5"/><circle cx="7" cy="16" r="1.9"/><circle cx="17" cy="16" r="1.9"/>',
+  ent: '<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/>',
+  dev: '<path d="M9 5.5L4.5 10 9 14.5"/><path d="M4.5 10H14a5.5 5.5 0 0 1 0 11h-3"/>',
+  canc: '<circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/>'
+};
+const sfIc = k => `<svg class="sf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SF[k] || SF.all}</svg>`;
 const CHIP_IC = { all: 'apps', res: 'triangle-warning', conf: 'phone-call', desp: 'box-open', cam: 'truck-side', ent: 'check-circle', dev: 'undo', canc: 'cross-circle', cob: 'truck-side' };
 
 /* tarjeta de pedido (patrón marketplace: estado → producto → acción) */
@@ -6390,7 +6567,7 @@ function openOrder(id){
     <div class="db-card dt-rows"><div><span>Nombre</span><b>${o.cli}</b></div><div><span>Teléfono</span><b>${o.tel}</b></div><div><span>Dirección</span><b>${o.dir}, ${o.city}</b></div></div>
     <p class="dt-sec">Pedido</p>
     <div class="db-card dt-rows"><div><span>Producto</span><b>${o.prod}</b></div><div><span>Venta contra entrega</span><b>${money(o.amt)}</b></div><div><span>Costo del producto</span><b class="neg">−${money(costo)}</b></div><div><span>Flete</span><b class="neg">−${money(flete)}</b></div><div><span>Ganancia</span><b class="pos">${money(gan)}</b></div></div>`;
-  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.confirm ? openConfirm(o) : b.dataset.call ? callCli(o) : b.dataset.addr ? openAddr(o) : b.dataset.coord ? openCoord(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : b.dataset.cas && b.textContent.includes('proveedor') ? toast('dbToast', 'Mensaje enviado al proveedor · si pasan 48 h se abre caso en CAS') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
+  $('oddBody').querySelectorAll('.dt-act button').forEach(b => b.onclick = () => b.dataset.confirm ? openConfirm(o) : b.dataset.call ? callCli(o) : b.dataset.addr ? openAddr(o) : b.dataset.coord ? openCoord(o) : b.dataset.wa ? waSend(o) : b.dataset.gs ? openGuide(o, b.dataset.gs === 'view') : b.dataset.cas && b.textContent.includes('proveedor') ? toast('dbToast', 'Mensaje enviado al proveedor · si en 48 h no responde, se abre un caso') : toast('dbToast', `${b.textContent.trim()}: pantalla por diseñar`));
   $('oddBody').querySelectorAll('.dt-guia').forEach(b => b.onclick = () => {
     copyGuide(b.dataset.g); b.classList.add('ok'); toast('dbToast', `Guía ${b.dataset.g} copiada`);
     clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 1600);
@@ -6405,7 +6582,7 @@ function nextStep(o){
   const m = {
     nov: ['hourglass-end', 'warn', `Intento ${o.att || 1} de 3`, `Si no hablas con ${o.cli.split(' ')[0]}, ${o.car} vuelve a intentar. Al tercer intento fallido el pedido se devuelve: pierdes la ganancia y pagas ${fl} de flete.`],
     desp: o.guide ? ['check', 'info', 'El proveedor generó la guía', 'Recogida hoy a las 3:00 p. m. Envíale la guía a tu cliente para que esté pendiente del paquete.']
-      : ['hourglass-end', 'info', 'Esperando al proveedor', 'El proveedor suele generar la guía en unas 24 h. Mientras tanto aún puedes editar, cancelar o cambiar la transportadora. Si pasan 48 h sin guía, abre un caso en CAS.'],
+      : ['hourglass-end', 'info', 'Esperando al proveedor', 'El proveedor suele generar la guía en unas 24 h. Mientras tanto aún puedes editar, cancelar o cambiar la transportadora. Si en 48 h no hay guía, abre un caso y Dropi lo sigue con el proveedor.'],
     trans: ['truck-side', 'info', o.eta || 'En camino', `Si se retrasa más de un día te avisamos y hablamos con ${o.car} por ti.`],
     conf: ['clipboard-check', 'info', 'Confirma la orden para despacharla', 'Al confirmarla pasa a Pendiente y llega al proveedor, que genera la guía y prepara el despacho. Mientras no la confirmes aún puedes editarla o cancelarla.'],
     guia: ['barcode-read', 'info', 'Guía generada', `Con ${o.car}. Envíale la guía a tu cliente para que esté pendiente del paquete.`],
@@ -6725,7 +6902,7 @@ function gsGenerate(){
     o.car = c.n; o.carMine = 1; o.last = 'Esperando guía del proveedor'; later(qkSync, 1200);
     const sh = $('gsSheet'), B = $('gsBody'), h0 = sh.offsetHeight;
     B.innerHTML = `<header class="gs-h ok"><span class="gs-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><div><h2>${same ? 'Transportadora confirmada' : 'Transportadora cambiada'}</h2><p>${c.n} · ganas ${money(gsGain(o))}</p></div><button class="gs-x" aria-label="Cerrar"><i class="fi fi-rr-cross-small"></i></button></header>
-      <div class="rk-steps"><div><i>1</i><span>El proveedor genera la guía con ${c.n}, normalmente en unas 24 h.</span></div><div><i>2</i><span>Te aviso apenas esté lista para que se la envíes a ${o.cli.split(' ')[0]} por WhatsApp.</span></div><div><i>3</i><span>Si pasan 48 h sin guía, abre un caso en CAS desde el pedido.</span></div></div>
+      <div class="rk-steps"><div><i>1</i><span>El proveedor genera la guía con ${c.n}, normalmente en unas 24 h.</span></div><div><i>2</i><span>Te aviso apenas esté lista para que se la envíes a ${o.cli.split(' ')[0]} por WhatsApp.</span></div><div><i>3</i><span>Si en 48 h no hay guía, abre un caso desde el pedido y Dropi lo sigue con el proveedor.</span></div></div>
       <button class="gs-go" id="gsDone"><span>Listo</span></button>`;
     bindGs(); sh.classList.add('done');
     if (rm.matches) return;
@@ -7100,6 +7277,65 @@ $('odQ').addEventListener('keydown', e => {
   else if (e.key === 'Escape') { e.stopImmediatePropagation(); acClose(); }
 }, true);
 $('odX').addEventListener('pointerdown', e => e.preventDefault());
+/* v222 · búsqueda por voz: usa el dictado del navegador si existe; si no, simula la frase para la demo */
+(() => {
+  const mic = $('odMic'), q = $('odQ'), box = q.closest('.od-search'), PH = q.placeholder;
+  const syncMic = () => { mic.hidden = !!q.value && !on; $('odX').hidden = !q.value || on; };
+  q.addEventListener('input', syncMic); $('odX').addEventListener('click', () => setTimeout(syncMic, 0));
+  let rec = null, sim = 0, on = false;
+  const put = (t, done) => { q.value = t.replace(/^./, c => c.toUpperCase()); q.dispatchEvent(new Event('input', { bubbles: true })); if (done) stop(); };
+  const start = () => { on = true; mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); mic.setAttribute('aria-label', 'Dejar de escuchar'); box.classList.add('listening'); $('siriEdge').classList.add('on'); q.placeholder = 'Te escucho… di qué pedidos buscas'; mic.hidden = false; };
+  const stop = () => { on = false; clearInterval(sim); sim = 0; try { rec && rec.abort(); } catch (e) {} rec = null; mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false'); mic.setAttribute('aria-label', 'Buscar por voz'); box.classList.remove('listening'); $('siriEdge').classList.remove('on'); q.placeholder = PH; syncMic(); };
+  const simulate = () => { const words = 'novedades en Medellín'.split(' '); let n = 0; sim = setInterval(() => { n++; put(words.slice(0, n).join(' '), n >= words.length); }, 420); };
+  mic.addEventListener('pointerdown', e => e.preventDefault());
+  mic.addEventListener('click', () => {
+    if (on) return stop();
+    q.value = ''; start();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return setTimeout(simulate, 500);
+    try {
+      rec = new SR(); rec.lang = 'es-CO'; rec.interimResults = true; rec.continuous = false;
+      let got = false;
+      rec.onresult = e => { got = true; const r = e.results[e.results.length - 1]; put(Array.from(e.results).map(x => x[0].transcript).join(''), r.isFinal); };
+      rec.onerror = () => { if (!got && on) { rec = null; simulate(); } };
+      rec.onend = () => { if (got && on) stop(); };
+      rec.start();
+    } catch (e) { simulate(); }
+  });
+})();
+
+/* v227 · texto guía animado en el buscador: estados, texto libre y voz */
+(() => {
+  const q = $('odQ'), box = q.closest('.od-search');
+  const ph = document.createElement('span'); ph.className = 'od-ph'; ph.setAttribute('aria-hidden', 'true');
+  const t = document.createElement('span'); ph.appendChild(t); q.insertAdjacentElement('afterend', ph);
+  const HINTS = [
+    ['Busca por estado: ', 'novedades'],
+    ['Escribe un nombre, ciudad o ', '#pedido'],
+    ['Pregunta: ', 'entregados en Cali'],
+    ['O toca el micrófono ', 'y dilo']
+  ];
+  let i = 0;
+  const paint = () => { const [a, b] = HINTS[i]; t.textContent = a; const s = document.createElement('b'); s.textContent = b; t.appendChild(s); };
+  const place = () => { ph.style.left = q.offsetLeft + 'px'; ph.style.width = q.offsetWidth + 'px'; };
+  const sync = () => { const show = !q.value && !box.classList.contains('listening') && document.activeElement !== q; ph.classList.toggle('off', !show); if (show) place(); };
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const next = () => {
+    if (ph.classList.contains('off') || document.hidden || !ph.offsetParent) return;
+    t.classList.add('out');
+    setTimeout(() => {
+      i = (i + 1) % HINTS.length; paint();
+      t.classList.remove('out'); if (RM.matches) return;
+      t.classList.add('pre'); void t.offsetWidth; t.classList.remove('pre');
+    }, RM.matches ? 0 : 240);
+  };
+  paint(); sync(); setInterval(next, 3000);
+  q.addEventListener('input', sync); q.addEventListener('focus', sync); q.addEventListener('blur', sync);
+  $('odX').addEventListener('click', () => setTimeout(sync, 0));
+  new MutationObserver(sync).observe(box, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', place);
+})();
+
 $('odQ').addEventListener('focus', () => semShow(semParse($('odQ').value)));
 $('odQ').addEventListener('blur', () => setTimeout(() => semShow(semParse($('odQ').value)), 80));
 $('odX').addEventListener('click', () => { $('odQ').value = ''; renderOrders(); $('odQ').focus({ preventScroll: true }); });
@@ -7139,7 +7375,7 @@ function dbTab(t, filter){
   if ((t === 'ord' || t === 'nov') && biz().type !== 'dropshipper') return toast('dbToast', 'Pedidos: por ahora solo para dropshipper');
   if (t === 'cat' && biz().type !== 'dropshipper') return toast('dbToast', `${$('tabCat').querySelector('span').textContent}: pantalla por diseñar`);
   dash.querySelectorAll('.db-tabs [data-tab]').forEach(b => {
-    const on = b.dataset.tab === t; b.setAttribute('aria-selected', String(on));
+    const on = b.dataset.tab === (t === 'nov' ? 'ord' : t); b.setAttribute('aria-selected', String(on));
     const ic = b.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', on ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#3c4257,secondary:#3c4257');
   });
   moveInd();
@@ -7150,6 +7386,7 @@ function dbTab(t, filter){
   $('walView').classList.toggle('on', t === 'wal');
   $('opView').classList.toggle('on', t === 'op');
   $('rkView').classList.toggle('on', t === 'rk');
+  $('setView').classList.toggle('on', t === 'set'); if (t === 'set') { svSync(); $('setView').querySelector('.od-scroll').scrollTop = 0; }
   closeProduct(); $('catView').classList.toggle('on', t === 'cat');
   if (t === 'cat') { $('ctQ').value = ''; renderCatalog(); $('ctScroll').scrollTop = 0; }
   if (t === 'wal') $('walView').querySelector('.od-scroll').scrollTop = 0;
@@ -7161,11 +7398,32 @@ function dbTab(t, filter){
 }
 
 
+/* v224 · empty state guiado: sin resultados, enseña qué se le puede preguntar al buscador (estado, ciudad, monto, transportadora, cliente) */
+const OD_ASK = [
+  ['Estado', 'Novedades', 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM12 8v4.5M12 15.8v.1'],
+  ['Ciudad', 'Entregados en Cali', 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z'],
+  ['Monto', 'Más de 80 mil', 'M4 7.5h16v9H4zM12 14.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM7 10v4M17 10v4'],
+  ['Transportadora', 'En camino con Envía', 'M3.5 15V7.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V15M13.5 9.5h3.6l3.4 3.6V15M3.5 15h1.6M9 15h6M19 15h1.5M7 17.9a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8zM17 17.9a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8z'],
+  ['Producto', 'Mesa auxiliar', 'M3.8 12.4V4.8a1 1 0 0 1 1-1h7.6l8 8a1.4 1.4 0 0 1 0 2l-6.6 6.6a1.4 1.4 0 0 1-2 0zM8.3 9.3a1 1 0 1 0 0-2 1 1 0 0 0 0 2z']
+];
+function odGuide(E){
+  const q = $('odQ').value.trim(), chip = odFilter !== 'all' && (TASKS.find(t => t[0] === odFilter) || [])[1];
+  E.classList.add('od-guide');
+  const head = q
+    ? `<h2>No encontramos “${esc(q)}”</h2><p>Escribe o dile al buscador lo que necesitas, como se lo dirías a alguien. Prueba con:</p>`
+    : `<h2>${chip ? `Sin pedidos en ${esc(chip.toLowerCase())}` : 'Sin pedidos por ahora'}</h2><p>Busca como hablas, por ejemplo:</p>`;
+  E.innerHTML = `<span class="og-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>${head}
+    <ul class="og-list">${OD_ASK.map(([k, ex, d]) => `<li><button type="button" data-q="${ex}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span><small>${k}</small>${ex}</span><i aria-hidden="true">›</i></button></li>`).join('')}</ul>
+    <div class="og-foot">${q || chip ? '<button type="button" class="og-reset" id="ogReset">Ver todos los pedidos</button>' : ''}<p class="og-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>También puedes tocar el micrófono y decirlo</p></div>`;
+  E.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { odFilter = 'all'; $('odQ').value = b.dataset.q; $('odQ').dispatchEvent(new Event('input', { bubbles: true })); $('odScroll').scrollTop = 0; });
+  if ($('ogReset')) $('ogReset').onclick = () => { odFilter = 'all'; $('odQ').value = ''; $('odQ').dispatchEvent(new Event('input', { bubbles: true })); };
+}
+
 /* Novedades sin pendientes: si el vendedor las resolvió, se celebra con lo que rescató; si nunca hubo, se explica qué aparece aquí */
 function nvEmpty(rich){
   // v118 · sin pantalla de celebración: al resolver todo, la app vuelve al Inicio y lo dice el aviso
-  const E = $('odEmpty'); E.classList.toggle('nv-empty', rich);
-  if (!rich) { E.textContent = 'No hay pedidos con ese filtro.'; return; }
+  const E = $('odEmpty'); E.classList.toggle('nv-empty', rich); E.classList.remove('od-guide');
+  if (!rich) return odGuide(E);
   E.innerHTML = `<span class="nv-em-ic" aria-hidden="true"><i class="fi fi-rr-truck-side"></i></span>
      <h2>No tienes novedades</h2>
      <p>Cuando una transportadora reporte un problema con una entrega, aparece aquí para que lo resuelvas antes del siguiente intento.</p>
@@ -7197,8 +7455,17 @@ function moveInd(instant){
   const ind = $('tbInd'), on = dash.querySelector('.db-tabs [aria-selected="true"]');
   if (!ind || !on) return;
   if (instant) ind.classList.add('instant');
+  /* v235 · Liquid Glass: al cambiar de pestaña la gota se levanta, se estira hacia donde va y se asienta con rebote */
+  const x0 = ind._x, x1 = on.offsetLeft;
+  if (!instant && x0 != null && x0 !== x1 && !matchMedia('(prefers-reduced-motion: reduce)').matches && ind.animate) {
+    const d = Math.min(Math.abs(x1 - x0) / on.offsetWidth, 3), k = .14 + d * .08;
+    ind.classList.add('lift'); clearTimeout(ind._t); ind._t = setTimeout(() => ind.classList.remove('lift'), 380);
+    ind.animate([{ scale: '1 1' }, { scale: `${1 + k} ${1.16 - d * .02}`, offset: .3 }, { scale: `${1 - k * .35} 1.04`, offset: .68 }, { scale: '1.02 .99', offset: .86 }, { scale: '1 1' }],
+      { duration: 560, easing: 'cubic-bezier(.32,.72,0,1)' });
+  }
+  ind._x = x1;
   ind.style.width = on.offsetWidth + 'px';
-  ind.style.transform = `translateX(${on.offsetLeft}px)`;
+  ind.style.transform = `translateX(${x1}px)`;
   if (instant) requestAnimationFrame(() => ind.classList.remove('instant'));
 }
 dash.querySelectorAll('.db-tabs lord-icon').forEach(ic => { if (!ic.closest('[aria-selected="true"]')) ic.setAttribute('colors', 'primary:#3c4257,secondary:#3c4257'); });
@@ -7648,17 +7915,17 @@ const OP = {
         w: [80, 82, 81, 83, 84, 83, 84, 86], ref: [70, 'Meta de Dropi: 70 % o más'], cap: 'Por transportadora',
         rows: [['inter', 'Inter Rapidísimo', '312 envíos · 1,9 días', 94], ['envia', 'Envía', '186 envíos · 2,1 días', 91], ['coordinadora', 'Coordinadora', '141 envíos · 2,4 días', 79]],
         ins: 'Coordinadora te entrega <b>79 %</b> en Cali, 12 pts menos que Envía. Cámbiala con Torre Logística antes de generar la guía y tu tasa sube a <b>88 %</b>.',
-        cta: ['Resolver 2 novedades', () => dbTab('nov')] },
+        cta: ['Resolver 2 novedades', () => dbTab('ord', 'res')] },
   dev: { t: 'Devoluciones', v: () => OP_VAL[opPer].dev[0], d: 'vs. semana pasada', up: 1, unit: '%', low: 1,
         w: [9, 8, 8, 7, 8, 7, 7, 6], ref: [20, 'Meta de Dropi: menos de 20 %'], cap: 'Lo que más se devuelve',
         rows: [['p3', 'Audífonos inalámbricos', '9 de 64 pedidos · Neiva y Cali', 14, 1], ['p1', 'Lámpara LED de escritorio', '5 de 62 pedidos', 8, 1], ['p2', 'Termo de acero 1 L', '2 de 71 pedidos', 3]],
         ins: '<b>4 pedidos de mañana</b> son de compradores que ya devolvieron antes. Cóbrales el flete por adelantado y protege <b>$312.000</b>.',
         cta: ['Cobrar flete por adelantado', () => openRisk()] },
   t:  { t: 'Pedidos estancados', v: () => OP_VAL[opPer].t[0], d: 'llevan más de 48 h sin cambiar de estado', up: 1, unit: '', low: 1,
-        w: [9, 8, 8, 7, 7, 6, 6, 5], ref: [0, 'Desde las 48 h puedes abrir un caso en CAS'], cap: 'Dónde están detenidos',
+        w: [9, 8, 8, 7, 7, 6, 6, 5], ref: [0, 'Desde las 48 h puedes abrir un caso'], cap: 'Dónde están detenidos',
         rows: [['PE', 'Pendiente', 'El proveedor no ha confirmado · 3 días', '2', 1], ['GG', 'Guía generada', 'Sin recogida de la transportadora', '2', 1], ['BD', 'En bodega destino', 'Neiva · Coordinadora', '1']],
-        ins: 'El proveedor suele confirmar en unas 24 h. <b>2 pedidos</b> llevan 3 días en Pendiente: abre un caso en CAS para moverlos antes de que el cliente cancele.',
-        cta: ['Abrir caso en CAS', () => toast('dbToast', 'CAS: caso abierto con el proveedor')] },
+        ins: 'El proveedor suele confirmar en unas 24 h. <b>2 pedidos</b> llevan 3 días en Pendiente: abre un caso con el proveedor para moverlos antes de que el cliente cancele.',
+        cta: ['Abrir caso con el proveedor', () => toast('dbToast', 'Caso abierto. Te avisamos cuando el proveedor responda.')] },
 };
 const fmtN = (x, u) => (Number.isInteger(x) ? x : x.toFixed(1).replace('.', ',')) + u;
 function renderOp(k){
@@ -7729,13 +7996,13 @@ function openCob(from){
       <span class="go">Resolver<i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></span></button>` : ''}
     ${GR.map(grp).join('')}
     <button class="op-cta" id="cbAll">Ver los ${list.length} pedidos<i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></button>`;
-  if ($('fxRisk')) $('fxRisk').onclick = () => { opFrom = 'home'; dbTab('nov'); };
+  if ($('fxRisk')) $('fxRisk').onclick = () => { opFrom = 'home'; dbTab('ord', 'res'); };
   $('opBody').querySelectorAll('.tx-r').forEach(r => r.onclick = () => { opFrom = 'home'; dbTab('ord', 'cob'); later(() => openOrder(+r.dataset.id), 60); });
   $('cbAll').onclick = () => { opFrom = 'home'; dbTab('ord', 'cob'); };
   dbTab('op'); $('opView').querySelector('.od-scroll').scrollTop = 0;
   if (!rm.matches) countUp($('opBody').querySelector('.cb-amt'), 120);
 }
-$('qkNov').addEventListener('click', () => dbTab('nov'));
+$('qkNov').addEventListener('click', () => dbTab('ord', 'res'));   // v234 · abre Pedidos con el filtro Novedades
 
 /* ---------- Confirmar en riesgo: compradores con historial de devoluciones ---------- */
 const RISK = [
@@ -7988,7 +8255,15 @@ const pm = $('pm'), pmT = $('pmTrigger');
 // Ajustes lleva directo a la configuración de notificaciones (el menú de perfil sigue en el selector de negocio)
 // si nunca se pidió el permiso, primero la alerta de iOS; luego, la configuración
 function goNotifSettings(){ pmOpen(false); bsOpen(false); if (permitted === null) askPermission(); else openNotif(false); }
-$('tabMe').addEventListener('click', e => { e.stopPropagation(); goNotifSettings(); });
+$('tabMe').addEventListener('click', e => { e.stopPropagation(); dbTab('set'); });
+$('setBack').addEventListener('click', () => dbTab('home'));
+$('svBiz').addEventListener('click', e => { e.stopPropagation(); bsOpen(true); });
+$('svNotif').addEventListener('click', e => { e.stopPropagation(); goNotifSettings(); });
+$('svCases').addEventListener('click', () => toast('dbToast', 'Mis casos: pantalla por diseñar'));
+$('svLogout').addEventListener('click', () => $('pmLogout').click());
+$('setView').querySelectorAll('[data-sv]').forEach(b => b.addEventListener('click', () => toast('dbToast', `${b.dataset.sv}: pantalla por diseñar`)));
+function svSync(){ const b = biz(); if (!b) return; const n = b.name || b.n || ''; if (n) { $('svBizN').textContent = n; $('svBizIc').textContent = n.split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase(); }
+  const ty = { dropshipper: 'Dropshipper', supplier: 'Proveedor', 'white-label': 'Marca blanca' }[b.type] || ''; const c = { co: 'Colombia', mx: 'México', cl: 'Chile' }[b.country] || ''; $('svBizM').textContent = [ty, c].filter(Boolean).join(' · '); $('svVer').textContent = APP_V; }
 function pmOpen(v){ pm.classList.toggle('on', v); if (!v) { pm.classList.remove('from-tab'); const tm = document.getElementById('tabMe'); if (tm) tm.setAttribute('aria-expanded','false'); } pmT.setAttribute('aria-expanded', String(v)); const ic = pmT.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', v ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#858ea6,secondary:#858ea6'); if (!v) { $('pmLangs').hidden = true; $('pmLangBtn').setAttribute('aria-expanded','false'); } }
 pmT.onclick = e => { e.stopPropagation(); bsOpen(false); pmOpen(!pm.classList.contains('on')); };
 pm.addEventListener('click', e => e.stopPropagation());
@@ -8411,8 +8686,8 @@ function jobStep(n){
   if (n === P.rkHome) { sc.scrollTop = 0; return pulse($('qkRisk')); }
   if (n === P.rkPick) return openRisk();
   if (n === P.rkDone) { rkDone = true; rkSt = {}; RISK.forEach((r, i) => { if (rkSel[i]) rkSt[r.id] = 'wait'; else rkSt[r.id] = 'disp'; }); rkSt[RISK[0].id] = 'link'; $('qkRiskN').hidden = true; $('qkRisk').classList.add('ok'); return openRisk(); }
-  if (n === P.novList) return dbTab('nov');
-  if (n === P.novDet) { dbTab('nov'); return openOrder(48302); }
+  if (n === P.novList) return dbTab('ord', 'res');
+  if (n === P.novDet) { dbTab('ord', 'res'); return openOrder(48302); }
   if (n >= P.ordDesp && n <= P.gsDone) {
     const o = ord(48321);
     if (n === P.gsDone) { o.car = GS_CARS[0].n; o.guide = 1; o.last = 'El proveedor generó la guía · recogida 3:00 p. m.'; o.when = 'ahora'; }
@@ -8431,7 +8706,7 @@ function jobStep(n){
   if (n === P.saldo) { sc.scrollTop = 0; return pulse(dash.querySelector('.ds-fin')); }
   if (n === P.nvHome) { sc.scrollTop = 0; return pulse($('qkNov')); }
   if (n === P.nvDone) { ORDERS.filter(o => o.st === 'nov').forEach(o => { o.st = 'nsol'; o.rescued = 1; o.eta = 'Nuevo intento mañana'; o.when = 'ahora'; delete o.att; }); dbTab('home'); later(qkSync, 420); return; }
-  if (n === P.addr) { dbTab('nov'); const o = ord(48302); openOrder(o.id); return later(() => openAddr(o), 350); }
+  if (n === P.addr) { dbTab('ord', 'res'); const o = ord(48302); openOrder(o.id); return later(() => openAddr(o), 350); }
   if (n === P.ordTrans) return dbTab('ord', 'cam');
   if (n === P.transDet) { dbTab('ord', 'cam'); return openOrder(48305); }
 }
@@ -8496,7 +8771,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v218';
+const APP_V = 'v239';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
