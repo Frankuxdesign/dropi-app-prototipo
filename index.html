@@ -4,6 +4,8 @@
 <!-- en el iPhone, si aún no está instalada, la raíz muestra cómo llevarla al inicio -->
 <script>(function(){var u=navigator.userAgent;if(/iPhone|iPod/.test(u)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('abrir.html');})();</script>
 <script>if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(max-width:600px) and (pointer:coarse)').matches||/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))location.replace('appstore.html?app=1');</script>
+<!-- en el computador, la raíz abre la presentación -->
+<script>if(!location.hash)location.replace('portada/');</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/icon-180.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
