@@ -2633,9 +2633,9 @@ kbd{font:11px ui-monospace,monospace;background:#fff;border:1px solid var(--line
 @media (prefers-reduced-motion:reduce){.od-mini,.od-mini.on{transition:visibility 0s}}
 
 /* filtros fijos bajo la barra compacta al hacer scroll */
-:is(#ordView,#catView) .od-chips{position:sticky;top:98px;z-index:4;margin-top:0;padding-top:14px;padding-bottom:10px;background:#F4F5F9}
+:is(#ordView,#catView,#ncView) .od-chips{position:sticky;top:98px;z-index:4;margin-top:0;padding-top:14px;padding-bottom:10px;background:#F4F5F9}
 #ordView .od-mini{box-shadow:none}
-:is(#ordView,#catView) .od-chips.stuck{box-shadow:0 10px 14px -12px rgba(31,36,51,.25)}
+:is(#ordView,#catView,#ncView) .od-chips.stuck{box-shadow:0 10px 14px -12px rgba(31,36,51,.25)}
 
 /* ===== Modo app (celular): solo la pantalla, a pantalla completa ===== */
 html.app,html.app body{height:100%;overflow:hidden;overscroll-behavior:none;background:#FF6102;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -3698,15 +3698,15 @@ html:not(.app) .ob3-r:nth-child(4){animation-delay:380ms}html:not(.app) .ob3-r:n
 .rb-links button,.rb-card .ad-ok-done{all:unset;cursor:pointer;padding:10px 4px;font-size:14px;font-weight:600;color:#475066}
 
 /* v78 · Pedidos: pestañas de texto en franja (referencia: barra de categorías bajo el buscador) */
-:is(#ordView,#catView) .od-chips{gap:4px;margin:0 -16px;padding:0 10px;height:48px;align-items:stretch;background:#C93A02;box-shadow:none}
-:is(#ordView,#catView) .od-chips.stuck{box-shadow:0 10px 14px -12px rgba(31,36,51,.35)}
-:is(#ordView,#catView) .od-chips button{position:relative;height:auto;padding:0 10px;border-radius:0;background:none;box-shadow:none;font-size:15px;font-weight:700;letter-spacing:-.01em;color:rgba(255,255,255,.72);gap:5px;transition:color 150ms ease}
-:is(#ordView,#catView) .od-chips button em{font-size:13px;font-weight:600;color:inherit;opacity:.8;font-variant-numeric:tabular-nums}
-:is(#ordView,#catView) .od-chips button::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#fff;transform:scaleX(0);transition:transform 220ms cubic-bezier(.23,1,.32,1)}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"]{background:none;color:#fff}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"]::after{transform:scaleX(1)}
-:is(#ordView,#catView) .od-chips button:active{transform:none;opacity:.7}
-:is(#ordView,#catView) .od-chips button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+:is(#ordView,#catView,#ncView) .od-chips{gap:4px;margin:0 -16px;padding:0 10px;height:48px;align-items:stretch;background:#C93A02;box-shadow:none}
+:is(#ordView,#catView,#ncView) .od-chips.stuck{box-shadow:0 10px 14px -12px rgba(31,36,51,.35)}
+:is(#ordView,#catView,#ncView) .od-chips button{position:relative;height:auto;padding:0 10px;border-radius:0;background:none;box-shadow:none;font-size:15px;font-weight:700;letter-spacing:-.01em;color:rgba(255,255,255,.72);gap:5px;transition:color 150ms ease}
+:is(#ordView,#catView,#ncView) .od-chips button em{font-size:13px;font-weight:600;color:inherit;opacity:.8;font-variant-numeric:tabular-nums}
+:is(#ordView,#catView,#ncView) .od-chips button::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#fff;transform:scaleX(0);transition:transform 220ms cubic-bezier(.23,1,.32,1)}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"]{background:none;color:#fff}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"]::after{transform:scaleX(1)}
+:is(#ordView,#catView,#ncView) .od-chips button:active{transform:none;opacity:.7}
+:is(#ordView,#catView,#ncView) .od-chips button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 #ordView .od-head{padding-bottom:14px}
 #ordView .od-cap{margin-top:16px}
 
@@ -4280,27 +4280,27 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 .dp-foot button .fi{font-size:16px}
 .dp-fav{background:#F3F6FC;box-shadow:inset 0 0 0 1px #EAEEF8;border-radius:4px}
 /* v150 · barra de estados de Pedidos estilo Airbnb: fondo blanco, ícono de línea sobre el nombre, activa en tinta con subrayado de 2px */
-:is(#ordView,#catView) .od-chips{gap:0;height:auto;padding:0 8px;background:#fff;box-shadow:inset 0 -1px 0 #E9EEF5;align-items:stretch}
-:is(#ordView,#catView) .od-chips.stuck{box-shadow:inset 0 -1px 0 #E9EEF5,0 8px 12px -10px rgba(31,36,51,.25)}
-:is(#ordView,#catView) .od-chips button{flex-direction:column;justify-content:center;gap:4px;min-width:64px;padding:10px 10px 12px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0;color:#69738C;transition:color 150ms ease}
-:is(#ordView,#catView) .od-chips button .fi{display:flex;width:auto;height:24px;border-radius:0;align-items:center;font-size:22px;color:inherit;opacity:.75;transition:opacity 150ms ease}
-:is(#ordView,#catView) .od-chips button span{display:flex;align-items:baseline;gap:3px;white-space:nowrap}
-:is(#ordView,#catView) .od-chips button em{font-size:11px;font-weight:500;color:#858EA6;opacity:1}
-:is(#ordView,#catView) .od-chips button::after{left:10px;right:10px;height:2px;border-radius:2px;background:#1F2433}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"]{color:#1F2433}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"] .fi{opacity:1}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"] em{color:#69738C}
-:is(#ordView,#catView) .od-chips button:active{opacity:1;transform:scale(.96)}
-:is(#ordView,#catView) .od-chips button:focus-visible{outline:2px solid #FF6102;outline-offset:-4px}
-@media (hover:hover) and (pointer:fine){:is(#ordView,#catView) .od-chips button:hover{color:#1F2433}:is(#ordView,#catView) .od-chips button:hover .fi{opacity:1}}
+:is(#ordView,#catView,#ncView) .od-chips{gap:0;height:auto;padding:0 8px;background:#fff;box-shadow:inset 0 -1px 0 #E9EEF5;align-items:stretch}
+:is(#ordView,#catView,#ncView) .od-chips.stuck{box-shadow:inset 0 -1px 0 #E9EEF5,0 8px 12px -10px rgba(31,36,51,.25)}
+:is(#ordView,#catView,#ncView) .od-chips button{flex-direction:column;justify-content:center;gap:4px;min-width:64px;padding:10px 10px 12px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0;color:#69738C;transition:color 150ms ease}
+:is(#ordView,#catView,#ncView) .od-chips button .fi{display:flex;width:auto;height:24px;border-radius:0;align-items:center;font-size:22px;color:inherit;opacity:.75;transition:opacity 150ms ease}
+:is(#ordView,#catView,#ncView) .od-chips button span{display:flex;align-items:baseline;gap:3px;white-space:nowrap}
+:is(#ordView,#catView,#ncView) .od-chips button em{font-size:11px;font-weight:500;color:#858EA6;opacity:1}
+:is(#ordView,#catView,#ncView) .od-chips button::after{left:10px;right:10px;height:2px;border-radius:2px;background:#1F2433}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"]{color:#1F2433}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"] .fi{opacity:1}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"] em{color:#69738C}
+:is(#ordView,#catView,#ncView) .od-chips button:active{opacity:1;transform:scale(.96)}
+:is(#ordView,#catView,#ncView) .od-chips button:focus-visible{outline:2px solid #FF6102;outline-offset:-4px}
+@media (hover:hover) and (pointer:fine){:is(#ordView,#catView,#ncView) .od-chips button:hover{color:#1F2433}:is(#ordView,#catView,#ncView) .od-chips button:hover .fi{opacity:1}}
 /* v151 · barra de estados: la activa en naranja Dropi con subrayado de 3px; las demás en gris legible */
-:is(#ordView,#catView) .od-chips button{color:#475066}
-:is(#ordView,#catView) .od-chips button .fi{opacity:1;color:#858EA6}
-:is(#ordView,#catView) .od-chips button em{color:#858EA6}
-:is(#ordView,#catView) .od-chips button::after{height:3px;border-radius:3px 3px 0 0;background:#FF6102}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"]{color:#CC4F01}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"] .fi{color:#FF6102}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"] em{color:#CC4F01}
+:is(#ordView,#catView,#ncView) .od-chips button{color:#475066}
+:is(#ordView,#catView,#ncView) .od-chips button .fi{opacity:1;color:#858EA6}
+:is(#ordView,#catView,#ncView) .od-chips button em{color:#858EA6}
+:is(#ordView,#catView,#ncView) .od-chips button::after{height:3px;border-radius:3px 3px 0 0;background:#FF6102}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"]{color:#CC4F01}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"] .fi{color:#FF6102}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"] em{color:#CC4F01}
 /* buscador: foco visible, botón para borrar y sugerencias / lo que entendió la búsqueda */
 :is(#ordView,#catView) .od-search{transition:box-shadow 150ms ease}
 :is(#ordView,#catView) .od-search:focus-within{box-shadow:0 0 0 2px #FFB380,0 2px 6px -2px rgba(31,36,51,.25)}
@@ -4337,7 +4337,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 .od-mini .hd-ic .fi{font-size:20px;color:#fff}
 /* v154 · foto de la tarjeta de pedido más grande y barra de estados sin conteos */
 .cx-img{width:104px;height:104px;border-radius:14px}
-:is(#ordView,#catView) .od-chips button em{display:none}
+:is(#ordView,#catView,#ncView) .od-chips button em{display:none}
 /* v155 · en Novedades todas son novedades: la tarjeta no repite la pill de estado */
 #ordView.nov-mode .oc2 .cx-st{display:none}
 #ordView.nov-mode .oc2 .cx-d{margin-top:8px}
@@ -4455,9 +4455,9 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 #odList:not(.f-all) .ol-s:not(.res) .ol-h{display:none}
 #odList:not(.f-all) .ol-s:not(.res) .oc-stack{padding-top:4px}
 /* v172 · barra de estados: ícono a la izquierda del nombre, en una sola fila (más baja y escaneable) */
-:is(#ordView,#catView) .od-chips button{flex-direction:row;align-items:center;gap:6px;min-width:0;padding:0 12px;height:48px;font-size:13px;line-height:18px}
-:is(#ordView,#catView) .od-chips button .fi{height:18px;font-size:17px}
-:is(#ordView,#catView) .od-chips button::after{left:12px;right:12px}
+:is(#ordView,#catView,#ncView) .od-chips button{flex-direction:row;align-items:center;gap:6px;min-width:0;padding:0 12px;height:48px;font-size:13px;line-height:18px}
+:is(#ordView,#catView,#ncView) .od-chips button .fi{height:18px;font-size:17px}
+:is(#ordView,#catView,#ncView) .od-chips button::after{left:12px;right:12px}
 /* v173 · sin encabezados de grupo ("● Por confirmar 6") en ninguna pestaña: el estado ya lo dicen la barra y la pill de cada tarjeta */
 #odList .ol-h{display:none}
 #odList .ol-s + .ol-s{margin-top:10px}
@@ -4695,27 +4695,27 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 /* v219 · Novedades en la barra del dropshipper; Ecom Scanner en la del proveedor */
 #dash[data-type="supplier"] .db-tabs [data-tab="wal"],#dash:not([data-type="supplier"]) .db-tabs [data-tab="scan"]{display:none}
 /* v220 · barra de estados como action bar de iOS: cápsulas con relleno del sistema e íconos tipo SF Symbols */
-:is(#ordView,#catView) .od-chips{gap:8px;padding:10px 16px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 -.5px 0 rgba(60,60,67,.18);align-items:center}
-:is(#ordView,#catView) .od-chips.stuck{box-shadow:inset 0 -.5px 0 rgba(60,60,67,.18),0 8px 12px -10px rgba(31,36,51,.2)}
-:is(#ordView,#catView) .od-chips button{height:34px;padding:0 14px 0 11px;gap:6px;border-radius:17px;background:rgba(118,118,128,.12);color:#1F2433;font-size:14px;font-weight:600;letter-spacing:-.01em;transition:background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1),transform 160ms cubic-bezier(.23,1,.32,1)}
-:is(#ordView,#catView) .od-chips button::after{display:none}
-:is(#ordView,#catView) .od-chips button .sf{width:17px;height:17px;flex:none;color:#69738C;transition:color 200ms cubic-bezier(.23,1,.32,1)}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"]{background:#1F2433;color:#fff}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"] .sf{color:#fff}
-:is(#ordView,#catView) .od-chips button[data-f="res"]:not([aria-selected="true"]) .sf{color:#DE6061}
-:is(#ordView,#catView) .od-chips button:active{transform:scale(.96);opacity:1}
-:is(#ordView,#catView) .od-chips button:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
-@media (hover:hover) and (pointer:fine){:is(#ordView,#catView) .od-chips button:not([aria-selected="true"]):hover{background:rgba(118,118,128,.18);color:#1F2433}}
-@media (prefers-reduced-motion:reduce){:is(#ordView,#catView) .od-chips button{transition:none}}
+:is(#ordView,#catView,#ncView) .od-chips{gap:8px;padding:10px 16px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 -.5px 0 rgba(60,60,67,.18);align-items:center}
+:is(#ordView,#catView,#ncView) .od-chips.stuck{box-shadow:inset 0 -.5px 0 rgba(60,60,67,.18),0 8px 12px -10px rgba(31,36,51,.2)}
+:is(#ordView,#catView,#ncView) .od-chips button{height:34px;padding:0 14px 0 11px;gap:6px;border-radius:17px;background:rgba(118,118,128,.12);color:#1F2433;font-size:14px;font-weight:600;letter-spacing:-.01em;transition:background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1),transform 160ms cubic-bezier(.23,1,.32,1)}
+:is(#ordView,#catView,#ncView) .od-chips button::after{display:none}
+:is(#ordView,#catView,#ncView) .od-chips button .sf{width:17px;height:17px;flex:none;color:#69738C;transition:color 200ms cubic-bezier(.23,1,.32,1)}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"]{background:#1F2433;color:#fff}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"] .sf{color:#fff}
+:is(#ordView,#catView,#ncView) .od-chips button[data-f="res"]:not([aria-selected="true"]) .sf{color:#DE6061}
+:is(#ordView,#catView,#ncView) .od-chips button:active{transform:scale(.96);opacity:1}
+:is(#ordView,#catView,#ncView) .od-chips button:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){:is(#ordView,#catView,#ncView) .od-chips button:not([aria-selected="true"]):hover{background:rgba(118,118,128,.18);color:#1F2433}}
+@media (prefers-reduced-motion:reduce){:is(#ordView,#catView,#ncView) .od-chips button{transition:none}}
 /* v221 · action bar más minimalista y con más contraste: contorno fino, tinta plena, sin grises de relleno */
-:is(#ordView,#catView) .od-chips{gap:6px;padding:10px 16px 12px;background:rgba(255,255,255,.94);box-shadow:inset 0 -.5px 0 rgba(31,36,51,.14)}
-:is(#ordView,#catView) .od-chips.stuck{box-shadow:inset 0 -.5px 0 rgba(31,36,51,.14),0 6px 16px -12px rgba(31,36,51,.28)}
-:is(#ordView,#catView) .od-chips button{height:36px;padding:0 14px 0 12px;gap:7px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #D5DAE3;color:#1F2433;font-size:14px;font-weight:500;letter-spacing:-.015em}
-:is(#ordView,#catView) .od-chips button .sf{width:18px;height:18px;color:#1F2433}
-:is(#ordView,#catView) .od-chips button[data-f="res"]:not([aria-selected="true"]) .sf{color:#1F2433}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"]{background:#1F2433;box-shadow:inset 0 0 0 1px #1F2433;color:#fff;font-weight:600}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"] .sf{color:#fff}
-@media (hover:hover) and (pointer:fine){:is(#ordView,#catView) .od-chips button:not([aria-selected="true"]):hover{background:#F4F5F9;box-shadow:inset 0 0 0 1px #B9C0CE}}
+:is(#ordView,#catView,#ncView) .od-chips{gap:6px;padding:10px 16px 12px;background:rgba(255,255,255,.94);box-shadow:inset 0 -.5px 0 rgba(31,36,51,.14)}
+:is(#ordView,#catView,#ncView) .od-chips.stuck{box-shadow:inset 0 -.5px 0 rgba(31,36,51,.14),0 6px 16px -12px rgba(31,36,51,.28)}
+:is(#ordView,#catView,#ncView) .od-chips button{height:36px;padding:0 14px 0 12px;gap:7px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #D5DAE3;color:#1F2433;font-size:14px;font-weight:500;letter-spacing:-.015em}
+:is(#ordView,#catView,#ncView) .od-chips button .sf{width:18px;height:18px;color:#1F2433}
+:is(#ordView,#catView,#ncView) .od-chips button[data-f="res"]:not([aria-selected="true"]) .sf{color:#1F2433}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"]{background:#1F2433;box-shadow:inset 0 0 0 1px #1F2433;color:#fff;font-weight:600}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"] .sf{color:#fff}
+@media (hover:hover) and (pointer:fine){:is(#ordView,#catView,#ncView) .od-chips button:not([aria-selected="true"]):hover{background:#F4F5F9;box-shadow:inset 0 0 0 1px #B9C0CE}}
 /* v222 · búsqueda por voz: micrófono cuando el campo está vacío; al escuchar, ondas y texto en vivo */
 .od-mic{all:unset;cursor:pointer;flex:none;position:relative;display:grid;place-items:center;width:32px;height:32px;margin-right:-8px;border-radius:50%;color:#475066;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 200ms ease,color 200ms ease}
 .od-search .od-mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -4905,9 +4905,48 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 .sv-av img,.pm-av img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(31,36,51,.08)}
 #setView .sv-av{background:#F4F5F9}
 /* v253 · contador en los chips de Pedidos y Catálogo */
-:is(#ordView,#catView) .od-chips button span{display:inline-flex;align-items:center;gap:6px}
-:is(#ordView,#catView) .od-chips button em{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#F4F5F9;color:#69738C;font-size:12px;font-style:normal;font-weight:600;line-height:1;opacity:1;font-variant-numeric:tabular-nums;transition:background-color 200ms ease,color 200ms ease}
-:is(#ordView,#catView) .od-chips button[aria-selected="true"] em{background:rgba(255,255,255,.18);color:#fff}
+:is(#ordView,#catView,#ncView) .od-chips button span{display:inline-flex;align-items:center;gap:6px}
+:is(#ordView,#catView,#ncView) .od-chips button em{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#F4F5F9;color:#69738C;font-size:12px;font-style:normal;font-weight:600;line-height:1;opacity:1;font-variant-numeric:tabular-nums;transition:background-color 200ms ease,color 200ms ease}
+:is(#ordView,#catView,#ncView) .od-chips button[aria-selected="true"] em{background:rgba(255,255,255,.18);color:#fff}
+/* v254 · chips de Notificaciones = mismo componente que Pedidos y Catálogo */
+#ncView .od-chips{margin:0 -16px;padding:2px 16px 6px;background:none;box-shadow:none;position:static;-webkit-backdrop-filter:none;backdrop-filter:none}
+#ncView .od-chips button[data-f="res"]:not([aria-selected="true"]) .sf{color:#1F2433}
+/* v255 · congrats al resolver todas las novedades */
+#odEmpty.nv-allok{display:flex;flex-direction:column;align-items:center;align-self:stretch;width:auto;max-width:none;box-sizing:border-box;margin:44px 8px 140px;padding:0;text-align:center}
+#odEmpty.nv-allok[hidden]{display:none}
+.nd-ic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#E6F4EE}
+.nd-ic svg{width:36px;height:36px;fill:none;stroke:#078560;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#odEmpty.nv-allok h2{margin:20px 0 0;max-width:300px;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.02em;color:#1F2433;text-wrap:balance}
+#odEmpty.nv-allok p{margin:8px 0 0;max-width:300px;font-size:15px;line-height:21px;color:#69738C;text-wrap:pretty}
+#odEmpty.nv-allok p b{color:#078560;font-weight:700}
+.nd-go{all:unset;box-sizing:border-box;cursor:pointer;margin-top:24px;height:44px;padding:0 24px;border-radius:22px;display:grid;place-items:center;background:#1F2433;color:#fff;font-size:15px;font-weight:600;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.nd-alt{all:unset;cursor:pointer;margin-top:12px;padding:6px 10px;font-size:14px;font-weight:600;color:#69738C}
+.nd-go:active,.nd-alt:active{transform:scale(.97)}
+.nd-go:focus-visible,.nd-alt:focus-visible{outline:2px solid #FF6102;outline-offset:2px;border-radius:22px}
+/* v256 · Ajustes: tarjeta de tienda con imagen, perfil dentro de Cuenta, sin Mis casos */
+#setView .sv-store{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:0;background:#fff;border-radius:22px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms ease-out}
+#setView .sv-store:active{transform:scale(.98)}
+#setView .sv-store:focus-visible{outline:2px solid #FF6102;outline-offset:2px}
+#setView .sv-art{display:block;aspect-ratio:360/132;line-height:0}
+#setView .sv-art svg{display:block;width:100%;height:100%}
+#setView .sv-sb{display:flex;align-items:center;gap:12px;padding:12px 16px 14px 18px}
+#setView .sv-sb .sv-id b{font-size:16px;font-weight:600}
+#setView .sv-sw{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:16px;background:#FFF1E8;font-size:14px;font-weight:600;color:#CC4F01}
+#setView .sv-g .sv-who{padding:12px 16px 12px 18px}
+#setView .sv-g .sv-who .sv-av{width:40px;height:40px}
+#setView .sv-g .sv-who .sv-id b{font-size:15px;font-weight:600}
+#setView .sv-g .sv-who + .sv-row::before{content:"";position:absolute;top:0;right:0;left:52px;height:.5px;background:#E1E5EC}
+#setView .sv-g .sv-who .sv-chev{margin-left:auto}
+/* v259 · imagen de la tienda dentro de la burbuja de WhatsApp */
+.wa-bub .wa-img{display:block;width:100%;aspect-ratio:360/132;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#F6E9E1}
+/* v260 · composer de WhatsApp más simple: sin contexto ni etiquetas, la burbuja manda */
+#gsBody .wa-to{padding-bottom:12px}
+#gsBody .wa-to h2{font-size:18px;font-weight:700}
+#gsBody .wa-chat{padding:0;border-radius:0;background:none}
+#gsBody .wa-chat::before,#gsBody .wa-chat::after{content:none}
+#gsBody .wa-bub{margin-left:0;border-radius:14px;box-shadow:none}
+#gsBody .wa-bub textarea{min-height:0}
+#gsBody .wa-hint{justify-content:center;margin:10px 0 14px;font-size:12px}
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5453,23 +5492,22 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
             <div class="od-scroll">
               <div class="hd-or"><button class="wl-back" id="setBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
               <header class="od-head"><h1>Ajustes</h1></header></div>
-              <section class="sv-card sv-me">
-                <button class="sv-who" data-sv="Editar perfil"><span class="sv-av"><img src="perfil/laura.jpg?v=2" alt="" width="44" height="44"></span><span class="sv-id"><b>Laura Gómez</b><small>laura.gomez@correo.com</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-                <button class="sv-biz" id="svBiz"><span class="sv-bz-ic" id="svBizIc">CL</span><span class="sv-id"><b id="svBizN">Casa Laura Store</b><small id="svBizM">Dropshipper · Colombia</small></span><span class="sv-sw">Cambiar</span></button>
-              </section>
+              <button class="sv-card sv-store" id="svBiz" aria-label="Cambiar de negocio">
+                <span class="sv-art" id="svArt" aria-hidden="true"></span>
+                <span class="sv-sb"><span class="sv-id"><b id="svBizN">Casa Laura Store</b><small id="svBizM">Dropshipper · Colombia</small></span><span class="sv-sw">Cambiar</span></span>
+              </button>
               <div class="sv-card sv-g">
-                <button class="sv-row" data-sv="Datos personales"><i class="sv-ic fi fi-rr-user" aria-hidden="true"></i><span class="sv-t">Datos personales</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                <button class="sv-who" data-sv="Datos personales"><span class="sv-av"><img src="perfil/laura.jpg?v=2" alt="" width="40" height="40"></span><span class="sv-id"><b>Laura Gómez</b><small>laura.gomez@correo.com</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
                 <button class="sv-row" data-sv="Seguridad"><i class="sv-ic fi fi-rr-lock" aria-hidden="true"></i><span class="sv-t">Seguridad</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
                 <button class="sv-row" data-sv="Cuentas bancarias"><i class="sv-ic fi fi-rr-bank" aria-hidden="true"></i><span class="sv-t">Cuentas bancarias</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
               </div>
               <div class="sv-card sv-g">
                 <button class="sv-row" data-sv="Tiendas conectadas"><i class="sv-ic fi fi-rr-shop" aria-hidden="true"></i><span class="sv-t">Tiendas conectadas</span><span class="sv-v">1</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
                 <button class="sv-row" data-sv="Transportadoras"><i class="sv-ic fi fi-rr-truck-side" aria-hidden="true"></i><span class="sv-t">Transportadoras</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-                <button class="sv-row" id="svNotif"><i class="sv-ic fi fi-rr-bell" aria-hidden="true"></i><span class="sv-t">Notificaciones</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-                <button class="sv-row" data-sv="Idioma y país"><i class="sv-ic fi fi-rr-globe" aria-hidden="true"></i><span class="sv-t">Idioma</span><span class="sv-v">Español</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
               </div>
               <div class="sv-card sv-g">
-                <button class="sv-row" id="svCases"><i class="sv-ic fi fi-rr-folder-open" aria-hidden="true"></i><span class="sv-t">Mis casos</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                <button class="sv-row" id="svNotif"><i class="sv-ic fi fi-rr-bell" aria-hidden="true"></i><span class="sv-t">Notificaciones</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                <button class="sv-row" data-sv="Idioma y país"><i class="sv-ic fi fi-rr-globe" aria-hidden="true"></i><span class="sv-t">Idioma</span><span class="sv-v">Español</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
                 <button class="sv-row" data-sv="Centro de ayuda"><i class="sv-ic fi fi-rr-interrogation" aria-hidden="true"></i><span class="sv-t">Centro de ayuda</span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
               </div>
               <button class="sv-out" id="svLogout">Cerrar sesión</button>
@@ -5567,7 +5605,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
             <div class="odd-nav"><button id="ncBack" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span>Notificaciones</span><button class="nc-gear" id="ncGear" aria-label="Configurar notificaciones"><i class="fi fi-rr-settings" aria-hidden="true"></i></button></div>
             <div class="odd-scroll" id="ncScroll">
               <button class="nc-push" id="ncPush" hidden><span class="ic"><i class="fi fi-rr-bell" aria-hidden="true"></i></span><span class="t"><b>Activa los avisos en tu iPhone</b><span>Te llegan aunque no tengas Dropi abierto.</span></span><span class="go">Activar</span></button>
-              <div class="nc-chips" id="ncChips" role="tablist" aria-label="Filtrar notificaciones"></div>
+              <div class="od-chips" id="ncChips" role="tablist" aria-label="Filtrar notificaciones"></div>
               <div class="nc-bar"><span id="ncCount"></span><button id="ncAll">Marcar todo como leído</button></div>
               <div id="ncList"></div>
               <div class="nc-empty" id="ncEmpty" hidden><span class="ic"><i class="fi fi-rr-check-circle" aria-hidden="true"></i></span><b>Estás al día</b><p>No tienes notificaciones en esta categoría.</p></div>
@@ -6533,6 +6571,9 @@ Object.assign(SF, {
   tec: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
   moda: '<path d="M9 4l-5 2.5 1.5 4.5 2.5-1V20h8V10l2.5 1L20 6.5 15 4a3 3 0 0 1-6 0z"/>',
   bien: '<path d="M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6c0 5.3-7.5 9.7-7.5 9.7z"/>',
+  nunread: '<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2H5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  npag: '<rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><path d="M3.5 10.5h17M7 15h3"/>',
+  ntips: '<path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.5.4.7.9.7 1.5v.5h5V15c0-.6.2-1.1.7-1.5A5.5 5.5 0 0 0 12 3.5z"/>',
   herr: '<path d="M14.5 4.5a4.5 4.5 0 0 0-4.2 6.1L4.5 16.4a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4.5 4.5 0 0 0 6.1-4.2l-2.7 2.7-2.6-.7-.7-2.6z"/>'
 });
 const sfIc = k => `<svg class="sf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SF[k] || SF.all}</svg>`;
@@ -6884,7 +6925,7 @@ function waPng(o){
 function waSend(o){
   const msg = waMsg(o), f = o._file;
   try { navigator.clipboard.writeText(msg); } catch(e) {}   // por si WhatsApp no pone el texto como leyenda
-  const share = file => navigator.share({ files: [file], text: msg }).then(
+  const share = file => navigator.share({ files: [storePng().file, file].filter(Boolean), text: msg }).then(
       () => { o.waSent = 1; toast('dbToast', `Guía enviada a ${o.cli.split(' ')[0]}`); refreshWa(o); },
       e => { if (e && e.name !== 'AbortError') waText(o, msg); });
   if (!navigator.share || !navigator.canShare) return waText(o, msg);
@@ -6899,26 +6940,23 @@ function refreshWa(o){
   else if ($('ordDet').classList.contains('on')) openOrder(o.id);
 }
 function waText(o, msg, copied){
-  const t = encodeURIComponent(msg);
-  if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t;
-  else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
+  waShare(msg);
   o.waSent = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`); refreshWa(o);
 }
 function waOpen(){
   const o = gsO, B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
   B.innerHTML = `<header class="wa-to"><button class="wa-back" aria-label="Volver a la guía"><i class="fi fi-rr-angle-small-left"></i></button>
       <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>Enviar a ${o.cli}</h2><p>WhatsApp · +57 ${o.tel}</p></div></header>
-    <div class="wa-chat"><small>Vista previa</small>
-      <div class="wa-bub"><textarea id="waTx" aria-label="Mensaje para ${o.cli}" spellcheck="false">${waMsg(o)}</textarea><time>ahora</time></div></div>
-    <p class="wa-hint"><i class="fi fi-rr-pencil"></i>Toca el mensaje para editarlo antes de enviarlo</p>
+    <div class="wa-chat">
+      <div class="wa-bub">${waImg()}<textarea id="waTx" aria-label="Mensaje para ${o.cli}" spellcheck="false">${waMsg(o)}</textarea><time>ahora</time></div></div>
+    <p class="wa-hint"><i class="fi fi-rr-pencil"></i>Toca el mensaje para editarlo</p>
     <button class="gs-go wa" id="waGo"><span>${WA_IC}Abrir WhatsApp</span></button>`;
   const tx = $('waTx'), fitTx = () => { tx.style.height = 'auto'; tx.style.height = tx.scrollHeight + 'px'; };
   fitTx(); tx.oninput = fitTx;
   B.querySelector('.wa-back').onclick = () => { B.innerHTML = gsLabel(); bindGs(); };
   $('waGo').onclick = () => {
         // wa.me daña los emojis al redirigir: en el celular se abre la app directo y en el computador api.whatsapp.com
-    const t = encodeURIComponent(tx.value);   // sin número: WhatsApp abre la lista de chats con el mensaje listo
-    if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
+    waShare(tx.value);   // imagen de la tienda + mensaje; sin número: WhatsApp abre la lista de chats
     o.waSent = 1; toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
     B.innerHTML = gsLabel(); bindGs();
   };
@@ -7131,11 +7169,10 @@ const adWaReply = o => ({ apto: adParts(o).reply, note: 'Portería azul, timbre 
 function waCompose({ o, title, ctx, msg, back, sent, peek }){
   const B = $('gsBody'), ini = o.cli.split(' ').map(x => x[0]).join('').slice(0, 2);
   B.innerHTML = `<header class="wa-to"><button class="wa-back" aria-label="Volver"><i class="fi fi-rr-angle-small-left"></i></button>
-      <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>${title}</h2><p>${esc(o.cli)} · WhatsApp +57 ${o.tel}</p></div></header>
-    <div class="wa-ctx"><i class="fi fi-rr-info" aria-hidden="true"></i><span>${ctx}</span></div>
-    <div class="wa-chat"><small>Vista previa</small>
-      <div class="wa-bub"><textarea id="waTx" aria-label="Mensaje para ${esc(o.cli)}" spellcheck="false">${esc(msg)}</textarea><time>ahora</time></div></div>
-    <p class="wa-hint"><i class="fi fi-rr-pencil"></i>Toca el mensaje para editarlo antes de enviarlo</p>
+      <span class="wa-av" aria-hidden="true">${ini}</span><div><h2>${title}</h2><p>${esc(o.cli)} · +57 ${o.tel}</p></div></header>
+    <div class="wa-chat">
+      <div class="wa-bub">${waImg()}<textarea id="waTx" aria-label="Mensaje para ${esc(o.cli)}" spellcheck="false">${esc(msg)}</textarea><time>ahora</time></div></div>
+    <p class="wa-hint"><i class="fi fi-rr-pencil"></i>Toca el mensaje para editarlo</p>
     ${peek ? `<button type="button" class="wa-peek" id="waPeek"><i class="fi fi-rr-link-alt" aria-hidden="true"></i>Ver lo que ve ${esc(o.cli.split(' ')[0])} al abrir el link</button>` : ''}
     <button class="gs-go wa" id="waGo"><span>${WA_IC}Abrir WhatsApp</span></button>`;
   if (peek) $('waPeek').onclick = peek;
@@ -7143,8 +7180,7 @@ function waCompose({ o, title, ctx, msg, back, sent, peek }){
   fitTx(); tx.oninput = fitTx;
   B.querySelector('.wa-back').onclick = back;
   $('waGo').onclick = () => {
-    const t = encodeURIComponent(tx.value);   // sin número: el prototipo usa teléfonos de ejemplo; en producción va el del cliente
-    if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank');
+    waShare(tx.value);   // imagen de la tienda + mensaje; el prototipo usa teléfonos de ejemplo
     sent(); toast('dbToast', `Mensaje listo para ${o.cli.split(' ')[0]} en WhatsApp`);
     back();
   };
@@ -7569,6 +7605,23 @@ const OD_ASK = [
   ['Transportadora', 'En camino con Envía', 'M3.5 15V7.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V15M13.5 9.5h3.6l3.4 3.6V15M3.5 15h1.6M9 15h6M19 15h1.5M7 17.9a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8zM17 17.9a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8z'],
   ['Producto', 'Mesa auxiliar', 'M3.8 12.4V4.8a1 1 0 0 1 1-1h7.6l8 8a1.4 1.4 0 0 1 0 2l-6.6 6.6a1.4 1.4 0 0 1-2 0zM8.3 9.3a1 1 0 1 0 0-2 1 1 0 0 0 0 2z']
 ];
+/* v255 · congrats: resolvió todas las novedades desde Pedidos → se felicita y se invita a volver al Inicio */
+let nvCheered = false;
+function nvDone(E){
+  const res = ORDERS.filter(o => o.rescued), n = res.length;
+  const gan = res.reduce((a, o) => a + o.amt - Math.round(o.amt * 0.22 / 100) * 100 - Math.round(o.amt * 0.45 / 100) * 100, 0);
+  E.classList.remove('od-guide'); E.classList.add('nv-allok');
+  E.innerHTML = `<span class="nd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+    <h2>¡Resolviste todas tus novedades!</h2>
+    <p>Rescataste ${n} ${n === 1 ? 'entrega' : 'entregas'} y <b>${money(gan)}</b> de ganancia siguen en camino.</p>
+    <button type="button" class="nd-go" id="ndHome">Volver al inicio</button>
+    <button type="button" class="nd-alt" id="ndAll">Ver mis pedidos</button>`;
+  $('ndHome').onclick = () => dbTab('home');
+  $('ndAll').onclick = () => { odFilter = 'all'; renderOrders(); chipCount($('odChips')); odStagger(); };
+  if (!nvCheered) { nvCheered = true;
+    if (!rm.matches) { [...E.children].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 60 + i * 60, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
+      setTimeout(() => { try { confetti(E.querySelector('.nd-ic')); } catch (e) {} }, 240); } }
+}
 function odGuide(E){
   const q = $('odQ').value.trim(), chip = odFilter !== 'all' && (TASKS.find(t => t[0] === odFilter) || [])[1];
   E.classList.add('od-guide');
@@ -7585,7 +7638,8 @@ function odGuide(E){
 /* Novedades sin pendientes: si el vendedor las resolvió, se celebra con lo que rescató; si nunca hubo, se explica qué aparece aquí */
 function nvEmpty(rich){
   // v118 · sin pantalla de celebración: al resolver todo, la app vuelve al Inicio y lo dice el aviso
-  const E = $('odEmpty'); E.classList.toggle('nv-empty', rich); E.classList.remove('od-guide');
+  const E = $('odEmpty'); E.classList.toggle('nv-empty', rich); E.classList.remove('od-guide', 'nv-allok');
+  if (!rich && odFilter === 'res' && !$('odQ').value.trim() && ORDERS.some(o => o.rescued)) return nvDone(E);
   if (!rich) return odGuide(E);
   E.innerHTML = `<span class="nv-em-ic" aria-hidden="true"><i class="fi fi-rr-truck-side"></i></span>
      <h2>No tienes novedades</h2>
@@ -8219,7 +8273,7 @@ Para despacharlo, paga el envío por adelantado ({flete}) aquí 👉 {link}
 Al recibir pagas solo {resto}. ¡Gracias! 🙌`;
 const rkFill = (t, r) => t.replace(/\{(\w+)\}/g, (m, k) => ({ nombre: r.cli.split(' ')[0], tienda: biz().name || 'la tienda', pedido: r.id, producto: r.prod, valor: money(r.amt), flete: money(r.fl), resto: money(r.amt - r.fl), ciudad: r.city, link: rkLink(r) })[k] ?? m);
 const rkMsg = r => rkFill(rkTpl, r);
-const waGo = t => { t = encodeURIComponent(t); if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank'); };
+const waGo = t => waShare(t);
 const rkTone = r => /^Alerta/.test(r.h) ? 'al' : 'pc';
 let rkTab = 'c', rkSegPrev = null;
 function rkRowPick(r, i){
@@ -8448,10 +8502,54 @@ $('tabMe').addEventListener('click', e => { e.stopPropagation(); dbTab('set'); }
 $('setBack').addEventListener('click', () => dbTab('home'));
 $('svBiz').addEventListener('click', e => { e.stopPropagation(); bsOpen(true); });
 $('svNotif').addEventListener('click', e => { e.stopPropagation(); goNotifSettings(); });
-$('svCases').addEventListener('click', () => toast('dbToast', 'Mis casos: pantalla por diseñar'));
 $('svLogout').addEventListener('click', () => $('pmLogout').click());
 $('setView').querySelectorAll('[data-sv]').forEach(b => b.addEventListener('click', () => toast('dbToast', `${b.dataset.sv}: pantalla por diseñar`)));
-function svSync(){ const b = biz(); if (!b) return; const n = b.name || b.n || ''; if (n) { $('svBizN').textContent = n; $('svBizIc').textContent = n.split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase(); }
+// v256 · imagen de la tienda: logo (monograma) y nombre en letras, con un tono por tienda
+function storeArt(name){
+  const T = [['#F6E9E1','#8A4426','#E9CDBD'],['#E5EEE8','#2E5E47','#C9DCD0'],['#E6EAF4','#2A3A66','#CBD3E8'],['#F1E6EE','#6B2F5A','#DFC8D9']];
+  let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const [bg, ink, ln] = T[h % T.length];
+  const w = name.split(/\s+/); const last = w.length > 1 && /^(store|shop|tienda)$/i.test(w[w.length-1]) ? w.pop() : '';
+  const main = w.join(' ');
+  const esc = t => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const fs = main.length > 14 ? 26 : 32;
+  return `<svg viewBox="0 0 360 132" preserveAspectRatio="xMidYMid slice" role="img"><rect width="360" height="132" fill="${bg}"/>
+<path d="M268 132c-8-30 6-58 36-66 26-7 48 4 62 22v44z" fill="${ln}" opacity=".55"/>
+<path d="M0 0h70c6 16-2 32-20 38C30 45 10 40 0 30z" fill="${ln}" opacity=".35"/>
+<g transform="translate(180 66)" fill="none" stroke="${ink}" stroke-width="1.3" stroke-linecap="round">
+<path d="M0-16c0-8 1-14 4-20"/><path d="M1-24c-7-1-11-5-12-11 6 0 11 4 12 11z" fill="${ink}" fill-opacity=".12"/><path d="M3-30c5-3 10-3 13 0-3 5-8 6-13 4z" fill="${ink}" fill-opacity=".12"/></g>
+<g transform="translate(180 66)"><text x="0" y="${last ? 14 : 18}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="${fs - 4}" font-style="italic" fill="${ink}" letter-spacing="-.2">${esc(main)}</text>
+${last ? `<text x="0" y="32" text-anchor="middle" font-family="-apple-system,'SF Pro Text',Inter,sans-serif" font-size="9" font-weight="500" fill="${ink}" letter-spacing="4" opacity=".6">${esc(last.toLowerCase())}</text>` : ''}</g></svg>`;
+}
+/* v259 · la imagen de la tienda acompaña todos los mensajes de WhatsApp */
+const STORE_PNG = {};
+function storeName(){ const b = biz(); return (b && (b.name || b.n)) || 'Casa Laura Store'; }
+function storePng(name){
+  name = name || storeName();
+  if (STORE_PNG[name]) return STORE_PNG[name];
+  const W = 1080, H = 396, svg = storeArt(name).replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" `);
+  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  const st = STORE_PNG[name] = { url, file: null };
+  const im = new Image();
+  im.onload = () => { try { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.getContext('2d').drawImage(im, 0, 0, W, H);
+    st.url = cv.toDataURL('image/png');
+    cv.toBlob(b => { if (b) st.file = new File([b], name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png', { type: 'image/png' }); }, 'image/png'); } catch(e) {} };
+  im.src = url;
+  return st;
+}
+/* comparte por WhatsApp: imagen(es) + texto con la hoja nativa; si no se puede, abre WhatsApp con el texto */
+function waShare(text, done){
+  const files = [storePng().file].filter(Boolean);
+  const viaUrl = () => { const t = encodeURIComponent(text); if (APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) location.href = 'whatsapp://send?text=' + t; else window.open('https://api.whatsapp.com/send?text=' + t, '_blank'); done && done(); };
+  const mob = APP || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (mob && navigator.share && navigator.canShare && files.length && navigator.canShare({ files })) {
+    try { navigator.clipboard.writeText(text); } catch(e) {}
+    return navigator.share({ files, text }).then(() => done && done(), e => { if (e && e.name !== 'AbortError') viaUrl(); });
+  }
+  viaUrl();
+}
+const waImg = () => `<img class="wa-img" src="${storePng().url}" alt="Imagen de ${esc(storeName())}">`;
+setTimeout(() => { try { storePng(); } catch(e) {} }, 600);   // se prepara antes del primer toque (iOS exige compartir en el mismo gesto)
+function svSync(){ const b = biz(); if (!b) return; const n = b.name || b.n || ''; if (n) { $('svBizN').textContent = n; $('svArt').innerHTML = storeArt(n); }
   const ty = { dropshipper: 'Dropshipper', supplier: 'Proveedor', 'white-label': 'Marca blanca' }[b.type] || ''; const c = { co: 'Colombia', mx: 'México', cl: 'Chile' }[b.country] || ''; $('svBizM').textContent = [ty, c].filter(Boolean).join(' · '); $('svVer').textContent = APP_V; }
 function pmOpen(v){ pm.classList.toggle('on', v); if (!v) { pm.classList.remove('from-tab'); const tm = document.getElementById('tabMe'); if (tm) tm.setAttribute('aria-expanded','false'); } pmT.setAttribute('aria-expanded', String(v)); const ic = pmT.querySelector('lord-icon'); if (ic) ic.setAttribute('colors', v ? 'primary:#ff6102,secondary:#ff6102' : 'primary:#858ea6,secondary:#858ea6'); if (!v) { $('pmLangs').hidden = true; $('pmLangBtn').setAttribute('aria-expanded','false'); } }
 pmT.onclick = e => { e.stopPropagation(); bsOpen(false); pmOpen(!pm.classList.contains('on')); };
@@ -8563,7 +8661,9 @@ function ncItem(n){
 }
 function renderNC(){
   const u = ncUnread();
-  $('ncChips').innerHTML = NC_F.map(([k, l]) => `<button role="tab" aria-selected="${k === ncF}" data-f="${k}">${l}${k === 'unread' && u ? ` <em>${u}</em>` : ''}</button>`).join('');
+  const NC_IC = { all: 'all', unread: 'nunread', pedidos: 'desp', novedades: 'res', pagos: 'npag', tips: 'ntips' };
+  const ncN = k => NC.filter(n => k === 'all' ? 1 : k === 'unread' ? n.unread : n.cat === k).length;
+  $('ncChips').innerHTML = NC_F.map(([k, l]) => `<button role="tab" aria-selected="${k === ncF}" data-f="${k}">${sfIc(NC_IC[k])}<span>${l}<em>${ncN(k)}</em></span></button>`).join('');
   const list = NC.filter(n => ncF === 'all' ? 1 : ncF === 'unread' ? n.unread : n.cat === ncF);
   const groups = [...new Set(list.map(n => n.g))];
   $('ncList').innerHTML = groups.map(g => `<h3 class="nc-g">${g}</h3><div class="nc-card">${list.filter(n => n.g === g).map(ncItem).join('')}</div>`).join('');
@@ -8590,7 +8690,7 @@ $('ncBack').onclick = closeNC;
 $('ncGear').onclick = () => { closeNC(); later(goNotifSettings, 280); };
 $('ncPush').onclick = () => { closeNC(); later(askPermission, 280); };
 $('ncAll').onclick = () => { NC.forEach(n => n.unread = 0); renderNC(); toast('dbToast', 'Marcaste todo como leído'); };
-$('ncChips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; ncF = b.dataset.f; renderNC(); };
+$('ncChips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; ncF = b.dataset.f; renderNC(); chipCount($('ncChips')); };
 $('ncList').addEventListener('click', e => {
   const it = e.target.closest('.nc-it'); if (!it) return;
   ncGo(NC.find(n => n.id === +it.dataset.id));
@@ -8960,7 +9060,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v253';
+const APP_V = 'v260';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
