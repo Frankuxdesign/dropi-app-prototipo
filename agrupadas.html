@@ -565,7 +565,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closePeek(); });
 let gDest = RIESGO;
 const ORDENES = 'pantallas/Ordenes.dc.html';
 const BIZ = {
-  co: { name: 'Casa Laura Store', country: 'Colombia' },
+  co: { name: 'Nido Store', country: 'Colombia' },
   mx: { name: 'Distribuidora Azteca', country: 'México' },
   cl: { name: 'Andes Beauty', country: 'Chile' },
 };
@@ -757,7 +757,7 @@ function newUpdate(){
 function resetGroups(){ threads = THREADS0(); incomingIdx = 0; renderGroups(); }
 function syncNote(){
   $('gNote').innerHTML = groupBy === 'biz'
-    ? '<b>Por negocio</b><br>thread-id <code>dropi.biz.&lt;id&gt;</code><br>Resumen: “%u avisos más de Casa Laura Store”'
+    ? '<b>Por negocio</b><br>thread-id <code>dropi.biz.&lt;id&gt;</code><br>Resumen: “%u avisos más de Nido Store”'
     : '<b>Por país</b><br>thread-id <code>dropi.pais.&lt;co|mx|cl&gt;</code><br>Resumen: “%u avisos más de Colombia”';
 }
 if (MODE === 'group') {

@@ -4947,6 +4947,59 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 #gsBody .wa-bub{margin-left:0;border-radius:14px;box-shadow:none}
 #gsBody .wa-bub textarea{min-height:0}
 #gsBody .wa-hint{justify-content:center;margin:10px 0 14px;font-size:12px}
+/* v262 · header de Inicio como antes: avatar + saludo + negocio a la izquierda, campana a la derecha */
+#dash .db-head.hd .bs-wrap{order:0;flex:1 1 auto;display:flex}
+#dash .db-head.hd .hd-r{order:1;flex:none}
+#dash .db-head.hd .bs-trigger{padding:4px 12px 4px 4px}
+/* v266 · tipo de negocio como etiqueta (Tag del DS): se distingue de un vistazo entre negocios con la misma foto */
+#bsPop .bs-item .tx{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#bsPop .bs-item .sub[class*="bt-"]{gap:5px;height:26px;padding:0 10px 0 8px;border-radius:999px;font-size:13px;font-weight:600;line-height:26px}
+#bsPop .bs-item .sub[class*="bt-"] svg{width:16px;height:16px;flex:none}
+#bsPop .bs-item .sub.bt-dropshipper{background:#FFF7F2;color:#CC4F01}
+#bsPop .bs-item .sub.bt-supplier{background:#EEF6FE;color:#3975AB}
+#bsPop .bs-item .sub.bt-white-label{background:#E7F8F3;color:#078560}
+/* v270 · negocio de Marca: aún no disponible */
+#bsPop .bs-item.na .bav, #bsPop .bs-item.na .tx{opacity:.5}
+#done .dn-row.na .dn-ty, #done .dn-row.na .tx{opacity:.5}
+#done .bs-soon, #bsPop .bs-soon{margin-left:auto;flex:none;height:24px;padding:0 10px;border-radius:999px;background:#F4F5F9;color:#69738C;font-size:12px;font-weight:600;line-height:24px}
+#dbToast{z-index:60}
+/* v272 · Tus negocios: estado por negocio, "Próximamente" aparte, sin perfil en el pie */
+#bsPop .bs-group-h{display:none}
+#bsPop .bs-head{padding-bottom:12px}
+#bsPop .bs-item{align-items:center;padding:14px 16px;min-height:76px}
+#bsPop .bs-item .tx{gap:6px}
+#bsPop .bs-item .due{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;line-height:1.3;color:#CC4F01}
+#bsPop .bs-item .due i{flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+#bsPop .bs-item .due.ok{color:#078560}
+#bsPop .bs-item .due.na{color:#69738C}
+#bsPop .bs-item .due.na i{display:none}
+#bsPop .bs-item.na .bav{opacity:.45}
+#bsPop .bs-item.na .tx{opacity:1}
+#bsPop .bs-item.na .nm{color:#69738C}
+#bsPop .bs-item.na .sub{opacity:.6}
+#bsPop .bs-soon-g{margin-top:20px}
+#bsPop .bs-soon-g[hidden]{display:none}
+#bsPop .bs-gl{margin:0 16px 8px;font-size:13px;font-weight:600;color:#69738C}
+#bsPop .bs-soon-g .bs-list{flex:none}
+#bsPop #pmTrigger{display:none}
+#bsPop .bs-foot{margin-top:20px}
+#bsPop .bs-item .due{white-space:nowrap}
+#bsPop .bs-item .due.na{white-space:normal;align-self:stretch}
+#bsPop .bs-item.na .bs-soon{display:none}
+#bsPop .bs-foot .bs-add + .bs-add::before{display:none}
+/* v273 · franja de tipo de negocio + feedback dinámico en el header */
+#dash .hd-op{position:relative;z-index:1;display:flex;align-items:center;gap:8px;height:40px;margin:14px 4px 0;padding:0 12px 0 5px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);overflow:hidden}
+#dash .hd-ty{flex:none;display:flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 9px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;line-height:30px}
+#dash .hd-ty svg{width:16px;height:16px;flex:none}
+#dash .hd-op[data-type="dropshipper"] .hd-ty{color:#CC4F01}
+#dash .hd-op[data-type="supplier"] .hd-ty{color:#3975AB}
+#dash .hd-op[data-type="white-label"] .hd-ty{color:#078560}
+#dash .hd-rot{position:relative;flex:1;min-width:0;height:40px}
+#dash .hd-rot em{position:absolute;inset:0;display:block;font-style:normal;font-size:13.5px;line-height:40px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(10px);transition:opacity 320ms ease-out,transform 420ms cubic-bezier(.23,1,.32,1)}
+#dash .hd-rot em b{font-weight:700}
+#dash .hd-rot em.on{opacity:1;transform:none}
+#dash .hd-rot em.out{opacity:0;transform:translateY(-10px)}
+@media (prefers-reduced-motion: reduce){ #dash .hd-rot em{transition:none} }
 </style>
 <script src="https://cdn.lordicon.com/lordicon.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
@@ -5352,11 +5405,13 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
           <div class="db-body" id="dbBody">
             <div class="db-band" aria-hidden="true"></div>
             <div class="db-head hd">
-              <img class="hd-logo" src="logo/dropi-blanco.svg" alt="Dropi">
               <div class="bs-wrap" id="bsWrap"><span class="bs-flash" id="bsFlash" aria-hidden="true"></span>
                 <button class="bs-trigger" id="bsTrigger" aria-haspopup="dialog" aria-expanded="false"></button>
               </div>
+              <div class="r hd-r"><button class="hd-ic" id="hdBell" aria-label="Notificaciones, 3 sin leer"><i class="fi fi-rr-bell" aria-hidden="true"></i><em>3</em></button></div>
             </div>
+            <!-- v273 · identidad del tipo de negocio + textos dinámicos sobre su operación -->
+            <div class="hd-op" id="hdOp" role="status" aria-live="polite"><span class="hd-ty" id="hdTy"></span><span class="hd-rot" id="hdRot"></span></div>
             <!-- Inicio dropshipper · prioriza lo que pidieron los usuarios (encuesta n=5.411 y llamadas) -->
             <div class="ds" id="dsHome">
               <section class="db-card ds-today ds-fin">
@@ -5372,10 +5427,10 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
                 <div class="qa-row">
                 <button id="qkNov" class="qa-t" style="--c:#AD4B4C;--b:#FEF0F0" aria-label="Novedades de la transportadora por resolver"><span class="qc"><i class="qa-fi fi fi-rr-truck-side" aria-hidden="true"></i><em class="qb" id="qkNovN">2</em></span><span class="ql">Novedades</span></button>
                 <button id="qkRisk" class="qa-t" style="--c:#AB8036;--b:#FEF8ED" aria-label="Pedidos en riesgo: clientes que ya devolvieron pedidos"><span class="qc"><i class="qa-fi fi fi-rr-shield-exclamation" aria-hidden="true"></i><em class="qb" id="qkRiskN">4</em></span><span class="ql">En riesgo</span></button>
-                <button id="qkBell" class="qa-t" style="--c:#CC4F01;--b:#FFF7F2" aria-label="Notificaciones, 3 sin leer"><span class="qc"><i class="qa-fi fi fi-rr-bell" aria-hidden="true"></i><em class="qb" id="qkBellN">3</em></span><span class="ql">Notificaciones</span></button>
+                <button id="qkConf" class="qa-t" style="--c:#3975AB;--b:#EEF6FE" aria-label="6 pedidos pendientes por confirmar"><span class="qc"><i class="qa-fi fi fi-rr-clock-three" aria-hidden="true"></i><em class="qb" id="qkConfN">6</em></span><span class="ql">Por confirmar</span></button>
                 <button id="qkTopup" class="qa-t" style="--c:#FF6102;--b:#FFF1E8" aria-label="Recargar wallet: saldo bajo"><span class="qc"><i class="qa-fi fi fi-rr-wallet" aria-hidden="true"></i><em class="qb">!</em></span><span class="ql">Recargar</span></button>
                 <button id="qkCat" class="qa-t" style="--c:#078560;--b:#E7F8F3" aria-label="Buscar productos para vender"><span class="qc"><i class="qa-fi fi fi-rr-box-open" aria-hidden="true"></i></span><span class="ql">Productos</span></button>
-                <button id="qkHelp" class="qa-t" style="--c:#475066;--b:#F4F5F9" data-t="Mis casos con proveedor y transportadora" aria-label="Mis casos con proveedor y transportadora"><span class="qc"><i class="qa-fi fi fi-rr-folder-open" aria-hidden="true"></i></span><span class="ql">Mis casos</span></button>
+                <button id="qkGuia" class="qa-t" style="--c:#3975AB;--b:#EEF6FE" aria-label="12 pedidos pendientes por guía"><span class="qc"><i class="qa-fi fi fi-rr-barcode-read" aria-hidden="true"></i><em class="qb">12</em></span><span class="ql">Por guía</span></button>
                 </div>
               </nav>
 
@@ -5494,7 +5549,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
               <header class="od-head"><h1>Ajustes</h1></header></div>
               <button class="sv-card sv-store" id="svBiz" aria-label="Cambiar de negocio">
                 <span class="sv-art" id="svArt" aria-hidden="true"></span>
-                <span class="sv-sb"><span class="sv-id"><b id="svBizN">Casa Laura Store</b><small id="svBizM">Dropshipper · Colombia</small></span><span class="sv-sw">Cambiar</span></span>
+                <span class="sv-sb"><span class="sv-id"><b id="svBizN">Nido Store</b><small id="svBizM">Dropshipper · Colombia</small></span><span class="sv-sw">Cambiar</span></span>
               </button>
               <div class="sv-card sv-g">
                 <button class="sv-who" data-sv="Datos personales"><span class="sv-av"><img src="perfil/laura.jpg?v=2" alt="" width="40" height="40"></span><span class="sv-id"><b>Laura Gómez</b><small>laura.gomez@correo.com</small></span><svg class="sv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -6232,7 +6287,7 @@ function showDone(mode, via, instant){
   const email = via === 'google' ? 'laura@mitienda.co' : (auEmail.value.trim() || 'laura@mitienda.co');
   // v104 · el saludo reconoce a la persona (pequeño) y el titular dice lo que importa hoy: qué negocios la necesitan
   $('dnHi').innerHTML = `<span>Hola, <b>${firstName()}</b></span>`;
-  const need = BUSINESSES.filter(b => bizDue(b).n).length;
+  const need = BUSINESSES.filter(b => !NA_TYPES.includes(b.type) && bizDue(b).n).length;
   $('dnTitle').textContent = need ? `${need === 1 ? 'Uno' : need} de tus ${BUSINESSES.length} negocios ${need === 1 ? 'te necesita' : 'te necesitan'} hoy` : `Tus ${BUSINESSES.length} negocios están al día`;
   const cs = [...new Set(BUSINESSES.map(b => b.country))];
   done.classList.remove('on'); void done.offsetWidth;
@@ -6283,8 +6338,9 @@ function renderDnList(){
   const g = document.createElement('div'); g.className = 'dn-g'; g.style.setProperty('--g', 0);
   g.innerHTML = '<div class="dn-gl"></div>';
   [...BUSINESSES].sort((x, y) => (bizDue(x).n ? 0 : 1) - (bizDue(y).n ? 0 : 1)).forEach(b => {   // primero los que necesitan algo; los que están al día, al final
-    const it = document.createElement('button'); it.className = 'dn-row';
-    it.dataset.id = b.id;
+    const na = NA_TYPES.includes(b.type);   // v270 · Marca aún no disponible
+    const it = document.createElement('button'); it.className = 'dn-row' + (na ? ' na' : '');
+    it.dataset.id = b.id; if (na) it.setAttribute('aria-disabled', 'true');
     it.setAttribute('aria-label', `Entrar como ${BTYPES[b.type][0]}: ${b.name}, ${COUNTRY[b.country]}${b.id === dnPick ? ', último usado' : ''}`);
     it.insertAdjacentHTML('beforeend', `<span class="dn-ty" aria-hidden="true"><i class="fi ${BART[b.type].ic}"></i></span>`);
     const tx = document.createElement('span'); tx.className = 'tx';
@@ -6292,9 +6348,10 @@ function renderDnList(){
     tx.innerHTML = `<span class="ty"></span><span class="nm"><img src="${flagUrl(b.country)}" alt=""><span></span></span><span class="due${du.n ? '' : ' ok'}"><i></i>${du.t}</span>`;
     tx.querySelector('.ty').textContent = BTYPES[b.type][0]; tx.querySelector('.nm span').textContent = b.name;
     it.appendChild(tx);
-    it.insertAdjacentHTML('beforeend', (b.id === dnPick ? '<span class="dn-last">Último</span>' : '') +
+    if (na) { tx.querySelector('.due').remove(); it.insertAdjacentHTML('beforeend', '<span class="bs-soon">Próximamente</span>'); it.setAttribute('aria-label', `${BTYPES[b.type][0]}: ${b.name}, ${COUNTRY[b.country]}, aún no disponible`); }
+    else it.insertAdjacentHTML('beforeend', (b.id === dnPick ? '<span class="dn-last">Último</span>' : '') +
       '<svg class="dn-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>');
-    it.onclick = () => { dnPick = b.id; enterBiz(b.id, it); };
+    it.onclick = () => na ? toast('dnToast', `${BTYPES[b.type][0]} aún no está disponible en la app`) : (dnPick = b.id, enterBiz(b.id, it));
     g.querySelector('.dn-gl').appendChild(it);
   });
   L.appendChild(g);
@@ -6416,6 +6473,7 @@ $('ntSave').onclick = () => {
   if (first) later(congratsPush, 900);   // la bienvenida solo la primera vez, no al volver desde Ajustes
 };
 /* push de bienvenida al volver al Inicio: celebra y recuerda el valor de estar al tanto */
+const NA_TYPES = ['white-label'];   // v270 · Marca aún no está disponible en la app
 const WHAT = { dropshipper: 'tu tienda', supplier: 'tu inventario', 'white-label': 'tu marca' };
 function chime(){
   try {
@@ -6557,7 +6615,7 @@ const chipsHtml = (sel) => { const total = ORDERS.length;
 const SF = {
   all: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
   res: '<path d="M10.3 4.6a2 2 0 0 1 3.4 0l7 12.2a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.6" r=".4" fill="currentColor"/>',
-  conf: '<path d="M6.6 3.8h2.2l1.4 3.8-1.9 1.3a11 11 0 0 0 4.8 4.8l1.3-1.9 3.8 1.4v2.2a2.4 2.4 0 0 1-2.6 2.4A14.6 14.6 0 0 1 4.2 6.4a2.4 2.4 0 0 1 2.4-2.6z"/>',
+  conf: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',   // v270 · reloj: espera tu confirmación
   desp: '<path d="M12 3.5l7.5 4v9l-7.5 4-7.5-4v-9z"/><path d="M4.5 7.5L12 11.5l7.5-4M12 11.5v9M8.2 5.5l7.5 4"/>',
   cam: '<path d="M3.5 15V7.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V15M13.5 9.5h3.6l3.4 3.6V15M3.5 15h1.6M9 15h6M19 15h1.5"/><circle cx="7" cy="16" r="1.9"/><circle cx="17" cy="16" r="1.9"/>',
   ent: '<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/>',
@@ -6577,7 +6635,7 @@ Object.assign(SF, {
   herr: '<path d="M14.5 4.5a4.5 4.5 0 0 0-4.2 6.1L4.5 16.4a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4.5 4.5 0 0 0 6.1-4.2l-2.7 2.7-2.6-.7-.7-2.6z"/>'
 });
 const sfIc = k => `<svg class="sf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SF[k] || SF.all}</svg>`;
-const CHIP_IC = { all: 'apps', res: 'triangle-warning', conf: 'phone-call', desp: 'box-open', cam: 'truck-side', ent: 'check-circle', dev: 'undo', canc: 'cross-circle', cob: 'truck-side' };
+const CHIP_IC = { all: 'apps', res: 'triangle-warning', conf: 'clock-three', desp: 'box-open', cam: 'truck-side', ent: 'check-circle', dev: 'undo', canc: 'cross-circle', cob: 'truck-side' };
 
 /* tarjeta de pedido (patrón marketplace: estado → producto → acción) */
 const PIMG = [['Lámpara','p1'],['Termo','p2'],['Audífonos','p3'],['Sérum','p4'],['Organizador','p5'],['Cama','p6'],['Smartwatch','p7'],['brochas','p8']];
@@ -6901,7 +6959,7 @@ const WA_IC = '<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d
 function waMsg(o){
   const c = GS_CARS.find(x => x.n === o.car) || GS_CARS[0], g = '2400' + o.id, w = CAR_WEB[o.car];
   const dias = Math.max(1, Math.ceil(parseFloat(c.d.replace(',', '.'))));
-  return `Hola ${o.cli.split(' ')[0]} 👋 Te escribe Laura de *Casa Laura Store*.\n\nTu pedido ya tiene guía y sale hoy 📦\n\n• Producto: ${o.prod}\n• Transportadora: ${o.car}\n• Guía: ${g}\n• Pagas al recibir: ${money(o.amt)}\n\nRastréalo aquí: ${w ? w.url(g) : ''}\n\nTe llega en unos ${dias} día${dias > 1 ? 's' : ''}. ¡Gracias por tu compra! 🙌`;
+  return `Hola ${o.cli.split(' ')[0]} 👋 Te escribe Laura de *${storeName()}*.\n\nTu pedido ya tiene guía y sale hoy 📦\n\n• Producto: ${o.prod}\n• Transportadora: ${o.car}\n• Guía: ${g}\n• Pagas al recibir: ${money(o.amt)}\n\nRastréalo aquí: ${w ? w.url(g) : ''}\n\nTe llega en unos ${dias} día${dias > 1 ? 's' : ''}. ¡Gracias por tu compra! 🙌`;
 }
 /* la guía tal como se ve en la app, convertida a imagen (se prepara antes del toque para que compartir sea inmediato) */
 function waPng(o){
@@ -7017,7 +7075,7 @@ function gsLabel(){
     <div class="lbl-bc">${barcode(g)}</div>
     <p class="lbl-num">${g.replace(/(\d{3})(?=\d)/g, '$1 ')}</p>
     <div class="lbl-mid"><div><span>Destinatario</span><b>${o.cli}</b><p>${o.dir}<br>${o.city}, Colombia</p><p>${o.tel}</p></div><div class="lbl-qr">${qr(o.id)}</div></div>
-    <div class="lbl-row"><div><span>Remitente</span><b>Casa Laura Store</b></div><div><span>Recaudo</span><b>${money(o.amt)}</b></div><div><span>Peso</span><b>1 kg</b></div></div>
+    <div class="lbl-row"><div><span>Remitente</span><b>${esc(storeName())}</b></div><div><span>Recaudo</span><b>${money(o.amt)}</b></div><div><span>Peso</span><b>1 kg</b></div></div>
     <i class="lbl-shine" aria-hidden="true"></i>
   </div>
   <div class="gs-acts"><button data-t="Ver PDF de la guía"><i class="fi fi-rr-download"></i>Ver PDF</button><button class="wa${o.waSent ? ' sent' : ''}" data-wa="1">${o.waSent ? '<i class="fi fi-rr-check"></i>Enviada al cliente' : WA_IC + 'Enviar al cliente'}</button></div>
@@ -8522,7 +8580,7 @@ ${last ? `<text x="0" y="32" text-anchor="middle" font-family="-apple-system,'SF
 }
 /* v259 · la imagen de la tienda acompaña todos los mensajes de WhatsApp */
 const STORE_PNG = {};
-function storeName(){ const b = biz(); return (b && (b.name || b.n)) || 'Casa Laura Store'; }
+function storeName(){ const b = biz(); return (b && (b.name || b.n)) || 'Nido Store'; }
 function storePng(name){
   name = name || storeName();
   if (STORE_PNG[name]) return STORE_PNG[name];
@@ -8567,10 +8625,9 @@ $('pmLogout').onclick = () => { pmOpen(false); go(P.cuenta); setMode('login', fa
 /* ---------- business selector + switch splash (from nr-frontend-main) ---------- */
 // Mock del repositorio (shell/business-selector.tsx › BUSINESSES); colores = tokens del sistema.
 const BUSINESSES = [
-  { id: 'biz_co', name: 'Casa Laura Store', country: 'co', balance: 'COP 18.450', color: '#0ABB87', type: 'dropshipper' },
-  { id: 'biz_co2', name: 'Laura Mayorista', country: 'co', balance: 'COP 1.284.600', color: '#50A5F1', type: 'supplier' },   // varias cuentas en el mismo país
-  { id: 'biz_mx', name: 'Distribuidora Azteca', country: 'mx', balance: 'MXN 940,50', color: '#50A5F1', type: 'supplier' },
-  { id: 'biz_cl', name: 'Andes Beauty', country: 'cl', balance: 'CLP 8.150', color: '#FF6102', type: 'white-label' },
+  { id: 'biz_co', name: 'Nido Store', country: 'co', balance: 'COP 18.450', color: '#0ABB87', type: 'dropshipper' },
+  { id: 'biz_co2', name: 'Surtido Andino', country: 'co', balance: 'COP 1.284.600', color: '#50A5F1', type: 'supplier' },   // varias cuentas en el mismo país
+  { id: 'biz_cl', name: 'Flor de Atacama', country: 'cl', balance: 'CLP 8.150', color: '#FF6102', type: 'white-label' },
 ];
 const BTYPES = {"dropshipper": ["Dropshipper", "<svg class=\"\" viewBox=\"0 0 24 25\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M20.928 6.165a2.5 2.5 0 0 0-1.92-.898H5.535L5.5 4.975a2.5 2.5 0 0 0-2.482-2.208h-.185a.833.833 0 1 0 0 1.667h.185a.833.833 0 0 1 .828.736l1.146 9.75a4.167 4.167 0 0 0 4.139 3.68h8.702a.833.833 0 0 0 0-1.666H9.131a2.5 2.5 0 0 1-2.35-1.667h9.933a4.17 4.17 0 0 0 4.101-3.427l.654-3.628a2.5 2.5 0 0 0-.542-2.047m-1.095 1.75-.655 3.63a2.5 2.5 0 0 1-2.464 2.056H6.516l-.784-6.667h13.276a.833.833 0 0 1 .825.982m-12 14.852a1.667 1.667 0 1 0 0-3.333 1.667 1.667 0 0 0 0 3.333m8.334 0a1.667 1.667 0 1 0 0-3.333 1.667 1.667 0 0 0 0 3.333\" /></svg>"], "supplier": ["Proveedor", "<svg class=\"\" viewBox=\"0 0 24 25\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11.338 4.662a1.34 1.34 0 0 1 1.324 0l6.954 3.958c.427.243.692.703.692 1.201v12.087c0 .475.38.86.846.86a.853.853 0 0 0 .846-.86V9.821c0-1.12-.596-2.153-1.558-2.701l-6.953-3.958a3 3 0 0 0-2.978 0L3.558 7.12A3.1 3.1 0 0 0 2 9.82v12.087c0 .475.379.86.846.86a.853.853 0 0 0 .846-.86V9.821c0-.498.265-.958.692-1.201z\" /><path fill-rule=\"evenodd\" d=\"M5.897 12.236c0-1.235.985-2.237 2.2-2.237h7.805c1.215 0 2.2 1.002 2.2 2.237v7.435c0 1.236-.985 2.237-2.2 2.237H8.098c-1.216 0-2.201-1.001-2.201-2.237zm2.2-.518h7.805c.281 0 .509.232.509.518v1.37H7.588v-1.37c0-.286.228-.518.51-.518m-.509 3.607v1.345h8.823v-1.346zm0 4.346V18.39h8.823v1.282a.513.513 0 0 1-.51.518H8.099a.513.513 0 0 1-.51-.518\" clip-rule=\"evenodd\" /></svg>"], "white-label": ["Marca", "<svg class=\"\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M22.163 9.328a2.65 2.65 0 0 0-2.555-1.855h-3.641L14.86 4.027a2.69 2.69 0 0 0-5.122 0L8.633 7.473h-3.64a2.69 2.69 0 0 0-1.584 4.86L6.372 14.5l-1.126 3.49A2.65 2.65 0 0 0 6.232 21a2.65 2.65 0 0 0 3.167-.016L12.3 18.85l2.902 2.133a2.69 2.69 0 0 0 4.152-2.993l-1.126-3.49 2.966-2.167a2.65 2.65 0 0 0 .97-3.005m-1.952 1.66-3.453 2.524a.83.83 0 0 0-.302.93l1.312 4.058a1.022 1.022 0 0 1-1.579 1.137l-3.396-2.5a.83.83 0 0 0-.986 0l-3.396 2.5A1.023 1.023 0 0 1 6.827 18.5l1.317-4.058a.83.83 0 0 0-.302-.93L4.39 10.988a1.023 1.023 0 0 1 .603-1.848h4.25a.83.83 0 0 0 .794-.578l1.292-4.026a1.022 1.022 0 0 1 1.946 0l1.292 4.026a.83.83 0 0 0 .793.578h4.25a1.022 1.022 0 0 1 .603 1.848z\" /></svg>"]};
 const CHECK = "<svg class=\"ok\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M14.987 9.49a.834.834 0 0 1 1.17 1.19l-4.233 4.17a1.67 1.67 0 0 1-2.353-.004L7.853 13.18a.834.834 0 0 1 1.16-1.198l1.73 1.676zM22 12c0 5.514-4.486 10-10 10S2 17.514 2 12 6.486 2 12 2s10 4.486 10 10m-1.667 0c0-4.595-3.738-8.333-8.333-8.333S3.667 7.405 3.667 12 7.405 20.333 12 20.333s8.333-3.738 8.333-8.333\" /></svg>";
@@ -8588,30 +8645,41 @@ $('hmAv').onclick = () => bsT.click();
 const hello = () => { const h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; };
 function renderTrigger(){ const b = biz(); bsT.innerHTML = ''; bsT.appendChild(bav(b, 'md'));
   const ma = $('hmAv'); if (ma) { ma.innerHTML = ''; ma.appendChild(bav(b, 'md')); ma.setAttribute('aria-label', `Negocio activo: ${b.name}. Cambiar de negocio`); }   // v104 · la barra compacta repite logo y foto
-  // sin saludo ni nombre del negocio: el avatar solo abre el selector de negocios (v101)
-  bsT.setAttribute('aria-label', `${hello()}, Laura. Negocio activo: ${b.name}. Cambiar de negocio`); }
+  // v262 · vuelve el layout anterior: avatar + saludo + negocio activo con flecha
+  bsT.insertAdjacentHTML('beforeend', `<span class="hd-tx"><small id="dbHello">${hello()}, Laura</small><b><span></span><i class="fi fi-rr-angle-small-down" aria-hidden="true"></i></b></span>`);
+  bsT.querySelector('.hd-tx b span').textContent = b.name;
+  bsT.setAttribute('aria-label', `${hello()}, Laura. Negocio activo: ${b.name}, ${BTYPES[b.type][0]}. Cambiar de negocio`); renderOp(); }
 const COUNTRY_NAME = { co: 'Colombia', mx: 'México', cl: 'Chile', pe: 'Perú', ec: 'Ecuador', un: 'Global' };
 function renderList(){
   $('bsSearch').classList.toggle('hide', BUSINESSES.length < 6);   // buscar solo cuando la lista lo justifica
   const q = bsQ.value.trim().toLowerCase();
   const m = q ? BUSINESSES.filter(b => b.name.toLowerCase().includes(q)) : BUSINESSES;
-  const list = [...m.filter(b => b.id === bizId), ...m.filter(b => b.id !== bizId)];   // activo siempre primero
+  // v272 · activo primero → los que te necesitan → al día; los tipos aún no disponibles van aparte, en "Próximamente"
+  const av = m.filter(b => !NA_TYPES.includes(b.type)), na = m.filter(b => NA_TYPES.includes(b.type));
+  const list = [...av.filter(b => b.id === bizId), ...av.filter(b => b.id !== bizId).sort((x, y) => bizDue(y).n - bizDue(x).n), ...na];
   const L = $('bsList'); L.innerHTML = '';
+  let S = $('bsSoonL'); if (!S) { S = document.createElement('div'); S.id = 'bsSoonL'; S.className = 'bs-soon-g'; S.innerHTML = '<p class="bs-gl">Próximamente</p><div class="bs-list"></div>'; L.after(S); }
+  const SL = S.querySelector('.bs-list'); SL.innerHTML = ''; S.hidden = !na.length;
   $('bsEmpty').hidden = list.length > 0; $('bsEmpty').textContent = `Sin negocios para “${bsQ.value.trim()}”.`;
   list.forEach((b, i) => {
-    const on = b.id === bizId;
-    const it = document.createElement('button'); it.className = 'bs-item' + (on ? ' cur' : ''); it.style.setProperty('--i', i);
+    const on = b.id === bizId; const na = NA_TYPES.includes(b.type);   // v270 · tipo aún no disponible en la app
+    const it = document.createElement('button'); it.className = 'bs-item' + (on ? ' cur' : '') + (na ? ' na' : ''); it.style.setProperty('--i', i);
     it.setAttribute('aria-current', on ? 'true' : 'false');
     it.appendChild(bav(b, 'md'));
     const tx = document.createElement('span'); tx.className = 'tx';
     tx.innerHTML = `<span class="nm"></span><span class="sub">${BTYPES[b.type][1]}<span></span></span>`;
     tx.querySelector('.nm').textContent = b.name;
     tx.querySelector('.sub span').textContent = BTYPES[b.type][0];
-    it.setAttribute('aria-label', `${b.name}, ${BTYPES[b.type][0]}, ${COUNTRY_NAME[b.country] || b.country}${on ? ', activo' : ''}`);
+    tx.querySelector('.sub').classList.add('bt-' + b.type);   // v266 · el tipo se lee como etiqueta
+    const du = na ? { n: 0, t: 'Pronto podrás gestionarlo desde la app' } : bizDue(b);   // v272 · estado: ayuda a elegir a dónde ir
+    tx.insertAdjacentHTML('beforeend', `<span class="due${na ? ' na' : du.n ? '' : ' ok'}"><i></i></span>`); tx.querySelector('.due').append(du.t);
+    it.setAttribute('aria-label', `${b.name}, ${BTYPES[b.type][0]}, ${COUNTRY_NAME[b.country] || b.country}${on ? ', activo' : ''}${na ? ', aún no disponible' : ''}`);
+    if (na) it.setAttribute('aria-disabled', 'true');
     it.appendChild(tx);
-    it.insertAdjacentHTML('beforeend', `<span class="ck${on ? '' : ' off'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>`);
-    it.onclick = () => selectBiz(b.id);
-    L.appendChild(it);
+    if (na) it.insertAdjacentHTML('beforeend', '<span class="bs-soon">Próximamente</span>');
+    else it.insertAdjacentHTML('beforeend', `<span class="ck${on ? '' : ' off'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>`);
+    it.onclick = () => na ? toast('dbToast', `${BTYPES[b.type][0]} aún no está disponible en la app`) : selectBiz(b.id);
+    (na ? SL : L).appendChild(it);
   });
 }
 function bsOpen(v){ bsPop.classList.toggle('on', v); $('bsDim').classList.toggle('on', v); bsT.setAttribute('aria-expanded', String(v)); bsPop.style.transform = '';
@@ -8649,7 +8717,7 @@ let ncF = 'unread';
 const ncUnread = () => NC.filter(n => n.unread).length;
 function ncBadges(){
   const u = ncUnread();
-  ['qkBell'].forEach(id => { const b = $(id); if (!b) return; const em = b.querySelector('em'); em.textContent = u; em.hidden = !u; b.setAttribute('aria-label', u ? `Notificaciones, ${u} sin leer` : 'Notificaciones'); });
+  ['qkBell', 'hdBell'].forEach(id => { const b = $(id); if (!b) return; const em = b.querySelector('em'); em.textContent = u; em.hidden = !u; b.setAttribute('aria-label', u ? `Notificaciones, ${u} sin leer` : 'Notificaciones'); });
 }
 function ncItem(n){
   const [c, bg] = NC_TONE[n.tone];
@@ -8698,7 +8766,9 @@ $('ncList').addEventListener('click', e => {
 $('ncList').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('nc-it')) { e.preventDefault(); e.target.click(); } });
 ncBadges();
 
-$('qkBell').onclick = e => { e.stopPropagation(); openNC(); };
+$('qkGuia').onclick = e => { e.stopPropagation(); dbTab('ord', 'desp'); };   // v271 · Pendientes por guía
+$('qkConf').onclick = e => { e.stopPropagation(); dbTab('ord', 'conf'); };   // v270 · abre Pedidos con el filtro Por confirmar
+$('hdBell').onclick = e => { e.stopPropagation(); openNC(); };
 $('spBell').onclick = e => { e.stopPropagation(); openNC(); };
 /* scroll del Inicio: la wallet se encoge y se desvanece; al salir de vista, el saldo pasa a una barra compacta */
 (function(){
@@ -8727,6 +8797,7 @@ function selectBiz(id){
   bsOpen(false);
   if (id === bizId) return;
   bizId = id;
+  const nb = BUSINESSES.find(x => x.id === id); if (nb) later(() => toast('dbToast', `Ahora estás en ${nb.name}`), 260);   // v272 · confirma el cambio
   // sin pantalla de carga: cambia al instante y el selector hace un pequeño rebote como confirmación
   renderTrigger(); applyBiz();
   const wr = $('bsWrap'); wr.classList.remove('bs-bump'); $('bsFlash').classList.remove('go'); void wr.offsetWidth; wr.classList.add('bs-bump'); $('bsFlash').classList.add('go');
@@ -8796,6 +8867,36 @@ function renderTicker(tips, el = $('heroTk')){
     k = (k + 1) % items.length;
   }, 3200);
   if (el === $('heroTk')) tkTimer = t; else dsTimer = t;
+}
+/* v273 · el header dice como qué entraste y te da feedback de tu operación, distinto por tipo */
+const OPMSG = {
+  dropshipper: { w: 'Entraste como dropshipper', m: [
+    'Vendiste <b>$642.300</b> esta semana',
+    '<b>2 novedades</b> por resolver',
+    '<b>6 pedidos</b> por confirmar',
+    'Entregas el <b>92 %</b> de tus pedidos'] },
+  supplier: { w: 'Entraste como proveedor', m: [
+    '<b>86 vendedores</b> venden lo tuyo',
+    '<b>18 pedidos</b> por despachar hoy',
+    '<b>3 productos</b> se agotan pronto',
+    'Despachas a tiempo el <b>97 %</b>'] },
+  'white-label': { w: 'Entraste como marca', m: ['Vendiste <b>$1.284.000</b> esta semana'] },
+};
+let opTimer = 0;
+function renderOp(){
+  const b = biz(), M = OPMSG[b.type] || OPMSG.dropshipper, el = $('hdOp'); if (!el) return;
+  el.dataset.type = b.type;
+  $('hdTy').innerHTML = `${BTYPES[b.type][1]}<span>${BTYPES[b.type][0]}</span>`;
+  const R = $('hdRot'); R.innerHTML = [M.w, ...M.m].map((t, k) => `<em class="${k ? '' : 'on'}">${t}</em>`).join('');
+  clearInterval(opTimer);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = [...R.children]; let k = 0;
+  opTimer = setInterval(() => {
+    const cur = items[k]; k = k + 1 >= items.length ? 1 : k + 1;   // la bienvenida sale una vez; luego rota el feedback
+    const nx = items[k]; cur.classList.replace('on', 'out');
+    nx.style.transition = 'none'; nx.classList.remove('out'); void nx.offsetWidth; nx.style.transition = ''; nx.classList.add('on');
+    setTimeout(() => cur.classList.remove('out'), 450);
+  }, 3400);
 }
 function renderHero(){
   const b = biz(), pr = PROFILE[b.type], hero = $('dbHero');
@@ -9052,15 +9153,20 @@ if (APP) {
   const sync = () => {
     const sa = document.documentElement.classList.contains('sa');
     // instalada, el contenido ya pinta la barra de estado: el fondo solo asoma abajo, junto al navbar
-    const top = $('splash').classList.contains('on') || (!sa && dash.classList.contains('on') && !notif.classList.contains('on')) ? '#FF5A02'
+    // v261 · instalada también: iOS tiñe la franja de la barra de estado con el fondo de la página; si es blanco, el header naranja se ve lavado arriba
+    const top = $('splash').classList.contains('on') || (dash.classList.contains('on') && !notif.classList.contains('on')) ? '#FF5A02'
       : notif.classList.contains('on') ? '#F2F2F7' : '#FFFFFF';
-    if (document.body.style.backgroundColor !== top) { document.body.style.backgroundColor = top; document.documentElement.style.backgroundColor = top; tc.content = top; }
+    // instalada: naranja solo arriba (barra de estado) y el gris de la app abajo (junto al navbar)
+    const bg = sa && top === '#FF5A02' ? 'linear-gradient(#FF5A02 50%, #F4F5F9 50%)' : 'none';
+    if (tc.content !== top || sync.bg !== bg) { sync.bg = bg;
+      document.body.style.backgroundColor = top; document.documentElement.style.backgroundColor = top; tc.content = top;
+      document.documentElement.style.backgroundImage = bg; document.body.style.backgroundImage = bg; }
   };
   setInterval(sync, 250); sync();
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v260';
+const APP_V = 'v273';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
