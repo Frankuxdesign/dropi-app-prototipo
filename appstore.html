@@ -4963,30 +4963,8 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 #done .dn-row.na .dn-ty, #done .dn-row.na .tx{opacity:.5}
 #done .bs-soon, #bsPop .bs-soon{margin-left:auto;flex:none;height:24px;padding:0 10px;border-radius:999px;background:#F4F5F9;color:#69738C;font-size:12px;font-weight:600;line-height:24px}
 #dbToast{z-index:60}
-/* v272 · Tus negocios: estado por negocio, "Próximamente" aparte, sin perfil en el pie */
-#bsPop .bs-group-h{display:none}
-#bsPop .bs-head{padding-bottom:12px}
-#bsPop .bs-item{align-items:center;padding:14px 16px;min-height:76px}
-#bsPop .bs-item .tx{gap:6px}
-#bsPop .bs-item .due{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;line-height:1.3;color:#CC4F01}
-#bsPop .bs-item .due i{flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
-#bsPop .bs-item .due.ok{color:#078560}
-#bsPop .bs-item .due.na{color:#69738C}
-#bsPop .bs-item .due.na i{display:none}
-#bsPop .bs-item.na .bav{opacity:.45}
-#bsPop .bs-item.na .tx{opacity:1}
-#bsPop .bs-item.na .nm{color:#69738C}
-#bsPop .bs-item.na .sub{opacity:.6}
-#bsPop .bs-soon-g{margin-top:20px}
-#bsPop .bs-soon-g[hidden]{display:none}
-#bsPop .bs-gl{margin:0 16px 8px;font-size:13px;font-weight:600;color:#69738C}
-#bsPop .bs-soon-g .bs-list{flex:none}
-#bsPop #pmTrigger{display:none}
-#bsPop .bs-foot{margin-top:20px}
-#bsPop .bs-item .due{white-space:nowrap}
-#bsPop .bs-item .due.na{white-space:normal;align-self:stretch}
-#bsPop .bs-item.na .bs-soon{display:none}
-#bsPop .bs-foot .bs-add + .bs-add::before{display:none}
+/* v276 · menos aire entre la tarjeta de saldo y los accesos rápidos */
+#dash :is(#dsHome,#spHome)>.hm-quick.qa{margin-top:24px}
 /* v273 · franja de tipo de negocio + feedback dinámico en el header */
 #dash .hd-op{position:relative;z-index:1;display:flex;align-items:center;gap:8px;height:40px;margin:14px 4px 0;padding:0 12px 0 5px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);overflow:hidden}
 #dash .hd-ty{flex:none;display:flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 9px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;line-height:30px}
@@ -5144,9 +5122,9 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
                   <button class="get" data-state="get"><span class="lbl">Obtener</span><span class="ring"><svg viewBox="0 0 30 30"><circle class="track" cx="15" cy="15" r="13"/><circle class="bar" cx="15" cy="15" r="13" pathLength="100"/></svg><span class="stop"></span></span></button>
                 </div>
                 <div class="shots">
-                  <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio.jpg" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
-                  <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad.jpg" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
-                  <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido.jpg" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
+                  <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio.jpg?v=2" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
+                  <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad.jpg?v=2" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
+                  <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido.jpg?v=2" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
                 </div>
               </div>
               <div class="result">
@@ -5178,10 +5156,10 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
               <div>Idioma<b>ES</b>+ 1 más</div>
             </div>
             <div class="d-shots">
-              <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio.jpg" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
-              <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad.jpg" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
-              <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido.jpg" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
-              <div class="shot real"><b>Mira cuánto ganas de verdad</b><img src="app/shots/ganancia.jpg" alt="Captura: Mira cuánto ganas de verdad" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio.jpg?v=2" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad.jpg?v=2" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido.jpg?v=2" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Mira cuánto ganas de verdad</b><img src="app/shots/ganancia.jpg?v=2" alt="Captura: Mira cuánto ganas de verdad" loading="lazy" decoding="async"></div>
             </div>
             <div class="d-desc">DropiAPP es el asistente de tu tienda Dropi. Sigue trabajando cuando no estás en la computadora: revisa pedidos, envíos y billetera, detecta lo que puede salir mal y te propone cómo resolverlo. Tú apruebas con un toque.</div>
           </div>
@@ -8654,12 +8632,8 @@ function renderList(){
   $('bsSearch').classList.toggle('hide', BUSINESSES.length < 6);   // buscar solo cuando la lista lo justifica
   const q = bsQ.value.trim().toLowerCase();
   const m = q ? BUSINESSES.filter(b => b.name.toLowerCase().includes(q)) : BUSINESSES;
-  // v272 · activo primero → los que te necesitan → al día; los tipos aún no disponibles van aparte, en "Próximamente"
-  const av = m.filter(b => !NA_TYPES.includes(b.type)), na = m.filter(b => NA_TYPES.includes(b.type));
-  const list = [...av.filter(b => b.id === bizId), ...av.filter(b => b.id !== bizId).sort((x, y) => bizDue(y).n - bizDue(x).n), ...na];
+  const list = [...m.filter(b => b.id === bizId), ...m.filter(b => b.id !== bizId)];   // activo siempre primero
   const L = $('bsList'); L.innerHTML = '';
-  let S = $('bsSoonL'); if (!S) { S = document.createElement('div'); S.id = 'bsSoonL'; S.className = 'bs-soon-g'; S.innerHTML = '<p class="bs-gl">Próximamente</p><div class="bs-list"></div>'; L.after(S); }
-  const SL = S.querySelector('.bs-list'); SL.innerHTML = ''; S.hidden = !na.length;
   $('bsEmpty').hidden = list.length > 0; $('bsEmpty').textContent = `Sin negocios para “${bsQ.value.trim()}”.`;
   list.forEach((b, i) => {
     const on = b.id === bizId; const na = NA_TYPES.includes(b.type);   // v270 · tipo aún no disponible en la app
@@ -8671,15 +8645,13 @@ function renderList(){
     tx.querySelector('.nm').textContent = b.name;
     tx.querySelector('.sub span').textContent = BTYPES[b.type][0];
     tx.querySelector('.sub').classList.add('bt-' + b.type);   // v266 · el tipo se lee como etiqueta
-    const du = na ? { n: 0, t: 'Pronto podrás gestionarlo desde la app' } : bizDue(b);   // v272 · estado: ayuda a elegir a dónde ir
-    tx.insertAdjacentHTML('beforeend', `<span class="due${na ? ' na' : du.n ? '' : ' ok'}"><i></i></span>`); tx.querySelector('.due').append(du.t);
     it.setAttribute('aria-label', `${b.name}, ${BTYPES[b.type][0]}, ${COUNTRY_NAME[b.country] || b.country}${on ? ', activo' : ''}${na ? ', aún no disponible' : ''}`);
     if (na) it.setAttribute('aria-disabled', 'true');
     it.appendChild(tx);
     if (na) it.insertAdjacentHTML('beforeend', '<span class="bs-soon">Próximamente</span>');
     else it.insertAdjacentHTML('beforeend', `<span class="ck${on ? '' : ' off'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>`);
     it.onclick = () => na ? toast('dbToast', `${BTYPES[b.type][0]} aún no está disponible en la app`) : selectBiz(b.id);
-    (na ? SL : L).appendChild(it);
+    L.appendChild(it);
   });
 }
 function bsOpen(v){ bsPop.classList.toggle('on', v); $('bsDim').classList.toggle('on', v); bsT.setAttribute('aria-expanded', String(v)); bsPop.style.transform = '';
@@ -8797,7 +8769,6 @@ function selectBiz(id){
   bsOpen(false);
   if (id === bizId) return;
   bizId = id;
-  const nb = BUSINESSES.find(x => x.id === id); if (nb) later(() => toast('dbToast', `Ahora estás en ${nb.name}`), 260);   // v272 · confirma el cambio
   // sin pantalla de carga: cambia al instante y el selector hace un pequeño rebote como confirmación
   renderTrigger(); applyBiz();
   const wr = $('bsWrap'); wr.classList.remove('bs-bump'); $('bsFlash').classList.remove('go'); void wr.offsetWidth; wr.classList.add('bs-bump'); $('bsFlash').classList.add('go');
@@ -9166,7 +9137,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v273';
+const APP_V = 'v276';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
@@ -9183,7 +9154,7 @@ function appDiag(){   // diagnóstico: versión y medidas que reporta el teléfo
   d.textContent = `${APP_V} · inner ${innerWidth}×${innerHeight} · screen ${window.screen.width}×${window.screen.height} · lvh ${p ? p.offsetHeight : '-'} · standalone ${!!(navigator.standalone || matchMedia('(display-mode: standalone)').matches)} · doc ${document.documentElement.offsetHeight}`;
   d.hidden = false; clearTimeout(d._t); d._t = setTimeout(() => d.hidden = true, 3000);
 }
-window.__proto = { go, P, selectBiz };   // atajo para pruebas automáticas
+window.__proto = { go, P, selectBiz, openOrder, dbTab };   // atajo para pruebas automáticas
 if (APP) {
   // la app abre en el splash, sin pasar por el App Store; triple toque arriba = reiniciar
   const startApp = () => { splash.classList.add('cold'); go(P.abrir); };
