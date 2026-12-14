@@ -5,10 +5,11 @@
   var TABS = [
     ['portada/', 'Portada'],
     ['acceso/', 'Ingresar'],
-    ['novedades/', 'Resolver novedades'],
     ['accesos-rapidos/', 'Qué atender hoy'],
+    ['novedades/', 'Resolver novedades'],
     ['tracking/', 'Seguir pedidos'],
     ['rentabilidad/', 'Escalar o pausar'],
+    ['prueba-la-app/', 'Prueba la app'],
   ];
   var ALIAS = { empezar: 'ingresar', avisos: 'atender', riesgo: 'atender', negocios: 'atender', novedades: 'novedad', despachar: 'pedidos', operacion: 'ganancia', productos: 'ganancia', plata: 'ganancia' };
   var SLUG = { portada: 'portada', ingresar: 'acceso', novedad: 'novedades', atender: 'accesos-rapidos', pedidos: 'tracking', ganancia: 'rentabilidad' };

@@ -4965,6 +4965,15 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
 #dbToast{z-index:60}
 /* v276 · menos aire entre la tarjeta de saldo y los accesos rápidos */
 #dash :is(#dsHome,#spHome)>.hm-quick.qa{margin-top:24px}
+/* v279 · header solo con la foto: sin pastilla translúcida detrás */
+#dash .db-head.hd .bs-trigger{flex:none;width:fit-content!important;padding:2px!important;background:none!important}
+#dash .db-head.hd{display:flex;align-items:center;justify-content:space-between;width:auto;align-self:stretch}
+#dash .db-head.hd .bs-wrap{order:2;flex:none;margin-left:auto}
+/* v279 · capturas de la tienda con el iPhone real: marco incluido, más grande y saliendo por abajo */
+.shot.real b{top:6%}
+.shot.real img{left:9%;top:21%;width:82%;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 18px rgba(110,28,0,.32))}
+#bsPop .bs-add.bs-out{color:#475066}
+#oddNavT{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* v273 · franja de tipo de negocio + feedback dinámico en el header */
 #dash .hd-op{position:relative;z-index:1;display:flex;align-items:center;gap:8px;height:40px;margin:14px 4px 0;padding:0 12px 0 5px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);overflow:hidden}
 #dash .hd-ty{flex:none;display:flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 9px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;line-height:30px}
@@ -5122,9 +5131,9 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
                   <button class="get" data-state="get"><span class="lbl">Obtener</span><span class="ring"><svg viewBox="0 0 30 30"><circle class="track" cx="15" cy="15" r="13"/><circle class="bar" cx="15" cy="15" r="13" pathLength="100"/></svg><span class="stop"></span></span></button>
                 </div>
                 <div class="shots">
-                  <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio.jpg?v=2" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
-                  <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad.jpg?v=2" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
-                  <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido.jpg?v=2" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
+                  <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio-m.webp?v=3" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
+                  <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad-m.webp?v=3" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
+                  <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido-m.webp?v=3" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
                 </div>
               </div>
               <div class="result">
@@ -5156,10 +5165,10 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
               <div>Idioma<b>ES</b>+ 1 más</div>
             </div>
             <div class="d-shots">
-              <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio.jpg?v=2" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
-              <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad.jpg?v=2" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
-              <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido.jpg?v=2" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
-              <div class="shot real"><b>Mira cuánto ganas de verdad</b><img src="app/shots/ganancia.jpg?v=2" alt="Captura: Mira cuánto ganas de verdad" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Todo tu día en una pantalla</b><img src="app/shots/inicio-m.webp?v=3" alt="Captura: Todo tu día en una pantalla" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Resuelve novedades a tiempo</b><img src="app/shots/novedad-m.webp?v=3" alt="Captura: Resuelve novedades a tiempo" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Sigue cada pedido en tránsito</b><img src="app/shots/pedido-m.webp?v=3" alt="Captura: Sigue cada pedido en tránsito" loading="lazy" decoding="async"></div>
+              <div class="shot real"><b>Mira cuánto ganas de verdad</b><img src="app/shots/ganancia-m.webp?v=3" alt="Captura: Mira cuánto ganas de verdad" loading="lazy" decoding="async"></div>
             </div>
             <div class="d-desc">DropiAPP es el asistente de tu tienda Dropi. Sigue trabajando cuando no estás en la computadora: revisa pedidos, envíos y billetera, detecta lo que puede salir mal y te propone cómo resolverlo. Tú apruebas con un toque.</div>
           </div>
@@ -5383,10 +5392,10 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
           <div class="db-body" id="dbBody">
             <div class="db-band" aria-hidden="true"></div>
             <div class="db-head hd">
+              <img class="hd-logo" src="logo/dropi-blanco.svg" alt="Dropi"><!-- v279 · vuelve el header anterior: logo a la izquierda, foto a la derecha -->
               <div class="bs-wrap" id="bsWrap"><span class="bs-flash" id="bsFlash" aria-hidden="true"></span>
                 <button class="bs-trigger" id="bsTrigger" aria-haspopup="dialog" aria-expanded="false"></button>
               </div>
-              <div class="r hd-r"><button class="hd-ic" id="hdBell" aria-label="Notificaciones, 3 sin leer"><i class="fi fi-rr-bell" aria-hidden="true"></i><em>3</em></button></div>
             </div>
             <!-- v273 · identidad del tipo de negocio + textos dinámicos sobre su operación -->
             <div class="hd-op" id="hdOp" role="status" aria-live="polite"><span class="hd-ty" id="hdTy"></span><span class="hd-rot" id="hdRot"></span></div>
@@ -5656,7 +5665,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
             <button role="tab" aria-selected="true" data-tab="home"><i class="tb-ic fi fi-rr-home" aria-hidden="true"></i><span>Inicio</span></button>
             <button role="tab" aria-selected="false" data-tab="ord"><i class="tb-ic fi fi-rr-clipboard-list" aria-hidden="true"></i><span>Pedidos</span></button>
             <button role="tab" aria-selected="false" data-tab="wal"><i class="tb-ic fi fi-rr-wallet" aria-hidden="true"></i><span>Billetera</span></button>
-            <button role="tab" aria-selected="false" data-tab="scan" aria-label="Ecom Scanner"><i class="tb-ic fi fi-rr-radar" aria-hidden="true"></i><span>Scanner</span></button>
+            <button role="tab" aria-selected="false" data-tab="scan" aria-label="Ecom Scanner"><i class="tb-ic fi fi-rr-qr-scan" aria-hidden="true"></i><span>Scanner</span></button>
             <button role="tab" aria-selected="false" data-tab="cat" id="tabCat"><i class="tb-ic fi fi-rr-shopping-bag" aria-hidden="true"></i><span>Catálogo</span></button>
             <button role="tab" aria-selected="false" data-tab="set" id="tabMe"><i class="tb-ic fi fi-rr-settings" aria-hidden="true"></i><span>Ajustes</span></button>
           </nav>
@@ -5684,7 +5693,7 @@ html:not(.app) .ob4 section:nth-child(1){animation-delay:280ms}html:not(.app) .o
                   <p class="bs-empty" id="bsEmpty" hidden></p>
                   <p class="bs-group-h">Elige con cuál quieres trabajar</p>
                   <div class="bs-list" id="bsList"></div>
-                  <div class="bs-foot"><button class="bs-add" id="pmTrigger" aria-haspopup="menu" aria-expanded="false"><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Mi perfil y ajustes</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="bs-add" id="bsAdd"><span class="a"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2m0 18.333A8.333 8.333 0 1 1 20.333 12 8.34 8.34 0 0 1 12 20.333M16.167 12a.833.833 0 0 1-.834.833h-2.5v2.5a.834.834 0 0 1-1.666 0v-2.5h-2.5a.834.834 0 0 1 0-1.666h2.5v-2.5a.834.834 0 0 1 1.666 0v2.5h2.5a.834.834 0 0 1 .834.833" /></svg></span><span>Añadir nuevo negocio</span></button></div>
+                  <div class="bs-foot"><button class="bs-add" id="pmTrigger" aria-haspopup="menu" aria-expanded="false"><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Mi perfil y ajustes</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="bs-add" id="bsAdd"><span class="a"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2m0 18.333A8.333 8.333 0 1 1 20.333 12 8.34 8.34 0 0 1 12 20.333M16.167 12a.833.833 0 0 1-.834.833h-2.5v2.5a.834.834 0 0 1-1.666 0v-2.5h-2.5a.834.834 0 0 1 0-1.666h2.5v-2.5a.834.834 0 0 1 1.666 0v2.5h2.5a.834.834 0 0 1 .834.833" /></svg></span><span>Añadir nuevo negocio</span></button><button class="bs-add bs-out" id="bsOut"><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></span><span>Cerrar sesión</span></button></div>
                 </div>
           <div class="ob-toast" id="dbToast" role="status" style="bottom:104px"></div>
         </div>
@@ -5763,7 +5772,7 @@ const JOBS = {
     kpi: [['up', '% de instalaciones fuera de Colombia que inician sesión', 'Sin línea base: contar los intentos'], ['dn', 'Tiempo desde la descarga hasta el Inicio', 'Meta: menos de 1 min'], ['up', 'Activación neta', 'Hoy 4,1–8,4 % según la definición']],
     tp: [['App Store'], ['Login']],
     steps: [2, 3, 4, 5, 7, 8, 9], ov: { 2: ['Ficha en App Store', 'Busca Dropi y toca Obtener'], 7: ['Iniciar sesión', 'Con la misma cuenta de la web'], 9: ['Inicio', 'Ya dentro de su negocio'] } },
-  atender: { n: 3, tab: 'Qué atender hoy', t: 'Priorizar qué atender hoy',
+  atender: { n: 2, tab: 'Qué atender hoy', t: 'Priorizar qué atender hoy',
     pb: ['1 de 3', 'h', 'Hipótesis · llamadas', 'llamadas: con 10 pedidos al día el vendedor siente que pierde el control de lo pendiente.', '28,5 % pidió prevenir devoluciones; los avisos dividen opiniones (uno no los quiere, otro sí).'],
     sol: 'Inicio con lo pendiente y sus contadores, confirmar en un toque los pedidos en riesgo por WhatsApp y avisos solo si el usuario los activa.',
     dep: ['Contadores de pendientes por negocio', 'Notificaciones opt-in', 'WhatsApp Business API'],
@@ -5774,7 +5783,7 @@ const JOBS = {
     kpi: [['dn', '% de órdenes con más de 48 h sin cambio de estado', 'Es cuando se abre el CAS'], ['up', '% de pedidos en riesgo confirmados antes del despacho', 'Con Huella Digital'], ['up', '% que activa avisos y los mantiene a 30 días', 'Avisos solo si el usuario los pide']],
     tp: [['Push', 'push.html'], ['Widget', 'widget.html'], ['Agrupadas', 'agrupadas.html'], ['Inicio'], ['WhatsApp']],
     steps: [9, 18, 19, 10, 11], ov: { 9: ['Lo pendiente de hoy', 'Accesos con contadores: en riesgo, novedades y notificaciones'], 18: ['Decidir y revisar el mensaje', 'Cobrar el flete por adelantado o despachar así'], 10: ['Activar avisos', 'Solo si el usuario quiere'], 11: ['Elegir qué avisos recibir', 'Alertas, advertencias, recordatorios'] } },
-  novedad: { n: 2, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
+  novedad: { n: 3, tab: 'Resolver novedades', t: 'Resolver una novedad a tiempo',
     pb: ['33,2 %', 's', 'Señal · encuesta n = 5.411', 'pidió resolver novedades desde el celular; en 2 de 3 llamadas la novedad se pierde y el pedido vuelve.', 'Hoy se rescata el 15,4 % de las novedades en Colombia; cada devolución es flete perdido.'],
     sol: 'Novedades con qué pasó y cuánto tiempo queda, llamar al cliente y corregir la dirección pidiéndole el dato por WhatsApp.',
     dep: ['Novedades de transportadoras en tiempo real', 'Edición de dirección', 'Casos con la transportadora'],
@@ -6475,7 +6484,7 @@ function congratsPush(){
 const dash = $('dash');
 function openDash(instant){
   const h = new Date().getHours();
-  if ($('dbHello')) $('dbHello').textContent = hello() + ', ' + firstName();
+  if ($('dbHello')) $('dbHello').textContent = 'Hola, ' + firstName();
   dash.classList.toggle('instant', !!instant);
   dash.classList.add('on'); $('dbBody').scrollTop = 0;
   mark(P.inicio);
@@ -6737,7 +6746,7 @@ function openOrder(id){
                                  : `<div class="dt-act"><button class="pa" data-gs="new">${nic('check')}Torre Logística</button><button class="pb" data-cas="1">${nic('phone')}${/\d+ h$/.test(o.when) && parseInt(o.when.replace(/\D/g, '')) >= 24 ? 'Escribir al proveedor' : 'Llamar'}</button></div>`)
     : o.st === 'conf' ? `<div class="dt-act"><button class="pa" data-confirm="1">${nic('check')}Confirmar orden</button></div>`
     : `<div class="dt-act"><button class="pb" data-call="1">${nic('phone')}Llamar a ${o.cli.split(' ')[0]}</button><button class="pb">Compartir rastreo</button></div>`;
-  $('oddNavT').textContent = '#' + o.id;
+  $('oddNavT').textContent = 'Pedido para ' + o.cli; $('oddNavT').dataset.id = o.id;   // v284 · título con el comprador
   $('oddBody').style.setProperty('--c', s.c);
   $('oddBody').innerHTML = `
     <section class="db-card dt-hero"><div class="k"><span class="st ${o.st}"><i></i>${o.st === 'desp' && o.guide ? 'Guía generada' : s.n}</span><em>Actualizado ${o.when}</em></div>
@@ -7122,7 +7131,7 @@ function openSfv(o){
 }
 function closeSfv(){ const v = $('sfv'); v.classList.remove('on'); v.setAttribute('aria-hidden', 'true'); $('sfvPg').classList.remove('run', 'done'); }
 $('sfvDone').onclick = closeSfv;
-$('sfvReload').onclick = () => { const o = ORDERS.find(x => '#' + x.id === $('oddNavT').textContent); if (o) openSfv(o); };
+$('sfvReload').onclick = () => { const o = ORDERS.find(x => String(x.id) === $('oddNavT').dataset.id); if (o) openSfv(o); };
 $('sfvShare').onclick = () => toast('dbToast', 'Compartir enlace de rastreo');
 /* ---------- Corregir dirección (novedad): hoja Liquid Glass con el dato que falta resaltado ---------- */
 const ADDR_X = { 48302: { barrio: 'Laureles', miss: 'apto', reply: 'Apto 504, torre 2' } };
@@ -8624,9 +8633,8 @@ const hello = () => { const h = new Date().getHours(); return h < 12 ? 'Buenos d
 function renderTrigger(){ const b = biz(); bsT.innerHTML = ''; bsT.appendChild(bav(b, 'md'));
   const ma = $('hmAv'); if (ma) { ma.innerHTML = ''; ma.appendChild(bav(b, 'md')); ma.setAttribute('aria-label', `Negocio activo: ${b.name}. Cambiar de negocio`); }   // v104 · la barra compacta repite logo y foto
   // v262 · vuelve el layout anterior: avatar + saludo + negocio activo con flecha
-  bsT.insertAdjacentHTML('beforeend', `<span class="hd-tx"><small id="dbHello">${hello()}, Laura</small><b><span></span><i class="fi fi-rr-angle-small-down" aria-hidden="true"></i></b></span>`);
-  bsT.querySelector('.hd-tx b span').textContent = b.name;
-  bsT.setAttribute('aria-label', `${hello()}, Laura. Negocio activo: ${b.name}, ${BTYPES[b.type][0]}. Cambiar de negocio`); renderOp(); }
+  // v278 · solo la foto: sin saludo ni nombre de la tienda
+  bsT.setAttribute('aria-label', `Negocio activo: ${b.name}, ${BTYPES[b.type][0]}. Cambiar de negocio`); renderOpStrip(); }
 const COUNTRY_NAME = { co: 'Colombia', mx: 'México', cl: 'Chile', pe: 'Perú', ec: 'Ecuador', un: 'Global' };
 function renderList(){
   $('bsSearch').classList.toggle('hide', BUSINESSES.length < 6);   // buscar solo cuando la lista lo justifica
@@ -8740,7 +8748,7 @@ ncBadges();
 
 $('qkGuia').onclick = e => { e.stopPropagation(); dbTab('ord', 'desp'); };   // v271 · Pendientes por guía
 $('qkConf').onclick = e => { e.stopPropagation(); dbTab('ord', 'conf'); };   // v270 · abre Pedidos con el filtro Por confirmar
-$('hdBell').onclick = e => { e.stopPropagation(); openNC(); };
+if ($('hdBell')) $('hdBell').onclick = e => { e.stopPropagation(); openNC(); };
 $('spBell').onclick = e => { e.stopPropagation(); openNC(); };
 /* scroll del Inicio: la wallet se encoge y se desvanece; al salir de vista, el saldo pasa a una barra compacta */
 (function(){
@@ -8763,15 +8771,40 @@ $('spBell').onclick = e => { e.stopPropagation(); openNC(); };
   $('wlCob').onclick = () => openCob('wal');
   window.__hdMiniReset = () => { mini.classList.remove('on'); fin.style.transform = fin.style.opacity = head.style.opacity = ''; };
 })();
+$('bsOut').onclick = () => { bsOpen(false); later(() => go(P.abrir), 260); };   // v279 · salir y volver al splash de inicio
 $('bsAdd').onclick = () => { bsOpen(false); toast('dbToast', 'Añadir nuevo negocio: onboarding por diseñar'); };
 pmT.addEventListener('click', () => bsOpen(false));
 function selectBiz(id){
   bsOpen(false);
   if (id === bizId) return;
   bizId = id;
-  // sin pantalla de carga: cambia al instante y el selector hace un pequeño rebote como confirmación
-  renderTrigger(); applyBiz();
-  const wr = $('bsWrap'); wr.classList.remove('bs-bump'); $('bsFlash').classList.remove('go'); void wr.offsetWidth; wr.classList.add('bs-bump'); $('bsFlash').classList.add('go');
+  bizSwap(() => { renderTrigger(); applyBiz(); });
+}
+/* v280 · transición al cambiar de negocio: lo anterior sale rápido y se desenfoca; lo nuevo entra en cascada desde abajo */
+let bizSwapping = null;
+function bizSwap(render){
+  const EASE = 'cubic-bezier(.23,1,.32,1)';
+  const parts = () => {
+    const home = [...document.querySelectorAll('#dsHome, #spHome')].find(h => h.offsetParent !== null);
+    const top = $('dbBody').getBoundingClientRect().bottom;
+    return [$('bsTrigger'), $('hdOp'), ...(home ? [...home.children] : [])]
+      .filter(e => e && e.offsetParent !== null && e.getBoundingClientRect().top < top).slice(0, 7);
+  };
+  if (bizSwapping) { clearTimeout(bizSwapping); }
+  const out = parts();
+  out.forEach(e => e.animate(reduce
+    ? [{ opacity: 1 }, { opacity: 0 }]
+    : [{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-4px) scale(.98)', filter: 'blur(3px)' }],
+    { duration: 140, easing: EASE, fill: 'forwards' }));
+  bizSwapping = setTimeout(() => {
+    bizSwapping = null;
+    out.forEach(e => e.getAnimations().forEach(a => a.cancel()));
+    render();
+    parts().forEach((e, i) => e.animate(reduce
+      ? [{ opacity: 0 }, { opacity: 1 }]
+      : [{ opacity: 0, transform: 'translateY(10px) scale(.98)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+      { duration: reduce ? 160 : 320, delay: reduce ? 0 : i * 45, easing: EASE, fill: 'backwards' }));
+  }, 150);
 }
 /* ---------- Inicio personalizado por tipo de negocio ---------- */
 const TONE = {
@@ -8841,20 +8874,20 @@ function renderTicker(tips, el = $('heroTk')){
 }
 /* v273 · el header dice como qué entraste y te da feedback de tu operación, distinto por tipo */
 const OPMSG = {
-  dropshipper: { w: 'Entraste como dropshipper', m: [
+  dropshipper: { w: 'Hola, <b>Laura</b>', m: [
     'Vendiste <b>$642.300</b> esta semana',
     '<b>2 novedades</b> por resolver',
     '<b>6 pedidos</b> por confirmar',
     'Entregas el <b>92 %</b> de tus pedidos'] },
-  supplier: { w: 'Entraste como proveedor', m: [
+  supplier: { w: 'Hola, <b>Laura</b>', m: [
     '<b>86 vendedores</b> venden lo tuyo',
     '<b>18 pedidos</b> por despachar hoy',
     '<b>3 productos</b> se agotan pronto',
     'Despachas a tiempo el <b>97 %</b>'] },
-  'white-label': { w: 'Entraste como marca', m: ['Vendiste <b>$1.284.000</b> esta semana'] },
+  'white-label': { w: 'Hola, <b>Laura</b>', m: ['Vendiste <b>$1.284.000</b> esta semana'] },
 };
 let opTimer = 0;
-function renderOp(){
+function renderOpStrip(){   // v281 · antes renderOp: chocaba con el detalle de Tu operación
   const b = biz(), M = OPMSG[b.type] || OPMSG.dropshipper, el = $('hdOp'); if (!el) return;
   el.dataset.type = b.type;
   $('hdTy').innerHTML = `${BTYPES[b.type][1]}<span>${BTYPES[b.type][0]}</span>`;
@@ -8916,7 +8949,7 @@ function renderProfile(){
     <div class="okmsg" aria-live="polite"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Hecho. DropiAPP se encarga.</span></div></article>`; }).join('');
   $('dbKpis').innerHTML = pr.kpis.map(([k, h, v, d, up], i) => { const c = KIC[k]; return `<div class="db-card db-k"><span class="kic" style="background:${c.bg}">${lic(c.icon, c.c, c.bold, 34, 2000 + i * 400)}</span><div class="h">${esc(h)}</div><div class="v">${esc(v)}</div><div class="d ${up ? 'up' : 'dn'}">${esc(d)}</div></div>`; }).join('');
   $('dbActs').innerHTML = pr.acts.map(([t, sub]) => `<li><span class="ic" style="background:#E7F8F3">${lic('oqdmuxru', '#078560', true, 22)}</span><div class="tx"><b>${esc(t)}</b><span>${esc(sub)}</span></div></li>`).join('');
-  const cat = $('tabCat'); cat.dataset.t = pr.tab; cat.querySelector('span').textContent = pr.tab;
+  const cat = $('tabCat'); cat.dataset.t = pr.tab; cat.querySelector('span').textContent = pr.tab; cat.querySelector('.tb-ic').className = 'tb-ic fi ' + (pr.tab === 'Inventario' ? 'fi-rr-box-alt' : 'fi-rr-shopping-bag');   // v283 · Inventario con ícono de caja
   bindProps();
 }
 function applyBiz(){ closeNC(); renderHero(); renderProfile(); resetDash(); $('dbBody').scrollTop = 0; window.__hdMiniReset && __hdMiniReset(); }
@@ -9137,7 +9170,7 @@ if (APP) {
 }
 
 const m = location.hash.match(/paso=(\d+)/);
-const APP_V = 'v276';
+const APP_V = 'v284';
 /* modo app: si hay una versión publicada más nueva, se recarga sola (la app instalada guarda copias viejas en caché) */
 if (APP && location.protocol.startsWith('http')) {
   const checkV = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
